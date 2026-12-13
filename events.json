@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 19:54 CET",
+  "updated_at": "2026-12-13 20:29 CET",
   "region": "NRW & Münsterland",
   "events": [
     {
@@ -876,8 +876,8 @@
       "dateLabel": "13 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.8528,
-      "lng": 7.4847,
+      "lat": 51.8842,
+      "lng": 7.482,
       "price": "",
       "description": "Источник: braunsmaerkte.de",
       "dayType": "sun"
@@ -6268,8 +6268,8 @@
       "dateLabel": "9 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.85316,
-      "lng": 7.48081,
+      "lat": 51.8528,
+      "lng": 7.4847,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -6284,8 +6284,8 @@
       "dateLabel": "9 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.8538,
-      "lng": 7.48836,
+      "lat": 51.85028,
+      "lng": 7.48641,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -6460,8 +6460,8 @@
       "dateLabel": "10 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.8506,
-      "lng": 7.48228,
+      "lat": 51.88573,
+      "lng": 7.47872,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -6476,8 +6476,8 @@
       "dateLabel": "10 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.8555,
-      "lng": 7.48576,
+      "lat": 51.88368,
+      "lng": 7.48585,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -6492,8 +6492,8 @@
       "dateLabel": "10 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.85003,
-      "lng": 7.48525,
+      "lat": 51.88143,
+      "lng": 7.48255,
       "price": "",
       "description": "Источник: braunsmaerkte.de",
       "dayType": "sun"
