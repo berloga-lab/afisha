@@ -42,6 +42,8 @@ WEEKDAYS_RU = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
 # 45 = Recklinghausen, Haltern am See, Marl, Essen, Gelsenkirchen, Bottrop, Herten, Gladbeck
 # 46 = Dorsten, Borken, Bocholt, Oberhausen
 SOURCES = [
+    ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/"),
+    ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/termine"),
     ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=48"),
     ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=59"),
     ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=44"),
@@ -243,7 +245,11 @@ class Geocoder:
         city_clean = re.sub(r"\s+", " ", (city or "").strip())
         # Убираем скобки и дефисные районы для поиска основного города
         city_base = re.split(r"[,(/]| - ", city_clean)[0].strip()
-        for candidate in (city_clean.lower(), city_base.lower()):
+        candidates = [city_clean.lower(), city_base.lower()]
+        if "-" in city_clean:
+            candidates.append(city_clean.split("-", 1)[0].strip().lower())
+            candidates.append(city_clean.split("-", 1)[-1].strip().lower())
+        for candidate in candidates:
             if candidate in CITY_COORDS:
                 return CITY_COORDS[candidate]
         low = city_clean.lower()
@@ -349,6 +355,11 @@ def clean_city_name(raw_city: str) -> str:
     parts = [p.strip() for p in city.split(",") if p.strip()]
     if parts:
         city = parts[0]
+    # Если указан город с районом через дефис (например "Hamm-Heessen"), берём основной город
+    if "-" in city and "(" not in city:
+        head = city.split("-", 1)[0].strip()
+        if head.lower() in CITY_COORDS:
+            city = head
     return city[:40]
 
 
@@ -551,6 +562,181 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     return results
 
 
+
+
+GERMAN_MONTHS = {
+    "januar": 1, "februar": 2, "märz": 3, "maerz": 3, "april": 4,
+    "mai": 5, "juni": 6, "juli": 7, "august": 8,
+    "september": 9, "oktober": 10, "november": 11, "dezember": 12,
+}
+GERMAN_NAMED_DATE_RE = re.compile(
+    r"\b(\d{1,2})\.?\s+(Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(20\d{2})\b",
+    re.I,
+)
+SLASH_PLZ_RE = re.compile(r"\b(\d{5})\b")
+
+
+def parse_any_german_date(text: str):
+    d = parse_german_date(text)
+    if d:
+        return d
+    m = GERMAN_NAMED_DATE_RE.search(text)
+    if m:
+        month = GERMAN_MONTHS.get(m.group(2).lower())
+        if month:
+            try:
+                return date(int(m.group(3)), month, int(m.group(1)))
+            except ValueError:
+                return None
+    return None
+
+
+def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
+    """Парсер для braunsmaerkte.de (главная и /termine): даты с названиями месяцев и формат 'Улица / PLZ Город'."""
+    results = []
+    # 1. Пробуем JSON-LD, если он есть на странице
+    for script in soup.find_all("script", type="application/ld+json"):
+        raw = script.string or script.get_text() or ""
+        if not raw.strip():
+            continue
+        try:
+            data = json.loads(raw)
+        except Exception:
+            continue
+        objs = data if isinstance(data, list) else (data.get("@graph", [data]) if isinstance(data, dict) else [])
+        for obj in objs:
+            if not isinstance(obj, dict) or "event" not in str(obj.get("@type", "")).lower():
+                continue
+            title = str(obj.get("name", "")).strip()
+            ev_date = parse_any_german_date(str(obj.get("startDate", "")))
+            if not ev_date and obj.get("startDate"):
+                m = re.search(r"\b(20\d{2})-(\d{2})-(\d{2})\b", str(obj.get("startDate", "")))
+                if m:
+                    ev_date = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            if not title or not ev_date:
+                continue
+            loc = obj.get("location") if isinstance(obj.get("location"), dict) else {}
+            addr = loc.get("address") if isinstance(loc.get("address"), dict) else {}
+            plz = str(addr.get("postalCode", "")).strip()
+            city = clean_city_name(str(addr.get("addressLocality", "")).strip())
+            street = str(addr.get("streetAddress", "")).strip()
+            venue = ", ".join([p for p in [f"{plz} {city}".strip(), street] if p]) or city
+            if city:
+                results.append({
+                    "title": title[:120],
+                    "city": city,
+                    "plz": plz,
+                    "venue": venue[:130],
+                    "date": ev_date,
+                    "time": parse_time(str(obj.get("startDate", ""))),
+                    "indoor": detect_indoor(f"{title} {venue}"),
+                    "category": classify_category(f"{title} {venue}", default_cat),
+                    "description": "Источник: braunsmaerkte.de",
+                    "source": "brauns",
+                    "raw_text": f"{title} {venue}",
+                })
+    if results:
+        return results
+
+    # 2. Разбор блоков на главной и /termine с поддержкой дат вида "13. Dezember 2026"
+    current_date = None
+    seen_local = set()
+
+    for block in soup.find_all(["h2", "h3", "h4", "article", "li", "tr", "div"]):
+        text = re.sub(r"\s+", " ", block.get_text(" ", strip=True))
+        if len(text) < 15 or len(text) > 850:
+            continue
+
+        # Обновляем текущую дату в заголовках или блоках с датой
+        d_in_block = parse_any_german_date(text)
+        date_matches = GERMAN_DATE_RE.findall(text) + GERMAN_NAMED_DATE_RE.findall(text)
+        if block.name in ("h2", "h3", "h4") and d_in_block:
+            current_date = d_in_block
+            continue
+        if d_in_block and len(date_matches) == 1:
+            current_date = d_in_block
+
+        if not current_date:
+            continue
+        if len(date_matches) > 2:
+            continue
+        if "abgesagt" in text.lower():
+            continue
+
+        # На Brauns Märkte часто встречается "Bahnhofstraße 80 / 48308 Senden (Münster)-Bösensell"
+        m_plz = PLZ_CITY_RE.search(text)
+        plz = ""
+        city = ""
+        street_part = ""
+        if m_plz:
+            plz = m_plz.group(1)
+            city = clean_city_name(m_plz.group(2))
+            before_plz = text[: m_plz.start()].strip(" ,.-/")
+            m_str = re.search(
+                r"([A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee)\s*\d*[a-z]?)",
+                before_plz,
+                re.I,
+            )
+            if m_str:
+                street_part = m_str.group(1)
+        else:
+            m_5 = SLASH_PLZ_RE.search(text)
+            if not m_5:
+                continue
+            plz = m_5.group(1)
+            after_5 = text[m_5.end():].strip(" ,.-/")
+            # Пробуем вытащить город после индекса или перед " / 48308"
+            city = clean_city_name(after_5)
+            if not city:
+                before_5 = text[: m_5.start()].strip(" ,.-/")
+                # Например: "Münsterstraße 183 / 59073 Hamm-Heessen"
+                m_city_after = re.search(r"\b\d{5}\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-() ]{2,35})", text)
+                if m_city_after:
+                    city = clean_city_name(m_city_after.group(1))
+                elif before_5:
+                    city = clean_city_name(before_5.split(",")[-1])
+
+        if not city or len(city) < 2:
+            continue
+
+        title = ""
+        for h in block.find_all(["h2", "h3", "h4", "strong", "a"]):
+            cand = re.sub(r"\s+", " ", h.get_text(" ", strip=True))
+            cand = re.sub(r"^(?:Details|Mehr|Подробности)\s*>?$", "", cand, flags=re.I).strip()
+            if len(cand) >= 4 and not parse_any_german_date(cand) and plz not in cand:
+                title = cand
+                break
+        if not title:
+            # Берём начало строки до "Details" / "Mehr" / "Подробности"
+            clean_head = re.split(r"\b(?:Details|Mehr|Подробности)\b", text, maxsplit=1)[0].strip(" ,.-")
+            # Если в блоке есть запятая с площадкой вроде "Senden (Münster)-Bösensell, MÖBEL ROLLER"
+            parts_c = [p.strip() for p in clean_head.split(",") if p.strip()]
+            if len(parts_c) >= 2 and not parse_any_german_date(parts_c[0]):
+                title = f"{parts_c[1]} ({parts_c[0]})"
+            else:
+                title = f"Markt / Trödelmarkt {city}"
+
+        venue = ", ".join([p for p in [street_part, f"{plz} {city}".strip()] if p])[:130]
+        local_key = (current_date.isoformat(), city.lower(), re.sub(r"\W+", "", title.lower())[:20])
+        if local_key in seen_local:
+            continue
+        seen_local.add(local_key)
+
+        results.append({
+            "title": title[:120],
+            "city": city,
+            "plz": plz,
+            "venue": venue,
+            "date": current_date,
+            "time": parse_time(text),
+            "indoor": detect_indoor(text),
+            "category": classify_category(f"{title} {text}", default_cat),
+            "description": "Источник: braunsmaerkte.de",
+            "source": "brauns",
+            "raw_text": text,
+        })
+    return results
+
 def fetch_source(source_type: str, default_cat: str, url: str) -> list[dict]:
     try:
         resp = requests.get(url, headers=HEADERS, timeout=18)
@@ -560,6 +746,8 @@ def fetch_source(source_type: str, default_cat: str, url: str) -> list[dict]:
         soup = BeautifulSoup(resp.text, "html.parser")
         if source_type == "marktcom":
             items = parse_marktcom(soup, default_cat)
+        elif source_type == "brauns":
+            items = parse_brauns(soup, default_cat)
         else:
             items = parse_mft(soup, default_cat)
         print(f"[ok]   {source_type} ({url}) -> найдено {len(items)}")
