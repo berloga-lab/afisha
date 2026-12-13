@@ -244,7 +244,6 @@ def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "") ->
         if street_hint and fallback_city:
             return f"Markt {street_hint} ({fallback_city})"[:120]
         return f"Trödelmarkt {fallback_city}".strip()[:120]
-    # Если заголовок состоит только из названия улицы с номером, добавляем пояснение
     if re.fullmatch(
         r"(?:[A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee))\s*\d+[a-z]?,?",
         t,
@@ -292,7 +291,6 @@ class Geocoder:
         if m_st:
             street_hint = m_st.group(1).strip()
 
-        # 1. Если есть конкретная улица с номером дома — пробуем найти её координаты через Nominatim
         if street_hint and self.api_calls < self.max_api_calls:
             street_key = f"st|{street_hint.lower()}|{plz}|{city_clean.lower()}"
             if street_key in self.cache:
@@ -326,7 +324,6 @@ class Geocoder:
                 except Exception as exc:
                     print(f"[geo] Ошибка геокодинга улицы '{query_st}': {exc}")
 
-        # 2. Проверяем встроенный справочник: сначала район после дефиса, затем полное имя и город
         candidates = [city_clean.lower()]
         if "-" in city_clean:
             candidates.append(city_clean.split("-", 1)[-1].strip().lower())
@@ -340,7 +337,6 @@ class Geocoder:
             if len(known) >= 5 and known in low:
                 return coords
 
-        # 3. Проверяем кэш и при необходимости делаем запрос по индексу и городу
         cache_key = f"{plz}|{city_base.lower()}" if plz else city_base.lower()
         if cache_key in self.cache:
             val = self.cache[cache_key]
@@ -673,10 +669,19 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                 p for p in parts_c
                 if not parse_any_german_date(p) and plz not in p and not BAD_TITLE_RE.fullmatch(p.strip())
             ]
-            raw_title = meaningful[-1] if meaningful else ""
+            non_street = [p for p in meaningful if not STREET_RE.fullmatch(p)]
+            raw_title = non_street[-1] if non_street else (meaningful[-1] if meaningful else "")
 
         title = sanitize_title(raw_title, city, street_part)
-        venue = ", ".join([p for p in [street_part, f"{plz} {city}".strip()] if p])[:130]
+        full_addr_match = re.search(
+            r"([A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee)\s*\d+[a-z]?,?\s*\d{5}\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-() ]{1,42})",
+            text,
+            re.I,
+        )
+        if full_addr_match:
+            venue = re.sub(r"\s+", " ", full_addr_match.group(1)).strip(" ,.-")[:130]
+        else:
+            venue = ", ".join([p for p in [street_part, f"{plz} {city}".strip()] if p])[:130]
 
         local_key = (current_date.isoformat(), city.lower(), re.sub(r"\W+", "", title.lower())[:20])
         if local_key in seen_local:

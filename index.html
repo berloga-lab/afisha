@@ -3,1119 +3,837 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Афиша NRW & Münsterland</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
-  <link rel="apple-touch-icon" href="data:image/png;base64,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" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <title>Афиша NRW & Münsterland — Барахолки и Ярмарки</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #273549;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f97316;
-      --accent-soft: rgba(249, 115, 22, 0.16);
-      --blue: #3b82f6;
-      --red: #ef4444;
-      --green: #22c55e;
-      --gold: #facc15;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 76px;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 500;
-      background: rgba(15, 23, 42, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px 10px;
-    }
-    .top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand h1 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-    }
-    .badge-status {
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .add-btn-top {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-    }
-    .tab-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 3px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      position: relative;
-      transition: 0.15s;
-    }
-    .tab-btn .t-ico { font-size: 15px; line-height: 1; }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .tab-btn.saved-tab.active {
-      background: #ca8a04;
-      border-color: var(--gold);
-      color: #fff;
-    }
-    .saved-count {
-      position: absolute;
-      top: -5px;
-      right: -3px;
-      background: var(--gold);
-      color: #0f172a;
-      font-size: 10px;
-      font-weight: 800;
-      min-width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-    }
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 12px 14px;
-    }
-    .search-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px;
-      margin-bottom: 10px;
-    }
-    .city-row {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 9px;
-    }
-    .city-input {
-      flex: 1;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 14px;
-      outline: none;
-      min-width: 0;
-    }
-    .city-input:focus { border-color: var(--accent); }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 0 13px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-geo {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0 11px;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .geo-hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .geo-hint strong { color: #e2e8f0; }
-    .radius-row {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      margin-bottom: 9px;
-    }
-    .chip {
-      background: var(--bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--accent-soft);
-      color: #fdba74;
-      border-color: var(--accent);
-    }
-    .filters-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .chip.indoor-on {
-      background: rgba(34, 197, 94, 0.16);
-      color: #86efac;
-      border-color: var(--green);
-    }
-    .view-switcher {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .view-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .view-btn.active {
-      background: var(--blue);
-      border-color: #60a5fa;
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
-    }
-    .saved-banner {
-      background: rgba(250, 204, 21, 0.1);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-    }
-    .btn-clear {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .cards {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      position: relative;
-    }
-    .card.is-saved {
-      border-color: rgba(250, 204, 21, 0.55);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .badges {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .b-flohmarkt { background: rgba(249, 115, 22, 0.18); color: #fdba74; }
-    .b-christmas { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
-    .b-fair { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
-    .b-indoor { background: rgba(34, 197, 94, 0.18); color: #86efac; }
-    .b-custom { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; }
-    .dist-pill {
-      font-size: 12px;
-      font-weight: 800;
-      color: #93c5fd;
-      background: rgba(59, 130, 246, 0.15);
-      padding: 3px 8px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-    .card h3 {
-      margin: 4px 0 6px;
-      font-size: 15.5px;
-      line-height: 1.3;
-    }
-    .meta {
-      font-size: 13px;
-      color: #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      margin-bottom: 8px;
-    }
-    .desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-      margin: 0 0 11px;
-    }
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .btn-action {
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-    .btn-save {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-save.saved {
-      background: rgba(250, 204, 21, 0.2);
-      color: var(--gold);
-      border-color: var(--gold);
-    }
-    .btn-route {
-      background: rgba(59, 130, 246, 0.18);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.4);
-    }
-    #map-wrapper {
-      display: none;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
+    input[type="range"] {
+      accent-color: #2563eb;
     }
     #map {
       width: 100%;
-      height: 62vh;
-      min-height: 380px;
+      height: 65vh;
+      min-height: 520px;
+      z-index: 10;
     }
-    .map-legend {
-      padding: 8px 12px;
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-top: 1px solid var(--border);
-    }
-    .custom-pin {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      border: 2.5px solid #fff;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
-    }
-    .custom-pin.saved-pin {
-      border: 3px solid #facc15;
-      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35), 0 3px 10px rgba(0,0,0,0.5);
-    }
-    .empty {
-      text-align: center;
-      padding: 36px 16px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .footer-info {
-      margin-top: 18px;
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #1e293b;
-      color: #fff;
-      border: 1px solid var(--gold);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-      z-index: 2000;
-      transition: transform 0.25s ease;
-      max-width: 92vw;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-    .toast button {
-      background: var(--gold);
-      color: #0f172a;
-      border: none;
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-weight: 800;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    /* Modal for adding custom event */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.7);
-      z-index: 3000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 440px;
-      padding: 16px;
-    }
-    .modal h2 { margin: 0 0 12px; font-size: 16px; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .field input, .field select {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 10px;
-      font-size: 14px;
-    }
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .modal-actions button { flex: 1; padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; }
     .leaflet-popup-content-wrapper {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      border-radius: 12px;
+      border-radius: 16px;
+      padding: 4px;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
     }
-    .leaflet-popup-tip { background: #1e293b; }
-    .popup-btn-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
+    .leaflet-popup-content {
+      margin: 10px 12px;
+      min-width: 235px;
     }
-    .popup-btn {
-      flex: 1;
-      padding: 6px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
+    .custom-div-icon {
+      background: transparent;
       border: none;
+    }
+    .marker-pin {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.35);
+      border: 2.5px solid #ffffff;
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+    .marker-pin:hover {
+      transform: scale(1.12);
+    }
+    .marker-saved {
+      border: 3px solid #facc15;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45), 0 4px 12px rgba(15, 23, 42, 0.4);
+    }
+    .marker-star-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #facc15;
+      color: #0f172a;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+    .center-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.45);
+      transform: translate(-50%, -50%);
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="top-row">
-      <div class="brand">
-        <span style="font-size:20px;">📍</span>
-        <div>
-          <h1>Афиша NRW</h1>
-          <div style="font-size:11px;color:#94a3b8;" id="updatedLabel">Загрузка базы...</div>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm shrink-0">
+          🎪
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 truncate">
+            Афиша NRW & Münsterland
+          </h1>
+          <p id="updatedAtLabel" class="text-[11px] sm:text-xs text-slate-500 truncate">
+            Барахолки, рождественские и городские ярмарки
+          </p>
         </div>
       </div>
-      <button class="add-btn-top" id="openAddModal">+ Своё</button>
-    </div>
 
-    <div class="tabs" id="tabs">
-      <button class="tab-btn active" data-cat="all"><span class="t-ico">📌</span><span>Все</span></button>
-      <button class="tab-btn" data-cat="flohmarkt"><span class="t-ico">🛍️</span><span>Барахолки</span></button>
-      <button class="tab-btn" data-cat="christmas"><span class="t-ico">🎄</span><span>Рождество</span></button>
-      <button class="tab-btn" data-cat="fair"><span class="t-ico">🎪</span><span>Ярмарки</span></button>
-      <button class="tab-btn saved-tab" data-cat="saved">
-        <span class="t-ico">⭐</span><span>Поедем</span>
-        <span class="saved-count" id="savedBadge">0</span>
-      </button>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          id="btnOpenAddModal"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1"
+        >
+          <span>+</span>
+          <span>Добавить</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="container">
-    <div class="search-box" id="searchBox">
-      <div class="city-row">
-        <input type="text" id="cityInput" class="city-input" value="Senden" placeholder="Город или индекс (напр. Senden, 48308)..." />
-        <button class="btn-primary" id="searchBtn">Найти</button>
-        <button class="btn-geo" id="geoBtn" title="Моё местоположение">🎯</button>
+  <main class="max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 flex-1 space-y-4">
+    <nav
+      id="categoryTabs"
+      aria-label="Категории событий"
+      class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm"
+    >
+      <button type="button" data-cat="all" class="cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center">
+        🌐 Все
+      </button>
+      <button type="button" data-cat="flohmarkt" class="cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center">
+        🛍️ Барахолки
+      </button>
+      <button type="button" data-cat="christmas" class="cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center">
+        🎄 Рождество
+      </button>
+      <button type="button" data-cat="fair" class="cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center">
+        🎪 Обычные
+      </button>
+      <button type="button" data-cat="saved" class="cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+        <span>⭐ Поедем</span>
+        <span id="savedCountBadge" class="px-2 py-0.5 text-[11px] rounded-full font-extrabold">0</span>
+      </button>
+    </nav>
+
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-5 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-start">
+        <div class="md:col-span-6 relative">
+          <label for="cityInput" class="block text-xs font-bold text-slate-700 mb-1.5">
+            📍 Город или индекс PLZ
+          </label>
+          <div class="flex gap-1.5">
+            <div class="relative flex-1">
+              <input
+                id="cityInput"
+                type="text"
+                value="Senden"
+                autocomplete="off"
+                placeholder="Senden, Мюнстер, 48308..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-semibold transition"
+              />
+              <ul
+                id="citySuggestions"
+                class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-56 overflow-y-auto z-40 divide-y divide-slate-100"
+              ></ul>
+            </div>
+            <button
+              id="btnApplyCity"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-sm font-bold transition shrink-0"
+            >
+              Найти
+            </button>
+          </div>
+          <p id="cityStatusMsg" class="text-[11px] text-slate-500 mt-1">
+            Центр поиска: Senden (51.8536, 7.4847)
+          </p>
+        </div>
+
+        <div id="radiusBlock" class="md:col-span-6 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">
+              Радиус поиска: <span id="radiusLabel" class="text-blue-600 font-extrabold text-sm">35 км</span>
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="quickRadiusButtons">
+            <button type="button" data-radius="10" class="radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">10 км</button>
+            <button type="button" data-radius="20" class="radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">20 км</button>
+            <button type="button" data-radius="35" class="radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">35 км</button>
+            <button type="button" data-radius="50" class="radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">50 км</button>
+            <button type="button" data-radius="80" class="radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">80 км</button>
+            <button type="button" data-radius="999" class="radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">Вся NRW</button>
+          </div>
+          <input
+            id="radiusSlider"
+            type="range"
+            min="5"
+            max="100"
+            step="1"
+            value="35"
+            class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="savedBanner"
+      class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3"
+    >
+      <div class="space-y-0.5">
+        <h2 class="text-sm sm:text-base font-extrabold text-amber-950 flex items-center gap-1.5">
+          <span>⭐</span> Ваш список поездок («Поедем»)
+        </h2>
+        <p class="text-xs text-amber-800">
+          Показаны все выбранные события независимо от фильтров радиуса, дня недели и погоды.
+        </p>
+      </div>
+      <button
+        id="btnClearSaved"
+        type="button"
+        class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition shadow-sm"
+      >
+        🗑️ Очистить список
+      </button>
+    </section>
+
+    <section id="regularFilters" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-1.5" id="dayFilterButtons">
+        <span class="text-xs font-bold text-slate-500 mr-1">📅 День:</span>
+        <button type="button" data-day="all" class="day-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition">Все</button>
+        <button type="button" data-day="Сб" class="day-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition">Сб</button>
+        <button type="button" data-day="Вс" class="day-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition">Вс</button>
+        <button type="button" data-day="Будни" class="day-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition">Будни</button>
       </div>
 
-      <div class="geo-hint">
-        <span>Центр: <strong id="centerLabel">Senden (48308)</strong></span>
-        <span id="radiusLabel">Радиус: <strong>35 км</strong></span>
+      <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer select-none hover:bg-slate-100 transition">
+        <input id="indoorOnlyToggle" type="checkbox" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500" />
+        <span class="text-xs sm:text-sm font-bold text-slate-700">🏠 Только крытые</span>
+      </label>
+    </section>
+
+    <section class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1.5 rounded-2xl border border-slate-200">
+      <button
+        id="btnViewList"
+        type="button"
+        class="py-3 px-4 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2"
+      >
+        <span>📋</span>
+        <span>Список (<span id="countListBtn">0</span>)</span>
+      </button>
+      <button
+        id="btnViewMap"
+        type="button"
+        class="py-3 px-4 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2"
+      >
+        <span>🗺️</span>
+        <span>Все на карте (<span id="countMapBtn">0</span>)</span>
+      </button>
+    </section>
+
+    <section id="listSection" class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <p id="resultsSummary" class="text-sm font-bold text-slate-800">
+          Загрузка событий...
+        </p>
+        <span class="text-xs text-slate-500">Отсортировано по расстоянию</span>
       </div>
+      <div id="listView" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
 
-      <div class="radius-row" id="radiusChips">
-        <button class="chip" data-r="10">10 км</button>
-        <button class="chip" data-r="20">20 км</button>
-        <button class="chip active" data-r="35">35 км</button>
-        <button class="chip" data-r="50">50 км</button>
-        <button class="chip" data-r="80">80 км</button>
-        <button class="chip" data-r="9999">Вся NRW</button>
+    <section id="mapView" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+        <p id="mapStatusText" class="text-xs sm:text-sm font-bold">
+          На карте: 0 событий
+        </p>
+        <button
+          id="btnMapShowAllCats"
+          type="button"
+          class="hidden px-3 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold transition"
+        >
+          🌐 Показать все категории
+        </button>
       </div>
-
-      <div class="filters-row">
-        <button class="chip active" data-day="all">Все дни</button>
-        <button class="chip" data-day="sat">Сб</button>
-        <button class="chip" data-day="sun">Вс</button>
-        <button class="chip" data-day="weekday">Будни</button>
-        <button class="chip" id="indoorBtn">🏠 Крытые</button>
-        <button class="chip" id="sortBtn">↕ По расстоянию</button>
-      </div>
-    </div>
-
-    <div class="saved-banner" id="savedBanner" style="display:none;">
-      <span>⭐ Здесь показаны <strong>все</strong> выбранные поездки (без отсечения по радиусу и фильтрам).</span>
-      <button class="btn-clear" id="clearSavedBtn">Очистить</button>
-    </div>
-
-    <div class="view-switcher">
-      <button class="view-btn active" id="btnViewList">📋 Список (<span id="countList">0</span>)</button>
-      <button class="view-btn" id="btnViewMap">🗺️ Все на карте (<span id="countMap">0</span>)</button>
-    </div>
-
-    <div id="listView" class="cards"></div>
-
-    <div id="map-wrapper">
       <div id="map"></div>
-      <div class="map-legend">
-        <span>🛍️ Барахолка</span>
-        <span>🎄 Рождество</span>
-        <span>🎪 Ярмарка</span>
-        <span>🟡 Золотая рамка = в «Поедем»</span>
-      </div>
-    </div>
+    </section>
+  </main>
 
-    <div class="footer-info">
-      berloga-lab · NRW & Münsterland · Работает офлайн после первого открытия
-    </div>
-  </div>
-
-  <div class="toast" id="toast">
-    <span id="toastText">Добавлено в «Поедем»</span>
-    <button id="toastOpenSaved">Открыть</button>
-  </div>
-
-  <div class="modal-backdrop" id="addModal">
-    <div class="modal">
-      <h2>➕ Добавить своё событие</h2>
-      <div class="field">
-        <label>Название</label>
-        <input type="text" id="newTitle" placeholder="Напр. Барахолка в Ноттульне" />
+  <div id="addModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 class="text-lg font-extrabold text-slate-900">Добавить событие</h2>
+        <button type="button" id="btnCloseAddModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none p-1">✕</button>
       </div>
-      <div class="field">
-        <label>Категория</label>
-        <select id="newCat">
-          <option value="flohmarkt">🛍️ Барахолка</option>
-          <option value="christmas">🎄 Рождество</option>
-          <option value="fair">🎪 Ярмарка / праздник</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Город (напр. Senden, Münster, Lüdinghausen)</label>
-        <input type="text" id="newCity" value="Senden" />
-      </div>
-      <div class="field">
-        <label>Место / адрес</label>
-        <input type="text" id="newVenue" placeholder="Парковка / площадь" />
-      </div>
-      <div class="field">
-        <label>Дата</label>
-        <input type="date" id="newDate" value="2026-12-20" />
-      </div>
-      <div class="field">
-        <label>Время</label>
-        <input type="text" id="newTime" value="11:00 – 17:00" />
-      </div>
-      <div class="field" style="display:flex;align-items:center;gap:8px;">
-        <input type="checkbox" id="newIndoor" style="width:auto;" />
-        <label for="newIndoor" style="margin:0;color:#f8fafc;">🏠 Крытая площадка</label>
-      </div>
-      <div class="modal-actions">
-        <button id="cancelAdd" style="background:#334155;color:#fff;border:none;">Отмена</button>
-        <button id="saveAdd" style="background:#f97316;color:#fff;border:none;">Сохранить</button>
-      </div>
+      <form id="addEventForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Название *</label>
+          <input id="newTitle" type="text" required placeholder="Например: Trödelmarkt" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-600" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Категория *</label>
+            <select id="newCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-600">
+              <option value="flohmarkt">🛍️ Барахолка</option>
+              <option value="christmas">🎄 Рождество</option>
+              <option value="fair">🎪 Обычная</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Город или PLZ *</label>
+            <input id="newCity" type="text" required placeholder="Senden / 48308" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-600" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Адрес площадки</label>
+          <input id="newAddress" type="text" placeholder="Улица, дом, индекс и город" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-600" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" id="btnCancelAdd" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">Отмена</button>
+          <button type="submit" id="btnSubmitAdd" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">Сохранить</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl border border-slate-700 flex items-center gap-3 opacity-0 pointer-events-none transition-opacity duration-300 max-w-[92vw]"
+  >
+    <span id="toastText"></span>
+  </div>
+
   <script>
-    const BACKUP_DATA = {"updated_at": "2026-12-13 17:50 CET", "region": "NRW & Münsterland", "events": [{"id": "senden-roller-1", "title": "Trödelmarkt am Möbel Roller (Bösensell)", "category": "flohmarkt", "city": "Senden", "venue": "Möbel Roller Parkplatz, Bahnhofstraße 73, Bösensell", "date": "2026-12-20", "dateLabel": "20 дек (Вс)", "time": "11:00 – 17:00", "indoor": false, "lat": 51.8832, "lng": 7.4795, "price": "Вход свободный", "description": "Крупная воскресная барахолка на парковке у Möbel Roller — удобно ехать прямо из Зендена.", "dayType": "sun"}, {"id": "senden-schloss-xmas", "title": "Weihnachtszauber am Schloss Senden", "category": "christmas", "city": "Senden", "venue": "Wasserschloss Senden, Holtrup 3", "date": "2026-12-19", "dateLabel": "19–20 дек (Сб–Вс)", "time": "14:00 – 21:00", "indoor": false, "lat": 51.8559, "lng": 7.4767, "price": "Вход свободный", "description": "Уютная рождественская ярмарка во дворе водного замка Зенден: глинтвейн, ремёсла, подсветка.", "dayType": "sat"}, {"id": "senden-ottmarsbocholt-hall", "title": "Hallen-Flohmarkt Ottmarsbocholt", "category": "flohmarkt", "city": "Senden", "venue": "Bürgerhaus / Sporthalle, Ottmarsbocholt", "date": "2027-01-09", "dateLabel": "9 янв (Сб)", "time": "09:00 – 15:00", "indoor": true, "lat": 51.8256, "lng": 7.5278, "price": "Вход свободный", "description": "Крытая зимняя барахолка в Оттмарсбохольте — отличный вариант на случай дождя.", "dayType": "sat"}, {"id": "luedinghausen-poco", "title": "Trödelmarkt bei POCO Lüdinghausen", "category": "flohmarkt", "city": "Lüdinghausen", "venue": "POCO Parkplatz, Ostwall 30", "date": "2026-12-20", "dateLabel": "20 дек (Вс)", "time": "11:00 – 17:00", "indoor": false, "lat": 51.7662, "lng": 7.4451, "price": "Вход свободный", "description": "Популярная барахолка в Людингхаузене: инструмент, антиквариат, детские вещи и мелочи для дома.", "dayType": "sun"}, {"id": "luedinghausen-burg-xmas", "title": "Adventsmarkt an der Burg Vischering", "category": "christmas", "city": "Lüdinghausen", "venue": "Burg Vischering, Berenbrock 1", "date": "2026-12-19", "dateLabel": "19–20 дек (Сб–Вс)", "time": "12:00 – 20:00", "indoor": false, "lat": 51.7764, "lng": 7.4394, "price": "3 €", "description": "Атмосферная рождественская ярмарка у крепости Фишеринг с ремесленными лавками и уличной едой.", "dayType": "sat"}, {"id": "nottuln-stiftsplatz", "title": "Nottulner Weihnachtsmarkt am Stiftsplatz", "category": "christmas", "city": "Nottuln", "venue": "Historischer Stiftsplatz, Nottuln", "date": "2026-12-18", "dateLabel": "18–20 дек (Пт–Вс)", "time": "15:00 – 21:00", "indoor": false, "lat": 51.9288, "lng": 7.3526, "price": "Вход свободный", "description": "Исторический центр Ноттульна, живая музыка, горячие напитки и карусель для детей.", "dayType": "weekday"}, {"id": "nordkirchen-schloss", "title": "Wintermarkt am Schloss Nordkirchen", "category": "fair", "city": "Nordkirchen", "venue": "Schloss Nordkirchen («Вестфальский Версаль»)", "date": "2026-12-27", "dateLabel": "27 дек (Вс)", "time": "11:00 – 18:00", "indoor": false, "lat": 51.7327, "lng": 7.5269, "price": "Вход свободный", "description": "Зимняя прогулка и ярмарка на территории знаменитого барочного дворца Нордкирхен.", "dayType": "sun"}, {"id": "muenster-weihnachtsmarkt", "title": "Münsteraner Weihnachtsmärkte (6 площадок)", "category": "christmas", "city": "Münster", "venue": "Rathausinnenhof / Prinzipalmarkt / Aegidiimarkt", "date": "2026-12-16", "dateLabel": "до 23 дек (Ежедневно)", "time": "11:00 – 20:00", "indoor": false, "lat": 51.9616, "lng": 7.6281, "price": "Вход свободный", "description": "Шесть соединённых рождественских рынков в старом центре Мюнстера с подсветкой на Принципальмаркте.", "dayType": "weekday"}, {"id": "muenster-halle-floh", "title": "Großer Hallen-Trödelmarkt MCC Halle Münsterland", "category": "flohmarkt", "city": "Münster", "venue": "Messe und Congress Centrum Halle Münsterland, Albersloher Weg 32", "date": "2027-01-10", "dateLabel": "10 янв (Вс)", "time": "11:00 – 17:00", "indoor": true, "lat": 51.9486, "lng": 7.6382, "price": "4 € (дети до 12 бесплатно)", "description": "Огромная крытая барахолка и антикварный рынок в Мюнстере. Тепло, сухо, большая парковка.", "dayType": "sun"}, {"id": "muenster-send-winter", "title": "Münsteraner Winter-Rummel & Eisbahn", "category": "fair", "city": "Münster", "venue": "Schlossplatz, Münster", "date": "2026-12-26", "dateLabel": "26–27 дек (Сб–Вс)", "time": "13:00 – 21:00", "indoor": false, "lat": 51.9635, "lng": 7.6152, "price": "Вход свободный", "description": "Аттракционы, колесо обозрения, зимние угощения и развлечения для детей у дворца в Мюнстере.", "dayType": "sat"}, {"id": "duelmen-winter", "title": "Dülmener Winter & Eisbahn", "category": "christmas", "city": "Dülmen", "venue": "Marktplatz, Dülmen", "date": "2026-12-19", "dateLabel": "до 3 янв (Ежедневно)", "time": "12:00 – 20:00", "indoor": false, "lat": 51.8308, "lng": 7.2793, "price": "Вход свободный", "description": "Каток под открытым небом, деревянные домики с колбасками, пуншем и детскими развлечениями.", "dayType": "sat"}, {"id": "duelmen-flohmarkt", "title": "Flohmarkt am Hagebaumarkt Dülmen", "category": "flohmarkt", "city": "Dülmen", "venue": "Hagebaumarkt Parkplatz, Auf dem Quellberg", "date": "2027-01-03", "dateLabel": "3 янв (Вс)", "time": "11:00 – 17:00", "indoor": false, "lat": 51.8251, "lng": 7.2954, "price": "Вход свободный", "description": "Классический воскресный Trödelmarkt на большой парковке строймагазина в Дюльмене.", "dayType": "sun"}, {"id": "coesfeld-markt", "title": "Coesfelder Weihnachtsmarkt & Kunsthandwerk", "category": "christmas", "city": "Coesfeld", "venue": "Marktplatz, Coesfeld", "date": "2026-12-19", "dateLabel": "19–20 дек (Сб–Вс)", "time": "11:00 – 20:00", "indoor": false, "lat": 51.9453, "lng": 7.1674, "price": "Вход свободный", "description": "Рождественская ярмарка и ремесленные ряды на главной площади Косфельда.", "dayType": "sat"}, {"id": "haltern-floh", "title": "Trödelmarkt in der Seestadthalle Haltern", "category": "flohmarkt", "city": "Haltern am See", "venue": "Seestadthalle, Lippspieker 25", "date": "2027-01-16", "dateLabel": "16 янв (Сб)", "time": "09:00 – 16:00", "indoor": true, "lat": 51.7429, "lng": 7.1892, "price": "2 €", "description": "Крытая барахолка в Хальтерне: винтаж, игрушки LEGO, книги, пластинки и инструменты.", "dayType": "sat"}, {"id": "hamm-maxipark", "title": "Winterleuchten & Weihnachtsmarkt im Maxipark", "category": "fair", "city": "Hamm", "venue": "Maximilianpark Hamm, Alter Grenzweg 2", "date": "2026-12-20", "dateLabel": "20 дек (Вс)", "time": "14:00 – 21:00", "indoor": false, "lat": 51.6824, "lng": 7.8825, "price": "6 € (семейный билет выгоднее)", "description": "Знаменитый стеклянный слон с подсветкой, семейная ярмарка и детские площадки.", "dayType": "sun"}, {"id": "warendorf-waeldchen", "title": "Warendorfer Weihnachtswäldchen", "category": "christmas", "city": "Warendorf", "venue": "Historischer Marktplatz, Warendorf", "date": "2026-12-18", "dateLabel": "до 20 дек (Пт–Вс)", "time": "14:00 – 21:00", "indoor": false, "lat": 51.9531, "lng": 7.9912, "price": "Вход свободный", "description": "Живые сосны на фахверковой площади Варендорфа — один из самых душевных рынков Мюнстерланда.", "dayType": "weekday"}, {"id": "recklinghausen-vest", "title": "Hallen-Trödelmarkt Vestlandhalle", "category": "flohmarkt", "city": "Recklinghausen", "venue": "Vestlandhalle, Kurt-Oster-Straße 2", "date": "2027-01-10", "dateLabel": "10 янв (Вс)", "time": "11:00 – 17:00", "indoor": true, "lat": 51.6054, "lng": 7.2041, "price": "3.50 €", "description": "Крупная крытая барахолка в Реклингхаузене — работает в любую погоду.", "dayType": "sun"}, {"id": "dortmund-weihnachtsstadt", "title": "Dortmunder Weihnachtsstadt (самая высокая ёлка)", "category": "christmas", "city": "Dortmund", "venue": "Hansaplatz & Alter Markt, Dortmund", "date": "2026-12-19", "dateLabel": "до 30 дек (Ежедневно)", "time": "11:00 – 21:00", "indoor": false, "lat": 51.5142, "lng": 7.4653, "price": "Вход свободный", "description": "Огромная 45-метровая ёлка из 1700 елей, более 300 павильонов, карусели и гриль.", "dayType": "sat"}, {"id": "dortmund-westfalen-floh", "title": "Mega-Flohmarkt Westfalenhallen", "category": "flohmarkt", "city": "Dortmund", "venue": "Messe Dortmund, Strobelallee 45", "date": "2027-01-17", "dateLabel": "17 янв (Вс)", "time": "11:00 – 18:00", "indoor": true, "lat": 51.4959, "lng": 7.4561, "price": "5 €", "description": "Одна из крупнейших крытых барахолок в NRW: сотни продавцов, автодетали, винтаж, игрушки.", "dayType": "sun"}, {"id": "essen-steele", "title": "Steeler Weihnachtsmarkt Essen", "category": "christmas", "city": "Essen", "venue": "Kaiser-Otto-Platz, Essen-Steele", "date": "2026-12-20", "dateLabel": "до 30 дек (Ежедневно)", "time": "11:00 – 20:00", "indoor": false, "lat": 51.4484, "lng": 7.0757, "price": "Вход свободный", "description": "Большой и живой рождественский рынок в Эссене с концертной сценой, аттракционами и сытной кухней.", "dayType": "sun"}]};
+    const CITY_DIRECTORY = [
+      { name: 'Senden', ru: 'Зенден', plz: ['48308'], lat: 51.8536, lng: 7.4847 },
+      { name: 'Bösensell', ru: 'Бёзензелль', plz: ['48308'], lat: 51.8842, lng: 7.4820 },
+      { name: 'Lüdinghausen', ru: 'Людингхаузен', plz: ['59348'], lat: 51.7712, lng: 7.4426 },
+      { name: 'Münster', ru: 'Мюнстер', plz: ['48143', '48149', '48155'], lat: 51.9607, lng: 7.6261 },
+      { name: 'Dülmen', ru: 'Дюльмен', plz: ['48249'], lat: 51.8303, lng: 7.2784 },
+      { name: 'Hamm', ru: 'Хамм', plz: ['59065', '59063'], lat: 51.6739, lng: 7.8160 }
+    ];
 
-    const CITY_DB = {
-      "senden": { name: "Senden (48308)", lat: 51.8528, lng: 7.4847 },
-      "зенден": { name: "Senden (48308)", lat: 51.8528, lng: 7.4847 },
-      "48308": { name: "Senden (48308)", lat: 51.8528, lng: 7.4847 },
-      "lüdinghausen": { name: "Lüdinghausen", lat: 51.7711, lng: 7.4416 },
-      "luedinghausen": { name: "Lüdinghausen", lat: 51.7711, lng: 7.4416 },
-      "людингхаузен": { name: "Lüdinghausen", lat: 51.7711, lng: 7.4416 },
-      "людинхаузен": { name: "Lüdinghausen", lat: 51.7711, lng: 7.4416 },
-      "59348": { name: "Lüdinghausen (59348)", lat: 51.7711, lng: 7.4416 },
-      "nottuln": { name: "Nottuln", lat: 51.9288, lng: 7.3526 },
-      "ноттульн": { name: "Nottuln", lat: 51.9288, lng: 7.3526 },
-      "48301": { name: "Nottuln (48301)", lat: 51.9288, lng: 7.3526 },
-      "münster": { name: "Münster", lat: 51.9607, lng: 7.6261 },
-      "muenster": { name: "Münster", lat: 51.9607, lng: 7.6261 },
-      "мюнстер": { name: "Münster", lat: 51.9607, lng: 7.6261 },
-      "48143": { name: "Münster (48143)", lat: 51.9607, lng: 7.6261 },
-      "dülmen": { name: "Dülmen", lat: 51.8308, lng: 7.2793 },
-      "duelmen": { name: "Dülmen", lat: 51.8308, lng: 7.2793 },
-      "дюльмен": { name: "Dülmen", lat: 51.8308, lng: 7.2793 },
-      "48249": { name: "Dülmen (48249)", lat: 51.8308, lng: 7.2793 },
-      "coesfeld": { name: "Coesfeld", lat: 51.9453, lng: 7.1674 },
-      "косфельд": { name: "Coesfeld", lat: 51.9453, lng: 7.1674 },
-      "48653": { name: "Coesfeld (48653)", lat: 51.9453, lng: 7.1674 },
-      "nordkirchen": { name: "Nordkirchen", lat: 51.7376, lng: 7.5269 },
-      "нордкирхен": { name: "Nordkirchen", lat: 51.7376, lng: 7.5269 },
-      "ascheberg": { name: "Ascheberg", lat: 51.7897, lng: 7.6203 },
-      "ашеберг": { name: "Ascheberg", lat: 51.7897, lng: 7.6203 },
-      "olfen": { name: "Olfen", lat: 51.7082, lng: 7.3789 },
-      "ольфен": { name: "Olfen", lat: 51.7082, lng: 7.3789 },
-      "haltern": { name: "Haltern am See", lat: 51.7429, lng: 7.1892 },
-      "haltern am see": { name: "Haltern am See", lat: 51.7429, lng: 7.1892 },
-      "хальтерн": { name: "Haltern am See", lat: 51.7429, lng: 7.1892 },
-      "hamm": { name: "Hamm", lat: 51.6739, lng: 7.8160 },
-      "хамм": { name: "Hamm", lat: 51.6739, lng: 7.8160 },
-      "warendorf": { name: "Warendorf", lat: 51.9531, lng: 7.9912 },
-      "варендорф": { name: "Warendorf", lat: 51.9531, lng: 7.9912 },
-      "recklinghausen": { name: "Recklinghausen", lat: 51.6141, lng: 7.1979 },
-      "реклингхаузен": { name: "Recklinghausen", lat: 51.6141, lng: 7.1979 },
-      "dortmund": { name: "Dortmund", lat: 51.5136, lng: 7.4653 },
-      "дортмунд": { name: "Dortmund", lat: 51.5136, lng: 7.4653 },
-      "essen": { name: "Essen", lat: 51.4556, lng: 7.0116 },
-      "эссен": { name: "Essen", lat: 51.4556, lng: 7.0116 },
-      "bochum": { name: "Bochum", lat: 51.4818, lng: 7.2162 },
-      "бохум": { name: "Bochum", lat: 51.4818, lng: 7.2162 },
-      "osnabrück": { name: "Osnabrück", lat: 52.2799, lng: 8.0472 },
-      "оснабрюк": { name: "Osnabrück", lat: 52.2799, lng: 8.0472 }
-    };
+    const STORAGE_KEY_SAVED = 'afisha_nrw_saved_v4';
 
     const state = {
       events: [],
-      customEvents: JSON.parse(localStorage.getItem('afisha_custom_v1') || '[]'),
-      savedIds: new Set(JSON.parse(localStorage.getItem('afisha_saved_v1') || '[]')),
-      category: 'all',
-      day: 'all',
-      indoorOnly: false,
-      sortBy: 'dist',
-      view: 'list',
+      updatedAt: '',
+      savedIds: [],
+      center: { name: 'Senden', lat: 51.8536, lng: 7.4847 },
       radiusKm: 35,
-      center: { name: 'Senden (48308)', lat: 51.8528, lng: 7.4847 }
+      category: 'all',
+      dayFilter: 'all',
+      indoorOnly: false,
+      viewMode: 'list'
     };
 
     let map = null;
-    let markersLayer = null;
     let radiusCircle = null;
     let centerMarker = null;
-    let toastTimer = null;
+    let eventMarkersLayer = null;
+
+    const CATEGORY_META = {
+      flohmarkt: { label: 'Барахолка', icon: '🛍️', color: '#f97316', badgeClass: 'bg-orange-100 text-orange-900 border-orange-200' },
+      christmas: { label: 'Рождество', icon: '🎄', color: '#dc2626', badgeClass: 'bg-red-100 text-red-900 border-red-200' },
+      fair: { label: 'Обычная', icon: '🎪', color: '#2563eb', badgeClass: 'bg-blue-100 text-blue-900 border-blue-200' }
+    };
 
     function haversineKm(lat1, lng1, lat2, lng2) {
       const R = 6371;
-      const toRad = (d) => d * Math.PI / 180;
+      const toRad = (deg) => (deg * Math.PI) / 180;
       const dLat = toRad(lat2 - lat1);
       const dLng = toRad(lng2 - lng1);
-      const a = Math.sin(dLat / 2) ** 2 +
-                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    function catMeta(cat) {
-      if (cat === 'flohmarkt') return { label: '🛍️ Барахолка', color: '#f97316', ico: '🛍️', cls: 'b-flohmarkt' };
-      if (cat === 'christmas') return { label: '🎄 Рождество', color: '#dc2626', ico: '🎄', cls: 'b-christmas' };
-      return { label: '🎪 Ярмарка', color: '#2563eb', ico: '🎪', cls: 'b-fair' };
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    async function loadEvents() {
+    function formatDist(km) {
+      return km < 1 ? `${Math.round(km * 1000)} м` : `${km.toFixed(1)} км`;
+    }
+
+    // Передаём точный текстовый адрес/площадку из карточки в Гугл Карты, если он задан
+    function buildMapsUrl(ev) {
+      const placeText = (ev && (ev.venue || ev.address)) ? String(ev.venue || ev.address).trim() : '';
+      const destination = placeText || `${ev.lat},${ev.lng}`;
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+
+    async function loadEventsData() {
       try {
-        const resp = await fetch('./events.json?t=' + Date.now());
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        const data = await resp.json();
-        state.events = data.events || [];
-        localStorage.setItem('afisha_cache_v1', JSON.stringify(data));
-        document.getElementById('updatedLabel').textContent = 'Обновлено: ' + (data.updated_at || 'сегодня');
+        const res = await fetch(`./events.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.events)) {
+            state.events = data.events;
+            state.updatedAt = data.updated_at || '';
+            if (state.updatedAt) {
+              document.getElementById('updatedAtLabel').textContent = `Обновлено: ${state.updatedAt}`;
+            }
+          }
+        }
       } catch (err) {
-        const cached = localStorage.getItem('afisha_cache_v1');
-        const data = cached ? JSON.parse(cached) : BACKUP_DATA;
-        state.events = data.events || [];
-        document.getElementById('updatedLabel').textContent = 'Офлайн-база: ' + (data.updated_at || 'локально');
+        console.error('Ошибка загрузки events.json:', err);
       }
-      render();
+
+      try {
+        const savedIds = localStorage.getItem(STORAGE_KEY_SAVED);
+        state.savedIds = savedIds ? JSON.parse(savedIds) : [];
+      } catch {
+        state.savedIds = [];
+      }
+      renderAll();
     }
 
-    function getAllEvents() {
-      return [...state.customEvents, ...state.events].map((ev) => ({
-        ...ev,
-        dist: haversineKm(state.center.lat, state.center.lng, ev.lat, ev.lng)
-      }));
+    function saveSavedIds() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(state.savedIds));
+      } catch {}
     }
 
     function getFilteredEvents() {
-      const all = getAllEvents();
-      let list;
+      const withDistance = state.events.map((ev) => ({
+        ...ev,
+        distKm: haversineKm(state.center.lat, state.center.lng, ev.lat, ev.lng)
+      }));
+
+      let filtered;
       if (state.category === 'saved') {
-        list = all.filter((ev) => state.savedIds.has(ev.id));
+        filtered = withDistance.filter((ev) => state.savedIds.includes(ev.id));
       } else {
-        list = all.filter((ev) => {
+        filtered = withDistance.filter((ev) => {
+          if (state.radiusKm !== 999 && ev.distKm > state.radiusKm) return false;
           if (state.category !== 'all' && ev.category !== state.category) return false;
-          if (state.radiusKm < 9000 && ev.dist > state.radiusKm) return false;
-          if (state.day !== 'all' && ev.dayType !== state.day) return false;
+          if (state.dayFilter !== 'all') {
+            const label = ev.dateLabel || ev.dayLabel || '';
+            if (state.dayFilter === 'Сб' && !label.includes('Сб')) return false;
+            if (state.dayFilter === 'Вс' && !label.includes('Вс')) return false;
+            if (state.dayFilter === 'Будни' && (label.includes('Сб') || label.includes('Вс'))) return false;
+          }
           if (state.indoorOnly && !ev.indoor) return false;
           return true;
         });
       }
-      if (state.sortBy === 'date') {
-        list.sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.dist - b.dist);
-      } else {
-        list.sort((a, b) => a.dist - b.dist);
-      }
-      return list;
+
+      filtered.sort((a, b) => a.distKm - b.distKm);
+      return filtered;
     }
 
-    function toggleSave(id, showToastFlag = true) {
-      let added = false;
-      if (state.savedIds.has(id)) {
-        state.savedIds.delete(id);
-      } else {
-        state.savedIds.add(id);
-        added = true;
-      }
-      localStorage.setItem('afisha_saved_v1', JSON.stringify([...state.savedIds]));
-      render();
-      if (added && showToastFlag && state.category !== 'saved') {
-        showToast('Добавлено в «⭐ Поедем»');
-      }
-    }
-
-    function showToast(text) {
-      const t = document.getElementById('toast');
-      document.getElementById('toastText').textContent = text;
-      t.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
-    }
-
-    function render() {
-      const filtered = getFilteredEvents();
-      document.getElementById('savedBadge').textContent = state.savedIds.size;
-      document.getElementById('countList').textContent = filtered.length;
-      document.getElementById('countMap').textContent = filtered.length;
-      document.getElementById('centerLabel').textContent = state.center.name;
-      document.getElementById('radiusLabel').innerHTML =
-        state.radiusKm >= 9000 ? 'Радиус: <strong>Вся NRW</strong>' : `Радиус: <strong>${state.radiusKm} км</strong>`;
-
+    function updateControlsUI(filteredCount) {
       const isSavedTab = state.category === 'saved';
-      document.getElementById('searchBox').style.display = isSavedTab ? 'none' : 'block';
-      document.getElementById('savedBanner').style.display = isSavedTab ? 'flex' : 'none';
+      const badge = document.getElementById('savedCountBadge');
+      badge.textContent = state.savedIds.length;
+      document.getElementById('countListBtn').textContent = filteredCount;
+      document.getElementById('countMapBtn').textContent = filteredCount;
 
-      renderList(filtered);
-      if (state.view === 'map') {
-        renderMap(filtered);
+      document.querySelectorAll('.cat-tab').forEach((btn) => {
+        const isActive = btn.dataset.cat === state.category;
+        const isSavedBtn = btn.dataset.cat === 'saved';
+        if (isActive) {
+          btn.className = isSavedBtn
+            ? 'cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-amber-400 text-slate-950 shadow-sm'
+            : 'cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center bg-slate-900 text-white shadow-sm';
+        } else {
+          btn.className = isSavedBtn
+            ? 'cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'
+            : 'cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100';
+        }
+      });
+
+      badge.className = isSavedTab
+        ? 'px-2 py-0.5 text-[11px] rounded-full font-extrabold bg-slate-950 text-amber-400'
+        : 'px-2 py-0.5 text-[11px] rounded-full font-extrabold bg-amber-400 text-slate-950';
+
+      document.getElementById('savedBanner').classList.toggle('hidden', !isSavedTab);
+      document.getElementById('btnClearSaved').classList.toggle('hidden', state.savedIds.length === 0);
+      document.getElementById('radiusBlock').classList.toggle('opacity-50', isSavedTab);
+      document.getElementById('regularFilters').classList.toggle('hidden', isSavedTab);
+
+      document.querySelectorAll('.day-btn').forEach((btn) => {
+        const active = btn.dataset.day === state.dayFilter;
+        btn.className = active
+          ? 'day-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-blue-600 text-white border-blue-600 shadow-sm'
+          : 'day-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+      });
+
+      const radiusLabel = document.getElementById('radiusLabel');
+      const slider = document.getElementById('radiusSlider');
+      if (state.radiusKm === 999) {
+        radiusLabel.textContent = 'Вся NRW';
+        slider.value = 100;
+      } else {
+        radiusLabel.textContent = `${state.radiusKm} км`;
+        slider.value = Math.min(100, state.radiusKm);
+      }
+
+      document.querySelectorAll('.radius-btn').forEach((btn) => {
+        const val = Number(btn.dataset.radius);
+        const active = val === state.radiusKm;
+        btn.className = active
+          ? 'radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition bg-blue-600 text-white border-blue-600 shadow-sm'
+          : 'radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+      });
+
+      const btnList = document.getElementById('btnViewList');
+      const btnMap = document.getElementById('btnViewMap');
+      if (state.viewMode === 'list') {
+        btnList.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2 bg-white text-slate-900 shadow-sm';
+        btnMap.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
+        document.getElementById('listSection').classList.remove('hidden');
+        document.getElementById('mapView').classList.add('hidden');
+      } else {
+        btnMap.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2 bg-blue-600 text-white shadow-sm';
+        btnList.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
+        document.getElementById('listSection').classList.add('hidden');
+        document.getElementById('mapView').classList.remove('hidden');
       }
     }
 
-    function renderList(items) {
-      const el = document.getElementById('listView');
-      if (!items.length) {
-        el.innerHTML = state.category === 'saved'
-          ? '<div class="empty">Список «⭐ Поедем» пока пуст.<br><br>Нажмите кнопку <strong>⭐ Поедем</strong> на любой интересной ярмарке, чтобы сохранить её сюда.</div>'
-          : '<div class="empty">В радиусе <strong>' + (state.radiusKm >= 9000 ? 'всей NRW' : state.radiusKm + ' км') + '</strong> по выбранным фильтрам ничего не найдено.<br><br>Попробуйте увеличить радиус до 50 км или снять фильтр по дню.</div>';
-        return;
-      }
-      el.innerHTML = items.map((ev) => {
-        const cm = catMeta(ev.category);
-        const isSaved = state.savedIds.has(ev.id);
-        const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${ev.lat},${ev.lng}`;
-        return `
-          <div class="card ${isSaved ? 'is-saved' : ''}">
-            <div class="card-top">
-              <div class="badges">
-                <span class="badge ${cm.cls}">${cm.label}</span>
-                ${ev.indoor ? '<span class="badge b-indoor">🏠 Крытая</span>' : ''}
-                ${ev.isCustom ? '<span class="badge b-custom">✏️ Своё</span>' : ''}
+    function renderAll() {
+      const events = getFilteredEvents();
+      updateControlsUI(events.length);
+
+      const summaryEl = document.getElementById('resultsSummary');
+      summaryEl.textContent = state.radiusKm === 999
+        ? `Найдено ${events.length} событий по всей NRW (от ${state.center.name})`
+        : `Найдено ${events.length} событий в радиусе ${state.radiusKm} км от ${state.center.name}`;
+
+      const listEl = document.getElementById('listView');
+      if (events.length === 0) {
+        listEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Событий не найдено</div>`;
+      } else {
+        listEl.innerHTML = events.map((ev) => {
+          const meta = CATEGORY_META[ev.category] || CATEGORY_META.fair;
+          const isSaved = state.savedIds.includes(ev.id);
+          const distText = formatDist(ev.distKm);
+          const mapsUrl = buildMapsUrl(ev);
+
+          return `
+            <article class="bg-white rounded-2xl border ${isSaved ? 'border-amber-400 ring-1 ring-amber-200' : 'border-slate-200'} shadow-sm p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold border ${meta.badgeClass}">
+                      ${meta.icon} ${meta.label}
+                    </span>
+                    ${ev.indoor ? '<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200">🏠 Крытая</span>' : ''}
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-blue-50 text-blue-800 border border-blue-200">
+                    📍 ${distText}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="text-base font-extrabold text-slate-900 leading-snug">
+                    ${escapeHtml(ev.title)}
+                  </h3>
+                  <p class="text-xs font-semibold text-slate-500 mt-0.5">
+                    ${escapeHtml(ev.city)} • ${escapeHtml(ev.venue || '')}
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-slate-600 pt-1">
+                  <span class="font-bold text-slate-800">📅 ${escapeHtml(ev.dateLabel || ev.date || '')}</span>
+                  <span>🕒 ${escapeHtml(ev.time || '')}</span>
+                </div>
               </div>
-              <span class="dist-pill">${ev.dist.toFixed(1)} км</span>
-            </div>
-            <h3>${ev.title}</h3>
-            <div class="meta">
-              <span>📅 <strong>${ev.dateLabel}</strong> · 🕒 ${ev.time}</span>
-              <span>📍 ${ev.city} — ${ev.venue}</span>
-              ${ev.price ? `<span>💶 ${ev.price}</span>` : ''}
-            </div>
-            ${ev.description ? `<p class="desc">${ev.description}</p>` : ''}
-            <div class="card-actions">
-              <button class="btn-action btn-save ${isSaved ? 'saved' : ''}" onclick="toggleSave('${ev.id}')">
-                ${isSaved ? '⭐ В списке' : '☆ Поедем'}
-              </button>
-              <a class="btn-action btn-route" href="${routeUrl}" target="_blank" rel="noopener">
-                🧭 Маршрут
-              </a>
-            </div>
-          </div>
-        `;
-      }).join('');
+
+              <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+                <button
+                  type="button"
+                  data-save-id="${escapeHtml(ev.id)}"
+                  class="btn-toggle-save flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold border transition ${
+                    isSaved
+                      ? 'bg-amber-400 text-slate-950 border-amber-400'
+                      : 'bg-slate-50 text-slate-800 border-slate-300'
+                  }"
+                >
+                  ${isSaved ? '✅ В списке Поедем' : '⭐ Поедем'}
+                </button>
+                <a
+                  href="${mapsUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold text-center transition"
+                >
+                  🧭 Маршрут
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      if (state.viewMode === 'map') {
+        updateMap(events);
+      }
     }
 
-    function ensureMap() {
+    function initMapIfNeeded() {
       if (map) return;
       map = L.map('map', { zoomControl: true }).setView([state.center.lat, state.center.lng], 10);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
         attribution: '&copy; OpenStreetMap'
       }).addTo(map);
-      markersLayer = L.layerGroup().addTo(map);
+      eventMarkersLayer = L.layerGroup().addTo(map);
     }
 
-    function renderMap(items) {
-      ensureMap();
-      setTimeout(() => map.invalidateSize(), 60);
-      markersLayer.clearLayers();
-      if (radiusCircle) { map.removeLayer(radiusCircle); radiusCircle = null; }
-      if (centerMarker) { map.removeLayer(centerMarker); centerMarker = null; }
+    function updateMap(events) {
+      initMapIfNeeded();
+      document.getElementById('mapStatusText').textContent = `На карте: ${events.length} событий`;
 
-      const bounds = [];
+      setTimeout(() => {
+        map.invalidateSize();
+        if (radiusCircle) map.removeLayer(radiusCircle);
+        if (centerMarker) map.removeLayer(centerMarker);
+        eventMarkersLayer.clearLayers();
 
-      if (state.category !== 'saved') {
-        centerMarker = L.circleMarker([state.center.lat, state.center.lng], {
-          radius: 7, color: '#fff', weight: 2.5, fillColor: '#3b82f6', fillOpacity: 1
-        }).bindPopup(`<strong>Центр поиска:</strong><br>${state.center.name}`).addTo(map);
-
-        if (state.radiusKm < 9000) {
+        if (state.radiusKm !== 999 && state.category !== 'saved') {
           radiusCircle = L.circle([state.center.lat, state.center.lng], {
             radius: state.radiusKm * 1000,
-            color: '#3b82f6',
+            color: '#2563eb',
             weight: 2,
             fillColor: '#3b82f6',
-            fillOpacity: 0.08
+            fillOpacity: 0.1
           }).addTo(map);
         }
-      }
 
-      items.forEach((ev) => {
-        const cm = catMeta(ev.category);
-        const isSaved = state.savedIds.has(ev.id);
-        const icon = L.divIcon({
-          className: '',
-          html: `<div class="custom-pin ${isSaved ? 'saved-pin' : ''}" style="background:${cm.color}">${cm.ico}</div>`,
-          iconSize: [34, 34],
-          iconAnchor: [17, 17]
+        const centerIcon = L.divIcon({
+          className: 'custom-div-icon',
+          html: `<div class="center-pin">📍 ${escapeHtml(state.center.name)}</div>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0]
         });
-        const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${ev.lat},${ev.lng}`;
-        const popupHtml = `
-          <div style="min-width:210px;font-family:sans-serif;">
-            <div style="font-weight:800;font-size:14px;margin-bottom:4px;">${ev.title}</div>
-            <div style="font-size:12px;color:#cbd5e1;margin-bottom:2px;">📅 ${ev.dateLabel} · ${ev.time}</div>
-            <div style="font-size:12px;color:#93c5fd;margin-bottom:4px;">📍 ${ev.city} (${ev.dist.toFixed(1)} км) ${ev.indoor ? '· 🏠 Крытая' : ''}</div>
-            <div style="font-size:11.5px;color:#94a3b8;">${ev.venue}</div>
-            <div class="popup-btn-row">
-              <button class="popup-btn" style="background:${isSaved ? '#facc15' : '#334155'};color:${isSaved ? '#0f172a' : '#fff'};" onclick="toggleSave('${ev.id}', false)">
-                ${isSaved ? '⭐ В списке' : '☆ Поедем'}
-              </button>
-              <a class="popup-btn" style="background:#3b82f6;color:#fff;" href="${routeUrl}" target="_blank" rel="noopener">🧭 Маршрут</a>
+        centerMarker = L.marker([state.center.lat, state.center.lng], { icon: centerIcon }).addTo(map);
+
+        events.forEach((ev) => {
+          const meta = CATEGORY_META[ev.category] || CATEGORY_META.fair;
+          const isSaved = state.savedIds.includes(ev.id);
+          const mapsUrl = buildMapsUrl(ev);
+
+          const markerIcon = L.divIcon({
+            className: 'custom-div-icon',
+            html: `<div class="marker-pin ${isSaved ? 'marker-saved' : ''}" style="background:${meta.color};"><span>${meta.icon}</span></div>`,
+            iconSize: [36, 36],
+            iconAnchor: [18, 18],
+            popupAnchor: [0, -18]
+          });
+
+          const popupHtml = `
+            <div class="space-y-2">
+              <div class="text-sm font-extrabold text-slate-900">${escapeHtml(ev.title)}</div>
+              <div class="text-xs text-slate-600">${escapeHtml(ev.venue || ev.city)}</div>
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="block text-center py-2 px-2 rounded-xl bg-slate-900 text-white text-xs font-bold no-underline">🧭 Маршрут</a>
             </div>
-          </div>
-        `;
-        L.marker([ev.lat, ev.lng], { icon }).bindPopup(popupHtml).addTo(markersLayer);
-        bounds.push([ev.lat, ev.lng]);
-      });
+          `;
 
-      if (radiusCircle) {
-        map.fitBounds(radiusCircle.getBounds(), { padding: [20, 20] });
-      } else if (bounds.length > 0) {
-        map.fitBounds(L.latLngBounds(bounds), { padding: [35, 35], maxZoom: 12 });
-      } else {
-        map.setView([state.center.lat, state.center.lng], 10);
-      }
-    }
+          L.marker([ev.lat, ev.lng], { icon: markerIcon }).bindPopup(popupHtml).addTo(eventMarkersLayer);
+        });
 
-    async function geocodeCity(rawQuery) {
-      const q = (rawQuery || '').trim().toLowerCase();
-      if (!q) return;
-      if (CITY_DB[q]) {
-        state.center = { ...CITY_DB[q] };
-        render();
-        return;
-      }
-      const btn = document.getElementById('searchBtn');
-      btn.textContent = '...';
-      try {
-        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de,nl&q=${encodeURIComponent(rawQuery)}`;
-        const resp = await fetch(url);
-        const res = await resp.json();
-        if (res && res.length > 0) {
-          state.center = {
-            name: res[0].display_name.split(',')[0],
-            lat: parseFloat(res[0].lat),
-            lng: parseFloat(res[0].lon)
-          };
-          render();
-        } else {
-          showToast('Город не найден — попробуйте индекс (PLZ)');
+        if (radiusCircle) {
+          map.fitBounds(radiusCircle.getBounds(), { padding: [24, 24] });
         }
-      } catch (e) {
-        showToast('Нет сети для поиска города');
-      } finally {
-        btn.textContent = 'Найти';
-      }
+      }, 80);
     }
 
-    // Wire events
-    document.querySelectorAll('#tabs .tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#tabs .tab-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.category = btn.dataset.cat;
-        render();
-      });
-    });
+    async function applyCitySearch(customQuery) {
+      const input = document.getElementById('cityInput');
+      const query = (customQuery !== undefined ? customQuery : input.value).trim();
+      if (!query) return;
 
-    document.querySelectorAll('#radiusChips .chip').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#radiusChips .chip').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.radiusKm = parseInt(btn.dataset.r, 10);
-        render();
-      });
-    });
-
-    document.querySelectorAll('.filters-row .chip[data-day]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filters-row .chip[data-day]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.day = btn.dataset.day;
-        render();
-      });
-    });
-
-    document.getElementById('indoorBtn').addEventListener('click', (e) => {
-      state.indoorOnly = !state.indoorOnly;
-      e.target.classList.toggle('indoor-on', state.indoorOnly);
-      render();
-    });
-
-    document.getElementById('sortBtn').addEventListener('click', (e) => {
-      state.sortBy = state.sortBy === 'dist' ? 'date' : 'dist';
-      e.target.textContent = state.sortBy === 'dist' ? '↕ По расстоянию' : '↕ По дате';
-      render();
-    });
-
-    document.getElementById('btnViewList').addEventListener('click', () => {
-      state.view = 'list';
-      document.getElementById('btnViewList').classList.add('active');
-      document.getElementById('btnViewMap').classList.remove('active');
-      document.getElementById('listView').style.display = 'flex';
-      document.getElementById('map-wrapper').style.display = 'none';
-    });
-
-    document.getElementById('btnViewMap').addEventListener('click', () => {
-      state.view = 'map';
-      document.getElementById('btnViewMap').classList.add('active');
-      document.getElementById('btnViewList').classList.remove('active');
-      document.getElementById('listView').style.display = 'none';
-      document.getElementById('map-wrapper').style.display = 'block';
-      renderMap(getFilteredEvents());
-    });
-
-    document.getElementById('searchBtn').addEventListener('click', () => {
-      geocodeCity(document.getElementById('cityInput').value);
-    });
-
-    document.getElementById('cityInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') geocodeCity(e.target.value);
-    });
-
-    document.getElementById('geoBtn').addEventListener('click', () => {
-      if (!navigator.geolocation) {
-        showToast('Геолокация не поддерживается');
+      const localMatch = CITY_DIRECTORY.find(
+        (c) => c.name.toLowerCase() === query.toLowerCase() || c.ru.toLowerCase() === query.toLowerCase() || c.plz.includes(query)
+      );
+      if (localMatch) {
+        state.center = { name: localMatch.name, lat: localMatch.lat, lng: localMatch.lng };
+        input.value = localMatch.name;
+        document.getElementById('cityStatusMsg').textContent = `Центр поиска: ${localMatch.name}`;
+        renderAll();
         return;
       }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          state.center = {
-            name: 'Моё местоположение',
-            lat: pos.coords.latitude,
-            lng: pos.coords.longitude
-          };
-          document.getElementById('cityInput').value = 'Моё местоположение';
-          render();
-        },
-        () => showToast('Не удалось определить GPS')
-      );
-    });
 
-    document.getElementById('clearSavedBtn').addEventListener('click', () => {
-      state.savedIds.clear();
-      localStorage.setItem('afisha_saved_v1', '[]');
-      render();
-    });
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q=${encodeURIComponent(query)}`);
+        const data = await res.json();
+        if (data && data.length > 0) {
+          const shortName = data[0].display_name.split(',')[0];
+          state.center = { name: shortName, lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+          input.value = shortName;
+          document.getElementById('cityStatusMsg').textContent = `Центр поиска: ${shortName}`;
+          renderAll();
+          return;
+        }
+      } catch {}
+      showToast('Город не найден');
+    }
 
-    document.getElementById('toastOpenSaved').addEventListener('click', () => {
-      document.getElementById('toast').classList.remove('show');
-      document.querySelector('#tabs .tab-btn[data-cat="saved"]').click();
-    });
+    function bindEvents() {
+      document.getElementById('btnApplyCity').addEventListener('click', () => applyCitySearch());
+      document.getElementById('cityInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyCitySearch();
+        }
+      });
 
-    // Custom event modal
-    document.getElementById('openAddModal').addEventListener('click', () => {
-      document.getElementById('addModal').classList.add('open');
-    });
-    document.getElementById('cancelAdd').addEventListener('click', () => {
-      document.getElementById('addModal').classList.remove('open');
-    });
-    document.getElementById('saveAdd').addEventListener('click', async () => {
-      const title = document.getElementById('newTitle').value.trim();
-      if (!title) { showToast('Введите название'); return; }
-      const cityRaw = document.getElementById('newCity').value.trim() || 'Senden';
-      const key = cityRaw.toLowerCase();
-      let coords = CITY_DB[key] || { lat: state.center.lat, lng: state.center.lng };
-      const dateStr = document.getElementById('newDate').value || '2026-12-20';
-      const d = new Date(dateStr + 'T12:00:00');
-      const wd = d.getDay();
-      const dayType = wd === 6 ? 'sat' : wd === 0 ? 'sun' : 'weekday';
-      const months = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
-      const wds = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
-      const dateLabel = `${d.getDate()} ${months[d.getMonth()]} (${wds[wd]})`;
+      document.getElementById('btnClearSaved').addEventListener('click', () => {
+        state.savedIds = [];
+        saveSavedIds();
+        renderAll();
+        showToast('Список «Поедем» очищен');
+      });
 
-      const ev = {
-        id: 'custom-' + Date.now(),
-        title,
-        category: document.getElementById('newCat').value,
-        city: cityRaw,
-        venue: document.getElementById('newVenue').value.trim() || cityRaw,
-        date: dateStr,
-        dateLabel,
-        dayType,
-        time: document.getElementById('newTime').value.trim() || '11:00 – 17:00',
-        indoor: document.getElementById('newIndoor').checked,
-        lat: coords.lat,
-        lng: coords.lng,
-        price: 'Личная заметка',
-        description: 'Добавлено вручную на этом устройстве.',
-        isCustom: true
-      };
-      state.customEvents.unshift(ev);
-      localStorage.setItem('afisha_custom_v1', JSON.stringify(state.customEvents));
-      state.savedIds.add(ev.id);
-      localStorage.setItem('afisha_saved_v1', JSON.stringify([...state.savedIds]));
-      document.getElementById('addModal').classList.remove('open');
-      document.getElementById('newTitle').value = '';
-      render();
-      showToast('Событие добавлено и сохранено в «Поедем»');
-    });
+      document.getElementById('radiusSlider').addEventListener('input', (e) => {
+        state.radiusKm = Number(e.target.value);
+        renderAll();
+      });
 
-    // Register Service Worker for PWA installability
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      document.getElementById('quickRadiusButtons').addEventListener('click', (e) => {
+        const btn = e.target.closest('.radius-btn');
+        if (!btn) return;
+        state.radiusKm = Number(btn.dataset.radius);
+        renderAll();
+      });
+
+      document.getElementById('categoryTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-tab');
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        renderAll();
+      });
+
+      document.getElementById('dayFilterButtons').addEventListener('click', (e) => {
+        const btn = e.target.closest('.day-btn');
+        if (!btn) return;
+        state.dayFilter = btn.dataset.day;
+        renderAll();
+      });
+
+      document.getElementById('indoorOnlyToggle').addEventListener('change', (e) => {
+        state.indoorOnly = e.target.checked;
+        renderAll();
+      });
+
+      document.getElementById('btnViewList').addEventListener('click', () => {
+        state.viewMode = 'list';
+        renderAll();
+      });
+
+      document.getElementById('btnViewMap').addEventListener('click', () => {
+        state.viewMode = 'map';
+        renderAll();
+      });
+
+      document.getElementById('listView').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-toggle-save');
+        if (!btn) return;
+        const id = btn.dataset.saveId;
+        const idx = state.savedIds.indexOf(id);
+        if (idx === -1) state.savedIds.push(id);
+        else state.savedIds.splice(idx, 1);
+        saveSavedIds();
+        renderAll();
+      });
+
+      const addModal = document.getElementById('addModal');
+      document.getElementById('btnOpenAddModal').addEventListener('click', () => addModal.classList.remove('hidden'));
+      document.getElementById('btnCloseAddModal').addEventListener('click', () => addModal.classList.add('hidden'));
+      document.getElementById('btnCancelAdd').addEventListener('click', () => addModal.classList.add('hidden'));
+
+      document.getElementById('addEventForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const cityRaw = document.getElementById('newCity').value.trim();
+        await applyCitySearch(cityRaw);
+        const newEv = {
+          id: 'ev-custom-' + Date.now(),
+          title: document.getElementById('newTitle').value.trim(),
+          category: document.getElementById('newCategory').value,
+          city: state.center.name,
+          venue: document.getElementById('newAddress').value.trim() || state.center.name,
+          lat: state.center.lat,
+          lng: state.center.lng,
+          dateLabel: 'Сегодня',
+          time: '11:00 – 17:00',
+          indoor: false
+        };
+        state.events.unshift(newEv);
+        e.target.reset();
+        addModal.classList.add('hidden');
+        renderAll();
+        showToast('Событие добавлено');
       });
     }
 
-    loadEvents();
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      loadEventsData();
+    });
   </script>
 </body>
 </html>
