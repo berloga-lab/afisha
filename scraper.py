@@ -241,7 +241,7 @@ class Geocoder:
         self.max_api_calls = max_api_calls
         self.dirty = False
 
-    def lookup(self, city: str, plz: str = ""):
+    def lookup(self, city: str, plz: str = "", venue: str = ""):
         city_clean = re.sub(r"\s+", " ", (city or "").strip())
         # Убираем скобки и дефисные районы для поиска основного города
         city_base = re.split(r"[,(/]| - ", city_clean)[0].strip()
@@ -265,7 +265,16 @@ class Geocoder:
         if self.api_calls >= self.max_api_calls or not (city_base or plz):
             return None
 
-        query = f"{plz} {city_base}, Germany".strip()
+        street_hint = ""
+        m_st = re.search(
+            r"([A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee)\s*\d+[a-z]?)",
+            venue or "",
+            re.I,
+        )
+        if m_st:
+            street_hint = m_st.group(1)
+        query = f"{street_hint} {plz} {city_base}, Germany".strip()
+        query = re.sub(r"\s+", " ", query)
         try:
             self.api_calls += 1
             time.sleep(1.05)
@@ -398,12 +407,21 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         if not ev_date:
             continue
 
+        def is_bad_title(t: str) -> bool:
+            cleaned = re.sub(r"[\[\]*\s]+", "", (t or "").lower())
+            return len(cleaned) < 3 or cleaned in ("mehr", "details", "info", "karte", "mehrdetails")
+
         title = links[0].get_text(" ", strip=True)
-        if not title or len(title) < 3 or title.lower() in ("mehr", "[ mehr]", "details"):
+        if is_bad_title(title):
             h = el.find(["h3", "h4", "h5", "strong"])
             title = h.get_text(" ", strip=True) if h else ""
+        if is_bad_title(title):
+            # Берём текст перед датой или названием города/индекса
+            head_part = re.split(r"\b\d{5}\b|\b\d{1,2}\.\d{1,2}\.20\d{2}\b", text, maxsplit=1)[0]
+            head_part = re.sub(r"\[\s*mehr\s*\]|\bmehr\b|\bdetails\b", "", head_part, flags=re.I)
+            title = head_part.strip(" *|/:;-")
         title = re.sub(r"^\*\s*", "", title).strip()
-        if len(title) < 3:
+        if is_bad_title(title):
             continue
 
         m_plz = PLZ_CITY_RE.search(text)
@@ -414,9 +432,13 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         if not city:
             continue
 
-        # Собираем адрес/место (если после города есть район или улица)
-        venue = f"{plz} {m_plz.group(2).strip(' ,.-')}"
-        venue = re.split(r"\s+(?:Brauns|Krencky|Benu|K-Events|Höfges|Veranstalter|\d{2}\.\d{2}\.20\d{2})\b", venue)[0].strip()
+        # Собираем точный адрес/площадку до организатора или даты
+        venue_raw = re.split(
+            r"\s+(?:Brauns|Krencky|Benu|K-Events|Höfges|Veranstalter|\d{2}\.\d{2}\.20\d{2})\b",
+            text[m_plz.start():],
+            maxsplit=1,
+        )[0].strip(" ,.-")
+        venue = venue_raw if venue_raw else f"{plz} {city}"
 
         results.append({
             "title": title[:120],
@@ -866,7 +888,7 @@ def main():
         if not city:
             continue
 
-        coords = geocoder.lookup(city, item.get("plz", ""))
+        coords = geocoder.lookup(city, item.get("plz", ""), item.get("venue", ""))
         if not coords:
             continue
         base_lat, base_lng = coords
