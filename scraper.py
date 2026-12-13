@@ -445,8 +445,13 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             continue
 
         def is_bad_title(t: str) -> bool:
-            cleaned = re.sub(r"[\[\]*\s]+", "", (t or "").lower())
-            return len(cleaned) < 3 or cleaned in ("mehr", "details", "info", "karte", "mehrdetails")
+            s = (t or "").strip()
+            cleaned = re.sub(r"[\[\]*\s]+", "", s.lower())
+            if len(cleaned) < 3 or cleaned in ("mehr", "details", "info", "karte", "mehrdetails"):
+                return True
+            if re.fullmatch(r"\[?\s*mehr\s*\]?", s, re.I):
+                return True
+            return False
 
         title = links[0].get_text(" ", strip=True)
         if is_bad_title(title):
@@ -478,7 +483,7 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         venue = venue_raw if venue_raw else f"{plz} {city}"
 
         results.append({
-            "title": title[:120],
+            "title": re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", title).strip(" *|/:;-")[:120] or f"Flohmarkt {city}",
             "city": city,
             "plz": plz,
             "venue": venue[:130],
@@ -511,7 +516,7 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                 window = " ".join(lines[max(0, i - 1): min(len(lines), i + 6)])
                 if len(title) >= 3 and "märkte am" not in title.lower() and city:
                     results.append({
-                        "title": title[:120],
+                        "title": re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", title).strip(" *|/:;-")[:120] or f"Flohmarkt {city}",
                         "city": city,
                         "plz": plz,
                         "venue": f"{plz} {city}",
@@ -574,7 +579,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
         venue = f"{plz} {after_plz}"[:130]
         results.append({
-            "title": title[:120],
+            "title": re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", title).strip(" *|/:;-")[:120] or f"Flohmarkt {city}",
             "city": city,
             "plz": plz,
             "venue": venue,
@@ -605,7 +610,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             city = clean_city_name(after_plz)
             if len(title) >= 4 and city:
                 results.append({
-                    "title": title[:120],
+                    "title": re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", title).strip(" *|/:;-")[:120] or f"Flohmarkt {city}",
                     "city": city,
                     "plz": plz,
                     "venue": f"{plz} {after_plz}"[:130],
@@ -699,7 +704,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             venue = ", ".join([p for p in [f"{plz} {city}".strip(), street] if p]) or city
             if city:
                 results.append({
-                    "title": title[:120],
+                    "title": re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", title).strip(" *|/:;-")[:120] or f"Flohmarkt {city}",
                     "city": city,
                     "plz": plz,
                     "venue": venue[:130],
@@ -782,7 +787,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             if len(cand) >= 4 and not parse_any_german_date(cand) and plz not in cand:
                 title = cand
                 break
-        if not title or re.match(r"^(?:[A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee))\s*\d*[a-z]?\s*,?$", title, re.I):
+        if not title or re.match(r"^(?:[A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee))\s*\d*[a-z]?\s*,?$", title, re.I) or re.fullmatch(r"\[?\s*mehr\s*\]?", title, re.I):
             clean_head = re.split(r"\b(?:Details|Mehr|Подробности)\b", text, maxsplit=1)[0].strip(" ,.-")
             parts_c = [p.strip() for p in clean_head.split(",") if p.strip()]
             # Отбрасываем части, которые являются просто улицей или датой
@@ -804,7 +809,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         seen_local.add(local_key)
 
         results.append({
-            "title": title[:120],
+            "title": re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", title).strip(" *|/:;-")[:120] or f"Flohmarkt {city}",
             "city": city,
             "plz": plz,
             "venue": venue,
@@ -843,7 +848,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                     if key_l not in seen_local:
                         seen_local.add(key_l)
                         results.append({
-                            "title": title[:120],
+                            "title": re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", title).strip(" *|/:;-")[:120] or f"Flohmarkt {city}",
                             "city": city,
                             "plz": plz,
                             "venue": f"{plz} {city}",
