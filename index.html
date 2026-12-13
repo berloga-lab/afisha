@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Афиша NRW & Münsterland</title>
+  <title>Афиша NRW</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -147,6 +147,14 @@
         >
           Найти
         </button>
+        <button
+          id="btnLocateMe"
+          type="button"
+          title="Моё местоположение"
+          class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm transition shrink-0"
+        >
+          🎯
+        </button>
       </div>
 
       <div class="flex items-center justify-between text-xs text-slate-400">
@@ -164,7 +172,7 @@
         <button type="button" data-radius="999" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Вся NRW</button>
       </div>
 
-      <!-- Фильтры дней недели + Крытые -->
+      <!-- Фильтры дней недели + Крытые + Сортировка -->
       <div id="regularFilters" class="flex flex-wrap items-center gap-1.5 pt-1">
         <button type="button" data-day="all" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Все дни</button>
         <button type="button" data-day="Сб" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Сб</button>
@@ -180,7 +188,6 @@
           <span>Крытые</span>
         </button>
 
-        <!-- Рабочий переключатель сортировки: По расстоянию / По дате -->
         <button
           id="btnSortToggle"
           type="button"
@@ -328,9 +335,10 @@
         .replace(/"/g, '&quot;');
     }
 
+    // Передаём точный текстовый адрес/площадку из карточки в Google Maps (если он есть), иначе координаты
     function buildMapsUrl(ev) {
-      const placeText = (ev && (ev.venue || ev.address)) ? String(ev.venue || ev.address).trim() : '';
-      const destination = placeText || `${ev.lat},${ev.lng}`;
+      const venueText = (ev && (ev.venue || ev.address)) ? String(ev.venue || ev.address).trim() : '';
+      const destination = venueText || `${ev.lat},${ev.lng}`;
       return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
     }
 
@@ -646,8 +654,30 @@
       showToast('Город не найден');
     }
 
+    function locateUser() {
+      if (!navigator.geolocation) {
+        showToast('Геолокация не поддерживается');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.center = {
+            name: 'Моё местоположение',
+            plz: '',
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude
+          };
+          document.getElementById('cityInput').value = 'Моё местоположение';
+          document.getElementById('cityStatusMsg').innerHTML = `Центр: <b class="text-slate-200">GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})</b>`;
+          renderAll();
+        },
+        () => showToast('Не удалось получить GPS')
+      );
+    }
+
     function bindEvents() {
       document.getElementById('btnApplyCity').addEventListener('click', () => applyCitySearch());
+      document.getElementById('btnLocateMe').addEventListener('click', locateUser);
       document.getElementById('cityInput').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
