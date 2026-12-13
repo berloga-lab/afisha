@@ -576,7 +576,13 @@ GERMAN_NAMED_DATE_RE = re.compile(
 SLASH_PLZ_RE = re.compile(r"\b(\d{5})\b")
 
 
-def parse_any_german_date(text: str):
+GERMAN_NAMED_NO_YEAR_RE = re.compile(
+    r"\b(\d{1,2})\.?\s+(Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b",
+    re.I,
+)
+
+
+def parse_any_german_date(text: str, ref_year: int = 2026):
     d = parse_german_date(text)
     if d:
         return d
@@ -586,6 +592,17 @@ def parse_any_german_date(text: str):
         if month:
             try:
                 return date(int(m.group(3)), month, int(m.group(1)))
+            except ValueError:
+                return None
+    m2 = GERMAN_NAMED_NO_YEAR_RE.search(text)
+    if m2:
+        month = GERMAN_MONTHS.get(m2.group(2).lower())
+        day_num = int(m2.group(1))
+        if month:
+            # Если месяц январь-март, а сейчас декабрь — это следующий год
+            yr = ref_year + 1 if (ref_year == 2026 and month <= 3) else ref_year
+            try:
+                return date(yr, month, day_num)
             except ValueError:
                 return None
     return None
@@ -791,7 +808,7 @@ def fetch_source(source_type: str, default_cat: str, url: str) -> list[dict]:
             items = parse_mft(soup, default_cat)
         print(f"[ok]   {source_type} ({url}) -> найдено {len(items)}")
         if len(items) == 0:
-            sample = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))[:180]
+            sample = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))[:220]
             print(f"       [debug] Начало страницы: {sample}")
         return items
     except Exception as exc:
