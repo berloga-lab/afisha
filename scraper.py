@@ -288,10 +288,12 @@ class Geocoder:
                 except Exception as exc:
                     print(f"[geo] Ошибка геокодинга улицы '{query_st}': {exc}")
 
-        candidates = [city_clean.lower(), city_base.lower()]
+        candidates = [city_clean.lower()]
         if "-" in city_clean:
-            candidates.append(city_clean.split("-", 1)[0].strip().lower())
+            # Сначала проверяем часть после дефиса (например район Bösensell / Heessen), затем начало
             candidates.append(city_clean.split("-", 1)[-1].strip().lower())
+            candidates.append(city_clean.split("-", 1)[0].strip().lower())
+        candidates.append(city_base.lower())
         for candidate in candidates:
             if candidate in CITY_COORDS:
                 return CITY_COORDS[candidate]
@@ -780,7 +782,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             if len(cand) >= 4 and not parse_any_german_date(cand) and plz not in cand:
                 title = cand
                 break
-        if not title or re.match(r"^(?:[A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee))\s*\d*[a-z]?,?$", title, re.I):
+        if not title or re.match(r"^(?:[A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee))\s*\d*[a-z]?\s*,?$", title, re.I):
             clean_head = re.split(r"\b(?:Details|Mehr|Подробности)\b", text, maxsplit=1)[0].strip(" ,.-")
             parts_c = [p.strip() for p in clean_head.split(",") if p.strip()]
             # Отбрасываем части, которые являются просто улицей или датой
