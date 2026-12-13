@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 20:29 CET",
+  "updated_at": "2026-12-13 20:38 CET",
   "region": "NRW & Münsterland",
   "events": [
     {
@@ -1123,8 +1123,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-e77309dc37af",
-      "title": "[mehr]",
+      "id": "ev-ea5159a028f1",
+      "title": "Flohmarkt Gelsenkirchen",
       "category": "christmas",
       "city": "Gelsenkirchen",
       "venue": "45883 Gelsenkirchen",
@@ -1132,8 +1132,8 @@
       "dateLabel": "14 дек (Пн)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.51938,
-      "lng": 7.08883,
+      "lat": 51.51862,
+      "lng": 7.0894,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -1283,8 +1283,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-341c35890137",
-      "title": "[mehr]",
+      "id": "ev-88c2a5394b4a",
+      "title": "Flohmarkt Marl",
       "category": "christmas",
       "city": "Marl",
       "venue": "45768 Marl",
@@ -1292,8 +1292,8 @@
       "dateLabel": "14 дек (Пн)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.65412,
-      "lng": 7.09302,
+      "lat": 51.65367,
+      "lng": 7.09208,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -1507,8 +1507,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-bc857fd76672",
-      "title": "[mehr]",
+      "id": "ev-eb0a6d2f3222",
+      "title": "Flohmarkt Telgte",
       "category": "flohmarkt",
       "city": "Telgte",
       "venue": "48291 Telgte",
@@ -1516,8 +1516,8 @@
       "dateLabel": "14 дек (Пн)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.98012,
-      "lng": 7.78782,
+      "lat": 51.97941,
+      "lng": 7.78548,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -1667,8 +1667,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-31c4d29cf53d",
-      "title": "[mehr]",
+      "id": "ev-374eb6dc51f1",
+      "title": "Flohmarkt Gelsenkirchen",
       "category": "flohmarkt",
       "city": "Gelsenkirchen",
       "venue": "45891 Gelsenkirchen",
@@ -1676,8 +1676,8 @@
       "dateLabel": "15 дек (Вт)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.52042,
-      "lng": 7.08474,
+      "lat": 51.52015,
+      "lng": 7.0838,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -1811,8 +1811,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-4f70846d3dc5",
-      "title": "[mehr]",
+      "id": "ev-89f55e20df87",
+      "title": "Flohmarkt Marl",
       "category": "christmas",
       "city": "Marl",
       "venue": "45768 Marl",
@@ -1820,8 +1820,8 @@
       "dateLabel": "15 дек (Вт)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.65712,
-      "lng": 7.0941,
+      "lat": 51.6563,
+      "lng": 7.09432,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -2019,8 +2019,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-3ed381eb81d2",
-      "title": "[mehr]",
+      "id": "ev-b4ade3672990",
+      "title": "Flohmarkt Dinslaken",
       "category": "flohmarkt",
       "city": "Dinslaken",
       "venue": "46535 Dinslaken",
@@ -2028,8 +2028,8 @@
       "dateLabel": "16 дек (Ср)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.5626,
-      "lng": 6.73619,
+      "lat": 51.56222,
+      "lng": 6.73542,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -2147,8 +2147,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-a89d003d2144",
-      "title": "[mehr]",
+      "id": "ev-d79ad608b565",
+      "title": "Flohmarkt Gelsenkirchen",
       "category": "flohmarkt",
       "city": "Gelsenkirchen",
       "venue": "45883 Gelsenkirchen",
@@ -2156,8 +2156,8 @@
       "dateLabel": "16 дек (Ср)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.51571,
-      "lng": 7.08008,
+      "lat": 51.51873,
+      "lng": 7.07959,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -2291,8 +2291,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-9841d64c43f1",
-      "title": "[mehr]",
+      "id": "ev-2ada1ec85790",
+      "title": "Flohmarkt Marl",
       "category": "christmas",
       "city": "Marl",
       "venue": "45768 Marl",
@@ -2300,8 +2300,8 @@
       "dateLabel": "16 дек (Ср)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.65859,
-      "lng": 7.08836,
+      "lat": 51.65881,
+      "lng": 7.09183,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -2371,8 +2371,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-78fbd3b328a9",
-      "title": "[mehr]",
+      "id": "ev-ac27d920cbc7",
+      "title": "Flohmarkt Münster",
       "category": "christmas",
       "city": "Münster",
       "venue": "48153 Münster",
@@ -2380,8 +2380,8 @@
       "dateLabel": "16 дек (Ср)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.96018,
-      "lng": 7.63705,
+      "lat": 51.95429,
+      "lng": 7.63243,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -2403,8 +2403,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-c56de3ca7a2c",
-      "title": "[mehr]",
+      "id": "ev-8b4c8fb74be8",
+      "title": "Flohmarkt Recklinghausen",
       "category": "christmas",
       "city": "Recklinghausen",
       "venue": "45659 Recklinghausen",
@@ -2412,8 +2412,8 @@
       "dateLabel": "16 дек (Ср)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.612,
-      "lng": 7.20049,
+      "lat": 51.6113,
+      "lng": 7.19775,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -2531,8 +2531,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-3c3e6b1f237e",
-      "title": "[mehr]",
+      "id": "ev-e021375ec85f",
+      "title": "Flohmarkt Bochum",
       "category": "christmas",
       "city": "Bochum",
       "venue": "44795 Bochum",
@@ -2540,8 +2540,8 @@
       "dateLabel": "17 дек (Чт)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.48207,
-      "lng": 7.2123,
+      "lat": 51.48304,
+      "lng": 7.21268,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -2643,8 +2643,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-a61d4d94d5c5",
-      "title": "[mehr]",
+      "id": "ev-522cccd8f0c6",
+      "title": "Flohmarkt Dortmund",
       "category": "christmas",
       "city": "Dortmund",
       "venue": "44143 Dortmund",
@@ -2652,8 +2652,8 @@
       "dateLabel": "17 дек (Чт)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.51152,
-      "lng": 7.46792,
+      "lat": 51.51084,
+      "lng": 7.46464,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -2707,8 +2707,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-c9cbecb7010e",
-      "title": "[mehr]",
+      "id": "ev-2f62c825e5f8",
+      "title": "Flohmarkt Essen",
       "category": "christmas",
       "city": "Essen",
       "venue": "45356 Essen",
@@ -2716,8 +2716,8 @@
       "dateLabel": "17 дек (Чт)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.45352,
-      "lng": 7.01422,
+      "lat": 51.4528,
+      "lng": 7.01176,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -2803,8 +2803,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-866ecd736d9a",
-      "title": "[mehr]",
+      "id": "ev-4477c62b3c18",
+      "title": "Flohmarkt Marl",
       "category": "christmas",
       "city": "Marl",
       "venue": "45768 Marl",
@@ -2812,8 +2812,8 @@
       "dateLabel": "17 дек (Чт)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.65417,
-      "lng": 7.08481,
+      "lat": 51.6554,
+      "lng": 7.08423,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -2851,8 +2851,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-b15dfdbf694f",
-      "title": "[mehr]",
+      "id": "ev-73f6e45230a9",
+      "title": "Flohmarkt Ahaus",
       "category": "christmas",
       "city": "Ahaus",
       "venue": "48683 Ahaus",
@@ -2860,8 +2860,8 @@
       "dateLabel": "18 дек (Пт)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 52.07247,
-      "lng": 7.01498,
+      "lat": 52.07224,
+      "lng": 7.01397,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -2899,8 +2899,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-c72c7c417193",
-      "title": "[mehr]",
+      "id": "ev-fd9cbf810c17",
+      "title": "Flohmarkt Bochum",
       "category": "christmas",
       "city": "Bochum",
       "venue": "44795 Bochum",
@@ -2908,8 +2908,8 @@
       "dateLabel": "18 дек (Пт)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.481,
-      "lng": 7.21003,
+      "lat": 51.48278,
+      "lng": 7.21008,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -3043,8 +3043,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-059d14d89ebb",
-      "title": "[mehr]",
+      "id": "ev-b00483340fc3",
+      "title": "Flohmarkt Gelsenkirchen",
       "category": "flohmarkt",
       "city": "Gelsenkirchen",
       "venue": "45883 Gelsenkirchen",
@@ -3052,8 +3052,8 @@
       "dateLabel": "18 дек (Пт)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.51324,
-      "lng": 7.08627,
+      "lat": 51.51328,
+      "lng": 7.08671,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -3123,8 +3123,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-4255f3fe62f7",
-      "title": "[mehr]",
+      "id": "ev-96730082acff",
+      "title": "Flohmarkt Marl",
       "category": "christmas",
       "city": "Marl",
       "venue": "45768 Marl",
@@ -3132,8 +3132,8 @@
       "dateLabel": "18 дек (Пт)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.65174,
-      "lng": 7.09097,
+      "lat": 51.65172,
+      "lng": 7.09028,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -3171,8 +3171,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-9fccbda75519",
-      "title": "[mehr]",
+      "id": "ev-4cc47e162236",
+      "title": "Flohmarkt Ahaus",
       "category": "christmas",
       "city": "Ahaus",
       "venue": "48683 Ahaus",
@@ -3180,8 +3180,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 52.07521,
-      "lng": 7.01721,
+      "lat": 52.07654,
+      "lng": 7.01657,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -3203,8 +3203,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-ebd12b45a6de",
-      "title": "[mehr]",
+      "id": "ev-2cf8052db1b4",
+      "title": "Flohmarkt Bestwig",
       "category": "flohmarkt",
       "city": "Bestwig",
       "venue": "59909 Bestwig",
@@ -3212,8 +3212,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.33782,
-      "lng": 8.40167,
+      "lat": 51.33852,
+      "lng": 8.40369,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -3251,8 +3251,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-c94e614e36c8",
-      "title": "[mehr]",
+      "id": "ev-90add3957528",
+      "title": "Flohmarkt Bochum",
       "category": "flohmarkt",
       "city": "Bochum",
       "venue": "44787 Bochum",
@@ -3260,8 +3260,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.48561,
-      "lng": 7.2129,
+      "lat": 51.48525,
+      "lng": 7.21219,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -3331,8 +3331,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-7fd7abaca280",
-      "title": "[mehr]",
+      "id": "ev-b08790b996d4",
+      "title": "Flohmarkt Dinslaken",
       "category": "flohmarkt",
       "city": "Dinslaken",
       "venue": "46535 Dinslaken",
@@ -3340,8 +3340,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.56491,
-      "lng": 6.73751,
+      "lat": 51.56578,
+      "lng": 6.73722,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -3379,8 +3379,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-86554c127670",
-      "title": "[mehr]",
+      "id": "ev-091c2da641c2",
+      "title": "Flohmarkt Dortmund",
       "category": "flohmarkt",
       "city": "Dortmund",
       "venue": "44227 Dortmund",
@@ -3388,8 +3388,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.51381,
-      "lng": 7.46921,
+      "lat": 51.5146,
+      "lng": 7.46896,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -3475,8 +3475,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-1716ee0725f2",
-      "title": "[mehr]",
+      "id": "ev-7789b29d054e",
+      "title": "Flohmarkt Essen",
       "category": "flohmarkt",
       "city": "Essen",
       "venue": "45356 Essen",
@@ -3484,8 +3484,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.45356,
-      "lng": 7.00891,
+      "lat": 51.45405,
+      "lng": 7.00833,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -3523,8 +3523,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-e6e7cac58e09",
-      "title": "[mehr]",
+      "id": "ev-ca67b5d0315e",
+      "title": "Flohmarkt Gelsenkirchen",
       "category": "flohmarkt",
       "city": "Gelsenkirchen",
       "venue": "45883 Gelsenkirchen",
@@ -3532,8 +3532,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.51648,
-      "lng": 7.09173,
+      "lat": 51.51709,
+      "lng": 7.09191,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -3603,8 +3603,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-3dbb9c1250bd",
-      "title": "[mehr]",
+      "id": "ev-a3ceefd20cd9",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm",
@@ -3612,15 +3612,15 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.67186,
-      "lng": 7.81331,
+      "lat": 51.67125,
+      "lng": 7.81475,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
     },
     {
       "id": "ev-f3563ba3c9eb",
-      "title": "- Winterpause - Flohmarkt Hamm ab 6. Feb. 2027 wieder jeden Samstag",
+      "title": "Winterpause - Flohmarkt Hamm ab 6. Feb. 2027 wieder jeden Samstag",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm, Ökonomierat-Peitzmeier-Platz 2-4",
@@ -3628,8 +3628,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.66628,
-      "lng": 7.82468,
+      "lat": 51.66552,
+      "lng": 7.82438,
       "price": "",
       "description": "Источник: meine-flohmarkt-termine.de",
       "dayType": "sat"
@@ -3651,8 +3651,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-8e941f3bc883",
-      "title": "[mehr]",
+      "id": "ev-15dd630301bb",
+      "title": "Flohmarkt Herne",
       "category": "flohmarkt",
       "city": "Herne",
       "venue": "44625 Herne",
@@ -3660,8 +3660,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.53414,
-      "lng": 7.20153,
+      "lat": 51.53428,
+      "lng": 7.20229,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -3715,8 +3715,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-4935bf5f597b",
-      "title": "[mehr]",
+      "id": "ev-46bf5342e652",
+      "title": "Flohmarkt Marl",
       "category": "christmas",
       "city": "Marl",
       "venue": "45768 Marl",
@@ -3724,8 +3724,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.65498,
-      "lng": 7.09643,
+      "lat": 51.65582,
+      "lng": 7.09665,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -3779,8 +3779,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-266669f50677",
-      "title": "[mehr]",
+      "id": "ev-ddf1cba8dc80",
+      "title": "Flohmarkt Münster",
       "category": "christmas",
       "city": "Münster",
       "venue": "48153 Münster",
@@ -3788,8 +3788,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.96663,
-      "lng": 7.63329,
+      "lat": 51.96794,
+      "lng": 7.63031,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -3811,8 +3811,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-a0331413f9f0",
-      "title": "[mehr]",
+      "id": "ev-b697e8a3fec2",
+      "title": "Flohmarkt Recklinghausen",
       "category": "flohmarkt",
       "city": "Recklinghausen",
       "venue": "45659 Recklinghausen",
@@ -3820,8 +3820,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.61431,
-      "lng": 7.20181,
+      "lat": 51.61447,
+      "lng": 7.20178,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -3875,8 +3875,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-742c0ed0f28d",
-      "title": "[mehr]",
+      "id": "ev-19cbeff6dac7",
+      "title": "Flohmarkt Wesel",
       "category": "flohmarkt",
       "city": "Wesel",
       "venue": "46487 Wesel",
@@ -3884,8 +3884,8 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.65584,
-      "lng": 6.61843,
+      "lat": 51.65585,
+      "lng": 6.61851,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -3907,8 +3907,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-821d92d6cf81",
-      "title": "[mehr]",
+      "id": "ev-2e42ed18f7de",
+      "title": "Flohmarkt Ahaus",
       "category": "christmas",
       "city": "Ahaus",
       "venue": "48683 Ahaus",
@@ -3916,8 +3916,8 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 52.0777,
-      "lng": 7.01436,
+      "lat": 52.07771,
+      "lng": 7.01428,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -3955,8 +3955,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-4ce2508d95c7",
-      "title": "[mehr]",
+      "id": "ev-fe3aa88b3de6",
+      "title": "Flohmarkt Bergkamen",
       "category": "flohmarkt",
       "city": "Bergkamen",
       "venue": "59192 Bergkamen",
@@ -3964,8 +3964,8 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.62092,
-      "lng": 7.63217,
+      "lat": 51.62016,
+      "lng": 7.63314,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -3987,8 +3987,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-a27d8574c903",
-      "title": "[mehr]",
+      "id": "ev-e864ae080cc6",
+      "title": "Flohmarkt Bestwig",
       "category": "flohmarkt",
       "city": "Bestwig",
       "venue": "59909 Bestwig",
@@ -3996,8 +3996,8 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.34006,
-      "lng": 8.40489,
+      "lat": 51.33993,
+      "lng": 8.40485,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -4020,7 +4020,7 @@
     },
     {
       "id": "ev-07b73aad5242",
-      "title": "Bochum GLOBUS ehem. real,-",
+      "title": "Bochum GLOBUS ehem. real,",
       "category": "flohmarkt",
       "city": "Bochum",
       "venue": "44809 Bochum",
@@ -4028,15 +4028,15 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.48739,
-      "lng": 7.21982,
+      "lat": 51.48744,
+      "lng": 7.21967,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
     },
     {
-      "id": "ev-517f2558ba00",
-      "title": "[mehr]",
+      "id": "ev-17522a05c0f4",
+      "title": "Flohmarkt Bochum",
       "category": "flohmarkt",
       "city": "Bochum",
       "venue": "44809 Bochum",
@@ -4044,8 +4044,8 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.47568,
-      "lng": 7.21722,
+      "lat": 51.47622,
+      "lng": 7.21986,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -4099,8 +4099,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-ddecd1612094",
-      "title": "[mehr]",
+      "id": "ev-4d2dbd11340b",
+      "title": "Flohmarkt Borken",
       "category": "flohmarkt",
       "city": "Borken",
       "venue": "46325 Borken",
@@ -4108,8 +4108,8 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.84091,
-      "lng": 6.85772,
+      "lat": 51.8409,
+      "lng": 6.85815,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -4147,8 +4147,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-7f3d96e80eb4",
-      "title": "[mehr]",
+      "id": "ev-005128f5b4cd",
+      "title": "Flohmarkt Bottrop",
       "category": "flohmarkt",
       "city": "Bottrop",
       "venue": "46240 Bottrop",
@@ -4156,8 +4156,8 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.52191,
-      "lng": 6.92822,
+      "lat": 51.5219,
+      "lng": 6.92861,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -4195,8 +4195,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-db026441ee75",
-      "title": "[mehr]",
+      "id": "ev-ef0005e7ff05",
+      "title": "Flohmarkt Dorsten",
       "category": "flohmarkt",
       "city": "Dorsten",
       "venue": "46282 Dorsten",
@@ -4204,8 +4204,8 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.65731,
-      "lng": 6.96432,
+      "lat": 51.65732,
+      "lng": 6.96428,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -4243,8 +4243,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-1d7ab2b42f96",
-      "title": "[mehr]",
+      "id": "ev-152ab3b6bdd7",
+      "title": "Flohmarkt Dortmund",
       "category": "flohmarkt",
       "city": "Dortmund",
       "venue": "44227 Dortmund",
@@ -4252,8 +4252,8 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.5163,
-      "lng": 7.46636,
+      "lat": 51.51616,
+      "lng": 7.46687,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -4323,8 +4323,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-03fe9d4839ea",
-      "title": "[mehr]",
+      "id": "ev-6b793f3c1926",
+      "title": "Flohmarkt Haltern",
       "category": "christmas",
       "city": "Haltern",
       "venue": "45721 Haltern",
@@ -4332,8 +4332,8 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.74011,
-      "lng": 7.18882,
+      "lat": 51.74073,
+      "lng": 7.19167,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -4371,8 +4371,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-fe84bd4c5c2a",
-      "title": "[mehr]",
+      "id": "ev-79106ed3c053",
+      "title": "Flohmarkt Marl",
       "category": "christmas",
       "city": "Marl",
       "venue": "45768 Marl",
@@ -4380,8 +4380,8 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.6612,
-      "lng": 7.09544,
+      "lat": 51.66231,
+      "lng": 7.09146,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -4435,8 +4435,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-2d74905017fd",
-      "title": "[mehr]",
+      "id": "ev-343c50fbfbef",
+      "title": "Flohmarkt Münster",
       "category": "christmas",
       "city": "Münster",
       "venue": "48157 Münster",
@@ -4444,8 +4444,8 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.96754,
-      "lng": 7.62075,
+      "lat": 51.96743,
+      "lng": 7.62046,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -4467,8 +4467,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-256971924cd6",
-      "title": "[mehr]",
+      "id": "ev-d863cf370b44",
+      "title": "Flohmarkt Bochum",
       "category": "flohmarkt",
       "city": "Bochum",
       "venue": "44787 Bochum",
@@ -4476,8 +4476,8 @@
       "dateLabel": "21 дек (Пн)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.4775,
-      "lng": 7.21002,
+      "lat": 51.47628,
+      "lng": 7.21238,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -4515,8 +4515,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-1da717c2af63",
-      "title": "[mehr]",
+      "id": "ev-4b8f871ec45c",
+      "title": "Flohmarkt Gelsenkirchen",
       "category": "flohmarkt",
       "city": "Gelsenkirchen",
       "venue": "45883 Gelsenkirchen",
@@ -4524,8 +4524,8 @@
       "dateLabel": "21 дек (Пн)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.51158,
-      "lng": 7.08672,
+      "lat": 51.51251,
+      "lng": 7.09034,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -4563,8 +4563,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-5adee2b99ada",
-      "title": "[mehr]",
+      "id": "ev-9ddbc0013a8d",
+      "title": "Flohmarkt Bochum",
       "category": "flohmarkt",
       "city": "Bochum",
       "venue": "44787 Bochum",
@@ -4572,8 +4572,8 @@
       "dateLabel": "22 дек (Вт)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.47702,
-      "lng": 7.2249,
+      "lat": 51.47588,
+      "lng": 7.22339,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -4627,8 +4627,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-73d1a539fef4",
-      "title": "[mehr]",
+      "id": "ev-f02a36196fb1",
+      "title": "Flohmarkt Bochum",
       "category": "flohmarkt",
       "city": "Bochum",
       "venue": "44787 Bochum",
@@ -4636,8 +4636,8 @@
       "dateLabel": "23 дек (Ср)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.48788,
-      "lng": 7.22313,
+      "lat": 51.48885,
+      "lng": 7.22101,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -4659,8 +4659,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-e5d8718e77e4",
-      "title": "[mehr]",
+      "id": "ev-e0ccbfd3dfc2",
+      "title": "Flohmarkt Dinslaken",
       "category": "flohmarkt",
       "city": "Dinslaken",
       "venue": "46535 Dinslaken",
@@ -4668,8 +4668,8 @@
       "dateLabel": "23 дек (Ср)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.5675,
-      "lng": 6.73354,
+      "lat": 51.56742,
+      "lng": 6.73454,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -4771,8 +4771,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-22f0a9755d25",
-      "title": "[mehr]",
+      "id": "ev-0548038bb4e3",
+      "title": "Flohmarkt Münster",
       "category": "flohmarkt",
       "city": "Münster",
       "venue": "48153 Münster",
@@ -4780,8 +4780,8 @@
       "dateLabel": "23 дек (Ср)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.95448,
-      "lng": 7.61601,
+      "lat": 51.95225,
+      "lng": 7.61996,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -4819,8 +4819,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-1867a1ec7218",
-      "title": "[mehr]",
+      "id": "ev-7cf8be42785e",
+      "title": "Flohmarkt Bochum",
       "category": "flohmarkt",
       "city": "Bochum",
       "venue": "44787 Bochum",
@@ -4828,8 +4828,8 @@
       "dateLabel": "24 дек (Чт)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.48775,
-      "lng": 7.20905,
+      "lat": 51.48764,
+      "lng": 7.20888,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -4867,8 +4867,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-079cfc16e832",
-      "title": "[mehr]",
+      "id": "ev-7d732054859b",
+      "title": "Flohmarkt Bochum",
       "category": "flohmarkt",
       "city": "Bochum",
       "venue": "44787 Bochum",
@@ -4876,8 +4876,8 @@
       "dateLabel": "25 дек (Пт)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.47289,
-      "lng": 7.21152,
+      "lat": 51.47344,
+      "lng": 7.20982,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -4915,8 +4915,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-54b511e7e3a8",
-      "title": "[mehr]",
+      "id": "ev-77997b658a1f",
+      "title": "Flohmarkt Dinslaken",
       "category": "flohmarkt",
       "city": "Dinslaken",
       "venue": "46535 Dinslaken",
@@ -4924,8 +4924,8 @@
       "dateLabel": "26 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.56338,
-      "lng": 6.72761,
+      "lat": 51.56645,
+      "lng": 6.72783,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -4963,8 +4963,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-244c037339ab",
-      "title": "[mehr]",
+      "id": "ev-70d66ccc1334",
+      "title": "Flohmarkt Dortmund",
       "category": "flohmarkt",
       "city": "Dortmund",
       "venue": "44139 Dortmund",
@@ -4972,8 +4972,8 @@
       "dateLabel": "26 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.51228,
-      "lng": 7.45931,
+      "lat": 51.51432,
+      "lng": 7.45911,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -5043,8 +5043,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-95ac5dfb23b8",
-      "title": "[mehr]",
+      "id": "ev-72bc26fbe601",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm",
@@ -5052,15 +5052,15 @@
       "dateLabel": "26 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.67198,
-      "lng": 7.82167,
+      "lat": 51.6721,
+      "lng": 7.82175,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
     },
     {
       "id": "ev-49e6b6f4e4f7",
-      "title": "- Winterpause - Flohmarkt Hamm ab 6. Feb. 2027 wieder jeden Samstag",
+      "title": "Winterpause - Flohmarkt Hamm ab 6. Feb. 2027 wieder jeden Samstag",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm, Ökonomierat-Peitzmeier-Platz 2-4",
@@ -5068,8 +5068,8 @@
       "dateLabel": "26 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.6643,
-      "lng": 7.832,
+      "lat": 51.66634,
+      "lng": 7.8318,
       "price": "",
       "description": "Источник: meine-flohmarkt-termine.de",
       "dayType": "sat"
@@ -5155,8 +5155,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-d3c6695e45f7",
-      "title": "[mehr]",
+      "id": "ev-353315abcb5f",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm",
@@ -5164,8 +5164,8 @@
       "dateLabel": "27 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.67621,
-      "lng": 7.82138,
+      "lat": 51.67601,
+      "lng": 7.82153,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -5187,8 +5187,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-08b0fd51ea86",
-      "title": "[mehr]",
+      "id": "ev-1048dbda1cc4",
+      "title": "Flohmarkt Legden",
       "category": "flohmarkt",
       "city": "Legden",
       "venue": "48739 Legden",
@@ -5197,7 +5197,7 @@
       "time": "11:00 – 17:00",
       "indoor": false,
       "lat": 52.02941,
-      "lng": 7.09804,
+      "lng": 7.09749,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -5251,8 +5251,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-f03eef7937ad",
-      "title": "[mehr]",
+      "id": "ev-8d1aa5478fb1",
+      "title": "Flohmarkt Münster",
       "category": "flohmarkt",
       "city": "Münster",
       "venue": "48153 Münster",
@@ -5260,8 +5260,8 @@
       "dateLabel": "27 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.95232,
-      "lng": 7.63243,
+      "lat": 51.95351,
+      "lng": 7.63483,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -5299,8 +5299,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-491dbb6c736b",
-      "title": "[mehr]",
+      "id": "ev-fd28e926f7cd",
+      "title": "Flohmarkt Oberhausen",
       "category": "flohmarkt",
       "city": "Oberhausen",
       "venue": "46049 Oberhausen",
@@ -5308,8 +5308,8 @@
       "dateLabel": "27 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.49351,
-      "lng": 6.86404,
+      "lat": 51.49392,
+      "lng": 6.86585,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -5347,8 +5347,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-3cc42201e02b",
-      "title": "[mehr]",
+      "id": "ev-d9cf0db3a2f7",
+      "title": "Flohmarkt Dinslaken",
       "category": "flohmarkt",
       "city": "Dinslaken",
       "venue": "46535 Dinslaken",
@@ -5356,8 +5356,8 @@
       "dateLabel": "30 дек (Ср)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.56033,
-      "lng": 6.73498,
+      "lat": 51.56026,
+      "lng": 6.73273,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -5427,8 +5427,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-c0a2f0bdc971",
-      "title": "[mehr]",
+      "id": "ev-3267374501c9",
+      "title": "Flohmarkt Münster",
       "category": "flohmarkt",
       "city": "Münster",
       "venue": "48153 Münster",
@@ -5436,8 +5436,8 @@
       "dateLabel": "30 дек (Ср)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.96826,
-      "lng": 7.63421,
+      "lat": 51.96777,
+      "lng": 7.63503,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -5491,8 +5491,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-078c925603df",
-      "title": "[mehr]",
+      "id": "ev-bda5fd5b06dd",
+      "title": "Flohmarkt Dinslaken",
       "category": "flohmarkt",
       "city": "Dinslaken",
       "venue": "46535 Dinslaken",
@@ -5500,8 +5500,8 @@
       "dateLabel": "2 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.56476,
-      "lng": 6.73987,
+      "lat": 51.56387,
+      "lng": 6.73976,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -5571,8 +5571,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-52761fbd6e38",
-      "title": "[mehr]",
+      "id": "ev-794e53a2fc8d",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm",
@@ -5580,15 +5580,15 @@
       "dateLabel": "2 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.67688,
-      "lng": 7.81132,
+      "lat": 51.67833,
+      "lng": 7.81504,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
     },
     {
       "id": "ev-4b522647ef66",
-      "title": "- Winterpause - Flohmarkt Hamm ab 6. Feb. 2027 wieder jeden Samstag",
+      "title": "Winterpause - Flohmarkt Hamm ab 6. Feb. 2027 wieder jeden Samstag",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm, Ökonomierat-Peitzmeier-Platz 2-4",
@@ -5596,8 +5596,8 @@
       "dateLabel": "2 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.66403,
-      "lng": 7.82466,
+      "lat": 51.66264,
+      "lng": 7.8265,
       "price": "",
       "description": "Источник: meine-flohmarkt-termine.de",
       "dayType": "sat"
@@ -5635,8 +5635,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-54e021507016",
-      "title": "[mehr]",
+      "id": "ev-f33bdf3c0f00",
+      "title": "Flohmarkt Münster",
       "category": "flohmarkt",
       "city": "Münster",
       "venue": "48153 Münster",
@@ -5644,8 +5644,8 @@
       "dateLabel": "2 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.9692,
-      "lng": 7.61589,
+      "lat": 51.97143,
+      "lng": 7.62162,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -5683,8 +5683,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-32d10740483b",
-      "title": "[mehr]",
+      "id": "ev-7800f900da4e",
+      "title": "Flohmarkt Wesel",
       "category": "flohmarkt",
       "city": "Wesel",
       "venue": "46487 Wesel",
@@ -5692,8 +5692,8 @@
       "dateLabel": "2 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.6596,
-      "lng": 6.62146,
+      "lat": 51.65917,
+      "lng": 6.62164,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -5731,8 +5731,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-9b04d405118c",
-      "title": "[mehr]",
+      "id": "ev-8e37244f5419",
+      "title": "Flohmarkt Bergkamen",
       "category": "flohmarkt",
       "city": "Bergkamen",
       "venue": "59192 Bergkamen",
@@ -5740,8 +5740,8 @@
       "dateLabel": "3 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.6199,
-      "lng": 7.6407,
+      "lat": 51.61834,
+      "lng": 7.63816,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -5827,8 +5827,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-e379a8e813c3",
-      "title": "[mehr]",
+      "id": "ev-f7e5601b3d34",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59067 Hamm",
@@ -5836,8 +5836,8 @@
       "dateLabel": "3 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.66986,
-      "lng": 7.80949,
+      "lat": 51.67288,
+      "lng": 7.80749,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -5891,8 +5891,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-b40639dde9b1",
-      "title": "[mehr]",
+      "id": "ev-2800a6259c2c",
+      "title": "Flohmarkt Münster",
       "category": "flohmarkt",
       "city": "Münster",
       "venue": "48155 Münster",
@@ -5900,8 +5900,8 @@
       "dateLabel": "3 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.95454,
-      "lng": 7.613,
+      "lat": 51.95934,
+      "lng": 7.61054,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -5955,8 +5955,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-fb80a8a265be",
-      "title": "[mehr]",
+      "id": "ev-0b357125b83d",
+      "title": "Flohmarkt Dinslaken",
       "category": "flohmarkt",
       "city": "Dinslaken",
       "venue": "46535 Dinslaken",
@@ -5964,8 +5964,8 @@
       "dateLabel": "6 янв (Ср)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.57086,
-      "lng": 6.73337,
+      "lat": 51.57063,
+      "lng": 6.73593,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -6035,8 +6035,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-cb6149b77cc7",
-      "title": "[mehr]",
+      "id": "ev-b5ba25900f17",
+      "title": "Flohmarkt Münster",
       "category": "flohmarkt",
       "city": "Münster",
       "venue": "48153 Münster",
@@ -6044,8 +6044,8 @@
       "dateLabel": "6 янв (Ср)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.95168,
-      "lng": 7.63539,
+      "lat": 51.95008,
+      "lng": 7.6311,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -6083,8 +6083,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-e60511efb12e",
-      "title": "[mehr]",
+      "id": "ev-80c516ff4961",
+      "title": "Flohmarkt Dinslaken",
       "category": "flohmarkt",
       "city": "Dinslaken",
       "venue": "46535 Dinslaken",
@@ -6092,8 +6092,8 @@
       "dateLabel": "9 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.56569,
-      "lng": 6.72509,
+      "lat": 51.56727,
+      "lng": 6.72576,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -6131,8 +6131,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-ee8c1da01727",
-      "title": "[mehr]",
+      "id": "ev-cf0efda4ed8f",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm",
@@ -6140,15 +6140,15 @@
       "dateLabel": "9 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.66906,
-      "lng": 7.82134,
+      "lat": 51.66973,
+      "lng": 7.82235,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
     },
     {
       "id": "ev-df1f1bfc58c4",
-      "title": "- Winterpause - Flohmarkt Hamm ab 6. Feb. 2027 wieder jeden Samstag",
+      "title": "Winterpause - Flohmarkt Hamm ab 6. Feb. 2027 wieder jeden Samstag",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm, Ökonomierat-Peitzmeier-Platz 2-4",
@@ -6156,8 +6156,8 @@
       "dateLabel": "9 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.66794,
-      "lng": 7.82816,
+      "lat": 51.66781,
+      "lng": 7.82708,
       "price": "",
       "description": "Источник: meine-flohmarkt-termine.de",
       "dayType": "sat"
@@ -6211,8 +6211,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-bffdc7244542",
-      "title": "[mehr]",
+      "id": "ev-6feb0911a44c",
+      "title": "Flohmarkt Münster",
       "category": "flohmarkt",
       "city": "Münster",
       "venue": "48153 Münster",
@@ -6220,8 +6220,8 @@
       "dateLabel": "9 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.96627,
-      "lng": 7.64236,
+      "lat": 51.96496,
+      "lng": 7.64312,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -6275,8 +6275,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-286dc1d6b23c",
-      "title": "[mehr]",
+      "id": "ev-70bc5595ac94",
+      "title": "Flohmarkt Senden",
       "category": "flohmarkt",
       "city": "Senden",
       "venue": "48308 Senden",
@@ -6284,8 +6284,8 @@
       "dateLabel": "9 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.85028,
-      "lng": 7.48641,
+      "lat": 51.85006,
+      "lng": 7.48552,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -6323,8 +6323,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-b4c14eb59d00",
-      "title": "[mehr]",
+      "id": "ev-d2d0fe552080",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm",
@@ -6332,8 +6332,8 @@
       "dateLabel": "10 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.67409,
-      "lng": 7.82462,
+      "lat": 51.67519,
+      "lng": 7.82443,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -6403,8 +6403,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-5189006a07c9",
-      "title": "[mehr]",
+      "id": "ev-dc434ee65232",
+      "title": "Flohmarkt Münster",
       "category": "flohmarkt",
       "city": "Münster",
       "venue": "48149 Münster",
@@ -6412,8 +6412,8 @@
       "dateLabel": "10 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.96424,
-      "lng": 7.60876,
+      "lat": 51.96361,
+      "lng": 7.60854,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -6467,8 +6467,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-d001facfc2a5",
-      "title": "[mehr]",
+      "id": "ev-74744b69fc12",
+      "title": "Flohmarkt Senden (Münster) - Bösensell",
       "category": "flohmarkt",
       "city": "Senden (Münster) - Bösensell",
       "venue": "48308 Senden (Münster) - Bösensell",
@@ -6476,8 +6476,8 @@
       "dateLabel": "10 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.88368,
-      "lng": 7.48585,
+      "lat": 51.88507,
+      "lng": 7.48573,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -6531,8 +6531,8 @@
       "dayType": "weekday"
     },
     {
-      "id": "ev-0abca7039428",
-      "title": "[mehr]",
+      "id": "ev-ff2a9198b055",
+      "title": "Flohmarkt Dinslaken",
       "category": "flohmarkt",
       "city": "Dinslaken",
       "venue": "46535 Dinslaken",
@@ -6540,8 +6540,8 @@
       "dateLabel": "13 янв (Ср)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.56101,
-      "lng": 6.72669,
+      "lat": 51.56031,
+      "lng": 6.72754,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "weekday"
@@ -6627,8 +6627,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-0e05bbcefa71",
-      "title": "[mehr]",
+      "id": "ev-de76242b017e",
+      "title": "Flohmarkt Dinslaken",
       "category": "flohmarkt",
       "city": "Dinslaken",
       "venue": "46535 Dinslaken",
@@ -6636,8 +6636,8 @@
       "dateLabel": "16 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.55878,
-      "lng": 6.74079,
+      "lat": 51.55848,
+      "lng": 6.74028,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -6675,8 +6675,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-3957945f63c6",
-      "title": "[mehr]",
+      "id": "ev-171abfdbcbdb",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm",
@@ -6684,8 +6684,8 @@
       "dateLabel": "16 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.66798,
-      "lng": 7.82319,
+      "lat": 51.6708,
+      "lng": 7.82608,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -6755,8 +6755,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-a52fab502665",
-      "title": "[mehr]",
+      "id": "ev-a2bfe68dd896",
+      "title": "Flohmarkt Wesel",
       "category": "flohmarkt",
       "city": "Wesel",
       "venue": "46487 Wesel",
@@ -6764,8 +6764,8 @@
       "dateLabel": "16 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.66132,
-      "lng": 6.61874,
+      "lat": 51.6614,
+      "lng": 6.61797,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -6803,8 +6803,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-340ae110d028",
-      "title": "[mehr]",
+      "id": "ev-49d5e32b599a",
+      "title": "Flohmarkt Bergkamen",
       "category": "flohmarkt",
       "city": "Bergkamen",
       "venue": "59192 Bergkamen",
@@ -6812,8 +6812,8 @@
       "dateLabel": "17 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.62529,
-      "lng": 7.64029,
+      "lat": 51.62368,
+      "lng": 7.64151,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -6835,8 +6835,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-0f144d732296",
-      "title": "[mehr]",
+      "id": "ev-c0cc20000bfc",
+      "title": "Flohmarkt Bottrop",
       "category": "flohmarkt",
       "city": "Bottrop",
       "venue": "46240 Bottrop",
@@ -6844,8 +6844,8 @@
       "dateLabel": "17 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.52507,
-      "lng": 6.93248,
+      "lat": 51.52405,
+      "lng": 6.93241,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -6883,8 +6883,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-09a20e06b7e1",
-      "title": "[mehr]",
+      "id": "ev-27292e530b66",
+      "title": "Flohmarkt Dorsten",
       "category": "flohmarkt",
       "city": "Dorsten",
       "venue": "46282 Dorsten",
@@ -6892,8 +6892,8 @@
       "dateLabel": "17 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.66047,
-      "lng": 6.96858,
+      "lat": 51.66133,
+      "lng": 6.96822,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -6995,8 +6995,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-9678f1db17ff",
-      "title": "[mehr]",
+      "id": "ev-69670a974ddd",
+      "title": "Flohmarkt Oberhausen",
       "category": "flohmarkt",
       "city": "Oberhausen",
       "venue": "46047 Oberhausen",
@@ -7004,8 +7004,8 @@
       "dateLabel": "17 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.49667,
-      "lng": 6.86768,
+      "lat": 51.49573,
+      "lng": 6.86764,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -7043,8 +7043,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-2fa781786276",
-      "title": "[mehr]",
+      "id": "ev-8a1c61950724",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm",
@@ -7052,8 +7052,8 @@
       "dateLabel": "23 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.68162,
-      "lng": 7.8179,
+      "lat": 51.68167,
+      "lng": 7.81746,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -7107,8 +7107,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-cc5d3989014e",
-      "title": "[mehr]",
+      "id": "ev-49403a4e1dc4",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59073 Hamm",
@@ -7116,8 +7116,8 @@
       "dateLabel": "24 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.68071,
-      "lng": 7.81055,
+      "lat": 51.6782,
+      "lng": 7.80683,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -7171,8 +7171,8 @@
       "dayType": "sat"
     },
     {
-      "id": "ev-239c3b313466",
-      "title": "[mehr]",
+      "id": "ev-250b9778520d",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm",
@@ -7180,8 +7180,8 @@
       "dateLabel": "30 янв (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.67017,
-      "lng": 7.80373,
+      "lat": 51.66983,
+      "lng": 7.80395,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sat"
@@ -7251,8 +7251,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-f48edb53bc00",
-      "title": "[mehr]",
+      "id": "ev-a2e8ae819d0e",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm",
@@ -7260,8 +7260,8 @@
       "dateLabel": "31 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.66659,
-      "lng": 7.82453,
+      "lat": 51.66779,
+      "lng": 7.82623,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -7299,8 +7299,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-6a381336c8c2",
-      "title": "[mehr]",
+      "id": "ev-63c94db46702",
+      "title": "Flohmarkt Hamm Bockum-Hövel",
       "category": "flohmarkt",
       "city": "Hamm Bockum-Hövel",
       "venue": "59075 Hamm Bockum-Hövel",
@@ -7308,8 +7308,8 @@
       "dateLabel": "31 янв (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.70717,
-      "lng": 7.74525,
+      "lat": 51.70724,
+      "lng": 7.74532,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
@@ -7411,8 +7411,8 @@
       "dayType": "sun"
     },
     {
-      "id": "ev-218512fe3454",
-      "title": "[mehr]",
+      "id": "ev-59383d5145c1",
+      "title": "Flohmarkt Hamm",
       "category": "flohmarkt",
       "city": "Hamm",
       "venue": "59063 Hamm",
@@ -7420,8 +7420,8 @@
       "dateLabel": "7 фев (Вс)",
       "time": "11:00 – 17:00",
       "indoor": true,
-      "lat": 51.67614,
-      "lng": 7.82896,
+      "lat": 51.67678,
+      "lng": 7.8287,
       "price": "",
       "description": "Источник: marktcom.de",
       "dayType": "sun"
