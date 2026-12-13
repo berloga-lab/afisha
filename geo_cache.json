@@ -190,5 +190,26 @@
   "st|bergstraße 228|45768|marl": [
     51.65445,
     7.09692
+  ],
+  "st|bahnhofstraße 80|48308|senden (münster)-bösensell": null,
+  "st|münsterstraße 183|59073|hamm": [
+    51.70232,
+    7.79981
+  ],
+  "st|robert-bosch-straße 2|48153|münster": [
+    51.93285,
+    7.63236
+  ],
+  "st|sperberstraße 21a|45894|gelsenkirchen": [
+    51.58603,
+    7.0345
+  ],
+  "st|geschwister-scholl-straße 1|59192|bergkamen": [
+    51.61843,
+    7.6585
+  ],
+  "st|rautenstrauchstraße 55|59075|hamm bockum-hövel": [
+    51.69498,
+    7.75992
   ]
 }
