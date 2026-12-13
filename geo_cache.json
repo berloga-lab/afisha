@@ -54,5 +54,141 @@
   "47495|rheinberg": [
     51.55601,
     6.61002
+  ],
+  "st|westfalenstraße 197|48165|münster": [
+    51.90143,
+    7.64003
+  ],
+  "st|dorfstraße 19|48308|senden": [
+    51.82119,
+    7.54251
+  ],
+  "st|domagkstraße 61|48149|münster": [
+    51.96552,
+    7.60019
+  ],
+  "st|domagkstraße 64|48149|münster": [
+    51.96244,
+    7.60038
+  ],
+  "st|spinnereistraße 20|48599|gronau": [
+    52.21548,
+    7.02759
+  ],
+  "st|taubenstraße 29|48282|emsdetten": [
+    52.1661,
+    7.50738
+  ],
+  "st|ökonomierat-peitzmeier-platz 2|59063|hamm": [
+    51.66514,
+    7.82826
+  ],
+  "st|bundesstraße 108|59909|bestwig": [
+    51.35797,
+    8.3878
+  ],
+  "st|planckstraße 1|59557|lippstadt": [
+    51.65542,
+    8.34617
+  ],
+  "st|sachsenweg 10|59073|hamm": [
+    51.70585,
+    7.823
+  ],
+  "st|eichenweg 3|59510|lippetal": [
+    51.67317,
+    8.14737
+  ],
+  "st|weitkampweg 1|59302|oelde": [
+    51.82592,
+    8.16045
+  ],
+  "st|strobelallee 45|44139|dortmund": [
+    51.49672,
+    7.458
+  ],
+  "st|rennweg 70|44143|dortmund": [
+    51.51492,
+    7.52773
+  ],
+  "st|schleefstraße 28|44287|dortmund": [
+    51.5063,
+    7.56556
+  ],
+  "st|brambauerstraße 277|44536|lünen": [
+    51.59964,
+    7.45378
+  ],
+  "st|bahnhofstraße 180|44892|bochum": [
+    51.4755,
+    7.30467
+  ],
+  "st|willy-brandt-platz 8|44787|bochum": [
+    51.48207,
+    7.21446
+  ],
+  "st|universitätsstraße 150|44801|bochum": [
+    51.44576,
+    7.26819
+  ],
+  "st|rheinlanddamm 200|44139|dortmund": [
+    51.49651,
+    7.45693
+  ],
+  "st|borussiastraße 101|44149|dortmund": [
+    51.49246,
+    7.37202
+  ],
+  "st|europaplatz 5|44575|castrop-rauxel": [
+    51.56588,
+    7.30914
+  ],
+  "st|caubstraße 100|45881|gelsenkirchen": [
+    51.52673,
+    7.07661
+  ],
+  "st|nienhausenstraße 42|45883|gelsenkirchen": [
+    51.50383,
+    7.06093
+  ],
+  "st|düppelstraße 1|46045|oberhausen": [
+    51.47283,
+    6.8593
+  ],
+  "st|fürst-leopold-platz 1|46284|dorsten": [
+    51.67153,
+    6.98257
+  ],
+  "st|alleestraße 32|46535|dinslaken": [
+    51.55356,
+    6.7332
+  ],
+  "st|ruhrölstraße 1|46240|bottrop": [
+    51.53294,
+    6.98207
+  ],
+  "st|concordiastraße 32|46049|oberhausen": [
+    51.47453,
+    6.84302
+  ],
+  "st|überwasserkirchplatz 3|48143|münster": [
+    51.9646,
+    7.62247
+  ],
+  "st|theo-breider-weg 1|48149|münster": [
+    51.95005,
+    7.59914
+  ],
+  "st|hallohweg 2|59872|meschede": [
+    51.33058,
+    8.19405
+  ],
+  "st|höfkerstraße 12|44149|dortmund": [
+    51.51908,
+    7.40646
+  ],
+  "st|bergstraße 228|45768|marl": [
+    51.65445,
+    7.09692
   ]
 }
