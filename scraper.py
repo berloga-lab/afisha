@@ -243,8 +243,51 @@ class Geocoder:
 
     def lookup(self, city: str, plz: str = "", venue: str = ""):
         city_clean = re.sub(r"\s+", " ", (city or "").strip())
-        # Убираем скобки и дефисные районы для поиска основного города
         city_base = re.split(r"[,(/]| - ", city_clean)[0].strip()
+
+        street_hint = ""
+        m_st = re.search(
+            r"([A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee)\s*\d+[a-z]?)",
+            f"{venue or ''} {city_clean}",
+            re.I,
+        )
+        if m_st:
+            street_hint = m_st.group(1)
+
+        # Если есть конкретная улица с номером — сначала пробуем геокодировать точный адрес
+        if street_hint and self.api_calls < self.max_api_calls:
+            street_key = f"st|{street_hint.lower()}|{plz}|{city_base.lower()}"
+            if street_key in self.cache:
+                val = self.cache[street_key]
+                if val:
+                    return tuple(val)
+            else:
+                query_st = f"{street_hint}, {plz} {city_base}, Germany".strip()
+                query_st = re.sub(r"\s+", " ", query_st)
+                try:
+                    self.api_calls += 1
+                    time.sleep(1.05)
+                    resp = requests.get(
+                        "https://nominatim.openstreetmap.org/search",
+                        params={"format": "json", "limit": 1, "countrycodes": "de", "q": query_st},
+                        headers={"User-Agent": "AfishaNRW-PersonalBot/1.0 (berloga-lab)"},
+                        timeout=10,
+                    )
+                    if resp.status_code == 200:
+                        data = resp.json()
+                        if data:
+                            lat = float(data[0]["lat"])
+                            lng = float(data[0]["lon"])
+                            if 50.3 <= lat <= 52.6 and 5.8 <= lng <= 9.5:
+                                coords_st = (round(lat, 5), round(lng, 5))
+                                self.cache[street_key] = list(coords_st)
+                                self.dirty = True
+                                return coords_st
+                    self.cache[street_key] = None
+                    self.dirty = True
+                except Exception as exc:
+                    print(f"[geo] Ошибка геокодинга улицы '{query_st}': {exc}")
+
         candidates = [city_clean.lower(), city_base.lower()]
         if "-" in city_clean:
             candidates.append(city_clean.split("-", 1)[0].strip().lower())
@@ -265,15 +308,7 @@ class Geocoder:
         if self.api_calls >= self.max_api_calls or not (city_base or plz):
             return None
 
-        street_hint = ""
-        m_st = re.search(
-            r"([A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee)\s*\d+[a-z]?)",
-            venue or "",
-            re.I,
-        )
-        if m_st:
-            street_hint = m_st.group(1)
-        query = f"{street_hint} {plz} {city_base}, Germany".strip()
+        query = f"{plz} {city_base}, Germany".strip()
         query = re.sub(r"\s+", " ", query)
         try:
             self.api_calls += 1
@@ -745,13 +780,18 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             if len(cand) >= 4 and not parse_any_german_date(cand) and plz not in cand:
                 title = cand
                 break
-        if not title:
-            # Берём начало строки до "Details" / "Mehr" / "Подробности"
+        if not title or re.match(r"^(?:[A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee))\s*\d*[a-z]?,?$", title, re.I):
             clean_head = re.split(r"\b(?:Details|Mehr|Подробности)\b", text, maxsplit=1)[0].strip(" ,.-")
-            # Если в блоке есть запятая с площадкой вроде "Senden (Münster)-Bösensell, MÖBEL ROLLER"
             parts_c = [p.strip() for p in clean_head.split(",") if p.strip()]
-            if len(parts_c) >= 2 and not parse_any_german_date(parts_c[0]):
-                title = f"{parts_c[1]} ({parts_c[0]})"
+            # Отбрасываем части, которые являются просто улицей или датой
+            meaningful = [
+                p for p in parts_c
+                if not parse_any_german_date(p)
+                and not re.match(r"^(?:[A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee))\s*\d*[a-z]?$", p, re.I)
+                and plz not in p
+            ]
+            if meaningful:
+                title = meaningful[-1][:120]
             else:
                 title = f"Markt / Trödelmarkt {city}"
 
