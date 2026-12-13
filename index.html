@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Афиша NRW & Münsterland — Барахолки и Ярмарки</title>
+  <title>Афиша NRW & Münsterland</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,63 +28,36 @@
 
   <style>
     input[type="range"] {
-      accent-color: #2563eb;
+      accent-color: #f97316;
     }
     #map {
       width: 100%;
-      height: 65vh;
-      min-height: 520px;
+      height: 62vh;
+      min-height: 460px;
       z-index: 10;
     }
     .leaflet-popup-content-wrapper {
       border-radius: 16px;
       padding: 4px;
       font-family: 'Inter', sans-serif;
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
-    }
-    .leaflet-popup-content {
-      margin: 10px 12px;
-      min-width: 235px;
     }
     .custom-div-icon {
       background: transparent;
       border: none;
     }
     .marker-pin {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.35);
-      border: 2.5px solid #ffffff;
-      position: relative;
-      transition: transform 0.15s ease;
-    }
-    .marker-pin:hover {
-      transform: scale(1.12);
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      border: 2px solid #ffffff;
     }
     .marker-saved {
       border: 3px solid #facc15;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45), 0 4px 12px rgba(15, 23, 42, 0.4);
-    }
-    .marker-star-badge {
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      width: 18px;
-      height: 18px;
-      border-radius: 9999px;
-      background: #facc15;
-      color: #0f172a;
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid #ffffff;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
     }
     .center-pin {
       display: inline-flex;
@@ -92,280 +65,235 @@
       gap: 4px;
       padding: 4px 10px;
       border-radius: 9999px;
-      background: #0f172a;
+      background: #f97316;
       color: #ffffff;
       font-size: 12px;
       font-weight: 800;
       white-space: nowrap;
       border: 2px solid #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.45);
       transform: translate(-50%, -50%);
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
 
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+  <!-- ШАПКА -->
+  <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-3xl mx-auto px-3.5 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm shrink-0">
-          🎪
-        </div>
+        <span class="text-xl shrink-0">📍</span>
         <div class="truncate">
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 truncate">
-            Афиша NRW & Münsterland
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">
+            Афиша NRW
           </h1>
-          <p id="updatedAtLabel" class="text-[11px] sm:text-xs text-slate-500 truncate">
-            Барахолки, рождественские и городские ярмарки
+          <p id="updatedAtLabel" class="text-[11px] text-slate-400 truncate">
+            Загрузка базы...
           </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button
-          id="btnOpenAddModal"
-          type="button"
-          class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1"
-        >
-          <span>+</span>
-          <span>Добавить</span>
-        </button>
-      </div>
+      <button
+        id="btnOpenAddModal"
+        type="button"
+        class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs sm:text-sm font-bold transition shrink-0"
+      >
+        + Своё
+      </button>
     </div>
   </header>
 
-  <main class="max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 flex-1 space-y-4">
-    <nav
-      id="categoryTabs"
-      aria-label="Категории событий"
-      class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm"
-    >
-      <button type="button" data-cat="all" class="cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center">
-        🌐 Все
+  <main class="max-w-3xl w-full mx-auto px-3.5 py-3.5 flex-1 space-y-3.5">
+
+    <!-- 5 ВКЛАДОК КАТЕГОРИЙ -->
+    <nav id="categoryTabs" class="grid grid-cols-5 gap-1.5">
+      <button type="button" data-cat="all" class="cat-tab py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition">
+        <span class="text-base">📌</span>
+        <span>Все</span>
       </button>
-      <button type="button" data-cat="flohmarkt" class="cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center">
-        🛍️ Барахолки
+      <button type="button" data-cat="flohmarkt" class="cat-tab py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition">
+        <span class="text-base">🛍️</span>
+        <span>Барахолки</span>
       </button>
-      <button type="button" data-cat="christmas" class="cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center">
-        🎄 Рождество
+      <button type="button" data-cat="christmas" class="cat-tab py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition">
+        <span class="text-base">🎄</span>
+        <span>Рождество</span>
       </button>
-      <button type="button" data-cat="fair" class="cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center">
-        🎪 Обычные
+      <button type="button" data-cat="fair" class="cat-tab py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition">
+        <span class="text-base">🎪</span>
+        <span>Ярмарки</span>
       </button>
-      <button type="button" data-cat="saved" class="cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
-        <span>⭐ Поедем</span>
-        <span id="savedCountBadge" class="px-2 py-0.5 text-[11px] rounded-full font-extrabold">0</span>
+      <button type="button" data-cat="saved" class="cat-tab relative py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition">
+        <span class="text-base">⭐</span>
+        <span>Поедем</span>
+        <span id="savedCountBadge" class="absolute -top-1.5 -right-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-400 text-slate-950 font-extrabold">0</span>
       </button>
     </nav>
 
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-5 space-y-4">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-start">
-        <div class="md:col-span-6 relative">
-          <label for="cityInput" class="block text-xs font-bold text-slate-700 mb-1.5">
-            📍 Город или индекс PLZ
-          </label>
-          <div class="flex gap-1.5">
-            <div class="relative flex-1">
-              <input
-                id="cityInput"
-                type="text"
-                value="Senden"
-                autocomplete="off"
-                placeholder="Senden, Мюнстер, 48308..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-semibold transition"
-              />
-              <ul
-                id="citySuggestions"
-                class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-56 overflow-y-auto z-40 divide-y divide-slate-100"
-              ></ul>
-            </div>
-            <button
-              id="btnApplyCity"
-              type="button"
-              class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-sm font-bold transition shrink-0"
-            >
-              Найти
-            </button>
-          </div>
-          <p id="cityStatusMsg" class="text-[11px] text-slate-500 mt-1">
-            Центр поиска: Senden (51.8536, 7.4847)
-          </p>
-        </div>
+    <!-- БЛОК ПОИСКА И ФИЛЬТРОВ -->
+    <section class="bg-slate-900/90 rounded-2xl border border-slate-800 p-3.5 space-y-3">
+      <div class="flex gap-2">
+        <input
+          id="cityInput"
+          type="text"
+          value="Senden"
+          autocomplete="off"
+          placeholder="Город или индекс PLZ..."
+          class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-orange-500 outline-none text-sm font-semibold text-white"
+        />
+        <button
+          id="btnApplyCity"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-extrabold transition shrink-0"
+        >
+          Найти
+        </button>
+      </div>
 
-        <div id="radiusBlock" class="md:col-span-6 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700">
-              Радиус поиска: <span id="radiusLabel" class="text-blue-600 font-extrabold text-sm">35 км</span>
-            </span>
-          </div>
-          <div class="flex flex-wrap gap-1.5" id="quickRadiusButtons">
-            <button type="button" data-radius="10" class="radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">10 км</button>
-            <button type="button" data-radius="20" class="radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">20 км</button>
-            <button type="button" data-radius="35" class="radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">35 км</button>
-            <button type="button" data-radius="50" class="radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">50 км</button>
-            <button type="button" data-radius="80" class="radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">80 км</button>
-            <button type="button" data-radius="999" class="radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition">Вся NRW</button>
-          </div>
-          <input
-            id="radiusSlider"
-            type="range"
-            min="5"
-            max="100"
-            step="1"
-            value="35"
-            class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer"
-          />
-        </div>
+      <div class="flex items-center justify-between text-xs text-slate-400">
+        <span id="cityStatusMsg">Центр: <b class="text-slate-200">Senden (48308)</b></span>
+        <span>Радиус: <b id="radiusLabel" class="text-slate-200">35 км</b></span>
+      </div>
+
+      <!-- Кнопки радиуса -->
+      <div id="quickRadiusButtons" class="flex flex-wrap gap-1.5">
+        <button type="button" data-radius="10" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">10 км</button>
+        <button type="button" data-radius="20" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">20 км</button>
+        <button type="button" data-radius="35" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">35 км</button>
+        <button type="button" data-radius="50" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">50 км</button>
+        <button type="button" data-radius="80" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">80 км</button>
+        <button type="button" data-radius="999" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Вся NRW</button>
+      </div>
+
+      <!-- Фильтры дней недели + Крытые -->
+      <div id="regularFilters" class="flex flex-wrap items-center gap-1.5 pt-1">
+        <button type="button" data-day="all" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Все дни</button>
+        <button type="button" data-day="Сб" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Сб</button>
+        <button type="button" data-day="Вс" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Вс</button>
+        <button type="button" data-day="Будни" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Будни</button>
+
+        <button
+          id="btnIndoorToggle"
+          type="button"
+          class="px-3 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1"
+        >
+          <span>🏠</span>
+          <span>Крытые</span>
+        </button>
+
+        <!-- Рабочий переключатель сортировки: По расстоянию / По дате -->
+        <button
+          id="btnSortToggle"
+          type="button"
+          class="px-3 py-1.5 rounded-full text-xs font-bold border border-slate-700 bg-slate-950 text-slate-200 hover:border-slate-500 transition"
+        >
+          ↕ По расстоянию
+        </button>
       </div>
     </section>
 
-    <section
-      id="savedBanner"
-      class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3"
-    >
-      <div class="space-y-0.5">
-        <h2 class="text-sm sm:text-base font-extrabold text-amber-950 flex items-center gap-1.5">
-          <span>⭐</span> Ваш список поездок («Поедем»)
-        </h2>
-        <p class="text-xs text-amber-800">
-          Показаны все выбранные события независимо от фильтров радиуса, дня недели и погоды.
-        </p>
-      </div>
-      <button
-        id="btnClearSaved"
-        type="button"
-        class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition shadow-sm"
-      >
-        🗑️ Очистить список
-      </button>
-    </section>
-
-    <section id="regularFilters" class="bg-white rounded-2xl border border-slate-200 p-3 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
-      <div class="flex flex-wrap items-center gap-1.5" id="dayFilterButtons">
-        <span class="text-xs font-bold text-slate-500 mr-1">📅 День:</span>
-        <button type="button" data-day="all" class="day-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition">Все</button>
-        <button type="button" data-day="Сб" class="day-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition">Сб</button>
-        <button type="button" data-day="Вс" class="day-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition">Вс</button>
-        <button type="button" data-day="Будни" class="day-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition">Будни</button>
-      </div>
-
-      <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer select-none hover:bg-slate-100 transition">
-        <input id="indoorOnlyToggle" type="checkbox" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500" />
-        <span class="text-xs sm:text-sm font-bold text-slate-700">🏠 Только крытые</span>
-      </label>
-    </section>
-
-    <section class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1.5 rounded-2xl border border-slate-200">
+    <!-- ПЕРЕКЛЮЧАТЕЛЬ СПИСОК / ВСЕ НА КАРТЕ -->
+    <section class="grid grid-cols-2 gap-2">
       <button
         id="btnViewList"
         type="button"
-        class="py-3 px-4 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2"
+        class="py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 border"
       >
         <span>📋</span>
-        <span>Список (<span id="countListBtn">0</span>)</span>
+        <span>Список ( <span id="countListBtn">0</span> )</span>
       </button>
       <button
         id="btnViewMap"
         type="button"
-        class="py-3 px-4 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2"
+        class="py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 border"
       >
         <span>🗺️</span>
-        <span>Все на карте (<span id="countMapBtn">0</span>)</span>
+        <span>Все на карте ( <span id="countMapBtn">0</span> )</span>
       </button>
     </section>
 
+    <!-- СПИСОК СОБЫТИЙ -->
     <section id="listSection" class="space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-        <p id="resultsSummary" class="text-sm font-bold text-slate-800">
-          Загрузка событий...
-        </p>
-        <span class="text-xs text-slate-500">Отсортировано по расстоянию</span>
-      </div>
-      <div id="listView" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      <div id="listView" class="space-y-3"></div>
     </section>
 
-    <section id="mapView" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
-        <p id="mapStatusText" class="text-xs sm:text-sm font-bold">
-          На карте: 0 событий
-        </p>
-        <button
-          id="btnMapShowAllCats"
-          type="button"
-          class="hidden px-3 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-400 text-white text-xs font-extrabold transition"
-        >
-          🌐 Показать все категории
-        </button>
+    <!-- КАРТА -->
+    <section id="mapView" class="hidden bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
+      <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-bold text-slate-300">
+        <span id="mapStatusText">На карте: 0 событий</span>
       </div>
       <div id="map"></div>
     </section>
+
   </main>
 
-  <div id="addModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h2 class="text-lg font-extrabold text-slate-900">Добавить событие</h2>
-        <button type="button" id="btnCloseAddModal" class="text-slate-400 hover:text-slate-700 text-xl leading-none p-1">✕</button>
+  <!-- МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-slate-900 rounded-2xl max-w-md w-full border border-slate-800 p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h2 class="text-base font-extrabold text-white">Добавить своё событие</h2>
+        <button type="button" id="btnCloseAddModal" class="text-slate-400 hover:text-white text-xl leading-none">✕</button>
       </div>
-      <form id="addEventForm" class="space-y-3.5">
+      <form id="addEventForm" class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Название *</label>
-          <input id="newTitle" type="text" required placeholder="Например: Trödelmarkt" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-600" />
+          <label class="block text-xs font-bold text-slate-400 mb-1">Название *</label>
+          <input id="newTitle" type="text" required placeholder="Например: Trödelmarkt Möbel Roller" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:border-orange-500" />
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Категория *</label>
-            <select id="newCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-600">
+            <label class="block text-xs font-bold text-slate-400 mb-1">Категория</label>
+            <select id="newCategory" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none">
               <option value="flohmarkt">🛍️ Барахолка</option>
               <option value="christmas">🎄 Рождество</option>
-              <option value="fair">🎪 Обычная</option>
+              <option value="fair">🎪 Ярмарка</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Город или PLZ *</label>
-            <input id="newCity" type="text" required placeholder="Senden / 48308" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-600" />
+            <label class="block text-xs font-bold text-slate-400 mb-1">Город / PLZ *</label>
+            <input id="newCity" type="text" required placeholder="Senden / 48308" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:border-orange-500" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">Адрес площадки</label>
-          <input id="newAddress" type="text" placeholder="Улица, дом, индекс и город" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-blue-600" />
+          <label class="block text-xs font-bold text-slate-400 mb-1">Адрес площадки</label>
+          <input id="newAddress" type="text" placeholder="Bahnhofstraße 80, 48308 Senden" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:border-orange-500" />
         </div>
-        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-          <button type="button" id="btnCancelAdd" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">Отмена</button>
-          <button type="submit" id="btnSubmitAdd" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">Сохранить</button>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelAdd" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Отмена</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-extrabold">Сохранить</button>
         </div>
       </form>
     </div>
   </div>
 
+  <!-- TOAST -->
   <div
     id="toast"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl border border-slate-700 flex items-center gap-3 opacity-0 pointer-events-none transition-opacity duration-300 max-w-[92vw]"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-800 text-white text-xs font-bold shadow-xl border border-slate-700 opacity-0 pointer-events-none transition-opacity duration-300"
   >
     <span id="toastText"></span>
   </div>
 
   <script>
     const CITY_DIRECTORY = [
-      { name: 'Senden', ru: 'Зенден', plz: ['48308'], lat: 51.8536, lng: 7.4847 },
-      { name: 'Bösensell', ru: 'Бёзензелль', plz: ['48308'], lat: 51.8842, lng: 7.4820 },
-      { name: 'Lüdinghausen', ru: 'Людингхаузен', plz: ['59348'], lat: 51.7712, lng: 7.4426 },
-      { name: 'Münster', ru: 'Мюнстер', plz: ['48143', '48149', '48155'], lat: 51.9607, lng: 7.6261 },
-      { name: 'Dülmen', ru: 'Дюльмен', plz: ['48249'], lat: 51.8303, lng: 7.2784 },
-      { name: 'Hamm', ru: 'Хамм', plz: ['59065', '59063'], lat: 51.6739, lng: 7.8160 }
+      { name: 'Senden', ru: 'Зенден', plz: '48308', lat: 51.8528, lng: 7.4847 },
+      { name: 'Bösensell', ru: 'Бёзензелль', plz: '48308', lat: 51.8842, lng: 7.4820 },
+      { name: 'Lüdinghausen', ru: 'Людингхаузен', plz: '59348', lat: 51.7711, lng: 7.4416 },
+      { name: 'Münster', ru: 'Мюнстер', plz: '48143', lat: 51.9607, lng: 7.6261 },
+      { name: 'Dülmen', ru: 'Дюльмен', plz: '48249', lat: 51.8308, lng: 7.2793 },
+      { name: 'Hamm', ru: 'Хамм', plz: '59065', lat: 51.6739, lng: 7.8160 },
+      { name: 'Dortmund', ru: 'Дортмунд', plz: '44135', lat: 51.5136, lng: 7.4653 }
     ];
 
     const STORAGE_KEY_SAVED = 'afisha_nrw_saved_v4';
 
     const state = {
       events: [],
-      updatedAt: '',
       savedIds: [],
-      center: { name: 'Senden', lat: 51.8536, lng: 7.4847 },
+      center: { name: 'Senden', plz: '48308', lat: 51.8528, lng: 7.4847 },
       radiusKm: 35,
       category: 'all',
       dayFilter: 'all',
       indoorOnly: false,
+      sortBy: 'distance', // 'distance' | 'date'
       viewMode: 'list'
     };
 
@@ -375,9 +303,9 @@
     let eventMarkersLayer = null;
 
     const CATEGORY_META = {
-      flohmarkt: { label: 'Барахолка', icon: '🛍️', color: '#f97316', badgeClass: 'bg-orange-100 text-orange-900 border-orange-200' },
-      christmas: { label: 'Рождество', icon: '🎄', color: '#dc2626', badgeClass: 'bg-red-100 text-red-900 border-red-200' },
-      fair: { label: 'Обычная', icon: '🎪', color: '#2563eb', badgeClass: 'bg-blue-100 text-blue-900 border-blue-200' }
+      flohmarkt: { label: 'Барахолка', icon: '🛍️', color: '#f97316', badgeClass: 'bg-amber-950/80 text-amber-300 border-amber-700/60' },
+      christmas: { label: 'Рождество', icon: '🎄', color: '#dc2626', badgeClass: 'bg-red-950/80 text-red-300 border-red-700/60' },
+      fair: { label: 'Ярмарка', icon: '🎪', color: '#2563eb', badgeClass: 'bg-blue-950/80 text-blue-300 border-blue-700/60' }
     };
 
     function haversineKm(lat1, lng1, lat2, lng2) {
@@ -400,11 +328,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    function formatDist(km) {
-      return km < 1 ? `${Math.round(km * 1000)} м` : `${km.toFixed(1)} км`;
-    }
-
-    // Передаём точный текстовый адрес/площадку из карточки в Гугл Карты, если он задан
     function buildMapsUrl(ev) {
       const placeText = (ev && (ev.venue || ev.address)) ? String(ev.venue || ev.address).trim() : '';
       const destination = placeText || `${ev.lat},${ev.lng}`;
@@ -421,7 +344,7 @@
       toastTimer = setTimeout(() => {
         el.classList.remove('opacity-100');
         el.classList.add('opacity-0', 'pointer-events-none');
-      }, 3000);
+      }, 2800);
     }
 
     async function loadEventsData() {
@@ -431,9 +354,8 @@
           const data = await res.json();
           if (Array.isArray(data.events)) {
             state.events = data.events;
-            state.updatedAt = data.updated_at || '';
-            if (state.updatedAt) {
-              document.getElementById('updatedAtLabel').textContent = `Обновлено: ${state.updatedAt}`;
+            if (data.updated_at) {
+              document.getElementById('updatedAtLabel').textContent = `Обновлено: ${data.updated_at}`;
             }
           }
         }
@@ -442,8 +364,8 @@
       }
 
       try {
-        const savedIds = localStorage.getItem(STORAGE_KEY_SAVED);
-        state.savedIds = savedIds ? JSON.parse(savedIds) : [];
+        const saved = localStorage.getItem(STORAGE_KEY_SAVED);
+        state.savedIds = saved ? JSON.parse(saved) : [];
       } catch {
         state.savedIds = [];
       }
@@ -459,7 +381,7 @@
     function getFilteredEvents() {
       const withDistance = state.events.map((ev) => ({
         ...ev,
-        distKm: haversineKm(state.center.lat, state.center.lng, ev.lat, ev.lng)
+        distKm: haversineKm(state.center.lat, state.center.lng, Number(ev.lat), Number(ev.lng))
       }));
 
       let filtered;
@@ -470,85 +392,82 @@
           if (state.radiusKm !== 999 && ev.distKm > state.radiusKm) return false;
           if (state.category !== 'all' && ev.category !== state.category) return false;
           if (state.dayFilter !== 'all') {
-            const label = ev.dateLabel || ev.dayLabel || '';
-            if (state.dayFilter === 'Сб' && !label.includes('Сб')) return false;
-            if (state.dayFilter === 'Вс' && !label.includes('Вс')) return false;
-            if (state.dayFilter === 'Будни' && (label.includes('Сб') || label.includes('Вс'))) return false;
+            const label = `${ev.dateLabel || ''} ${ev.dayType || ''}`;
+            if (state.dayFilter === 'Сб' && !(label.includes('Сб') || ev.dayType === 'sat')) return false;
+            if (state.dayFilter === 'Вс' && !(label.includes('Вс') || ev.dayType === 'sun')) return false;
+            if (state.dayFilter === 'Будни' && (label.includes('Сб') || label.includes('Вс') || ev.dayType === 'sat' || ev.dayType === 'sun')) return false;
           }
           if (state.indoorOnly && !ev.indoor) return false;
           return true;
         });
       }
 
-      filtered.sort((a, b) => a.distKm - b.distKm);
+      if (state.sortBy === 'date') {
+        filtered.sort((a, b) => {
+          const da = String(a.date || '9999-12-31');
+          const db = String(b.date || '9999-12-31');
+          if (da !== db) return da.localeCompare(db);
+          return a.distKm - b.distKm;
+        });
+      } else {
+        filtered.sort((a, b) => {
+          if (Math.abs(a.distKm - b.distKm) > 0.05) return a.distKm - b.distKm;
+          return String(a.date || '9999-12-31').localeCompare(String(b.date || '9999-12-31'));
+        });
+      }
+
       return filtered;
     }
 
     function updateControlsUI(filteredCount) {
-      const isSavedTab = state.category === 'saved';
-      const badge = document.getElementById('savedCountBadge');
-      badge.textContent = state.savedIds.length;
+      document.getElementById('savedCountBadge').textContent = state.savedIds.length;
       document.getElementById('countListBtn').textContent = filteredCount;
       document.getElementById('countMapBtn').textContent = filteredCount;
 
       document.querySelectorAll('.cat-tab').forEach((btn) => {
-        const isActive = btn.dataset.cat === state.category;
-        const isSavedBtn = btn.dataset.cat === 'saved';
-        if (isActive) {
-          btn.className = isSavedBtn
-            ? 'cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-amber-400 text-slate-950 shadow-sm'
-            : 'cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center bg-slate-900 text-white shadow-sm';
-        } else {
-          btn.className = isSavedBtn
-            ? 'cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'
-            : 'cat-tab flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100';
-        }
+        const active = btn.dataset.cat === state.category;
+        btn.className = active
+          ? 'cat-tab relative py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition bg-orange-500 text-white border-orange-400 shadow-sm'
+          : 'cat-tab relative py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700';
       });
 
-      badge.className = isSavedTab
-        ? 'px-2 py-0.5 text-[11px] rounded-full font-extrabold bg-slate-950 text-amber-400'
-        : 'px-2 py-0.5 text-[11px] rounded-full font-extrabold bg-amber-400 text-slate-950';
+      document.getElementById('radiusLabel').textContent = state.radiusKm === 999 ? 'Вся NRW' : `${state.radiusKm} км`;
 
-      document.getElementById('savedBanner').classList.toggle('hidden', !isSavedTab);
-      document.getElementById('btnClearSaved').classList.toggle('hidden', state.savedIds.length === 0);
-      document.getElementById('radiusBlock').classList.toggle('opacity-50', isSavedTab);
-      document.getElementById('regularFilters').classList.toggle('hidden', isSavedTab);
+      document.querySelectorAll('.radius-btn').forEach((btn) => {
+        const active = Number(btn.dataset.radius) === state.radiusKm;
+        btn.className = active
+          ? 'radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition bg-orange-500/20 text-orange-300 border-orange-500'
+          : 'radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600';
+      });
 
       document.querySelectorAll('.day-btn').forEach((btn) => {
         const active = btn.dataset.day === state.dayFilter;
         btn.className = active
-          ? 'day-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-blue-600 text-white border-blue-600 shadow-sm'
-          : 'day-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+          ? 'day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition bg-orange-500/20 text-orange-300 border-orange-500'
+          : 'day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600';
       });
 
-      const radiusLabel = document.getElementById('radiusLabel');
-      const slider = document.getElementById('radiusSlider');
-      if (state.radiusKm === 999) {
-        radiusLabel.textContent = 'Вся NRW';
-        slider.value = 100;
-      } else {
-        radiusLabel.textContent = `${state.radiusKm} км`;
-        slider.value = Math.min(100, state.radiusKm);
-      }
+      const indoorBtn = document.getElementById('btnIndoorToggle');
+      indoorBtn.className = state.indoorOnly
+        ? 'px-3 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1 bg-emerald-500/20 text-emerald-300 border-emerald-500'
+        : 'px-3 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1 bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600';
 
-      document.querySelectorAll('.radius-btn').forEach((btn) => {
-        const val = Number(btn.dataset.radius);
-        const active = val === state.radiusKm;
-        btn.className = active
-          ? 'radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition bg-blue-600 text-white border-blue-600 shadow-sm'
-          : 'radius-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border transition bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
-      });
+      const sortBtn = document.getElementById('btnSortToggle');
+      sortBtn.textContent = state.sortBy === 'date' ? '↕ По дате' : '↕ По расстоянию';
+      sortBtn.className = state.sortBy === 'date'
+        ? 'px-3 py-1.5 rounded-full text-xs font-bold border border-orange-500 bg-orange-500/20 text-orange-300 transition'
+        : 'px-3 py-1.5 rounded-full text-xs font-bold border border-slate-700 bg-slate-950 text-slate-200 hover:border-slate-500 transition';
 
       const btnList = document.getElementById('btnViewList');
       const btnMap = document.getElementById('btnViewMap');
       if (state.viewMode === 'list') {
-        btnList.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2 bg-white text-slate-900 shadow-sm';
-        btnMap.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
+        btnList.className = 'py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 border bg-blue-500 text-white border-blue-400';
+        btnMap.className = 'py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 border bg-slate-900 text-slate-300 border-slate-800';
         document.getElementById('listSection').classList.remove('hidden');
         document.getElementById('mapView').classList.add('hidden');
       } else {
-        btnMap.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2 bg-blue-600 text-white shadow-sm';
-        btnList.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-extrabold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900';
+        btnMap.className = 'py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 border bg-blue-500 text-white border-blue-400';
+        btnList.className = 'py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 border bg-slate-900 text-slate-300 border-slate-800';
         document.getElementById('listSection').classList.add('hidden');
         document.getElementById('mapView').classList.remove('hidden');
       }
@@ -558,68 +477,62 @@
       const events = getFilteredEvents();
       updateControlsUI(events.length);
 
-      const summaryEl = document.getElementById('resultsSummary');
-      summaryEl.textContent = state.radiusKm === 999
-        ? `Найдено ${events.length} событий по всей NRW (от ${state.center.name})`
-        : `Найдено ${events.length} событий в радиусе ${state.radiusKm} км от ${state.center.name}`;
-
       const listEl = document.getElementById('listView');
       if (events.length === 0) {
-        listEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Событий не найдено</div>`;
+        listEl.innerHTML = `<div class="bg-slate-900 rounded-2xl border border-slate-800 p-8 text-center text-sm text-slate-400">По выбранным фильтрам событий не найдено</div>`;
       } else {
         listEl.innerHTML = events.map((ev) => {
           const meta = CATEGORY_META[ev.category] || CATEGORY_META.fair;
           const isSaved = state.savedIds.includes(ev.id);
-          const distText = formatDist(ev.distKm);
+          const distText = `${ev.distKm.toFixed(1)} км`;
           const mapsUrl = buildMapsUrl(ev);
 
           return `
-            <article class="bg-white rounded-2xl border ${isSaved ? 'border-amber-400 ring-1 ring-amber-200' : 'border-slate-200'} shadow-sm p-4 flex flex-col justify-between gap-3">
-              <div class="space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold border ${meta.badgeClass}">
-                      ${meta.icon} ${meta.label}
-                    </span>
-                    ${ev.indoor ? '<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200">🏠 Крытая</span>' : ''}
-                  </div>
-                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-blue-50 text-blue-800 border border-blue-200">
-                    📍 ${distText}
+            <article class="bg-slate-900 rounded-2xl border ${isSaved ? 'border-amber-400/80' : 'border-slate-800'} p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${meta.badgeClass}">
+                    ${meta.icon} ${meta.label}
                   </span>
+                  ${ev.indoor ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-700/60">🏠 Крытая</span>' : ''}
                 </div>
-
-                <div>
-                  <h3 class="text-base font-extrabold text-slate-900 leading-snug">
-                    ${escapeHtml(ev.title)}
-                  </h3>
-                  <p class="text-xs font-semibold text-slate-500 mt-0.5">
-                    ${escapeHtml(ev.city)} • ${escapeHtml(ev.venue || '')}
-                  </p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-slate-600 pt-1">
-                  <span class="font-bold text-slate-800">📅 ${escapeHtml(ev.dateLabel || ev.date || '')}</span>
-                  <span>🕒 ${escapeHtml(ev.time || '')}</span>
-                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-950/90 text-blue-300 border border-blue-800/70">
+                  ${distText}
+                </span>
               </div>
 
-              <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+              <div class="space-y-1">
+                <h3 class="text-base font-extrabold text-white leading-snug">
+                  ${escapeHtml(ev.title)}
+                </h3>
+                <div class="text-xs text-slate-300 flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span>📅 <b class="text-white">${escapeHtml(ev.dateLabel || ev.date || '')}</b></span>
+                  <span>·</span>
+                  <span>🕒 ${escapeHtml(ev.time || '11:00 – 17:00')}</span>
+                </div>
+                <div class="text-xs text-slate-400">
+                  📍 ${escapeHtml(ev.city)} — ${escapeHtml(ev.venue || '')}
+                </div>
+                ${ev.description ? `<div class="text-[11px] text-slate-500 pt-0.5">${escapeHtml(ev.description)}</div>` : ''}
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1">
                 <button
                   type="button"
                   data-save-id="${escapeHtml(ev.id)}"
-                  class="btn-toggle-save flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold border transition ${
+                  class="btn-toggle-save py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition ${
                     isSaved
-                      ? 'bg-amber-400 text-slate-950 border-amber-400'
-                      : 'bg-slate-50 text-slate-800 border-slate-300'
+                      ? 'bg-amber-400 text-slate-950 border-amber-300'
+                      : 'bg-slate-800/90 text-slate-200 border-slate-700 hover:bg-slate-800'
                   }"
                 >
-                  ${isSaved ? '✅ В списке Поедем' : '⭐ Поедем'}
+                  ${isSaved ? '⭐ В списке' : '☆ Поедем'}
                 </button>
                 <a
                   href="${mapsUrl}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex-1 py-2.5 px-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold text-center transition"
+                  class="py-2.5 px-3 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 border border-blue-800/70 text-xs sm:text-sm font-bold text-center transition"
                 >
                   🧭 Маршрут
                 </a>
@@ -657,10 +570,10 @@
         if (state.radiusKm !== 999 && state.category !== 'saved') {
           radiusCircle = L.circle([state.center.lat, state.center.lng], {
             radius: state.radiusKm * 1000,
-            color: '#2563eb',
+            color: '#f97316',
             weight: 2,
-            fillColor: '#3b82f6',
-            fillOpacity: 0.1
+            fillColor: '#f97316',
+            fillOpacity: 0.08
           }).addTo(map);
         }
 
@@ -680,16 +593,16 @@
           const markerIcon = L.divIcon({
             className: 'custom-div-icon',
             html: `<div class="marker-pin ${isSaved ? 'marker-saved' : ''}" style="background:${meta.color};"><span>${meta.icon}</span></div>`,
-            iconSize: [36, 36],
-            iconAnchor: [18, 18],
-            popupAnchor: [0, -18]
+            iconSize: [34, 34],
+            iconAnchor: [17, 17],
+            popupAnchor: [0, -17]
           });
 
           const popupHtml = `
-            <div class="space-y-2">
-              <div class="text-sm font-extrabold text-slate-900">${escapeHtml(ev.title)}</div>
-              <div class="text-xs text-slate-600">${escapeHtml(ev.venue || ev.city)}</div>
-              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="block text-center py-2 px-2 rounded-xl bg-slate-900 text-white text-xs font-bold no-underline">🧭 Маршрут</a>
+            <div class="space-y-1.5 text-slate-900">
+              <div class="text-sm font-extrabold">${escapeHtml(ev.title)}</div>
+              <div class="text-xs text-slate-600">${escapeHtml(ev.dateLabel || '')} • ${escapeHtml(ev.venue || ev.city)}</div>
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="block text-center py-1.5 px-2 rounded-lg bg-slate-900 text-white text-xs font-bold no-underline">🧭 Маршрут</a>
             </div>
           `;
 
@@ -697,7 +610,7 @@
         });
 
         if (radiusCircle) {
-          map.fitBounds(radiusCircle.getBounds(), { padding: [24, 24] });
+          map.fitBounds(radiusCircle.getBounds(), { padding: [20, 20] });
         }
       }, 80);
     }
@@ -708,12 +621,12 @@
       if (!query) return;
 
       const localMatch = CITY_DIRECTORY.find(
-        (c) => c.name.toLowerCase() === query.toLowerCase() || c.ru.toLowerCase() === query.toLowerCase() || c.plz.includes(query)
+        (c) => c.name.toLowerCase() === query.toLowerCase() || c.ru.toLowerCase() === query.toLowerCase() || c.plz === query
       );
       if (localMatch) {
-        state.center = { name: localMatch.name, lat: localMatch.lat, lng: localMatch.lng };
+        state.center = { name: localMatch.name, plz: localMatch.plz, lat: localMatch.lat, lng: localMatch.lng };
         input.value = localMatch.name;
-        document.getElementById('cityStatusMsg').textContent = `Центр поиска: ${localMatch.name}`;
+        document.getElementById('cityStatusMsg').innerHTML = `Центр: <b class="text-slate-200">${localMatch.name} (${localMatch.plz})</b>`;
         renderAll();
         return;
       }
@@ -723,9 +636,9 @@
         const data = await res.json();
         if (data && data.length > 0) {
           const shortName = data[0].display_name.split(',')[0];
-          state.center = { name: shortName, lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+          state.center = { name: shortName, plz: '', lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
           input.value = shortName;
-          document.getElementById('cityStatusMsg').textContent = `Центр поиска: ${shortName}`;
+          document.getElementById('cityStatusMsg').innerHTML = `Центр: <b class="text-slate-200">${shortName}</b>`;
           renderAll();
           return;
         }
@@ -742,18 +655,6 @@
         }
       });
 
-      document.getElementById('btnClearSaved').addEventListener('click', () => {
-        state.savedIds = [];
-        saveSavedIds();
-        renderAll();
-        showToast('Список «Поедем» очищен');
-      });
-
-      document.getElementById('radiusSlider').addEventListener('input', (e) => {
-        state.radiusKm = Number(e.target.value);
-        renderAll();
-      });
-
       document.getElementById('quickRadiusButtons').addEventListener('click', (e) => {
         const btn = e.target.closest('.radius-btn');
         if (!btn) return;
@@ -768,16 +669,23 @@
         renderAll();
       });
 
-      document.getElementById('dayFilterButtons').addEventListener('click', (e) => {
-        const btn = e.target.closest('.day-btn');
-        if (!btn) return;
-        state.dayFilter = btn.dataset.day;
-        renderAll();
-      });
-
-      document.getElementById('indoorOnlyToggle').addEventListener('change', (e) => {
-        state.indoorOnly = e.target.checked;
-        renderAll();
+      document.getElementById('regularFilters').addEventListener('click', (e) => {
+        const dayBtn = e.target.closest('.day-btn');
+        if (dayBtn) {
+          state.dayFilter = dayBtn.dataset.day;
+          renderAll();
+          return;
+        }
+        if (e.target.closest('#btnIndoorToggle')) {
+          state.indoorOnly = !state.indoorOnly;
+          renderAll();
+          return;
+        }
+        if (e.target.closest('#btnSortToggle')) {
+          state.sortBy = state.sortBy === 'distance' ? 'date' : 'distance';
+          renderAll();
+          return;
+        }
       });
 
       document.getElementById('btnViewList').addEventListener('click', () => {
@@ -810,7 +718,7 @@
         e.preventDefault();
         const cityRaw = document.getElementById('newCity').value.trim();
         await applyCitySearch(cityRaw);
-        const newEv = {
+        state.events.unshift({
           id: 'ev-custom-' + Date.now(),
           title: document.getElementById('newTitle').value.trim(),
           category: document.getElementById('newCategory').value,
@@ -818,11 +726,12 @@
           venue: document.getElementById('newAddress').value.trim() || state.center.name,
           lat: state.center.lat,
           lng: state.center.lng,
+          date: new Date().toISOString().slice(0, 10),
           dateLabel: 'Сегодня',
           time: '11:00 – 17:00',
-          indoor: false
-        };
-        state.events.unshift(newEv);
+          indoor: false,
+          description: 'Добавлено вручную'
+        });
         e.target.reset();
         addModal.classList.add('hidden');
         renderAll();

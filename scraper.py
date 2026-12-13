@@ -36,12 +36,6 @@ MONTHS_RU = [
 ]
 WEEKDAYS_RU = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
 
-# Проверенные рабочие URL по почтовым зонам NRW и Мюнстерланда:
-# 48 = Senden, Münster, Coesfeld, Dülmen, Nottuln, Steinfurt, Rheine, Legden, Ahaus, Vreden, Telgte, Emsdetten
-# 59 = Lüdinghausen, Nordkirchen, Ascheberg, Hamm, Werne, Unna, Ahlen, Beckum, Soest, Olfen, Selm
-# 44 = Dortmund, Lünen, Bochum, Herne, Castrop-Rauxel
-# 45 = Recklinghausen, Haltern am See, Marl, Essen, Gelsenkirchen, Bottrop, Herten, Gladbeck
-# 46 = Dorsten, Borken, Bocholt, Oberhausen
 SOURCES = [
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/"),
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/termine"),
@@ -61,7 +55,6 @@ SOURCES = [
     ("mft", "christmas", "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/45"),
 ]
 
-# Встроенная база координат городов Мюнстерланда и NRW
 CITY_COORDS = {
     "senden": (51.8528, 7.4847),
     "bösensell": (51.8842, 7.4820),
@@ -218,7 +211,7 @@ STREET_RE = re.compile(
     r"([A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee)\s*\d+[a-z]?)",
     re.I,
 )
-BAD_TITLE_RE = re.compile(r"^\[?\s*mehr\s*\]?$|^details$|^info$|^karte$", re.I)
+BAD_TITLE_RE = re.compile(r"^\[?\s*mehr\s*\]?$|^details$|^info$|^karte$|^подробности$", re.I)
 
 GERMAN_MONTHS = {
     "januar": 1, "februar": 2, "märz": 3, "maerz": 3, "april": 4,
@@ -237,7 +230,6 @@ SLASH_PLZ_RE = re.compile(r"\b(\d{5})\b")
 
 
 def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "") -> str:
-    """Очищает заголовок события от [mehr], голых адресов улиц и пустых строк."""
     t = re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", raw_title or "", flags=re.I)
     t = re.sub(r"\s+", " ", t).strip(" *|/:;-")
     if not t or BAD_TITLE_RE.fullmatch(t) or len(t) < 3:
@@ -274,8 +266,6 @@ def save_geo_cache(cache: dict) -> None:
 
 
 class Geocoder:
-    """Геокодер с приоритетом точного адреса улицы/района и кэшированием."""
-
     def __init__(self, max_api_calls: int = 35):
         self.cache = load_geo_cache()
         self.api_calls = 0
@@ -473,7 +463,6 @@ def make_event_id(city: str, ev_date: str, title: str) -> str:
 
 
 def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
-    """Парсер для marktcom.de."""
     results = []
     current_date = None
 
@@ -533,7 +522,7 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "time": parse_time(text),
             "indoor": detect_indoor(text),
             "category": classify_category(f"{title} {text}", default_cat),
-            "description": f"Источник: marktcom.de ({'крытая/частично крытая' if detect_indoor(text) else 'открытая площадка'})",
+            "description": "Источник: marktcom.de",
             "source": "marktcom",
             "raw_text": text,
         })
@@ -542,7 +531,6 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
 
 def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
-    """Парсер для meine-flohmarkt-termine.de."""
     results = []
 
     for block in soup.find_all(["article", "li", "tr", "div"]):
@@ -602,88 +590,62 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
 
 def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
-    """Парсер для braunsmaerkte.de."""
+    """Парсер для braunsmaerkte.de — поддерживает главную страницу (NÄCHSTER TERMIN) и /termine."""
     results = []
-    current_date = None
     seen_local = set()
 
-    for block in soup.find_all(["h2", "h3", "h4", "article", "li", "tr", "div"]):
-        text = re.sub(r"\s+", " ", block.get_text(" ", strip=True))
-        if len(text) < 15 or len(text) > 850:
+    # Построчный разбор всей страницы надёжно ловит связку:
+    # "13 Dezember" -> "Senden (Münster)-Bösensell, MÖBEL ROLLER" -> "Bahnhofstraße 80 / 48308 Senden (Münster)-Bösensell"
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in soup.get_text("\n").splitlines()]
+    lines = [ln for ln in lines if ln]
+
+    current_date = None
+    for idx, ln in enumerate(lines):
+        # Пропускаем блоки отмены
+        if "abgesagt" in ln.lower():
             continue
 
-        d_in_block = parse_any_german_date(text)
-        date_matches = GERMAN_DATE_RE.findall(text) + GERMAN_NAMED_DATE_RE.findall(text)
-        if block.name in ("h2", "h3", "h4") and d_in_block:
-            current_date = d_in_block
-            continue
-        if d_in_block and len(date_matches) == 1:
-            current_date = d_in_block
-
-        if not current_date or len(date_matches) > 2 or "abgesagt" in text.lower():
+        # Проверяем, не строка ли это с датой (например "13 Dezember" или "13. Dezember 2026")
+        d_cand = parse_any_german_date(ln)
+        if d_cand and len(ln) <= 45:
+            current_date = d_cand
             continue
 
-        m_plz = PLZ_CITY_RE.search(text)
-        plz = ""
-        city = ""
-        street_part = ""
+        if not current_date:
+            continue
 
-        if m_plz:
-            plz = m_plz.group(1)
-            city = clean_city_name(m_plz.group(2))
-            m_str = STREET_RE.search(text[: m_plz.start()])
-            if m_str:
-                street_part = m_str.group(1).strip()
-        else:
-            m_5 = SLASH_PLZ_RE.search(text)
-            if not m_5:
-                continue
-            plz = m_5.group(1)
-            after_5 = text[m_5.end():].strip(" ,.-/")
-            city = clean_city_name(after_5)
-            if not city:
-                before_5 = text[: m_5.start()].strip(" ,.-/")
-                m_city_after = re.search(r"\b\d{5}\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-() ]{2,35})", text)
-                if m_city_after:
-                    city = clean_city_name(m_city_after.group(1))
-                elif before_5:
-                    city = clean_city_name(before_5.split(",")[-1])
-            m_str2 = STREET_RE.search(text)
-            if m_str2:
-                street_part = m_str2.group(1).strip()
+        # Ищем строку с 5-значным индексом (например "Bahnhofstraße 80 / 48308 Senden (Münster)-Bösensell")
+        m_plz = PLZ_CITY_RE.search(ln)
+        if not m_plz:
+            continue
 
+        plz = m_plz.group(1)
+        city = clean_city_name(m_plz.group(2))
         if not city or len(city) < 2:
             continue
 
-        raw_title = ""
-        for h in block.find_all(["h2", "h3", "h4", "strong", "a"]):
-            cand = re.sub(r"\s+", " ", h.get_text(" ", strip=True))
-            if len(cand) >= 4 and not parse_any_german_date(cand) and plz not in cand and not BAD_TITLE_RE.fullmatch(cand.strip()):
-                raw_title = cand
-                break
+        # Ищем улицу в текущей строке или в соседних строках
+        window_lines = lines[max(0, idx - 3): min(len(lines), idx + 3)]
+        window_text = " ".join(window_lines)
 
-        if not raw_title:
-            clean_head = re.split(r"\b(?:Details|Mehr|Подробности)\b", text, maxsplit=1)[0].strip(" ,.-")
-            parts_c = [p.strip() for p in clean_head.split(",") if p.strip()]
-            meaningful = [
-                p for p in parts_c
-                if not parse_any_german_date(p) and plz not in p and not BAD_TITLE_RE.fullmatch(p.strip())
-            ]
-            non_street = [p for p in meaningful if not STREET_RE.fullmatch(p)]
-            raw_title = non_street[-1] if non_street else (meaningful[-1] if meaningful else "")
+        street_part = ""
+        m_str = STREET_RE.search(ln) or STREET_RE.search(window_text)
+        if m_str:
+            street_part = m_str.group(1).strip()
+
+        # Ищем название события в 1-2 строках выше адреса (например "Senden (Münster)-Bösensell, MÖBEL ROLLER")
+        raw_title = ""
+        for back in (1, 2):
+            if idx - back >= 0:
+                prev_ln = re.sub(r"\b(?:Details|Mehr|Подробности)\b", "", lines[idx - back], flags=re.I).strip(" ,.-|>")
+                if prev_ln and not parse_any_german_date(prev_ln) and plz not in prev_ln and len(prev_ln) >= 4:
+                    raw_title = prev_ln
+                    break
 
         title = sanitize_title(raw_title, city, street_part)
-        full_addr_match = re.search(
-            r"([A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee)\s*\d+[a-z]?,?\s*\d{5}\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-() ]{1,42})",
-            text,
-            re.I,
-        )
-        if full_addr_match:
-            venue = re.sub(r"\s+", " ", full_addr_match.group(1)).strip(" ,.-")[:130]
-        else:
-            venue = ", ".join([p for p in [street_part, f"{plz} {city}".strip()] if p])[:130]
+        venue = ", ".join([p for p in [street_part, f"{plz} {city}".strip()] if p])[:130]
 
-        local_key = (current_date.isoformat(), city.lower(), re.sub(r"\W+", "", title.lower())[:20])
+        local_key = (current_date.isoformat(), city.lower(), re.sub(r"\W+", "", title.lower())[:24])
         if local_key in seen_local:
             continue
         seen_local.add(local_key)
@@ -694,12 +656,12 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "plz": plz,
             "venue": venue,
             "date": current_date,
-            "time": parse_time(text),
-            "indoor": detect_indoor(text),
-            "category": classify_category(f"{title} {text}", default_cat),
+            "time": parse_time(window_text),
+            "indoor": detect_indoor(window_text),
+            "category": classify_category(f"{title} {window_text}", default_cat),
             "description": "Источник: braunsmaerkte.de",
             "source": "brauns",
-            "raw_text": text,
+            "raw_text": window_text,
         })
 
     return results
@@ -736,7 +698,6 @@ def load_existing_events() -> list[dict]:
 
 
 def apply_small_jitter(lat: float, lng: float, seed_str: str, index_at_spot: int) -> tuple[float, float]:
-    """Небольшой сдвиг маркеров при совпадении координат в одном месте."""
     if index_at_spot == 0:
         return round(lat, 5), round(lng, 5)
     h = int(hashlib.md5(seed_str.encode("utf-8")).hexdigest()[:8], 16)
