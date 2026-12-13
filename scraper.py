@@ -735,6 +735,45 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "source": "brauns",
             "raw_text": text,
         })
+
+    # 3. Резервный построчный парсер, если карточки собраны в плоском календаре/таблице
+    if not results:
+        lines = [re.sub(r"\s+", " ", ln).strip() for ln in soup.get_text("\n").splitlines()]
+        lines = [ln for ln in lines if ln]
+        c_date = None
+        for idx_l, ln in enumerate(lines):
+            d_cand = parse_any_german_date(ln)
+            if d_cand:
+                c_date = d_cand
+                continue
+            if not c_date:
+                continue
+            m_plz = PLZ_CITY_RE.search(ln)
+            if m_plz:
+                plz = m_plz.group(1)
+                city = clean_city_name(m_plz.group(2))
+                if city:
+                    title = lines[idx_l - 1] if idx_l > 0 else f"Markt / Trödelmarkt {city}"
+                    title = re.sub(r"^(?:Details|Mehr|Подробности)\s*>?$", "", title, flags=re.I).strip()
+                    if len(title) < 3:
+                        title = f"Markt / Trödelmarkt {city}"
+                    window = " ".join(lines[max(0, idx_l - 2): min(len(lines), idx_l + 4)])
+                    key_l = (c_date.isoformat(), city.lower(), re.sub(r"\W+", "", title.lower())[:20])
+                    if key_l not in seen_local:
+                        seen_local.add(key_l)
+                        results.append({
+                            "title": title[:120],
+                            "city": city,
+                            "plz": plz,
+                            "venue": f"{plz} {city}",
+                            "date": c_date,
+                            "time": parse_time(window),
+                            "indoor": detect_indoor(window),
+                            "category": classify_category(f"{title} {window}", default_cat),
+                            "description": "Источник: braunsmaerkte.de",
+                            "source": "brauns",
+                            "raw_text": window,
+                        })
     return results
 
 def fetch_source(source_type: str, default_cat: str, url: str) -> list[dict]:
