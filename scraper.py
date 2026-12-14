@@ -330,7 +330,7 @@ FLOHMARKT_KEYWORDS = (
 )
 
 GERMAN_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
-DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\s*[–—-]\s*(\d{1,2})\.(\d{1,2})\b")
+DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\s*[–—-]\s*(\d{1,2})\.(\d{1,2})(?:\.(20\d{2}))?\b")
 TIME_RE = re.compile(r"\b(\d{1,2}[:.]\d{2})\s*(?:[-–—]|bis|до)\s*(\d{1,2}[:.]\d{2})\b", re.I)
 PLZ_CITY_RE = re.compile(r"\b(\d{5})\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-/() ]{1,42})")
 STREET_RE = re.compile(
@@ -587,7 +587,7 @@ def clean_city_name(raw_city: str) -> str:
 
 
 def ru_city_to_de(ru_name: str) -> str:
-    clean = re.sub(r"\s+", " ", (ru_name or "").strip())
+    clean = re.sub(r"\s+", " ", (ru_name or "").strip(" ·•:-"))
     low = clean.lower()
     if low in RU_TO_DE_CITY:
         return RU_TO_DE_CITY[low]
@@ -674,17 +674,23 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
     for block in soup.find_all(["article", "li", "tr", "div"]):
         text = re.sub(r"\s+", " ", block.get_text(" ", strip=True))
-        if len(text) < 30 or len(text) > 550:
+        if len(text) < 30 or len(text) > 650:
             continue
         dates = GERMAN_DATE_RE.findall(text)
-        if len(dates) != 1:
+        if not (1 <= len(dates) <= 2):
             continue
         m_plz = PLZ_CITY_RE.search(text)
         if not m_plz:
             continue
 
-        ev_date = parse_german_date(text)
-        if not ev_date:
+        try:
+            ev_date = date(int(dates[0][2]), int(dates[0][1]), int(dates[0][0]))
+            ev_end = ev_date
+            if len(dates) == 2:
+                cand_end = date(int(dates[1][2]), int(dates[1][1]), int(dates[1][0]))
+                if cand_end >= ev_date and (cand_end - ev_date).days <= 60:
+                    ev_end = cand_end
+        except ValueError:
             continue
 
         plz = m_plz.group(1)
@@ -717,7 +723,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "plz": plz,
             "venue": venue,
             "date": ev_date,
-            "end_date": ev_date,
+            "end_date": ev_end,
             "time": parse_time(text),
             "indoor": detect_indoor(text),
             "category": classify_category(f"{title} {text}", default_cat),
@@ -800,30 +806,121 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     return results
 
 
+def extract_json_objects_from_script(script_text: str) -> list[dict]:
+    found = []
+    for m in re.finditer(r"(\[\s*\{.*?\}\s*\])", script_text, re.S):
+        blob = m.group(1)
+        if len(blob) < 200 or ("lat" not in blob and "latitude" not in blob):
+            continue
+        try:
+            arr = json.loads(blob)
+            if isinstance(arr, list):
+                found.extend([x for x in arr if isinstance(x, dict)])
+        except Exception:
+            continue
+    return found
+
+
 def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     results = []
     seen_local = set()
     ref_year = datetime.now(TZ).year
 
+    # 1. Проверяем встроенные JSON-данные карты (если сайт рендерит точки из JSON)
+    for sc in soup.find_all("script"):
+        sc_txt = sc.string or sc.get_text() or ""
+        if len(sc_txt) < 200:
+            continue
+        for obj in extract_json_objects_from_script(sc_txt):
+            lat_val = obj.get("lat") or obj.get("latitude")
+            lng_val = obj.get("lng") or obj.get("lon") or obj.get("longitude")
+            title_val = obj.get("title") or obj.get("name") or ""
+            city_val = obj.get("city") or obj.get("town") or ""
+            start_val = str(obj.get("start") or obj.get("startDate") or obj.get("date") or "")
+            end_val = str(obj.get("end") or obj.get("endDate") or start_val)
+            if not (title_val and city_val and start_val):
+                continue
+            try:
+                s_d = date.fromisoformat(start_val[:10])
+                e_d = date.fromisoformat(end_val[:10])
+            except ValueError:
+                continue
+            city_de = ru_city_to_de(str(city_val))
+            title = sanitize_title(str(title_val), city_de)
+            addr_val = str(obj.get("address") or obj.get("venue") or "").strip()
+            venue = f"{addr_val}, {city_de}".strip(", ") if addr_val else city_de
+            local_key = (s_d.isoformat(), city_de.lower(), re.sub(r"\W+", "", title.lower())[:24])
+            if local_key not in seen_local:
+                seen_local.add(local_key)
+                item_dict = {
+                    "title": title,
+                    "city": city_de,
+                    "plz": str(obj.get("plz") or ""),
+                    "venue": venue[:130],
+                    "date": s_d,
+                    "end_date": e_d,
+                    "time": str(obj.get("hours") or obj.get("time") or "11:00 – 21:00"),
+                    "indoor": detect_indoor(f"{title} {obj.get('description', '')}"),
+                    "category": "christmas",
+                    "description": "Источник: betep.de",
+                    "source": "betep",
+                    "raw_text": f"{title} {venue}",
+                }
+                if lat_val and lng_val:
+                    try:
+                        item_dict["preset_coords"] = (float(lat_val), float(lng_val))
+                    except ValueError:
+                        pass
+                results.append(item_dict)
+
+    if results:
+        return results
+
+    # 2. Гибкий разбор HTML-структуры списка городов и ярмарок
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in soup.get_text("\n").splitlines()]
     lines = [ln for ln in lines if ln]
+
+    same_line_city_re = re.compile(
+        r"^([А-ЯЁA-ZÄÖÜ][А-ЯЁа-яёA-Za-zÄÖÜäöüß\- ]{1,35}?)\s+(\d+)\s+ярмар(?:ка|ки|ок)\b",
+        re.I,
+    )
+    count_only_re = re.compile(r"^\d+\s+ярмар(?:ка|ки|ок)\b", re.I)
 
     current_city_de = ""
     i = 0
     while i < len(lines):
         ln = lines[i]
 
-        if i + 1 < len(lines) and re.fullmatch(r"\d+\s+ярмар(?:ка|ки|ок)", lines[i + 1], re.I):
-            current_city_de = ru_city_to_de(ln)
-            i += 2
-            continue
+        # Вариант А: "Мюнстер 9 ярмарок" на одной строке
+        m_same = same_line_city_re.match(ln)
+        if m_same:
+            cand_city = ru_city_to_de(m_same.group(1))
+            if cand_city.lower() in CITY_COORDS or m_same.group(1).strip().lower() in RU_TO_DE_CITY:
+                current_city_de = cand_city
+                i += 1
+                continue
 
+        # Вариант Б: "Мюнстер" на строке i, "9 ярмарок" на строке i+1 (или i+2)
+        if len(ln) <= 40:
+            cand_city = ru_city_to_de(ln)
+            is_known_city = (cand_city.lower() in CITY_COORDS) or (ln.lower() in RU_TO_DE_CITY)
+            if is_known_city:
+                if i + 1 < len(lines) and count_only_re.match(lines[i + 1]):
+                    current_city_de = cand_city
+                    i += 2
+                    continue
+                if i + 2 < len(lines) and count_only_re.match(lines[i + 2]):
+                    current_city_de = cand_city
+                    i += 3
+                    continue
+
+        # Поиск диапазона дат ярмарки: 16.11–23.12
         m_range = DATE_RANGE_SHORT_RE.search(ln)
-        if m_range and current_city_de and len(ln) <= 60:
+        if m_range and current_city_de and len(ln) <= 180:
             try:
                 d1, m1 = int(m_range.group(1)), int(m_range.group(2))
                 d2, m2 = int(m_range.group(3)), int(m_range.group(4))
-                y1 = ref_year
+                y1 = int(m_range.group(5)) if m_range.group(5) else ref_year
                 y2 = y1 + 1 if (m1 >= 10 and m2 <= 3) else y1
                 start_d = date(y1, m1, d1)
                 end_d = date(y2, m2, d2)
@@ -832,12 +929,18 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                 continue
 
             card_lines = []
+            tail_after_date = ln[m_range.end():].strip(" ·•:-")
+            if len(tail_after_date) >= 4:
+                card_lines.append(tail_after_date)
+
             j = i + 1
-            while j < len(lines) and len(card_lines) < 7:
+            while j < len(lines) and len(card_lines) < 8:
                 nxt = lines[j]
-                if j + 1 < len(lines) and re.fullmatch(r"\d+\s+ярмар(?:ка|ки|ок)", lines[j + 1], re.I):
+                if same_line_city_re.match(nxt):
                     break
-                if DATE_RANGE_SHORT_RE.search(nxt) and len(nxt) <= 60:
+                if j + 1 < len(lines) and count_only_re.match(lines[j + 1]):
+                    break
+                if DATE_RANGE_SHORT_RE.search(nxt) and len(nxt) <= 180:
                     break
                 if re.match(r"^(?:идёт|откроется)\b", nxt, re.I) and card_lines:
                     break
@@ -855,14 +958,15 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                 for cl in card_lines[1:]:
                     if TIME_RE.search(cl):
                         time_str = parse_time(cl)
-                    if "на карте" in cl.lower() or "бесплатно" in cl.lower() or "вход" in cl.lower():
+                    low_cl = cl.lower()
+                    if "на карте" in low_cl or "бесплатно" in low_cl or "вход" in low_cl or STREET_RE.search(cl):
                         cleaned_addr = re.sub(
-                            r"\s*(?:бесплатно|платно|на карте|вход[^,]*)\s*",
+                            r"\s*(?:бесплатно|платно|на карте|вход[^,·]*)\s*",
                             " ",
                             cl,
                             flags=re.I,
-                        ).strip(" ,.-")
-                        if cleaned_addr:
+                        ).strip(" ,.-·")
+                        if cleaned_addr and len(cleaned_addr) >= 3 and not addr_clean:
                             addr_clean = cleaned_addr
                     elif len(cl) > 25 and not desc_parts:
                         desc_parts.append(cl)
@@ -899,7 +1003,7 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
 def fetch_source(source_type: str, default_cat: str, url: str) -> list[dict]:
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=18)
+        resp = requests.get(url, headers=HEADERS, timeout=20)
         if resp.status_code != 200:
             print(f"[skip] {source_type} ({url}) -> HTTP {resp.status_code}")
             return []
@@ -968,7 +1072,7 @@ def main():
         if not city:
             continue
 
-        coords = geocoder.lookup(city, item.get("plz", ""), item.get("venue", ""))
+        coords = item.get("preset_coords") or geocoder.lookup(city, item.get("plz", ""), item.get("venue", ""))
         if not coords:
             continue
         base_lat, base_lng = coords
@@ -979,10 +1083,13 @@ def main():
             continue
         seen_keys.add(dedup_key)
 
-        spot_key = (round(base_lat, 3), round(base_lng, 3))
-        idx = spot_counts.get(spot_key, 0)
-        spot_counts[spot_key] = idx + 1
-        lat, lng = apply_small_jitter(base_lat, base_lng, item["title"] + ev_date.isoformat(), idx)
+        if item.get("preset_coords"):
+            lat, lng = round(base_lat, 5), round(base_lng, 5)
+        else:
+            spot_key = (round(base_lat, 3), round(base_lng, 3))
+            idx = spot_counts.get(spot_key, 0)
+            spot_counts[spot_key] = idx + 1
+            lat, lng = apply_small_jitter(base_lat, base_lng, item["title"] + ev_date.isoformat(), idx)
 
         date_label, day_type = format_date_ru(ev_date, ev_end)
 
