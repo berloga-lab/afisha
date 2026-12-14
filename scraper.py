@@ -368,7 +368,14 @@ def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "") ->
     city_short = short_city_label(fallback_city)
     t = re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", raw_title or "", flags=re.I)
     t = JUNK_BETEP_RE.sub("", t)
+    t = re.sub(
+        r"([a-zäöüß])(Weihnachtsmarkt|Flohmarkt|Trödelmarkt|Jahrmarkt|Stadtfest|Wintermarkt|Nikolausmarkt)",
+        r"\1 \2",
+        t,
+    )
+    t = re.sub(r"\bHaltern\s+Am\s+See\b", "Haltern am See", t, flags=re.I)
     t = re.sub(r"\s+", " ", t).strip(" *|/:;-·")
+    t = re.sub(r"(?<!\bStr)(?<!\bNr)\.$", "", t).strip()
     if not t or BAD_TITLE_RE.fullmatch(t) or len(t) < 3:
         if street_hint:
             return f"Trödelmarkt {street_hint}"[:120]
@@ -407,6 +414,12 @@ DE_TRANSLATABLE_WORDS = {
     "antik", "antikmarkt", "sammlermarkt", "weihnachtsmarkt", "weihnachtsmärkte",
     "weihnacht", "weihnachtsdorf", "wintermarkt", "winterdorf", "nikolausmarkt",
     "christkindlmarkt", "adventsmarkt", "lichtermarkt", "jahrmarkt", "krammarkt",
+    "kram", "bücher", "büchermarkt", "indoor", "outdoor", "besitzerwechsel",
+    "veranstalter", "familien", "familienflohmarkt", "kinder", "kleidung",
+    "damen", "frauen", "spielzeug", "schallplatten", "vinyl", "kunst",
+    "handwerk", "kunsthandwerk", "hobby", "künstler", "frühjahr", "sommer",
+    "herbst", "winter", "sonntag", "samstag", "abend", "nacht", "haus", "hof",
+    "garten", "kirche", "dorf", "stadt", "viertel", "ufer", "brücke",
     "stadtfest", "volksfest", "kirmes", "rummel", "schützenfest", "weinfest",
     "bauernmarkt", "wochenmarkt", "ostermarkt", "herbstmarkt", "frühjahrsmarkt",
     "pfingstmarkt", "kinderbasar", "basar", "kleidermarkt", "mädelsflohmarkt",
@@ -421,28 +434,57 @@ DE_TRANSLATABLE_WORDS = {
 }
 
 
+def prepare_german_for_translation(text: str) -> str:
+    s = re.sub(
+        r"([a-zäöüß])(Weihnachtsmarkt|Flohmarkt|Trödelmarkt|Jahrmarkt|Stadtfest|Wintermarkt|Nikolausmarkt)",
+        r"\1 \2",
+        text,
+    )
+    s = re.sub(r"\bHaltern\s+Am\s+See\b", "Haltern am See", s, flags=re.I)
+    s = re.sub(r"\bTrödelmärkte\b", "Flohmärkte", s, flags=re.I)
+    s = re.sub(r"\bTrödelmarkt\b", "Flohmarkt", s, flags=re.I)
+    return s
+
+
+def clean_translated_title(text: str) -> str:
+    s = re.sub(r"\bРынок\s+(?:барахла|хлама|старья)\b", "Блошиный рынок", text, flags=re.I)
+    s = re.sub(r"\bРинок\s+(?:сміття|мотлоху|барахла)\b", "Блошиний ринок", s, flags=re.I)
+    s = re.sub(r"\b(?:утром|ранку)\s+(?:См\.?|Дивіться)\s*:\s*", "", s, flags=re.I)
+    s = re.sub(r"\s+(?:См\.?|Дивіться)\s*:\s*", " — ", s, flags=re.I)
+    s = re.sub(r"(?<!\bStr)(?<!\bNr)\.$", "", s.strip())
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def mask_german_toponyms(text: str) -> tuple[str, list[tuple[str, str]]]:
     """
-    Заменяет немецкие названия улиц, городов и имена собственные на числовые маркеры,
-    чтобы переводчик не перегонял их в кириллицу и оставлял в оригинальной латинице.
+    Заменяет немецкие названия улиц, городов и имена собственные на буквенные коды ZXQ...,
+    чтобы переводчик не перегонял их в кириллицу и не путал со временем/числами.
     """
     mapping: list[tuple[str, str]] = []
-    counter = 8810
+    counter = 0
 
     def next_token(original: str) -> str:
         nonlocal counter
-        tok = str(counter)
+        a = chr(65 + (counter // 26) % 26)
+        b = chr(65 + counter % 26)
+        tok = f"ZXQ{a}{b}"
         counter += 1
         mapping.append((tok, original))
         return tok
 
     masked = STREET_RE.sub(lambda m: next_token(m.group(1).strip()), text)
 
+    def is_translatable_token(word: str) -> bool:
+        parts = [p for p in word.split("-") if p]
+        if not parts:
+            return True
+        return all(p.lower() in DE_TRANSLATABLE_WORDS for p in parts)
+
     def replace_proper_word(m: re.Match) -> str:
         word = m.group(0)
-        if word.isdigit():
+        if word.isdigit() or word.startswith("ZXQ"):
             return word
-        if word[0].isupper() and word.lower() not in DE_TRANSLATABLE_WORDS:
+        if word[0].isupper() and not is_translatable_token(word):
             return next_token(word)
         return word
 
@@ -453,12 +495,12 @@ def mask_german_toponyms(text: str) -> tuple[str, list[tuple[str, str]]]:
 def unmask_german_toponyms(text: str, mapping: list[tuple[str, str]]) -> str:
     out = text
     for tok, original in mapping:
-        out = out.replace(tok, original)
-    return re.sub(r"\s+", " ", out).strip()
+        out = re.sub(re.escape(tok), lambda _, orig=original: orig, out, flags=re.I)
+    return clean_translated_title(out)
 
 
 def tr_cache_key(source_lang: str, target_lang: str, text: str) -> str:
-    prefix = "de3" if source_lang == "de" else source_lang
+    prefix = "de4" if source_lang == "de" else source_lang
     return f"{prefix}>{target_lang}|{text}"
 
 
@@ -516,7 +558,8 @@ def translate_batch(texts: list[str], source_lang: str, target_lang: str, cache:
         mappings_grp = []
         for orig_s in grp:
             if source_lang == "de":
-                masked_s, mp = mask_german_toponyms(orig_s)
+                norm_de = prepare_german_for_translation(orig_s)
+                masked_s, mp = mask_german_toponyms(norm_de)
                 prepared_grp.append(masked_s)
                 mappings_grp.append(mp)
             else:

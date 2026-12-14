@@ -543,10 +543,12 @@
     }
 
     function getEventTitle(ev) {
-      if (state.lang === 'ru' && ev.title_ru) return ev.title_ru;
-      if (state.lang === 'ua' && ev.title_ua) return ev.title_ua;
-      if (state.lang === 'de' && ev.title_de) return ev.title_de;
-      return ev.title || '';
+      let raw = '';
+      if (state.lang === 'ru' && ev.title_ru) raw = ev.title_ru;
+      else if (state.lang === 'ua' && ev.title_ua) raw = ev.title_ua;
+      else if (state.lang === 'de' && ev.title_de) raw = ev.title_de;
+      else raw = ev.title || '';
+      return raw.replace(/(?<!\bStr)(?<!\bNr)\.$/, '').trim();
     }
 
     function getEventMetaLine(ev) {
