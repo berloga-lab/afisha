@@ -104,7 +104,7 @@
             MarktRadar
           </h1>
           <p id="subtitleLabel" class="text-[11px] text-slate-400 truncate">
-            Барахолки и ярмарки рядом
+            Барахолки и ярмарки
           </p>
         </div>
       </div>
@@ -323,10 +323,11 @@
 
     const I18N = {
       ru: {
-        subtitle: 'Барахолки и ярмарки рядом',
+        subtitle: 'Барахолки и ярмарки',
         addBtn: '+ Своё',
         updatedPrefix: 'Обновлено:',
         loadingDb: 'Загрузка базы...',
+        sourcePrefix: 'Источник:',
         catAll: 'Все',
         catFlohmarkt: 'Барахолки',
         catChristmas: 'Рождество',
@@ -377,10 +378,11 @@
         weekdays: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
       },
       ua: {
-        subtitle: 'Барахолки та ярмарки поруч',
+        subtitle: 'Барахолки та ярмарки',
         addBtn: '+ Своє',
         updatedPrefix: 'Оновлено:',
         loadingDb: 'Завантаження бази...',
+        sourcePrefix: 'Джерело:',
         catAll: 'Всі',
         catFlohmarkt: 'Барахолки',
         catChristmas: 'Різдво',
@@ -431,10 +433,11 @@
         weekdays: ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
       },
       de: {
-        subtitle: 'Floh- & Jahrmärkte in der Nähe',
+        subtitle: 'Floh- & Jahrmärkte',
         addBtn: '+ Neu',
         updatedPrefix: 'Aktualisiert:',
         loadingDb: 'Daten werden geladen...',
+        sourcePrefix: 'Quelle:',
         catAll: 'Alle',
         catFlohmarkt: 'Flohmärkte',
         catChristmas: 'Weihnachten',
@@ -537,6 +540,39 @@
 
     function t(key) {
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ru[key] || key;
+    }
+
+    function getEventTitle(ev) {
+      if (state.lang === 'ua' && ev.title_ua) return ev.title_ua;
+      if (state.lang === 'de' && ev.title_de) return ev.title_de;
+      return ev.title || '';
+    }
+
+    function getEventMetaLine(ev) {
+      let rawDesc = '';
+      if (state.lang === 'ua' && ev.description_ua) rawDesc = ev.description_ua;
+      else if (state.lang === 'de' && ev.description_de) rawDesc = ev.description_de;
+      else rawDesc = ev.description || '';
+
+      // Вырезаем случайные служебные подписи и старый префикс "Источник:"
+      rawDesc = rawDesc
+        .replace(/\(?\s*сайт организатора[^)]*\)?/gi, '')
+        .replace(/\(?\s*откроется в новой вкладке\s*\)?/gi, '')
+        .trim();
+
+      let sourceName = (ev.source || '').trim();
+      const srcMatch = rawDesc.match(/(?:·\s*)?Источник:\s*([^\s·]+)\s*$/i);
+      if (srcMatch) {
+        if (!sourceName) sourceName = srcMatch[1];
+        rawDesc = rawDesc.slice(0, srcMatch.index).trim();
+      }
+
+      rawDesc = rawDesc.replace(/^[·•:\-\s]+|[·•:\-\s]+$/g, '');
+
+      const parts = [];
+      if (rawDesc) parts.push(rawDesc);
+      if (sourceName) parts.push(`${t('sourcePrefix')} ${sourceName}`);
+      return parts.join(' · ');
     }
 
     function getCategoryMeta(cat) {
@@ -899,6 +935,8 @@
           const distText = `${ev.distKm.toFixed(1)} ${t('kmUnit')}`;
           const mapsUrl = buildMapsUrl(ev);
           const formattedDate = formatEventDate(ev);
+          const titleText = getEventTitle(ev);
+          const metaLine = getEventMetaLine(ev);
 
           return `
             <article class="bg-slate-900 rounded-2xl border ${isSaved ? 'border-amber-400/80' : 'border-slate-800'} p-4 space-y-3">
@@ -916,7 +954,7 @@
 
               <div class="space-y-1">
                 <h3 class="text-base font-extrabold text-white leading-snug">
-                  ${escapeHtml(ev.title)}
+                  ${escapeHtml(titleText)}
                 </h3>
                 <div class="text-xs text-slate-300 flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span>📅 <b class="text-white">${escapeHtml(formattedDate)}</b></span>
@@ -926,7 +964,7 @@
                 <div class="text-xs text-slate-400">
                   📍 ${escapeHtml(ev.city)} — ${escapeHtml(ev.venue || '')}
                 </div>
-                ${ev.description ? `<div class="text-[11px] text-slate-500 pt-0.5">${escapeHtml(ev.description)}</div>` : ''}
+                ${metaLine ? `<div class="text-[11px] text-slate-500 pt-0.5">${escapeHtml(metaLine)}</div>` : ''}
               </div>
 
               <div class="grid grid-cols-2 gap-2 pt-1">
@@ -1003,6 +1041,7 @@
           const isSaved = state.savedIds.includes(ev.id);
           const mapsUrl = buildMapsUrl(ev);
           const formattedDate = formatEventDate(ev);
+          const titleText = getEventTitle(ev);
 
           const markerIcon = L.divIcon({
             className: 'custom-div-icon',
@@ -1014,7 +1053,7 @@
 
           const popupHtml = `
             <div class="space-y-1.5 text-slate-900">
-              <div class="text-sm font-extrabold">${escapeHtml(ev.title)}</div>
+              <div class="text-sm font-extrabold">${escapeHtml(titleText)}</div>
               <div class="text-xs text-slate-600">${escapeHtml(formattedDate)} • ${escapeHtml(ev.venue || ev.city)}</div>
               <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="block text-center py-1.5 px-2 rounded-lg bg-slate-900 text-white text-xs font-bold no-underline">${escapeHtml(t('btnRoute'))}</a>
             </div>
@@ -1184,7 +1223,8 @@
           date: todayIso,
           time: '11:00 – 17:00',
           indoor: false,
-          description: ''
+          description: '',
+          source: ''
         });
         e.target.reset();
         addModal.classList.add('hidden');

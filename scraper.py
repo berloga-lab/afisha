@@ -338,6 +338,10 @@ STREET_RE = re.compile(
     re.I,
 )
 BAD_TITLE_RE = re.compile(r"^\[?\s*mehr\s*\]?$|^details$|^info$|^karte$|^подробности$", re.I)
+JUNK_BETEP_RE = re.compile(
+    r"\(?\s*сайт организатора[^)]*\)?|\(?\s*откроется в новой вкладке\s*\)?",
+    re.I,
+)
 
 GERMAN_MONTHS = {
     "januar": 1, "februar": 2, "märz": 3, "maerz": 3, "april": 4,
@@ -356,8 +360,8 @@ GERMAN_NAMED_NO_YEAR_RE = re.compile(
 
 def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "") -> str:
     t = re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", raw_title or "", flags=re.I)
-    t = re.sub(r"\s*\(сайт организатора[^)]*\)", "", t, flags=re.I)
-    t = re.sub(r"\s+", " ", t).strip(" *|/:;-")
+    t = JUNK_BETEP_RE.sub("", t)
+    t = re.sub(r"\s+", " ", t).strip(" *|/:;-·")
     if not t or BAD_TITLE_RE.fullmatch(t) or len(t) < 3:
         if street_hint and fallback_city:
             return f"Markt {street_hint} ({fallback_city})"[:120]
@@ -389,6 +393,90 @@ def save_geo_cache(cache: dict) -> None:
             json.dump(cache, f, ensure_ascii=False, indent=2)
     except Exception as exc:
         print(f"[warn] Не удалось сохранить geo_cache: {exc}")
+
+
+def translate_ru_batch(texts: list[str], target_lang: str, cache: dict) -> bool:
+    """
+    Переводит список коротких строк с русского на target_lang ('uk' или 'de')
+    и кэширует в cache['__tr__']. Возвращает True, если кэш обновился.
+    """
+    tr_store = cache.setdefault("__tr__", {})
+    unique_missing = []
+    seen_local = set()
+    for txt in texts:
+        clean = (txt or "").strip()
+        if not clean or clean in seen_local:
+            continue
+        seen_local.add(clean)
+        if f"{target_lang}|{clean}" not in tr_store:
+            unique_missing.append(clean)
+
+    if not unique_missing:
+        return False
+
+    updated = False
+    chunk = []
+    chunk_len = 0
+    chunks = []
+    for item in unique_missing:
+        if chunk and (len(chunk) >= 10 or chunk_len + len(item) > 1500):
+            chunks.append(chunk)
+            chunk = [item]
+            chunk_len = len(item)
+        else:
+            chunk.append(item)
+            chunk_len += len(item)
+    if chunk:
+        chunks.append(chunk)
+
+    sep = "\n@@\n"
+    for grp in chunks:
+        joined = sep.join(grp)
+        try:
+            resp = requests.get(
+                "https://translate.googleapis.com/translate_a/single",
+                params={
+                    "client": "gtx",
+                    "sl": "ru",
+                    "tl": target_lang,
+                    "dt": "t",
+                    "q": joined,
+                },
+                headers={"User-Agent": "Mozilla/5.0"},
+                timeout=10,
+            )
+            if resp.status_code == 200:
+                payload = resp.json()
+                translated_full = "".join(
+                    part[0] for part in payload[0] if part and part[0]
+                )
+                parts = [p.strip() for p in re.split(r"\s*@@\s*", translated_full)]
+                if len(parts) == len(grp):
+                    for orig_s, trans_s in zip(grp, parts):
+                        if trans_s:
+                            tr_store[f"{target_lang}|{orig_s}"] = trans_s
+                            updated = True
+                else:
+                    # Поштучный запасной вариант для короткого батча
+                    for orig_s in grp:
+                        r1 = requests.get(
+                            "https://translate.googleapis.com/translate_a/single",
+                            params={"client": "gtx", "sl": "ru", "tl": target_lang, "dt": "t", "q": orig_s},
+                            headers={"User-Agent": "Mozilla/5.0"},
+                            timeout=8,
+                        )
+                        if r1.status_code == 200:
+                            t1 = "".join(p[0] for p in r1.json()[0] if p and p[0]).strip()
+                            if t1:
+                                tr_store[f"{target_lang}|{orig_s}"] = t1
+                                updated = True
+                        time.sleep(0.15)
+            time.sleep(0.25)
+        except Exception as exc:
+            print(f"[tr] Ошибка перевода ({target_lang}): {exc}")
+            break
+
+    return updated
 
 
 class Geocoder:
@@ -661,8 +749,8 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "time": parse_time(text),
             "indoor": detect_indoor(text),
             "category": classify_category(f"{title} {text}", default_cat),
-            "description": "Источник: marktcom.de",
-            "source": "marktcom",
+            "description": "",
+            "source": "marktcom.de",
             "raw_text": text,
         })
 
@@ -727,8 +815,8 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "time": parse_time(text),
             "indoor": detect_indoor(text),
             "category": classify_category(f"{title} {text}", default_cat),
-            "description": "Источник: meine-flohmarkt-termine.de",
-            "source": "meine-flohmarkt-termine",
+            "description": "",
+            "source": "meine-flohmarkt-termine.de",
             "raw_text": text,
         })
 
@@ -798,27 +886,12 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "time": parse_time(window_text),
             "indoor": detect_indoor(window_text),
             "category": classify_category(f"{title} {window_text}", default_cat),
-            "description": "Источник: braunsmaerkte.de",
-            "source": "brauns",
+            "description": "",
+            "source": "braunsmaerkte.de",
             "raw_text": window_text,
         })
 
     return results
-
-
-def extract_json_objects_from_script(script_text: str) -> list[dict]:
-    found = []
-    for m in re.finditer(r"(\[\s*\{.*?\}\s*\])", script_text, re.S):
-        blob = m.group(1)
-        if len(blob) < 200 or ("lat" not in blob and "latitude" not in blob):
-            continue
-        try:
-            arr = json.loads(blob)
-            if isinstance(arr, list):
-                found.extend([x for x in arr if isinstance(x, dict)])
-        except Exception:
-            continue
-    return found
 
 
 def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
@@ -826,57 +899,6 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     seen_local = set()
     ref_year = datetime.now(TZ).year
 
-    # 1. Проверяем встроенные JSON-данные карты (если сайт рендерит точки из JSON)
-    for sc in soup.find_all("script"):
-        sc_txt = sc.string or sc.get_text() or ""
-        if len(sc_txt) < 200:
-            continue
-        for obj in extract_json_objects_from_script(sc_txt):
-            lat_val = obj.get("lat") or obj.get("latitude")
-            lng_val = obj.get("lng") or obj.get("lon") or obj.get("longitude")
-            title_val = obj.get("title") or obj.get("name") or ""
-            city_val = obj.get("city") or obj.get("town") or ""
-            start_val = str(obj.get("start") or obj.get("startDate") or obj.get("date") or "")
-            end_val = str(obj.get("end") or obj.get("endDate") or start_val)
-            if not (title_val and city_val and start_val):
-                continue
-            try:
-                s_d = date.fromisoformat(start_val[:10])
-                e_d = date.fromisoformat(end_val[:10])
-            except ValueError:
-                continue
-            city_de = ru_city_to_de(str(city_val))
-            title = sanitize_title(str(title_val), city_de)
-            addr_val = str(obj.get("address") or obj.get("venue") or "").strip()
-            venue = f"{addr_val}, {city_de}".strip(", ") if addr_val else city_de
-            local_key = (s_d.isoformat(), city_de.lower(), re.sub(r"\W+", "", title.lower())[:24])
-            if local_key not in seen_local:
-                seen_local.add(local_key)
-                item_dict = {
-                    "title": title,
-                    "city": city_de,
-                    "plz": str(obj.get("plz") or ""),
-                    "venue": venue[:130],
-                    "date": s_d,
-                    "end_date": e_d,
-                    "time": str(obj.get("hours") or obj.get("time") or "11:00 – 21:00"),
-                    "indoor": detect_indoor(f"{title} {obj.get('description', '')}"),
-                    "category": "christmas",
-                    "description": "Источник: betep.de",
-                    "source": "betep",
-                    "raw_text": f"{title} {venue}",
-                }
-                if lat_val and lng_val:
-                    try:
-                        item_dict["preset_coords"] = (float(lat_val), float(lng_val))
-                    except ValueError:
-                        pass
-                results.append(item_dict)
-
-    if results:
-        return results
-
-    # 2. Гибкий разбор HTML-структуры списка городов и ярмарок
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in soup.get_text("\n").splitlines()]
     lines = [ln for ln in lines if ln]
 
@@ -891,7 +913,6 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     while i < len(lines):
         ln = lines[i]
 
-        # Вариант А: "Мюнстер 9 ярмарок" на одной строке
         m_same = same_line_city_re.match(ln)
         if m_same:
             cand_city = ru_city_to_de(m_same.group(1))
@@ -900,7 +921,6 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                 i += 1
                 continue
 
-        # Вариант Б: "Мюнстер" на строке i, "9 ярмарок" на строке i+1 (или i+2)
         if len(ln) <= 40:
             cand_city = ru_city_to_de(ln)
             is_known_city = (cand_city.lower() in CITY_COORDS) or (ln.lower() in RU_TO_DE_CITY)
@@ -914,7 +934,6 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                     i += 3
                     continue
 
-        # Поиск диапазона дат ярмарки: 16.11–23.12
         m_range = DATE_RANGE_SHORT_RE.search(ln)
         if m_range and current_city_de and len(ln) <= 180:
             try:
@@ -929,12 +948,12 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                 continue
 
             card_lines = []
-            tail_after_date = ln[m_range.end():].strip(" ·•:-")
+            tail_after_date = JUNK_BETEP_RE.sub("", ln[m_range.end():]).strip(" ·•:-")
             if len(tail_after_date) >= 4:
                 card_lines.append(tail_after_date)
 
             j = i + 1
-            while j < len(lines) and len(card_lines) < 8:
+            while j < len(lines) and len(card_lines) < 9:
                 nxt = lines[j]
                 if same_line_city_re.match(nxt):
                     break
@@ -944,7 +963,10 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                     break
                 if re.match(r"^(?:идёт|откроется)\b", nxt, re.I) and card_lines:
                     break
-                card_lines.append(nxt)
+
+                nxt_clean = JUNK_BETEP_RE.sub("", nxt).strip(" ·•:-")
+                if nxt_clean:
+                    card_lines.append(nxt_clean)
                 j += 1
 
             if card_lines:
@@ -973,7 +995,7 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
                 venue = f"{addr_clean}, {current_city_de}".strip(", ") if addr_clean else current_city_de
                 full_text = " ".join([title] + card_lines)
-                desc_text = f"{desc_parts[0][:140]} · Источник: betep.de" if desc_parts else "Источник: betep.de"
+                desc_text = desc_parts[0][:180] if desc_parts else ""
 
                 local_key = (start_d.isoformat(), current_city_de.lower(), re.sub(r"\W+", "", title.lower())[:24])
                 if local_key not in seen_local:
@@ -989,7 +1011,8 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                         "indoor": detect_indoor(full_text),
                         "category": "christmas",
                         "description": desc_text,
-                        "source": "betep",
+                        "source": "betep.de",
+                        "lang_origin": "ru",
                         "raw_text": full_text,
                     })
 
@@ -1054,6 +1077,24 @@ def main():
         time.sleep(0.4)
 
     geocoder = Geocoder(max_api_calls=55)
+
+    # Переводим русскоязычные события (betep.de) на украинский и немецкий с кэшированием
+    ru_texts_to_translate = []
+    for it in raw_items:
+        if it.get("lang_origin") == "ru":
+            if it.get("title"):
+                ru_texts_to_translate.append(it["title"])
+            if it.get("description"):
+                ru_texts_to_translate.append(it["description"])
+
+    if ru_texts_to_translate:
+        if translate_ru_batch(ru_texts_to_translate, "uk", geocoder.cache):
+            geocoder.dirty = True
+        if translate_ru_batch(ru_texts_to_translate, "de", geocoder.cache):
+            geocoder.dirty = True
+
+    tr_store = geocoder.cache.get("__tr__", {})
+
     normalized = []
     seen_keys = set()
     spot_counts = {}
@@ -1107,10 +1148,26 @@ def main():
             "lng": lng,
             "price": "",
             "description": item["description"],
+            "source": item.get("source", ""),
             "dayType": day_type,
         }
         if ev_end != ev_date:
             ev_obj["endDate"] = ev_end.isoformat()
+
+        if item.get("lang_origin") == "ru":
+            t_ua = tr_store.get(f"uk|{item['title']}")
+            t_de = tr_store.get(f"de|{item['title']}")
+            if t_ua:
+                ev_obj["title_ua"] = t_ua
+            if t_de:
+                ev_obj["title_de"] = t_de
+            if item["description"]:
+                d_ua = tr_store.get(f"uk|{item['description']}")
+                d_de = tr_store.get(f"de|{item['description']}")
+                if d_ua:
+                    ev_obj["description_ua"] = d_ua
+                if d_de:
+                    ev_obj["description_de"] = d_de
 
         normalized.append(ev_obj)
 
