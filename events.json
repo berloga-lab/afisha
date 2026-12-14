@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 19:29 CET",
+  "updated_at": "2026-12-14 19:42 CET",
   "region": "Europe / NRW",
   "events": [
     {
@@ -2785,7 +2785,7 @@
       "dayType": "weekday",
       "title_de": "Dortmunder Weihnachtsmarkt",
       "title_ru": "Dortmunder Рождественский базар",
-      "title_ua": "Dortmunder Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Dortmunder"
     },
     {
       "id": "ev-08d939364f08",
@@ -2824,8 +2824,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Mittelalterlicher Weihnachtsmarkt auf dem Flachsmarkt in Essen",
-      "title_ru": "Средневековый рождественский базар на Flachsmarkt в Essen",
-      "title_ua": "Середньовічний різдвяний ярмарок Flachsmarkt року в Essen році"
+      "title_ru": "Средневековый рождественский базар в Flachsmarkt в Essen",
+      "title_ua": "Середньовічний різдвяний ярмарок на Flachsmarkt в Essen"
     },
     {
       "id": "ev-34afe85e5bd3",
@@ -2844,7 +2844,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Internationaler Weihnachtsmarkt Essen",
-      "title_ru": "Internationaler Рождественский базар Essen",
+      "title_ru": "Internationaler Рождественская ярмарка Essen",
       "title_ua": "Internationaler Різдвяний ярмарок Essen"
     },
     {
@@ -2865,7 +2865,7 @@
       "dayType": "weekday",
       "title_de": "Gelsen-Trödel (Trödelmarkt an der Trabrennbahn GE)",
       "title_ru": "Gelsen-Trödel (барахолка Trabrennbahn GE)",
-      "title_ua": "Gelsen-Trödel (барахолка на Trabrennbahn GE)"
+      "title_ua": "Gelsen-Trödel (блошиний ринок у Trabrennbahn GE)"
     },
     {
       "id": "ev-73b9cde8fb83",
@@ -2884,7 +2884,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt City Gelsenkirchen",
-      "title_ru": "Рождественская ярмарка City Gelsenkirchen",
+      "title_ru": "Рождественский базар City Gelsenkirchen",
       "title_ua": "Різдвяний ярмарок City Gelsenkirchen"
     },
     {
@@ -2924,7 +2924,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Nostalgischer Weihnachtsmarkt Hattingen",
-      "title_ru": "Nostalgischer Рождественский базар Hattingen",
+      "title_ru": "Nostalgischer Рождественская ярмарка Hattingen",
       "title_ua": "Nostalgischer Різдвяний ярмарок Hattingen"
     },
     {
@@ -2965,11 +2965,11 @@
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt in Lippstadt",
       "title_ru": "Рождественский базар в Lippstadt",
-      "title_ua": "Різдвяний ярмарок Lippstadt року"
+      "title_ua": "Різдвяний ярмарок у Lippstadt"
     },
     {
       "id": "ev-6007a2ba3124",
-      "title": "LünerWeihnachtsmarkt in der Sternengasse",
+      "title": "Lüner Weihnachtsmarkt in der Sternengasse",
       "category": "christmas",
       "city": "Lünen",
       "venue": "44532 Lünen, Lange Straße 20",
@@ -2977,15 +2977,15 @@
       "dateLabel": "14 дек (Пн)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.61411,
-      "lng": 7.5301,
+      "lat": 51.61447,
+      "lng": 7.53098,
       "price": "",
       "description": "",
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
-      "title_de": "LünerWeihnachtsmarkt in der Sternengasse",
-      "title_ru": "LünerWeihnachtsmarkt в Sternengasse",
-      "title_ua": "LünerWeihnachtsmarkt у Sternengasse"
+      "title_de": "Lüner Weihnachtsmarkt in der Sternengasse",
+      "title_ru": "Рождественская ярмарка Lüner в Sternengasse",
+      "title_ua": "Різдвяний ярмарок Lüner в Sternengasse"
     },
     {
       "id": "ev-df11efd0cb19",
@@ -3004,8 +3004,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt im Einkaufscenter Marler Stern",
-      "title_ru": "Рождественская ярмарка по телефону Einkaufscenter Marler Stern.",
-      "title_ua": "Різдвяний ярмарок за номером Einkaufscenter Marler Stern"
+      "title_ru": "Рождественский базар в Einkaufscenter Marler Stern",
+      "title_ua": "Різдвяний ярмарок у Einkaufscenter Marler Stern"
     },
     {
       "id": "ev-ed49961f2a14",
@@ -3044,8 +3044,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt *Rund um das Rathaus* in Münster",
-      "title_ru": "Рождественский базар *Около Rathaus* в Münster году",
-      "title_ua": "Різдвяний ярмарок *Близько Rathaus* у Münster"
+      "title_ru": "Рождественский базар *Вокруг Rathaus* в Münster",
+      "title_ua": "Різдвяний ярмарок *Навколо Rathaus* в Münster"
     },
     {
       "id": "ev-52137c479730",
@@ -3084,8 +3084,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt an der Lambertikirche Münster",
-      "title_ru": "Рождественский базар по телефону Lambertikirche Münster.",
-      "title_ua": "Різдвяний ярмарок на Lambertikirche Münster"
+      "title_ru": "Рождественский базар в Lambertikirche Münster",
+      "title_ua": "Різдвяний ярмарок у Lambertikirche Münster"
     },
     {
       "id": "ev-027b0f583014",
@@ -3105,7 +3105,7 @@
       "dayType": "weekday",
       "title_de": "Münsters fairer Weihnachtsmarkt - regional & nachhaltig",
       "title_ru": "Рождественская ярмарка Münsters – региональная и устойчивая",
-      "title_ua": "Münsters ярмарок Різдвяний ярмарок - регіональний і стійкий"
+      "title_ua": "Ярмарковий різдвяний ярмарок Münsters - регіональний і стійкий"
     },
     {
       "id": "ev-a3df328a4a2a",
@@ -3144,8 +3144,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Der Weihnachtsmarkt Münster am Aegidiimarkt",
-      "title_ru": "Рождественская ярмарка Münster на Aegidiimarkt.",
-      "title_ua": "Різдвяний ярмарок Münster на Aegidiimarkt"
+      "title_ru": "Рождественская ярмарка Münster в Aegidiimarkt",
+      "title_ua": "Різдвяний ярмарок Münster в Aegidiimarkt"
     },
     {
       "id": "ev-cac363adaf92",
@@ -3165,7 +3165,7 @@
       "dayType": "weekday",
       "title_de": "Nordhorner Weihnachtsmarkt",
       "title_ru": "Nordhorner Рождественский базар",
-      "title_ua": "Nordhorner Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Nordhorner"
     },
     {
       "id": "ev-90667d6a0ed0",
@@ -3204,8 +3204,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Emszauber – Weihnachtsmarkt auf den Emsterrassen",
-      "title_ru": "Emszauber – Рождественская ярмарка на Emsterrassen.",
-      "title_ua": "Emszauber – Різдвяний ярмарок Emsterrassen"
+      "title_ru": "Emszauber – Рождественская ярмарка на Emsterrassen",
+      "title_ua": "Emszauber – Різдвяний ярмарок на Emsterrassen"
     },
     {
       "id": "ev-26bc5f80ebb1",
@@ -3225,7 +3225,7 @@
       "dayType": "weekday",
       "title_de": "Soester Weihnachtsmarkt",
       "title_ru": "Soester Рождественский базар",
-      "title_ua": "Soester Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Soester"
     },
     {
       "id": "ev-91abe898e0c5",
@@ -3325,7 +3325,7 @@
       "dayType": "weekday",
       "title_de": "Dortmunder Weihnachtsmarkt",
       "title_ru": "Dortmunder Рождественский базар",
-      "title_ua": "Dortmunder Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Dortmunder"
     },
     {
       "id": "ev-dda4a04757ac",
@@ -3364,8 +3364,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Mittelalterlicher Weihnachtsmarkt auf dem Flachsmarkt in Essen",
-      "title_ru": "Средневековый рождественский базар на Flachsmarkt в Essen",
-      "title_ua": "Середньовічний різдвяний ярмарок Flachsmarkt року в Essen році"
+      "title_ru": "Средневековый рождественский базар в Flachsmarkt в Essen",
+      "title_ua": "Середньовічний різдвяний ярмарок на Flachsmarkt в Essen"
     },
     {
       "id": "ev-8ed5ee23134d",
@@ -3384,7 +3384,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Internationaler Weihnachtsmarkt Essen",
-      "title_ru": "Internationaler Рождественский базар Essen",
+      "title_ru": "Internationaler Рождественская ярмарка Essen",
       "title_ua": "Internationaler Різдвяний ярмарок Essen"
     },
     {
@@ -3404,8 +3404,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Gigantmarkt - Trödelmarkt an der Veltins Arena Gelsenkirchen",
-      "title_ru": "Gigantmarkt - Рынок барахла: Veltins Arena Gelsenkirchen",
-      "title_ua": "Gigantmarkt - Ринок сміття на Veltins Arena Gelsenkirchen"
+      "title_ru": "Gigantmarkt - Барахолка в Veltins Arena Gelsenkirchen",
+      "title_ua": "Gigantmarkt - Барахолка на Veltins Arena Gelsenkirchen"
     },
     {
       "id": "ev-a7ebc4b8559d",
@@ -3424,7 +3424,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt City Gelsenkirchen",
-      "title_ru": "Рождественская ярмарка City Gelsenkirchen",
+      "title_ru": "Рождественский базар City Gelsenkirchen",
       "title_ua": "Різдвяний ярмарок City Gelsenkirchen"
     },
     {
@@ -3464,7 +3464,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Nostalgischer Weihnachtsmarkt Hattingen",
-      "title_ru": "Nostalgischer Рождественский базар Hattingen",
+      "title_ru": "Nostalgischer Рождественская ярмарка Hattingen",
       "title_ua": "Nostalgischer Різдвяний ярмарок Hattingen"
     },
     {
@@ -3505,11 +3505,11 @@
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt in Lippstadt",
       "title_ru": "Рождественский базар в Lippstadt",
-      "title_ua": "Різдвяний ярмарок Lippstadt року"
+      "title_ua": "Різдвяний ярмарок у Lippstadt"
     },
     {
       "id": "ev-6339542acecb",
-      "title": "LünerWeihnachtsmarkt in der Sternengasse",
+      "title": "Lüner Weihnachtsmarkt in der Sternengasse",
       "category": "christmas",
       "city": "Lünen",
       "venue": "44532 Lünen, Lange Straße 20",
@@ -3517,15 +3517,15 @@
       "dateLabel": "15 дек (Вт)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.6188,
-      "lng": 7.52601,
+      "lat": 51.61889,
+      "lng": 7.52616,
       "price": "",
       "description": "",
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
-      "title_de": "LünerWeihnachtsmarkt in der Sternengasse",
-      "title_ru": "LünerWeihnachtsmarkt в Sternengasse",
-      "title_ua": "LünerWeihnachtsmarkt у Sternengasse"
+      "title_de": "Lüner Weihnachtsmarkt in der Sternengasse",
+      "title_ru": "Рождественская ярмарка Lüner в Sternengasse",
+      "title_ua": "Різдвяний ярмарок Lüner в Sternengasse"
     },
     {
       "id": "ev-97646c3ea1f3",
@@ -3544,8 +3544,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt im Einkaufscenter Marler Stern",
-      "title_ru": "Рождественская ярмарка по телефону Einkaufscenter Marler Stern.",
-      "title_ua": "Різдвяний ярмарок за номером Einkaufscenter Marler Stern"
+      "title_ru": "Рождественский базар в Einkaufscenter Marler Stern",
+      "title_ua": "Різдвяний ярмарок у Einkaufscenter Marler Stern"
     },
     {
       "id": "ev-939774c03a47",
@@ -3604,8 +3604,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt *Rund um das Rathaus* in Münster",
-      "title_ru": "Рождественский базар *Около Rathaus* в Münster году",
-      "title_ua": "Різдвяний ярмарок *Близько Rathaus* у Münster"
+      "title_ru": "Рождественский базар *Вокруг Rathaus* в Münster",
+      "title_ua": "Різдвяний ярмарок *Навколо Rathaus* в Münster"
     },
     {
       "id": "ev-3add7cab0663",
@@ -3624,8 +3624,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt an der Lambertikirche Münster",
-      "title_ru": "Рождественский базар по телефону Lambertikirche Münster.",
-      "title_ua": "Різдвяний ярмарок на Lambertikirche Münster"
+      "title_ru": "Рождественский базар в Lambertikirche Münster",
+      "title_ua": "Різдвяний ярмарок у Lambertikirche Münster"
     },
     {
       "id": "ev-87c9fc82074d",
@@ -3644,8 +3644,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Der Weihnachtsmarkt Münster am Aegidiimarkt",
-      "title_ru": "Рождественская ярмарка Münster на Aegidiimarkt.",
-      "title_ua": "Різдвяний ярмарок Münster на Aegidiimarkt"
+      "title_ru": "Рождественская ярмарка Münster в Aegidiimarkt",
+      "title_ua": "Різдвяний ярмарок Münster в Aegidiimarkt"
     },
     {
       "id": "ev-35c79ae880aa",
@@ -3685,7 +3685,7 @@
       "dayType": "weekday",
       "title_de": "Münsters fairer Weihnachtsmarkt - regional & nachhaltig",
       "title_ru": "Рождественская ярмарка Münsters – региональная и устойчивая",
-      "title_ua": "Münsters ярмарок Різдвяний ярмарок - регіональний і стійкий"
+      "title_ua": "Ярмарковий різдвяний ярмарок Münsters - регіональний і стійкий"
     },
     {
       "id": "ev-57e2943cf8c9",
@@ -3705,7 +3705,7 @@
       "dayType": "weekday",
       "title_de": "Nordhorner Weihnachtsmarkt",
       "title_ru": "Nordhorner Рождественский базар",
-      "title_ua": "Nordhorner Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Nordhorner"
     },
     {
       "id": "ev-0b0b21368379",
@@ -3744,8 +3744,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Emszauber – Weihnachtsmarkt auf den Emsterrassen",
-      "title_ru": "Emszauber – Рождественская ярмарка на Emsterrassen.",
-      "title_ua": "Emszauber – Різдвяний ярмарок Emsterrassen"
+      "title_ru": "Emszauber – Рождественская ярмарка на Emsterrassen",
+      "title_ua": "Emszauber – Різдвяний ярмарок на Emsterrassen"
     },
     {
       "id": "ev-60c87593a996",
@@ -3765,7 +3765,7 @@
       "dayType": "weekday",
       "title_de": "Soester Weihnachtsmarkt",
       "title_ru": "Soester Рождественский базар",
-      "title_ua": "Soester Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Soester"
     },
     {
       "id": "ev-5318f7a573bf",
@@ -3884,7 +3884,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Trödelmarkt Dortmund an der Bornstraße",
-      "title_ru": "Барахолка Dortmund на Bornstraße",
+      "title_ru": "Барахолка Dortmund в Bornstraße",
       "title_ua": "Барахолка Dortmund на Bornstraße"
     },
     {
@@ -3905,7 +3905,7 @@
       "dayType": "weekday",
       "title_de": "Dortmunder Weihnachtsmarkt",
       "title_ru": "Dortmunder Рождественский базар",
-      "title_ua": "Dortmunder Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Dortmunder"
     },
     {
       "id": "ev-0cfa06283769",
@@ -3944,7 +3944,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Internationaler Weihnachtsmarkt Essen",
-      "title_ru": "Internationaler Рождественский базар Essen",
+      "title_ru": "Internationaler Рождественская ярмарка Essen",
       "title_ua": "Internationaler Різдвяний ярмарок Essen"
     },
     {
@@ -3964,8 +3964,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Mittelalterlicher Weihnachtsmarkt auf dem Flachsmarkt in Essen",
-      "title_ru": "Средневековый рождественский базар на Flachsmarkt в Essen",
-      "title_ua": "Середньовічний різдвяний ярмарок Flachsmarkt року в Essen році"
+      "title_ru": "Средневековый рождественский базар в Flachsmarkt в Essen",
+      "title_ua": "Середньовічний різдвяний ярмарок на Flachsmarkt в Essen"
     },
     {
       "id": "ev-1e0635146f40",
@@ -3985,7 +3985,7 @@
       "dayType": "weekday",
       "title_de": "Gelsen-Trödel (Trödelmarkt an der Trabrennbahn GE)",
       "title_ru": "Gelsen-Trödel (барахолка Trabrennbahn GE)",
-      "title_ua": "Gelsen-Trödel (барахолка на Trabrennbahn GE)"
+      "title_ua": "Gelsen-Trödel (блошиний ринок у Trabrennbahn GE)"
     },
     {
       "id": "ev-60a6c3bb3679",
@@ -4004,7 +4004,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt City Gelsenkirchen",
-      "title_ru": "Рождественская ярмарка City Gelsenkirchen",
+      "title_ru": "Рождественский базар City Gelsenkirchen",
       "title_ua": "Різдвяний ярмарок City Gelsenkirchen"
     },
     {
@@ -4044,7 +4044,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Nostalgischer Weihnachtsmarkt Hattingen",
-      "title_ru": "Nostalgischer Рождественский базар Hattingen",
+      "title_ru": "Nostalgischer Рождественская ярмарка Hattingen",
       "title_ua": "Nostalgischer Різдвяний ярмарок Hattingen"
     },
     {
@@ -4085,11 +4085,11 @@
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt in Lippstadt",
       "title_ru": "Рождественский базар в Lippstadt",
-      "title_ua": "Різдвяний ярмарок Lippstadt року"
+      "title_ua": "Різдвяний ярмарок у Lippstadt"
     },
     {
       "id": "ev-2f688286cdbe",
-      "title": "LünerWeihnachtsmarkt in der Sternengasse",
+      "title": "Lüner Weihnachtsmarkt in der Sternengasse",
       "category": "christmas",
       "city": "Lünen",
       "venue": "44532 Lünen, Lange Straße 20",
@@ -4097,15 +4097,15 @@
       "dateLabel": "16 дек (Ср)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.61721,
-      "lng": 7.53245,
+      "lat": 51.61694,
+      "lng": 7.53251,
       "price": "",
       "description": "",
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
-      "title_de": "LünerWeihnachtsmarkt in der Sternengasse",
-      "title_ru": "LünerWeihnachtsmarkt в Sternengasse",
-      "title_ua": "LünerWeihnachtsmarkt у Sternengasse"
+      "title_de": "Lüner Weihnachtsmarkt in der Sternengasse",
+      "title_ru": "Рождественская ярмарка Lüner в Sternengasse",
+      "title_ua": "Різдвяний ярмарок Lüner в Sternengasse"
     },
     {
       "id": "ev-0160d63eefda",
@@ -4124,8 +4124,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt im Einkaufscenter Marler Stern",
-      "title_ru": "Рождественская ярмарка по телефону Einkaufscenter Marler Stern.",
-      "title_ua": "Різдвяний ярмарок за номером Einkaufscenter Marler Stern"
+      "title_ru": "Рождественский базар в Einkaufscenter Marler Stern",
+      "title_ua": "Різдвяний ярмарок у Einkaufscenter Marler Stern"
     },
     {
       "id": "ev-fad7a6bd7a87",
@@ -4164,7 +4164,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "weekday",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -4204,8 +4204,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt *Rund um das Rathaus* in Münster",
-      "title_ru": "Рождественский базар *Около Rathaus* в Münster году",
-      "title_ua": "Різдвяний ярмарок *Близько Rathaus* у Münster"
+      "title_ru": "Рождественский базар *Вокруг Rathaus* в Münster",
+      "title_ua": "Різдвяний ярмарок *Навколо Rathaus* в Münster"
     },
     {
       "id": "ev-25f3e77510c7",
@@ -4225,7 +4225,7 @@
       "dayType": "weekday",
       "title_de": "Münsters fairer Weihnachtsmarkt - regional & nachhaltig",
       "title_ru": "Рождественская ярмарка Münsters – региональная и устойчивая",
-      "title_ua": "Münsters ярмарок Різдвяний ярмарок - регіональний і стійкий"
+      "title_ua": "Ярмарковий різдвяний ярмарок Münsters - регіональний і стійкий"
     },
     {
       "id": "ev-258c049577d2",
@@ -4244,8 +4244,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt an der Lambertikirche Münster",
-      "title_ru": "Рождественский базар по телефону Lambertikirche Münster.",
-      "title_ua": "Різдвяний ярмарок на Lambertikirche Münster"
+      "title_ru": "Рождественский базар в Lambertikirche Münster",
+      "title_ua": "Різдвяний ярмарок у Lambertikirche Münster"
     },
     {
       "id": "ev-774ff60753cd",
@@ -4264,8 +4264,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Der Weihnachtsmarkt Münster am Aegidiimarkt",
-      "title_ru": "Рождественская ярмарка Münster на Aegidiimarkt.",
-      "title_ua": "Різдвяний ярмарок Münster на Aegidiimarkt"
+      "title_ru": "Рождественская ярмарка Münster в Aegidiimarkt",
+      "title_ua": "Різдвяний ярмарок Münster в Aegidiimarkt"
     },
     {
       "id": "ev-774768a5dafb",
@@ -4305,7 +4305,7 @@
       "dayType": "weekday",
       "title_de": "Nordhorner Weihnachtsmarkt",
       "title_ru": "Nordhorner Рождественский базар",
-      "title_ua": "Nordhorner Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Nordhorner"
     },
     {
       "id": "ev-79e412d751e7",
@@ -4344,8 +4344,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Emszauber – Weihnachtsmarkt auf den Emsterrassen",
-      "title_ru": "Emszauber – Рождественская ярмарка на Emsterrassen.",
-      "title_ua": "Emszauber – Різдвяний ярмарок Emsterrassen"
+      "title_ru": "Emszauber – Рождественская ярмарка на Emsterrassen",
+      "title_ua": "Emszauber – Різдвяний ярмарок на Emsterrassen"
     },
     {
       "id": "ev-62ae4c171ae1",
@@ -4364,8 +4364,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Trödelmarkt in Recklinghausen an der Vestlandhalle",
-      "title_ru": "Барахолка Recklinghausen на Vestlandhalle",
-      "title_ua": "Барахолка в Recklinghausen на Vestlandhalle"
+      "title_ru": "Блошиный рынок в Recklinghausen в Vestlandhalle",
+      "title_ua": "Блошиний ринок у Recklinghausen на Vestlandhalle"
     },
     {
       "id": "ev-b7d54ef744cc",
@@ -4385,7 +4385,7 @@
       "dayType": "weekday",
       "title_de": "Soester Weihnachtsmarkt",
       "title_ru": "Soester Рождественский базар",
-      "title_ua": "Soester Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Soester"
     },
     {
       "id": "ev-3d5a10aa6dd3",
@@ -4464,7 +4464,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt Bad Sassendorf",
-      "title_ru": "Рождественская ярмарка Bad Sassendorf",
+      "title_ru": "Рождественский базар Bad Sassendorf",
       "title_ua": "Різдвяний ярмарок Bad Sassendorf"
     },
     {
@@ -4505,7 +4505,7 @@
       "dayType": "weekday",
       "title_de": "Frischemarkt in Langendreer",
       "title_ru": "Frischemarkt в Langendreer",
-      "title_ua": "Frischemarkt на Langendreer"
+      "title_ua": "Frischemarkt до Langendreer"
     },
     {
       "id": "ev-24f5feea3ad0",
@@ -4544,8 +4544,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Feierabend Adventsmarkt Bochum",
-      "title_ru": "Feierabend Рождественский рынок Bochum",
-      "title_ua": "Feierabend Адвент-ринок Bochum"
+      "title_ru": "Feierabend Адвент-маркет Bochum",
+      "title_ua": "Feierabend Адвент-маркет Bochum"
     },
     {
       "id": "ev-331f19bf2947",
@@ -4565,7 +4565,7 @@
       "dayType": "weekday",
       "title_de": "Adventsmarkt Bochumer Eventcenter",
       "title_ru": "Адвент-маркет Bochumer Eventcenter",
-      "title_ua": "Адвент-ринок Bochumer Eventcenter"
+      "title_ua": "Адвент-маркет Bochumer Eventcenter"
     },
     {
       "id": "ev-eb37164dfb86",
@@ -4584,8 +4584,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Flohmarkt an der Rennbahn in Dortmund-Wambel",
-      "title_ru": "Барахолка на Rennbahn в Dortmund-Wambel",
-      "title_ua": "Барахолка на Rennbahn в Dortmund-Wambel"
+      "title_ru": "Барахолка в Rennbahn в Dortmund-Wambel",
+      "title_ua": "Блошиний ринок на Rennbahn в Dortmund-Wambel"
     },
     {
       "id": "ev-fcd5cf27014d",
@@ -4605,7 +4605,7 @@
       "dayType": "weekday",
       "title_de": "Dortmunder Weihnachtsmarkt",
       "title_ru": "Dortmunder Рождественский базар",
-      "title_ua": "Dortmunder Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Dortmunder"
     },
     {
       "id": "ev-6be654c548b9",
@@ -4644,8 +4644,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Trödelmarkt Essen im \"Drive In\" - Autokino",
-      "title_ru": "Барахолка Essen в \"Drive В\" - Autokino",
-      "title_ua": "Барахолка Essen в \"Drive В\" - Autokino"
+      "title_ru": "Барахолка Essen в \"Drive In\" - Autokino",
+      "title_ua": "Барахолка Essen в \"Drive In\" - Autokino"
     },
     {
       "id": "ev-a11fbaac7d1e",
@@ -4664,8 +4664,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Mittelalterlicher Weihnachtsmarkt auf dem Flachsmarkt in Essen",
-      "title_ru": "Средневековый рождественский базар на Flachsmarkt в Essen",
-      "title_ua": "Середньовічний різдвяний ярмарок Flachsmarkt року в Essen році"
+      "title_ru": "Средневековый рождественский базар в Flachsmarkt в Essen",
+      "title_ua": "Середньовічний різдвяний ярмарок на Flachsmarkt в Essen"
     },
     {
       "id": "ev-640cd564605a",
@@ -4684,7 +4684,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Internationaler Weihnachtsmarkt Essen",
-      "title_ru": "Internationaler Рождественский базар Essen",
+      "title_ru": "Internationaler Рождественская ярмарка Essen",
       "title_ua": "Internationaler Різдвяний ярмарок Essen"
     },
     {
@@ -4704,7 +4704,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt City Gelsenkirchen",
-      "title_ru": "Рождественская ярмарка City Gelsenkirchen",
+      "title_ru": "Рождественский базар City Gelsenkirchen",
       "title_ua": "Різдвяний ярмарок City Gelsenkirchen"
     },
     {
@@ -4744,7 +4744,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Nostalgischer Weihnachtsmarkt Hattingen",
-      "title_ru": "Nostalgischer Рождественский базар Hattingen",
+      "title_ru": "Nostalgischer Рождественская ярмарка Hattingen",
       "title_ua": "Nostalgischer Різдвяний ярмарок Hattingen"
     },
     {
@@ -4764,8 +4764,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Mittelalter- Advent Schloss Strünkede Herne",
-      "title_ru": "Mittelalter- Advent Замок Strünkede Herne",
-      "title_ua": "Mittelalter- Advent Замок Strünkede Herne"
+      "title_ru": "Mittelalter- Advent замок Strünkede Herne",
+      "title_ua": "Mittelalter- Advent замок Strünkede Herne"
     },
     {
       "id": "ev-988f07cc6cbe",
@@ -4805,11 +4805,11 @@
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt in Lippstadt",
       "title_ru": "Рождественский базар в Lippstadt",
-      "title_ua": "Різдвяний ярмарок Lippstadt року"
+      "title_ua": "Різдвяний ярмарок у Lippstadt"
     },
     {
       "id": "ev-9e0ad88dc71f",
-      "title": "LünerWeihnachtsmarkt in der Sternengasse",
+      "title": "Lüner Weihnachtsmarkt in der Sternengasse",
       "category": "christmas",
       "city": "Lünen",
       "venue": "44532 Lünen, Lange Straße 20",
@@ -4817,15 +4817,15 @@
       "dateLabel": "17 дек (Чт)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.61515,
-      "lng": 7.52533,
+      "lat": 51.61401,
+      "lng": 7.5275,
       "price": "",
       "description": "",
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
-      "title_de": "LünerWeihnachtsmarkt in der Sternengasse",
-      "title_ru": "LünerWeihnachtsmarkt в Sternengasse",
-      "title_ua": "LünerWeihnachtsmarkt у Sternengasse"
+      "title_de": "Lüner Weihnachtsmarkt in der Sternengasse",
+      "title_ru": "Рождественская ярмарка Lüner в Sternengasse",
+      "title_ua": "Різдвяний ярмарок Lüner в Sternengasse"
     },
     {
       "id": "ev-04fcc042db9f",
@@ -4844,8 +4844,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt im Einkaufscenter Marler Stern",
-      "title_ru": "Рождественская ярмарка по телефону Einkaufscenter Marler Stern.",
-      "title_ua": "Різдвяний ярмарок за номером Einkaufscenter Marler Stern"
+      "title_ru": "Рождественский базар в Einkaufscenter Marler Stern",
+      "title_ua": "Різдвяний ярмарок у Einkaufscenter Marler Stern"
     },
     {
       "id": "ev-936301a90ac3",
@@ -4884,8 +4884,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Bücher- und Krammarkt",
-      "title_ru": "Bücher- и Краммаркт",
-      "title_ua": "Bücher- і Krammarkt"
+      "title_ru": "Рынок книг и барахла",
+      "title_ua": "Книжковий і непотрібний ринок"
     },
     {
       "id": "ev-f1735dd108bf",
@@ -4904,8 +4904,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt an der Lambertikirche Münster",
-      "title_ru": "Рождественский базар по телефону Lambertikirche Münster.",
-      "title_ua": "Різдвяний ярмарок на Lambertikirche Münster"
+      "title_ru": "Рождественский базар в Lambertikirche Münster",
+      "title_ua": "Різдвяний ярмарок у Lambertikirche Münster"
     },
     {
       "id": "ev-79b39aac66bf",
@@ -4945,7 +4945,7 @@
       "dayType": "weekday",
       "title_de": "Soester Weihnachtsmarkt",
       "title_ru": "Soester Рождественский базар",
-      "title_ua": "Soester Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Soester"
     },
     {
       "id": "ev-dbfca90853a0",
@@ -5004,7 +5004,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt Bad Sassendorf",
-      "title_ru": "Рождественская ярмарка Bad Sassendorf",
+      "title_ru": "Рождественский базар Bad Sassendorf",
       "title_ua": "Різдвяний ярмарок Bad Sassendorf"
     },
     {
@@ -5065,7 +5065,7 @@
       "dayType": "weekday",
       "title_de": "Adventsmarkt Bochumer Eventcenter",
       "title_ru": "Адвент-маркет Bochumer Eventcenter",
-      "title_ua": "Адвент-ринок Bochumer Eventcenter"
+      "title_ua": "Адвент-маркет Bochumer Eventcenter"
     },
     {
       "id": "ev-d1365aa035e3",
@@ -5084,8 +5084,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Feierabend Adventsmarkt Bochum",
-      "title_ru": "Feierabend Рождественский рынок Bochum",
-      "title_ua": "Feierabend Адвент-ринок Bochum"
+      "title_ru": "Feierabend Адвент-маркет Bochum",
+      "title_ua": "Feierabend Адвент-маркет Bochum"
     },
     {
       "id": "ev-c8eca36f1ba4",
@@ -5105,7 +5105,7 @@
       "dayType": "weekday",
       "title_de": "Dortmunder Weihnachtsmarkt",
       "title_ru": "Dortmunder Рождественский базар",
-      "title_ua": "Dortmunder Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Dortmunder"
     },
     {
       "id": "ev-966a660413e4",
@@ -5124,8 +5124,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Bewerbung für einen Standplatz zum 2. Weihnachtsmarkt",
-      "title_ru": "Bewerbung на Standplatz zum 2-й рождественский базар",
-      "title_ua": "Bewerbung для другого різдвяного ярмарку Standplatz zum"
+      "title_ru": "Bewerbung для второй рождественской ярмарки Standplatz zum",
+      "title_ua": "Bewerbung для 2-го різдвяного ярмарку Standplatz zum"
     },
     {
       "id": "ev-4e15f733ba46",
@@ -5165,7 +5165,7 @@
       "dayType": "weekday",
       "title_de": "Gelsen-Trödel (Trödelmarkt an der Trabrennbahn GE)",
       "title_ru": "Gelsen-Trödel (барахолка Trabrennbahn GE)",
-      "title_ua": "Gelsen-Trödel (барахолка на Trabrennbahn GE)"
+      "title_ua": "Gelsen-Trödel (блошиний ринок у Trabrennbahn GE)"
     },
     {
       "id": "ev-bb04d6d40328",
@@ -5204,8 +5204,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Mittelalter- Advent Schloss Strünkede Herne",
-      "title_ru": "Mittelalter- Advent Замок Strünkede Herne",
-      "title_ua": "Mittelalter- Advent Замок Strünkede Herne"
+      "title_ru": "Mittelalter- Advent замок Strünkede Herne",
+      "title_ua": "Mittelalter- Advent замок Strünkede Herne"
     },
     {
       "id": "ev-18236bbe482e",
@@ -5245,11 +5245,11 @@
       "dayType": "weekday",
       "title_de": "Weihnachtsmarkt in Lippstadt",
       "title_ru": "Рождественский базар в Lippstadt",
-      "title_ua": "Різдвяний ярмарок Lippstadt року"
+      "title_ua": "Різдвяний ярмарок у Lippstadt"
     },
     {
       "id": "ev-66d1b0631951",
-      "title": "LünerWeihnachtsmarkt in der Sternengasse",
+      "title": "Lüner Weihnachtsmarkt in der Sternengasse",
       "category": "christmas",
       "city": "Lünen",
       "venue": "44532 Lünen, Lange Straße 20",
@@ -5257,15 +5257,15 @@
       "dateLabel": "18 дек (Пт)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.61939,
-      "lng": 7.52749,
+      "lat": 51.61941,
+      "lng": 7.52958,
       "price": "",
       "description": "",
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
-      "title_de": "LünerWeihnachtsmarkt in der Sternengasse",
-      "title_ru": "LünerWeihnachtsmarkt в Sternengasse",
-      "title_ua": "LünerWeihnachtsmarkt у Sternengasse"
+      "title_de": "Lüner Weihnachtsmarkt in der Sternengasse",
+      "title_ru": "Рождественская ярмарка Lüner в Sternengasse",
+      "title_ua": "Різдвяний ярмарок Lüner в Sternengasse"
     },
     {
       "id": "ev-cee4c3129d31",
@@ -5284,8 +5284,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Bücher- und Krammarkt",
-      "title_ru": "Bücher- и Краммаркт",
-      "title_ua": "Bücher- і Krammarkt"
+      "title_ru": "Рынок книг и барахла",
+      "title_ua": "Книжковий і непотрібний ринок"
     },
     {
       "id": "ev-14a1bf55e8db",
@@ -5305,7 +5305,7 @@
       "dayType": "weekday",
       "title_de": "Soester Weihnachtsmarkt",
       "title_ru": "Soester Рождественский базар",
-      "title_ua": "Soester Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Soester"
     },
     {
       "id": "ev-34ba7eac8457",
@@ -5344,7 +5344,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Antik und Trödelmarkt Bestwig Velemde Schützenhalle und Kirmesplatz",
-      "title_ru": "Антиквариат и барахолка Bestwig Velemde Schützenhalle и Kirmesplatz",
+      "title_ru": "Антикварный и блошиный рынок Bestwig Velemde Schützenhalle и Kirmesplatz",
       "title_ua": "Антикварний і блошиний ринок Bestwig Velemde Schützenhalle і Kirmesplatz"
     },
     {
@@ -5364,8 +5364,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Rathaus Flohmarkt Bochum",
-      "title_ru": "Rathaus барахолка Bochum",
-      "title_ua": "Rathaus Барахолка Bochum"
+      "title_ru": "Rathaus блошиный рынок Bochum",
+      "title_ua": "Барахолка Rathaus Bochum"
     },
     {
       "id": "ev-dd23e0ba70d0",
@@ -5404,8 +5404,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt an der Ruhr-Universität Bochum",
-      "title_ru": "Рынок барахла по телефону Ruhr-Universität Bochum.",
-      "title_ua": "Ринок сміття на Ruhr-Universität Bochum"
+      "title_ru": "Барахолка в Ruhr-Universität Bochum",
+      "title_ua": "Барахолка на Ruhr-Universität Bochum"
     },
     {
       "id": "ev-6b2c0e9028bd",
@@ -5464,7 +5464,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt Dortmund an der Bornstraße",
-      "title_ru": "Барахолка Dortmund на Bornstraße",
+      "title_ru": "Барахолка Dortmund в Bornstraße",
       "title_ua": "Барахолка Dortmund на Bornstraße"
     },
     {
@@ -5505,7 +5505,7 @@
       "dayType": "sat",
       "title_de": "Dortmunder Weihnachtsmarkt",
       "title_ru": "Dortmunder Рождественский базар",
-      "title_ua": "Dortmunder Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Dortmunder"
     },
     {
       "id": "ev-7dc4c75b8e74",
@@ -5524,8 +5524,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Bewerbung für einen Standplatz zum 2. Weihnachtsmarkt",
-      "title_ru": "Bewerbung на Standplatz zum 2-й рождественский базар",
-      "title_ua": "Bewerbung для другого різдвяного ярмарку Standplatz zum"
+      "title_ru": "Bewerbung для второй рождественской ярмарки Standplatz zum",
+      "title_ua": "Bewerbung для 2-го різдвяного ярмарку Standplatz zum"
     },
     {
       "id": "ev-2222242b9873",
@@ -5565,7 +5565,7 @@
       "dayType": "sat",
       "title_de": "Automarkt im Autokino Essen",
       "title_ru": "Automarkt в Autokino Essen",
-      "title_ua": "Automarkt у Autokino Essen"
+      "title_ua": "Automarkt в Autokino Essen"
     },
     {
       "id": "ev-8d26204d5bc7",
@@ -5585,7 +5585,7 @@
       "dayType": "sat",
       "title_de": "Gelsen-Trödel (Trödelmarkt an der Trabrennbahn GE)",
       "title_ru": "Gelsen-Trödel (барахолка Trabrennbahn GE)",
-      "title_ua": "Gelsen-Trödel (барахолка на Trabrennbahn GE)"
+      "title_ua": "Gelsen-Trödel (блошиний ринок у Trabrennbahn GE)"
     },
     {
       "id": "ev-ba45096d9dd1",
@@ -5604,8 +5604,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Gigantmarkt - Trödelmarkt an der Veltins Arena Gelsenkirchen",
-      "title_ru": "Gigantmarkt - Рынок барахла: Veltins Arena Gelsenkirchen",
-      "title_ua": "Gigantmarkt - Ринок сміття на Veltins Arena Gelsenkirchen"
+      "title_ru": "Gigantmarkt - Барахолка в Veltins Arena Gelsenkirchen",
+      "title_ua": "Gigantmarkt - Барахолка на Veltins Arena Gelsenkirchen"
     },
     {
       "id": "ev-f3563ba3c9eb",
@@ -5624,8 +5624,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Winterpause - Flohmarkt Hamm ab 6. Feb. 2027 wieder jeden Samstag",
-      "title_ru": "Winterpause - Барахолка Hamm с 6.Feb.2027 снова каждые Samstag",
-      "title_ua": "Winterpause - Барахолка Hamm з 6. Feb. 2027 знову кожні Samstag"
+      "title_ru": "Winterpause - Барахолка Hamm от 6. Feb. Каждую субботу в 2027 году",
+      "title_ua": "Winterpause - Барахолка Hamm від 6. Feb. Знову щосуботи у 2027 році"
     },
     {
       "id": "ev-dd7979466f2a",
@@ -5644,12 +5644,12 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Mittelalter- Advent Schloss Strünkede Herne",
-      "title_ru": "Mittelalter- Advent Замок Strünkede Herne",
-      "title_ua": "Mittelalter- Advent Замок Strünkede Herne"
+      "title_ru": "Mittelalter- Advent замок Strünkede Herne",
+      "title_ua": "Mittelalter- Advent замок Strünkede Herne"
     },
     {
       "id": "ev-d51882ec594d",
-      "title": "LünerWeihnachtsmarkt in der Sternengasse",
+      "title": "Lüner Weihnachtsmarkt in der Sternengasse",
       "category": "christmas",
       "city": "Lünen",
       "venue": "44532 Lünen, Lange Straße 20",
@@ -5657,15 +5657,15 @@
       "dateLabel": "19 дек (Сб)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.61342,
-      "lng": 7.53287,
+      "lat": 51.61288,
+      "lng": 7.53187,
       "price": "",
       "description": "",
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
-      "title_de": "LünerWeihnachtsmarkt in der Sternengasse",
-      "title_ru": "LünerWeihnachtsmarkt в Sternengasse",
-      "title_ua": "LünerWeihnachtsmarkt у Sternengasse"
+      "title_de": "Lüner Weihnachtsmarkt in der Sternengasse",
+      "title_ru": "Рождественская ярмарка Lüner в Sternengasse",
+      "title_ua": "Різдвяний ярмарок Lüner в Sternengasse"
     },
     {
       "id": "ev-203126d2e583",
@@ -5685,7 +5685,7 @@
       "dayType": "sat",
       "title_de": "Broicher Schloß Weihnacht mittelalterlicher Weihnachtsmarkt",
       "title_ru": "Broicher Schloß Рождественская средневековая рождественская ярмарка",
-      "title_ua": "Broicher Schloß Різдво Середньовічний різдвяний ярмарок"
+      "title_ua": "Broicher Schloß Різдвяний середньовічний різдвяний ярмарок"
     },
     {
       "id": "ev-19369b876265",
@@ -5704,7 +5704,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "sat",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -5724,8 +5724,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt in Recklinghausen an der Vestlandhalle",
-      "title_ru": "Барахолка Recklinghausen на Vestlandhalle",
-      "title_ua": "Барахолка в Recklinghausen на Vestlandhalle"
+      "title_ru": "Блошиный рынок в Recklinghausen в Vestlandhalle",
+      "title_ua": "Блошиний ринок у Recklinghausen на Vestlandhalle"
     },
     {
       "id": "ev-f79147ebbea6",
@@ -5744,8 +5744,8 @@
       "source": "braunsmaerkte.de",
       "dayType": "sun",
       "title_de": "An der Bummannsburg 1",
-      "title_ru": "В Bummannsburg 1",
-      "title_ua": "О Bummannsburg 1"
+      "title_ru": "На Bummannsburg 1",
+      "title_ua": "На Bummannsburg 1"
     },
     {
       "id": "ev-ad729ef9e5bb",
@@ -5764,7 +5764,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Antik und Trödelmarkt Bestwig Velemde Schützenhalle und Kirmesplatz",
-      "title_ru": "Антиквариат и барахолка Bestwig Velemde Schützenhalle и Kirmesplatz",
+      "title_ru": "Антикварный и блошиный рынок Bestwig Velemde Schützenhalle и Kirmesplatz",
       "title_ua": "Антикварний і блошиний ринок Bestwig Velemde Schützenhalle і Kirmesplatz"
     },
     {
@@ -5784,8 +5784,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Melan Trödelmarkt Bochum Globus am Hannibal Center",
-      "title_ru": "Melan Барахолка Bochum Globus на Hannibal Center",
-      "title_ua": "Melan Блошиний ринок Bochum Globus на Hannibal Center"
+      "title_ru": "Барахолка Melan Bochum Globus в Hannibal Center",
+      "title_ua": "Барахолка Melan Bochum Globus на Hannibal Center"
     },
     {
       "id": "ev-bfbf86382ca4",
@@ -5824,8 +5824,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Melan Trödelmarkt Bottrop Möbel Ostermann",
-      "title_ru": "Melan Барахолка Bottrop Möbel Ostermann",
-      "title_ua": "Melan Блошиний ринок Bottrop Möbel Ostermann"
+      "title_ru": "Melan барахолка Bottrop Möbel Ostermann",
+      "title_ua": "Барахолка Melan Bottrop Möbel Ostermann"
     },
     {
       "id": "ev-f0788fc7a53a",
@@ -5844,7 +5844,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Trödelmarkt bei POCO in Dorsten",
-      "title_ru": "Блошиный рынок на POCO в Dorsten",
+      "title_ru": "Барахолка в POCO в Dorsten",
       "title_ua": "Блошиний ринок на POCO в Dorsten"
     },
     {
@@ -5864,7 +5864,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Trödelmarkt Dortmund Sonntags an der Universität",
-      "title_ru": "Барахолка Dortmund Sonntags на Universität",
+      "title_ru": "Барахолка Dortmund Sonntags в Universität",
       "title_ua": "Барахолка Dortmund Sonntags на Universität"
     },
     {
@@ -5885,7 +5885,7 @@
       "dayType": "sun",
       "title_de": "Dortmunder Weihnachtsmarkt",
       "title_ru": "Dortmunder Рождественский базар",
-      "title_ua": "Dortmunder Різдвяний ярмарок"
+      "title_ua": "Різдвяний ярмарок Dortmunder"
     },
     {
       "id": "ev-4b205488e1f3",
@@ -5904,8 +5904,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Bewerbung für einen Standplatz zum 2. Weihnachtsmarkt",
-      "title_ru": "Bewerbung на Standplatz zum 2-й рождественский базар",
-      "title_ua": "Bewerbung для другого різдвяного ярмарку Standplatz zum"
+      "title_ru": "Bewerbung для второй рождественской ярмарки Standplatz zum",
+      "title_ua": "Bewerbung для 2-го різдвяного ярмарку Standplatz zum"
     },
     {
       "id": "ev-603303153c38",
@@ -5964,8 +5964,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Trödelmarkt Haltern am See Edeka Center Bleise",
-      "title_ru": "Рынок барахла 88:10. См.: Edeka Center Bleise.",
-      "title_ua": "Ринок сміття Haltern ранку Дивіться Edeka Center Bleise"
+      "title_ru": "Барахолка Haltern у озера Edeka Center Bleise",
+      "title_ua": "Блошиний ринок Haltern на озері Edeka Center Bleise"
     },
     {
       "id": "ev-674f01d27a3a",
@@ -5984,12 +5984,12 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Mittelalter- Advent Schloss Strünkede Herne",
-      "title_ru": "Mittelalter- Advent Замок Strünkede Herne",
-      "title_ua": "Mittelalter- Advent Замок Strünkede Herne"
+      "title_ru": "Mittelalter- Advent замок Strünkede Herne",
+      "title_ua": "Mittelalter- Advent замок Strünkede Herne"
     },
     {
       "id": "ev-50cb2db7306a",
-      "title": "LünerWeihnachtsmarkt in der Sternengasse",
+      "title": "Lüner Weihnachtsmarkt in der Sternengasse",
       "category": "christmas",
       "city": "Lünen",
       "venue": "44532 Lünen, Lange Straße 20",
@@ -5997,15 +5997,15 @@
       "dateLabel": "20 дек (Вс)",
       "time": "11:00 – 17:00",
       "indoor": false,
-      "lat": 51.61845,
-      "lng": 7.52283,
+      "lat": 51.6159,
+      "lng": 7.52243,
       "price": "",
       "description": "",
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
-      "title_de": "LünerWeihnachtsmarkt in der Sternengasse",
-      "title_ru": "LünerWeihnachtsmarkt в Sternengasse",
-      "title_ua": "LünerWeihnachtsmarkt у Sternengasse"
+      "title_de": "Lüner Weihnachtsmarkt in der Sternengasse",
+      "title_ru": "Рождественская ярмарка Lüner в Sternengasse",
+      "title_ua": "Різдвяний ярмарок Lüner в Sternengasse"
     },
     {
       "id": "ev-8a00c2056174",
@@ -6025,7 +6025,7 @@
       "dayType": "sun",
       "title_de": "Broicher Schloß Weihnacht mittelalterlicher Weihnachtsmarkt",
       "title_ru": "Broicher Schloß Рождественская средневековая рождественская ярмарка",
-      "title_ua": "Broicher Schloß Різдво Середньовічний різдвяний ярмарок"
+      "title_ua": "Broicher Schloß Різдвяний середньовічний різдвяний ярмарок"
     },
     {
       "id": "ev-e57df29cda44",
@@ -6044,8 +6044,8 @@
       "source": "braunsmaerkte.de",
       "dayType": "sun",
       "title_de": "an der Alten Ziegelei 33",
-      "title_ru": "по телефону Alten Ziegelei 33",
-      "title_ua": "за номером Alten Ziegelei 33"
+      "title_ru": "в Alten Ziegelei 33",
+      "title_ua": "на Alten Ziegelei 33"
     },
     {
       "id": "ev-e878c9d4b450",
@@ -6085,7 +6085,7 @@
       "dayType": "weekday",
       "title_de": "Gelsen-Trödel (Trödelmarkt an der Trabrennbahn GE)",
       "title_ru": "Gelsen-Trödel (барахолка Trabrennbahn GE)",
-      "title_ua": "Gelsen-Trödel (барахолка на Trabrennbahn GE)"
+      "title_ua": "Gelsen-Trödel (блошиний ринок у Trabrennbahn GE)"
     },
     {
       "id": "ev-382be4b66a8b",
@@ -6124,8 +6124,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Gigantmarkt - Trödelmarkt an der Veltins Arena Gelsenkirchen",
-      "title_ru": "Gigantmarkt - Рынок барахла: Veltins Arena Gelsenkirchen",
-      "title_ua": "Gigantmarkt - Ринок сміття на Veltins Arena Gelsenkirchen"
+      "title_ru": "Gigantmarkt - Барахолка в Veltins Arena Gelsenkirchen",
+      "title_ua": "Gigantmarkt - Барахолка на Veltins Arena Gelsenkirchen"
     },
     {
       "id": "ev-d371e623304b",
@@ -6164,7 +6164,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Trödelmarkt Dortmund an der Bornstraße",
-      "title_ru": "Барахолка Dortmund на Bornstraße",
+      "title_ru": "Барахолка Dortmund в Bornstraße",
       "title_ua": "Барахолка Dortmund на Bornstraße"
     },
     {
@@ -6205,7 +6205,7 @@
       "dayType": "weekday",
       "title_de": "Gelsen-Trödel (Trödelmarkt an der Trabrennbahn GE)",
       "title_ru": "Gelsen-Trödel (барахолка Trabrennbahn GE)",
-      "title_ua": "Gelsen-Trödel (барахолка на Trabrennbahn GE)"
+      "title_ua": "Gelsen-Trödel (блошиний ринок у Trabrennbahn GE)"
     },
     {
       "id": "ev-a9c4f4f8d9be",
@@ -6224,7 +6224,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "weekday",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -6244,8 +6244,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Trödelmarkt in Recklinghausen an der Vestlandhalle",
-      "title_ru": "Барахолка Recklinghausen на Vestlandhalle",
-      "title_ua": "Барахолка в Recklinghausen на Vestlandhalle"
+      "title_ru": "Блошиный рынок в Recklinghausen в Vestlandhalle",
+      "title_ua": "Блошиний ринок у Recklinghausen на Vestlandhalle"
     },
     {
       "id": "ev-e88efd5d9bf3",
@@ -6264,8 +6264,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Trödelmarkt Essen im \"Drive In\" - Autokino",
-      "title_ru": "Барахолка Essen в \"Drive В\" - Autokino",
-      "title_ua": "Барахолка Essen в \"Drive В\" - Autokino"
+      "title_ru": "Барахолка Essen в \"Drive In\" - Autokino",
+      "title_ua": "Барахолка Essen в \"Drive In\" - Autokino"
     },
     {
       "id": "ev-a6528ecd65ad",
@@ -6285,7 +6285,7 @@
       "dayType": "weekday",
       "title_de": "Gelsen-Trödel (Trödelmarkt an der Trabrennbahn GE)",
       "title_ru": "Gelsen-Trödel (барахолка Trabrennbahn GE)",
-      "title_ua": "Gelsen-Trödel (барахолка на Trabrennbahn GE)"
+      "title_ua": "Gelsen-Trödel (блошиний ринок у Trabrennbahn GE)"
     },
     {
       "id": "ev-6a76dc1a431d",
@@ -6324,8 +6324,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Dortmunder Mega Schallplattenbörse in den Westfalenhallen",
-      "title_ru": "Dortmunder Mega Обмен записями в Westfalenhallen",
-      "title_ua": "Dortmunder Mega Обмін записами в Westfalenhallen"
+      "title_ru": "Dortmunder Обмен записями Mega в Westfalenhallen",
+      "title_ua": "Dortmunder Mega обмін записами в Westfalenhallen"
     },
     {
       "id": "ev-255f957ff6a4",
@@ -6344,7 +6344,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt Dortmund an der Bornstraße",
-      "title_ru": "Барахолка Dortmund на Bornstraße",
+      "title_ru": "Барахолка Dortmund в Bornstraße",
       "title_ua": "Барахолка Dortmund на Bornstraße"
     },
     {
@@ -6405,7 +6405,7 @@
       "dayType": "sat",
       "title_de": "Automarkt im Autokino Essen",
       "title_ru": "Automarkt в Autokino Essen",
-      "title_ua": "Automarkt у Autokino Essen"
+      "title_ua": "Automarkt в Autokino Essen"
     },
     {
       "id": "ev-9c8bb3cb37b5",
@@ -6425,7 +6425,7 @@
       "dayType": "sat",
       "title_de": "Gelsen-Trödel (Trödelmarkt an der Trabrennbahn GE)",
       "title_ru": "Gelsen-Trödel (барахолка Trabrennbahn GE)",
-      "title_ua": "Gelsen-Trödel (барахолка на Trabrennbahn GE)"
+      "title_ua": "Gelsen-Trödel (блошиний ринок у Trabrennbahn GE)"
     },
     {
       "id": "ev-a1b9bb84185f",
@@ -6444,8 +6444,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Gigantmarkt - Trödelmarkt an der Veltins Arena Gelsenkirchen",
-      "title_ru": "Gigantmarkt - Рынок барахла: Veltins Arena Gelsenkirchen",
-      "title_ua": "Gigantmarkt - Ринок сміття на Veltins Arena Gelsenkirchen"
+      "title_ru": "Gigantmarkt - Барахолка в Veltins Arena Gelsenkirchen",
+      "title_ua": "Gigantmarkt - Барахолка на Veltins Arena Gelsenkirchen"
     },
     {
       "id": "ev-49e6b6f4e4f7",
@@ -6464,8 +6464,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Winterpause - Flohmarkt Hamm ab 6. Feb. 2027 wieder jeden Samstag",
-      "title_ru": "Winterpause - Барахолка Hamm с 6.Feb.2027 снова каждые Samstag",
-      "title_ua": "Winterpause - Барахолка Hamm з 6. Feb. 2027 знову кожні Samstag"
+      "title_ru": "Winterpause - Барахолка Hamm от 6. Feb. Каждую субботу в 2027 году",
+      "title_ua": "Winterpause - Барахолка Hamm від 6. Feb. Знову щосуботи у 2027 році"
     },
     {
       "id": "ev-76af9fe2bdbd",
@@ -6484,8 +6484,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Modell - Spielzeug - Markt Hattingen Gebläsehalle Henrichshütte",
-      "title_ru": "Modell - Spielzeug - Рынок Hattingen Gebläsehalle Henrichshütte",
-      "title_ua": "Modell - Spielzeug - Ринок Hattingen Gebläsehalle Henrichshütte"
+      "title_ru": "Modell - Игрушки - Маркет Hattingen Gebläsehalle Henrichshütte",
+      "title_ua": "Modell - Іграшки - Ринок Hattingen Gebläsehalle Henrichshütte"
     },
     {
       "id": "ev-d24a4c4c7d1e",
@@ -6504,8 +6504,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt in Recklinghausen an der Vestlandhalle",
-      "title_ru": "Барахолка Recklinghausen на Vestlandhalle",
-      "title_ua": "Барахолка в Recklinghausen на Vestlandhalle"
+      "title_ru": "Блошиный рынок в Recklinghausen в Vestlandhalle",
+      "title_ua": "Блошиний ринок у Recklinghausen на Vestlandhalle"
     },
     {
       "id": "ev-c4a902499e2f",
@@ -6545,8 +6545,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Familien-Trödelmarkt an der Dortmunder Galopprennbahn",
-      "title_ru": "Familien-Trödelmarkt в Dortmunder Galopprennbahn",
-      "title_ua": "Familien-Trödelmarkt за Dortmunder Galopprennbahn"
+      "title_ru": "Семейный блошиный рынок в Dortmunder Galopprennbahn",
+      "title_ua": "Сімейний барахолка на Dortmunder Galopprennbahn"
     },
     {
       "id": "ev-c94c0e92361d",
@@ -6566,7 +6566,7 @@
       "dayType": "sun",
       "title_de": "Trödelmarkt Dortmund-Oespel Metro ist überdacht",
       "title_ru": "Барахолка Dortmund-Oespel Metro крытая",
-      "title_ua": "Барахолка Dortmund-Oespel Metro накрита"
+      "title_ua": "Барахолка Dortmund-Oespel Metro покрита"
     },
     {
       "id": "ev-01a4cb52a87d",
@@ -6605,8 +6605,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Sammler-, Antik- & Trödelmarkt in den Zentralhallen Hamm",
-      "title_ru": "Sammler-, Antik- и блошиный рынок в Zentralhallen Hamm",
-      "title_ua": "Sammler-, Antik- і барахолка в Zentralhallen Hamm"
+      "title_ru": "Sammler-, антиквариат и блошиный рынок в Zentralhallen Hamm",
+      "title_ua": "Sammler-, антикварний і блошиний ринок у Zentralhallen Hamm"
     },
     {
       "id": "ev-fd3917bbdf0d",
@@ -6625,8 +6625,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "❤️ Großer Floh- und Trödelmarkt im Dorf Münsterland – Legden❤️",
-      "title_ru": "❤️ Большой Floh- и блошиный рынок Dorf Münsterland – Legden❤️",
-      "title_ua": "❤️ Великий Floh- і барахолка в Dorf Münsterland – Legden❤️"
+      "title_ru": "❤️ Большой Floh- и блошиный рынок в деревне Münsterland – Legden❤️",
+      "title_ua": "❤️ Великий Floh- та барахолка в селі Münsterland – Legden❤️"
     },
     {
       "id": "ev-ab6330d8c26d",
@@ -6745,7 +6745,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Trödelmarkt Dortmund an der Bornstraße",
-      "title_ru": "Барахолка Dortmund на Bornstraße",
+      "title_ru": "Барахолка Dortmund в Bornstraße",
       "title_ua": "Барахолка Dortmund на Bornstraße"
     },
     {
@@ -6765,7 +6765,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "weekday",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -6785,8 +6785,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Trödelmarkt in Recklinghausen an der Vestlandhalle",
-      "title_ru": "Барахолка Recklinghausen на Vestlandhalle",
-      "title_ua": "Барахолка в Recklinghausen на Vestlandhalle"
+      "title_ru": "Блошиный рынок в Recklinghausen в Vestlandhalle",
+      "title_ua": "Блошиний ринок у Recklinghausen на Vestlandhalle"
     },
     {
       "id": "ev-5f51fa7422e8",
@@ -6805,8 +6805,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt an der Ruhr-Universität Bochum",
-      "title_ru": "Рынок барахла по телефону Ruhr-Universität Bochum.",
-      "title_ua": "Ринок сміття на Ruhr-Universität Bochum"
+      "title_ru": "Барахолка в Ruhr-Universität Bochum",
+      "title_ua": "Барахолка на Ruhr-Universität Bochum"
     },
     {
       "id": "ev-9dbb430eb484",
@@ -6845,7 +6845,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt Dortmund an der Bornstraße",
-      "title_ru": "Барахолка Dortmund на Bornstraße",
+      "title_ru": "Барахолка Dortmund в Bornstraße",
       "title_ua": "Барахолка Dortmund на Bornstraße"
     },
     {
@@ -6885,8 +6885,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Winterpause - Flohmarkt Hamm ab 6. Feb. 2027 wieder jeden Samstag",
-      "title_ru": "Winterpause - Барахолка Hamm с 6.Feb.2027 снова каждые Samstag",
-      "title_ua": "Winterpause - Барахолка Hamm з 6. Feb. 2027 знову кожні Samstag"
+      "title_ru": "Winterpause - Барахолка Hamm от 6. Feb. Каждую субботу в 2027 году",
+      "title_ua": "Winterpause - Барахолка Hamm від 6. Feb. Знову щосуботи у 2027 році"
     },
     {
       "id": "ev-ceec7c4270ea",
@@ -6905,7 +6905,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "sat",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -6925,8 +6925,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt in Recklinghausen an der Vestlandhalle",
-      "title_ru": "Барахолка Recklinghausen на Vestlandhalle",
-      "title_ua": "Барахолка в Recklinghausen на Vestlandhalle"
+      "title_ru": "Блошиный рынок в Recklinghausen в Vestlandhalle",
+      "title_ua": "Блошиний ринок у Recklinghausen на Vestlandhalle"
     },
     {
       "id": "ev-fbbe19d31cf3",
@@ -6986,7 +6986,7 @@
       "dayType": "sun",
       "title_de": "Modellbahn- Auto & Spielzeugmarkt Castrop-Rauxel",
       "title_ru": "Modellbahn- Auto и Spielzeugmarkt Castrop-Rauxel",
-      "title_ua": "Modellbahn- Auto і Spielzeugmarkt Castrop-Rauxel"
+      "title_ua": "Modellbahn- Auto & Spielzeugmarkt Castrop-Rauxel"
     },
     {
       "id": "ev-83d15b6011e0",
@@ -7065,8 +7065,8 @@
       "source": "braunsmaerkte.de",
       "dayType": "sun",
       "title_de": "Loddenheide 7",
-      "title_ru": "Loddenheide 7",
-      "title_ua": "Loddenheide 7"
+      "title_ru": "Loddenheide7",
+      "title_ua": "Loddenheide7"
     },
     {
       "id": "ev-a62cd506ea11",
@@ -7085,7 +7085,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Single-Tagesfahrt ab Rheine und Nordhorn - entschwinden Sie dem Alltag",
-      "title_ru": "Single-Tagesfahrt из Rheine и Nordhorn - Sie исчезает из Alltag",
+      "title_ru": "Single-Tagesfahrt из Rheine и Nordhorn — Sie исчезает из Alltag",
       "title_ua": "Single-Tagesfahrt з Rheine і Nordhorn - Sie зникає з Alltag"
     },
     {
@@ -7105,8 +7105,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Vredener Krammarkt",
-      "title_ru": "Vredener Краммаркт",
-      "title_ua": "Vredener Krammarkt"
+      "title_ru": "Vredener общий рынок",
+      "title_ua": "Загальний ринок Vredener"
     },
     {
       "id": "ev-5ad547b96548",
@@ -7145,7 +7145,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Trödelmarkt Dortmund an der Bornstraße",
-      "title_ru": "Барахолка Dortmund на Bornstraße",
+      "title_ru": "Барахолка Dortmund в Bornstraße",
       "title_ua": "Барахолка Dortmund на Bornstraße"
     },
     {
@@ -7165,7 +7165,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "weekday",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -7185,8 +7185,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Trödelmarkt in Recklinghausen an der Vestlandhalle",
-      "title_ru": "Барахолка Recklinghausen на Vestlandhalle",
-      "title_ua": "Барахолка в Recklinghausen на Vestlandhalle"
+      "title_ru": "Блошиный рынок в Recklinghausen в Vestlandhalle",
+      "title_ua": "Блошиний ринок у Recklinghausen на Vestlandhalle"
     },
     {
       "id": "ev-7e6ef374dced",
@@ -7205,8 +7205,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt an der Ruhr-Universität Bochum",
-      "title_ru": "Рынок барахла по телефону Ruhr-Universität Bochum.",
-      "title_ua": "Ринок сміття на Ruhr-Universität Bochum"
+      "title_ru": "Барахолка в Ruhr-Universität Bochum",
+      "title_ua": "Барахолка на Ruhr-Universität Bochum"
     },
     {
       "id": "ev-f2922e8ff2cc",
@@ -7245,7 +7245,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt Dortmund an der Bornstraße",
-      "title_ru": "Барахолка Dortmund на Bornstraße",
+      "title_ru": "Барахолка Dortmund в Bornstraße",
       "title_ua": "Барахолка Dortmund на Bornstraße"
     },
     {
@@ -7285,8 +7285,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Winterpause - Flohmarkt Hamm ab 6. Feb. 2027 wieder jeden Samstag",
-      "title_ru": "Winterpause - Барахолка Hamm с 6.Feb.2027 снова каждые Samstag",
-      "title_ua": "Winterpause - Барахолка Hamm з 6. Feb. 2027 знову кожні Samstag"
+      "title_ru": "Winterpause - Барахолка Hamm от 6. Feb. Каждую субботу в 2027 году",
+      "title_ua": "Winterpause - Барахолка Hamm від 6. Feb. Знову щосуботи у 2027 році"
     },
     {
       "id": "ev-a9e4bdab8432",
@@ -7325,7 +7325,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "sat",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -7345,8 +7345,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt in Recklinghausen an der Vestlandhalle",
-      "title_ru": "Барахолка Recklinghausen на Vestlandhalle",
-      "title_ua": "Барахолка в Recklinghausen на Vestlandhalle"
+      "title_ru": "Блошиный рынок в Recklinghausen в Vestlandhalle",
+      "title_ua": "Блошиний ринок у Recklinghausen на Vestlandhalle"
     },
     {
       "id": "ev-2fb8f3aa8d44",
@@ -7385,8 +7385,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "2ndHand + Antikmarkt- und Sammlermarkt Dortmund Galopprennbahn",
-      "title_ru": "2ndHand + Antikmarkt- и Коллекционный рынок Dortmund Galopprennbahn",
-      "title_ua": "2ndHand + Antikmarkt- і Collector's Market Dortmund Galopprennbahn"
+      "title_ru": "2ndHand + Рынок антиквариата и коллекционирования Dortmund Galopprennbahn",
+      "title_ua": "2ndHand + Ринок антикваріату та колекціонування Dortmund Galopprennbahn"
     },
     {
       "id": "ev-70405c01203e",
@@ -7445,8 +7445,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Second-Hand-Modemarkt in den Zentralhallen Hamm",
-      "title_ru": "с Second-Hand-Modemarkt до Zentralhallen Hamm",
-      "title_ua": "Second-Hand-Modemarkt до Zentralhallen Hamm"
+      "title_ru": "Second-Hand-Modemarkt в Zentralhallen Hamm",
+      "title_ua": "Second-Hand-Modemarkt в Zentralhallen Hamm"
     },
     {
       "id": "ev-ad4c9a52d50d",
@@ -7545,8 +7545,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Neujahrsmarkt Vreden mit verkaufsoffenem Sonntag",
-      "title_ru": "Neujahrsmarkt Vreden и Sonntag открыты для работы",
-      "title_ua": "Neujahrsmarkt Vreden з Sonntag відкрито для бізнесу"
+      "title_ru": "Neujahrsmarkt Vreden с воскресными покупками",
+      "title_ua": "Neujahrsmarkt Vreden з недільними покупками"
     },
     {
       "id": "ev-5f9ea519cd72",
@@ -7585,7 +7585,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "weekday",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -7605,8 +7605,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Trödelmarkt in Recklinghausen an der Vestlandhalle",
-      "title_ru": "Барахолка Recklinghausen на Vestlandhalle",
-      "title_ua": "Барахолка в Recklinghausen на Vestlandhalle"
+      "title_ru": "Блошиный рынок в Recklinghausen в Vestlandhalle",
+      "title_ua": "Блошиний ринок у Recklinghausen на Vestlandhalle"
     },
     {
       "id": "ev-1a11ffeed8b7",
@@ -7625,7 +7625,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "CHEATDAY XXL Indoor Festival | Zentralhallen Hamm",
-      "title_ru": "CHEATDAY XXL Indoor Festival | Zentralhallen Hamm",
+      "title_ru": "CHEATDAY XXL Внутренний Festival | Zentralhallen Hamm",
       "title_ua": "CHEATDAY XXL Indoor Festival | Zentralhallen Hamm"
     },
     {
@@ -7665,7 +7665,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "CHEATDAY XXL Indoor Festival | Zentralhallen Hamm",
-      "title_ru": "CHEATDAY XXL Indoor Festival | Zentralhallen Hamm",
+      "title_ru": "CHEATDAY XXL Внутренний Festival | Zentralhallen Hamm",
       "title_ua": "CHEATDAY XXL Indoor Festival | Zentralhallen Hamm"
     },
     {
@@ -7685,7 +7685,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "sat",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -7705,8 +7705,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt in Recklinghausen an der Vestlandhalle",
-      "title_ru": "Барахолка Recklinghausen на Vestlandhalle",
-      "title_ua": "Барахолка в Recklinghausen на Vestlandhalle"
+      "title_ru": "Блошиный рынок в Recklinghausen в Vestlandhalle",
+      "title_ua": "Блошиний ринок у Recklinghausen на Vestlandhalle"
     },
     {
       "id": "ev-0784cbf0d178",
@@ -7725,8 +7725,8 @@
       "source": "braunsmaerkte.de",
       "dayType": "sun",
       "title_de": "An der Bummannsburg 1",
-      "title_ru": "В Bummannsburg 1",
-      "title_ua": "О Bummannsburg 1"
+      "title_ru": "На Bummannsburg 1",
+      "title_ua": "На Bummannsburg 1"
     },
     {
       "id": "ev-eff307e2782f",
@@ -7745,8 +7745,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Melan Trödelmarkt Bottrop Möbel Ostermann",
-      "title_ru": "Melan Барахолка Bottrop Möbel Ostermann",
-      "title_ua": "Melan Блошиний ринок Bottrop Möbel Ostermann"
+      "title_ru": "Melan барахолка Bottrop Möbel Ostermann",
+      "title_ua": "Барахолка Melan Bottrop Möbel Ostermann"
     },
     {
       "id": "ev-48d74c789e29",
@@ -7765,7 +7765,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Trödelmarkt bei POCO in Dorsten",
-      "title_ru": "Блошиный рынок на POCO в Dorsten",
+      "title_ru": "Барахолка в POCO в Dorsten",
       "title_ua": "Блошиний ринок на POCO в Dorsten"
     },
     {
@@ -7805,7 +7805,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "CHEATDAY XXL Indoor Festival | Zentralhallen Hamm",
-      "title_ru": "CHEATDAY XXL Indoor Festival | Zentralhallen Hamm",
+      "title_ru": "CHEATDAY XXL Внутренний Festival | Zentralhallen Hamm",
       "title_ua": "CHEATDAY XXL Indoor Festival | Zentralhallen Hamm"
     },
     {
@@ -7825,8 +7825,8 @@
       "source": "braunsmaerkte.de",
       "dayType": "sun",
       "title_de": "an der Alten Ziegelei 33",
-      "title_ru": "по телефону Alten Ziegelei 33",
-      "title_ua": "за номером Alten Ziegelei 33"
+      "title_ru": "в Alten Ziegelei 33",
+      "title_ua": "на Alten Ziegelei 33"
     },
     {
       "id": "ev-8a4cee970fce",
@@ -7865,7 +7865,7 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Mädchen Klamotte - Der Mädelsflohmarkt @Westfield Centro Oberhausen",
-      "title_ru": "Mädchen Klamotte - Барахолка для девочек @Westfield Centro Oberhausen",
+      "title_ru": "Mädchen Klamotte - Барахолка девочек @Westfield Centro Oberhausen",
       "title_ua": "Mädchen Klamotte - Барахолка для дівчат @Westfield Centro Oberhausen"
     },
     {
@@ -7905,7 +7905,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "weekday",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -7925,8 +7925,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Trödelmarkt in Recklinghausen an der Vestlandhalle",
-      "title_ru": "Барахолка Recklinghausen на Vestlandhalle",
-      "title_ua": "Барахолка в Recklinghausen на Vestlandhalle"
+      "title_ru": "Блошиный рынок в Recklinghausen в Vestlandhalle",
+      "title_ua": "Блошиний ринок у Recklinghausen на Vestlandhalle"
     },
     {
       "id": "ev-262414d211dd",
@@ -7965,7 +7965,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "sat",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -7985,8 +7985,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Trödelmarkt in Recklinghausen an der Vestlandhalle",
-      "title_ru": "Барахолка Recklinghausen на Vestlandhalle",
-      "title_ua": "Барахолка в Recklinghausen на Vestlandhalle"
+      "title_ru": "Блошиный рынок в Recklinghausen в Vestlandhalle",
+      "title_ua": "Блошиний ринок у Recklinghausen на Vestlandhalle"
     },
     {
       "id": "ev-de002d0d4d0d",
@@ -8025,8 +8025,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Mädchen Klamotte - Der Mädelsflohmarkt @Alfred Fischer Halle Hamm",
-      "title_ru": "Mädchen Klamotte - Барахолка девочек @Alfred Fischer Зал Hamm",
-      "title_ua": "Mädchen Klamotte - Барахолка для дівчат @Alfred Fischer Зал Hamm"
+      "title_ru": "Mädchen Klamotte - Барахолка для девочек @Alfred Fischer Hall Hamm",
+      "title_ua": "Mädchen Klamotte - Барахолка для дівчат @Alfred Fischer Hall Hamm"
     },
     {
       "id": "ev-bdafaec97bdf",
@@ -8065,7 +8065,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "weekday",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -8085,7 +8085,7 @@
       "source": "braunsmaerkte.de",
       "dayType": "sat",
       "title_de": "Am Berg Fidel - Ecke Hammer Str",
-      "title_ru": "По телефону Berg Fidel - Ecke Hammer Str",
+      "title_ru": "На Berg Fidel - Ecke Hammer Str",
       "title_ua": "На Berg Fidel - Ecke Hammer Str"
     },
     {
@@ -8145,8 +8145,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Sammler-, Antik- & Trödelmarkt in den Zentralhallen Hamm",
-      "title_ru": "Sammler-, Antik- и блошиный рынок в Zentralhallen Hamm",
-      "title_ua": "Sammler-, Antik- і барахолка в Zentralhallen Hamm"
+      "title_ru": "Sammler-, антиквариат и блошиный рынок в Zentralhallen Hamm",
+      "title_ua": "Sammler-, антикварний і блошиний ринок у Zentralhallen Hamm"
     },
     {
       "id": "ev-f67d8b5a2e7d",
@@ -8185,8 +8185,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Schallplatten & CD- Börsen Münster",
-      "title_ru": "Schallplatten и CD- Börsen Münster",
-      "title_ua": "Schallplatten і CD- Börsen Münster"
+      "title_ru": "Отчеты и CD- Börsen Münster",
+      "title_ua": "Записи та CD- Börsen Münster"
     },
     {
       "id": "ev-18ebb3370514",
@@ -8205,8 +8205,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Vredener Krammarkt",
-      "title_ru": "Vredener Краммаркт",
-      "title_ua": "Vredener Krammarkt"
+      "title_ru": "Vredener общий рынок",
+      "title_ua": "Загальний ринок Vredener"
     },
     {
       "id": "ev-8dbaeadeb129",
@@ -8225,8 +8225,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Outdoor ❤ Frauenfloh & SecondHandMarkt in Hamm",
-      "title_ru": "Outdoor ❤ Frauenfloh и SecondHandMarkt в Hamm",
-      "title_ua": "Outdoor ❤ Frauenfloh і SecondHandMarkt у Hamm"
+      "title_ru": "На природе ❤ Frauenfloh и SecondHandMarkt в Hamm",
+      "title_ua": "Відкритий ❤ Frauenfloh та SecondHandMarkt у Hamm"
     },
     {
       "id": "ev-19a35a81d731",
@@ -8245,8 +8245,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "❤Flohmarkt Hamm NRW an den Zentralhallen Messegelände",
-      "title_ru": "❤Барахолка Hamm NRW по Zentralhallen Messegelände",
-      "title_ua": "❤Барахолка Hamm NRW до Zentralhallen Messegelände"
+      "title_ru": "❤Барахолка Hamm NRW до Zentralhallen Messegelände",
+      "title_ua": "❤Блошиний ринок Hamm NRW до Zentralhallen Messegelände"
     },
     {
       "id": "ev-28efc471397d",
@@ -8265,8 +8265,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Second-Hand-Modemarkt in den Zentralhallen Hamm",
-      "title_ru": "с Second-Hand-Modemarkt до Zentralhallen Hamm",
-      "title_ua": "Second-Hand-Modemarkt до Zentralhallen Hamm"
+      "title_ru": "Second-Hand-Modemarkt в Zentralhallen Hamm",
+      "title_ua": "Second-Hand-Modemarkt в Zentralhallen Hamm"
     },
     {
       "id": "ev-ce9b8cc148a2",
@@ -8285,8 +8285,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Outdoor ❤ Frauenfloh & SecondHandMarkt in Hamm",
-      "title_ru": "Outdoor ❤ Frauenfloh и SecondHandMarkt в Hamm",
-      "title_ua": "Outdoor ❤ Frauenfloh і SecondHandMarkt у Hamm"
+      "title_ru": "На природе ❤ Frauenfloh и SecondHandMarkt в Hamm",
+      "title_ua": "Відкритий ❤ Frauenfloh та SecondHandMarkt у Hamm"
     },
     {
       "id": "ev-df7d3f4213a4",
@@ -8305,8 +8305,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "❤Flohmarkt Hamm NRW an den Zentralhallen Messegelände",
-      "title_ru": "❤Барахолка Hamm NRW по Zentralhallen Messegelände",
-      "title_ua": "❤Барахолка Hamm NRW до Zentralhallen Messegelände"
+      "title_ru": "❤Барахолка Hamm NRW до Zentralhallen Messegelände",
+      "title_ua": "❤Блошиний ринок Hamm NRW до Zentralhallen Messegelände"
     },
     {
       "id": "ev-ec3e07fbaf27",
@@ -8345,8 +8345,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Größter Indoor- Trödelmarkt von Lippetal und Umgebung auf über 1000qm in unserer Eventhalle!!",
-      "title_ru": "Größter Indoor- Рынок барахла от Lippetal и Umgebung на площади более 1000 квадратных метров в нашем Eventhalle!!",
-      "title_ua": "Größter Indoor- Ринок сміття від Lippetal і Umgebung на понад 1000 квадратних метрів у нашому Eventhalle!!"
+      "title_ru": "Крытый блошиный рынок Größter от Lippetal и Umgebung на площади более 1000 квадратных метров в нашем Eventhalle!!",
+      "title_ua": "Критий барахолка Größter від Lippetal і Umgebung на понад 1000 квадратних метрів у нашому Eventhalle!!"
     },
     {
       "id": "ev-e5a4df5f2236",
@@ -8365,8 +8365,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Besitzerwechsel Indoor-Flohmarkt in Münster",
-      "title_ru": "Besitzerwechsel Indoor-Flohmarkt–Münster",
-      "title_ua": "Besitzerwechsel Indoor-Flohmarkt до Münster"
+      "title_ru": "Смена владельца крытого блошиного рынка в Münster",
+      "title_ua": "Зміна власника критий барахолка в Münster"
     },
     {
       "id": "ev-c504bbc557a0",
@@ -8405,8 +8405,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Outdoor ❤ Frauenfloh & SecondHandMarkt in Hamm",
-      "title_ru": "Outdoor ❤ Frauenfloh и SecondHandMarkt в Hamm",
-      "title_ua": "Outdoor ❤ Frauenfloh і SecondHandMarkt у Hamm"
+      "title_ru": "На природе ❤ Frauenfloh и SecondHandMarkt в Hamm",
+      "title_ua": "Відкритий ❤ Frauenfloh та SecondHandMarkt у Hamm"
     },
     {
       "id": "ev-ac9399703a17",
@@ -8425,8 +8425,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "❤Flohmarkt Hamm NRW an den Zentralhallen Messegelände",
-      "title_ru": "❤Барахолка Hamm NRW по Zentralhallen Messegelände",
-      "title_ua": "❤Барахолка Hamm NRW до Zentralhallen Messegelände"
+      "title_ru": "❤Барахолка Hamm NRW до Zentralhallen Messegelände",
+      "title_ua": "❤Блошиний ринок Hamm NRW до Zentralhallen Messegelände"
     },
     {
       "id": "ev-bc15d9970d9c",
@@ -8446,7 +8446,7 @@
       "dayType": "sat",
       "title_de": "Haustiermesse - Hund- Katze & Co Zentralhallen Hamm",
       "title_ru": "Haustiermesse - Hund- Katze и Co Zentralhallen Hamm",
-      "title_ua": "Haustiermesse - Hund- Katze і Co Zentralhallen Hamm"
+      "title_ua": "Haustiermesse - Hund- Katze & Co Zentralhallen Hamm"
     },
     {
       "id": "ev-18950f3a7a26",
@@ -8485,8 +8485,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Trödelmarkt",
-      "title_ru": "Рынок барахла",
-      "title_ua": "Ринок сміття"
+      "title_ru": "Барахолка",
+      "title_ua": "Барахолка"
     },
     {
       "id": "ev-41c82ebc4af7",
@@ -8506,7 +8506,7 @@
       "dayType": "sun",
       "title_de": "Haustiermesse - Hund- Katze & Co Zentralhallen Hamm",
       "title_ru": "Haustiermesse - Hund- Katze и Co Zentralhallen Hamm",
-      "title_ua": "Haustiermesse - Hund- Katze і Co Zentralhallen Hamm"
+      "title_ua": "Haustiermesse - Hund- Katze & Co Zentralhallen Hamm"
     },
     {
       "id": "ev-2abd3136bbd5",
@@ -8526,7 +8526,7 @@
       "dayType": "sun",
       "title_de": "Rappelkisten-Flohmarkt in Oelde",
       "title_ru": "Rappelkisten-Flohmarkt в Oelde",
-      "title_ua": "Rappelkisten-Flohmarkt на Oelde"
+      "title_ua": "Rappelkisten-Flohmarkt до Oelde"
     },
     {
       "id": "ev-800553b0a504",
@@ -8545,8 +8545,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Outdoor ❤ Frauenfloh & SecondHandMarkt in Hamm",
-      "title_ru": "Outdoor ❤ Frauenfloh и SecondHandMarkt в Hamm",
-      "title_ua": "Outdoor ❤ Frauenfloh і SecondHandMarkt у Hamm"
+      "title_ru": "На природе ❤ Frauenfloh и SecondHandMarkt в Hamm",
+      "title_ua": "Відкритий ❤ Frauenfloh та SecondHandMarkt у Hamm"
     },
     {
       "id": "ev-8db04f18a063",
@@ -8565,8 +8565,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "❤Flohmarkt Hamm NRW an den Zentralhallen Messegelände",
-      "title_ru": "❤Барахолка Hamm NRW по Zentralhallen Messegelände",
-      "title_ua": "❤Барахолка Hamm NRW до Zentralhallen Messegelände"
+      "title_ru": "❤Барахолка Hamm NRW до Zentralhallen Messegelände",
+      "title_ua": "❤Блошиний ринок Hamm NRW до Zentralhallen Messegelände"
     },
     {
       "id": "ev-0a9690e65443",
@@ -8605,8 +8605,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday",
       "title_de": "Vredener Krammarkt",
-      "title_ru": "Vredener Краммаркт",
-      "title_ua": "Vredener Krammarkt"
+      "title_ru": "Vredener общий рынок",
+      "title_ua": "Загальний ринок Vredener"
     },
     {
       "id": "ev-83d7c570336e",
@@ -8625,8 +8625,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Trödelmarkt",
-      "title_ru": "Рынок барахла",
-      "title_ua": "Ринок сміття"
+      "title_ru": "Барахолка",
+      "title_ua": "Барахолка"
     },
     {
       "id": "ev-0eeb6e66e4b5",
@@ -8646,7 +8646,7 @@
       "dayType": "weekday",
       "title_de": "Emsdettener Frühjahrsmarkt",
       "title_ru": "Emsdettener Весенний рынок",
-      "title_ua": "Emsdettener Весняний ринок"
+      "title_ua": "Весняний ринок Emsdettener"
     },
     {
       "id": "ev-0db91594805f",
@@ -8666,7 +8666,7 @@
       "dayType": "sat",
       "title_de": "Emsdettener Frühjahrsmarkt",
       "title_ru": "Emsdettener Весенний рынок",
-      "title_ua": "Emsdettener Весняний ринок"
+      "title_ua": "Весняний ринок Emsdettener"
     },
     {
       "id": "ev-69daf5f2b202",
@@ -8706,7 +8706,7 @@
       "dayType": "sun",
       "title_de": "Emsdettener Frühjahrsmarkt",
       "title_ru": "Emsdettener Весенний рынок",
-      "title_ua": "Emsdettener Весняний ринок"
+      "title_ua": "Весняний ринок Emsdettener"
     },
     {
       "id": "ev-0afa877063cc",
@@ -8745,8 +8745,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Design Gipfel - Der Markt für Design und Handgemachtes in Münster",
-      "title_ru": "Design Gipfel - Маркет для Design и Handgemachtes в Münster",
-      "title_ua": "Design Gipfel - Ринок Design і Handgemachtes у Münster"
+      "title_ru": "Design Gipfel — Рынок Design и Handgemachtes в Münster",
+      "title_ua": "Design Gipfel - ринок для Design і Handgemachtes у Münster"
     },
     {
       "id": "ev-0a14eb87c637",
@@ -8765,8 +8765,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sat",
       "title_de": "Kinderflohmarkt auf dem Marktplatz Vreden",
-      "title_ru": "Kinderflohmarkt в разговоре Marktplatz V",
-      "title_ua": "Kinderflohmarkt на розмові Marktplatz V"
+      "title_ru": "Kinderflohmarkt на Marktplatz Vговорит",
+      "title_ua": "Kinderflohmarkt на Marktplatz Vtalking"
     },
     {
       "id": "ev-7ce7e5bbaa13",
@@ -8785,8 +8785,8 @@
       "source": "meine-flohmarkt-termine.de",
       "dayType": "sun",
       "title_de": "Design Gipfel - Der Markt für Design und Handgemachtes in Münster",
-      "title_ru": "Design Gipfel - Маркет для Design и Handgemachtes в Münster",
-      "title_ua": "Design Gipfel - Ринок Design і Handgemachtes у Münster"
+      "title_ru": "Design Gipfel — Рынок Design и Handgemachtes в Münster",
+      "title_ua": "Design Gipfel - ринок для Design і Handgemachtes у Münster"
     }
   ]
 }
