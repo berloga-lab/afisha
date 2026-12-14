@@ -334,7 +334,7 @@ DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\s*[–—-]\s*(\d{1,2}
 TIME_RE = re.compile(r"\b(\d{1,2}[:.]\d{2})\s*(?:[-–—]|bis|до)\s*(\d{1,2}[:.]\d{2})\b", re.I)
 PLZ_CITY_RE = re.compile(r"\b(\d{5})\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-/() ]{1,42})")
 STREET_RE = re.compile(
-    r"([A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee)\s*\d*[a-z]?)",
+    r"([A-ZÄÖÜ][a-zäöüß\-]+(?:straße|strasse|str\.|weg|platz|allee|ring|damm|chaussee|gasse|ufer|brücke|bruecke)\s*\d*[a-z]?)",
     re.I,
 )
 BAD_TITLE_RE = re.compile(r"^\[?\s*mehr\s*\]?$|^details$|^info$|^karte$|^подробности$", re.I)
@@ -402,13 +402,73 @@ def save_geo_cache(cache: dict) -> None:
         print(f"[warn] Не удалось сохранить geo_cache: {exc}")
 
 
+DE_TRANSLATABLE_WORDS = {
+    "flohmarkt", "flohmärkte", "trödelmarkt", "trödelmärkte", "trödel",
+    "antik", "antikmarkt", "sammlermarkt", "weihnachtsmarkt", "weihnachtsmärkte",
+    "weihnacht", "weihnachtsdorf", "wintermarkt", "winterdorf", "nikolausmarkt",
+    "christkindlmarkt", "adventsmarkt", "lichtermarkt", "jahrmarkt", "krammarkt",
+    "stadtfest", "volksfest", "kirmes", "rummel", "schützenfest", "weinfest",
+    "bauernmarkt", "wochenmarkt", "ostermarkt", "herbstmarkt", "frühjahrsmarkt",
+    "pfingstmarkt", "kinderbasar", "basar", "kleidermarkt", "mädelsflohmarkt",
+    "nachtflohmarkt", "hallenflohmarkt", "schallplattenbörse", "modellbahnbörse",
+    "börse", "markt", "märkte", "großer", "große", "großes", "kleiner", "kleine",
+    "neuer", "neue", "alter", "alte", "historischer", "traditioneller",
+    "mittelalterlicher", "rund", "um", "am", "an", "der", "die", "das",
+    "dem", "den", "des", "im", "in", "bei", "beim", "auf", "zur", "zum",
+    "von", "vom", "für", "und", "mit", "vor", "hinter", "über", "unter",
+    "altstadt", "innenstadt", "zentrum", "schloss", "burg", "park", "see",
+    "museum", "halle", "messehalle", "stadthalle", "sporthalle", "turnhalle",
+}
+
+
+def mask_german_toponyms(text: str) -> tuple[str, list[tuple[str, str]]]:
+    """
+    Заменяет немецкие названия улиц, городов и имена собственные на числовые маркеры,
+    чтобы переводчик не перегонял их в кириллицу и оставлял в оригинальной латинице.
+    """
+    mapping: list[tuple[str, str]] = []
+    counter = 8810
+
+    def next_token(original: str) -> str:
+        nonlocal counter
+        tok = str(counter)
+        counter += 1
+        mapping.append((tok, original))
+        return tok
+
+    masked = STREET_RE.sub(lambda m: next_token(m.group(1).strip()), text)
+
+    def replace_proper_word(m: re.Match) -> str:
+        word = m.group(0)
+        if word.isdigit():
+            return word
+        if word[0].isupper() and word.lower() not in DE_TRANSLATABLE_WORDS:
+            return next_token(word)
+        return word
+
+    masked = re.sub(r"[A-Za-zÄÖÜäöüß\-]+", replace_proper_word, masked)
+    return masked, mapping
+
+
+def unmask_german_toponyms(text: str, mapping: list[tuple[str, str]]) -> str:
+    out = text
+    for tok, original in mapping:
+        out = out.replace(tok, original)
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def tr_cache_key(source_lang: str, target_lang: str, text: str) -> str:
+    prefix = "de2" if source_lang == "de" else source_lang
+    return f"{prefix}>{target_lang}|{text}"
+
+
 def get_cached_tr(tr_store: dict, source_lang: str, target_lang: str, text: str) -> str:
     clean = (text or "").strip()
     if not clean:
         return ""
     if source_lang == target_lang:
         return clean
-    val = tr_store.get(f"{source_lang}>{target_lang}|{clean}")
+    val = tr_store.get(tr_cache_key(source_lang, target_lang, clean))
     if val:
         return val
     if source_lang == "ru":
@@ -452,7 +512,18 @@ def translate_batch(texts: list[str], source_lang: str, target_lang: str, cache:
 
     sep = "\n@@\n"
     for grp in chunks:
-        joined = sep.join(grp)
+        prepared_grp = []
+        mappings_grp = []
+        for orig_s in grp:
+            if source_lang == "de":
+                masked_s, mp = mask_german_toponyms(orig_s)
+                prepared_grp.append(masked_s)
+                mappings_grp.append(mp)
+            else:
+                prepared_grp.append(orig_s)
+                mappings_grp.append([])
+
+        joined = sep.join(prepared_grp)
         try:
             resp = requests.get(
                 "https://translate.googleapis.com/translate_a/single",
@@ -473,22 +544,24 @@ def translate_batch(texts: list[str], source_lang: str, target_lang: str, cache:
                 )
                 parts = [p.strip() for p in re.split(r"\s*@@\s*", translated_full)]
                 if len(parts) == len(grp):
-                    for orig_s, trans_s in zip(grp, parts):
-                        if trans_s:
-                            tr_store[f"{source_lang}>{target_lang}|{orig_s}"] = trans_s
+                    for orig_s, trans_s, mp in zip(grp, parts, mappings_grp):
+                        final_s = unmask_german_toponyms(trans_s, mp) if mp else trans_s
+                        if final_s:
+                            tr_store[tr_cache_key(source_lang, target_lang, orig_s)] = final_s
                             updated = True
                 else:
-                    for orig_s in grp:
+                    for orig_s, prep_s, mp in zip(grp, prepared_grp, mappings_grp):
                         r1 = requests.get(
                             "https://translate.googleapis.com/translate_a/single",
-                            params={"client": "gtx", "sl": source_lang, "tl": target_lang, "dt": "t", "q": orig_s},
+                            params={"client": "gtx", "sl": source_lang, "tl": target_lang, "dt": "t", "q": prep_s},
                             headers={"User-Agent": "Mozilla/5.0"},
                             timeout=8,
                         )
                         if r1.status_code == 200:
                             t1 = "".join(p[0] for p in r1.json()[0] if p and p[0]).strip()
-                            if t1:
-                                tr_store[f"{source_lang}>{target_lang}|{orig_s}"] = t1
+                            final_1 = unmask_german_toponyms(t1, mp) if mp else t1
+                            if final_1:
+                                tr_store[tr_cache_key(source_lang, target_lang, orig_s)] = final_1
                                 updated = True
                         time.sleep(0.15)
             time.sleep(0.25)

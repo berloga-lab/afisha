@@ -237,18 +237,18 @@
       <button
         id="btnViewList"
         type="button"
-        class="py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 border"
+        class="py-3 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap"
       >
         <span>📋</span>
-        <span><span id="viewListLabel">Список</span> ( <span id="countListBtn">0</span> )</span>
+        <span><span id="viewListLabel">Список</span> (<span id="countListBtn">0</span>)</span>
       </button>
       <button
         id="btnViewMap"
         type="button"
-        class="py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 border"
+        class="py-3 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap"
       >
         <span>🗺️</span>
-        <span><span id="viewMapLabel">Все на карте</span> ( <span id="countMapBtn">0</span> )</span>
+        <span><span id="viewMapLabel">На карте</span> (<span id="countMapBtn">0</span>)</span>
       </button>
     </section>
 
@@ -352,7 +352,7 @@
         sortDist: '↕ По расстоянию',
         sortDate: '↕ По дате',
         viewList: 'Список',
-        viewMap: 'Все на карте',
+        viewMap: 'На карте',
         mapCount: 'На карте: {n}',
         emptyState: 'По выбранным фильтрам событий не найдено',
         badgeFlohmarkt: 'Барахолка',
@@ -407,7 +407,7 @@
         sortDist: '↕ За відстанню',
         sortDate: '↕ За датою',
         viewList: 'Список',
-        viewMap: 'Всі на карті',
+        viewMap: 'На карті',
         mapCount: 'На карті: {n}',
         emptyState: 'За вибраними фільтрами подій не знайдено',
         badgeFlohmarkt: 'Барахолка',
@@ -911,13 +911,13 @@
       const btnList = document.getElementById('btnViewList');
       const btnMap = document.getElementById('btnViewMap');
       if (state.viewMode === 'list') {
-        btnList.className = 'py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 border bg-blue-500 text-white border-blue-400';
-        btnMap.className = 'py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 border bg-slate-900 text-slate-300 border-slate-800';
+        btnList.className = 'py-3 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-blue-500 text-white border-blue-400';
+        btnMap.className = 'py-3 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-slate-900 text-slate-300 border-slate-800';
         document.getElementById('listSection').classList.remove('hidden');
         document.getElementById('mapView').classList.add('hidden');
       } else {
-        btnMap.className = 'py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 border bg-blue-500 text-white border-blue-400';
-        btnList.className = 'py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 border bg-slate-900 text-slate-300 border-slate-800';
+        btnMap.className = 'py-3 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-blue-500 text-white border-blue-400';
+        btnList.className = 'py-3 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-slate-900 text-slate-300 border-slate-800';
         document.getElementById('listSection').classList.add('hidden');
         document.getElementById('mapView').classList.remove('hidden');
       }
