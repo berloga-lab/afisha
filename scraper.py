@@ -815,19 +815,17 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     while i < len(lines):
         ln = lines[i]
 
-        # Определяем заголовок города: строка с названием города перед строкой "N ярмарок/ярмарка/ярмарки"
         if i + 1 < len(lines) and re.fullmatch(r"\d+\s+ярмар(?:ка|ки|ок)", lines[i + 1], re.I):
             current_city_de = ru_city_to_de(ln)
             i += 2
             continue
 
-        # Ищем строку с диапазоном дат ярмарки, например "Рынки и ярмарки 16.11–23.12" или "16.11–23.12"
         m_range = DATE_RANGE_SHORT_RE.search(ln)
         if m_range and current_city_de and len(ln) <= 60:
             try:
                 d1, m1 = int(m_range.group(1)), int(m_range.group(2))
                 d2, m2 = int(m_range.group(3)), int(m_range.group(4))
-                y1 = ref_year if m1 >= 10 else ref_year
+                y1 = ref_year
                 y2 = y1 + 1 if (m1 >= 10 and m2 <= 3) else y1
                 start_d = date(y1, m1, d1)
                 end_d = date(y2, m2, d2)
@@ -835,7 +833,6 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                 i += 1
                 continue
 
-            # Собираем строки карточки до следующей ярмарки или следующего города
             card_lines = []
             j = i + 1
             while j < len(lines) and len(card_lines) < 7:

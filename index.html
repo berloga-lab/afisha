@@ -319,7 +319,6 @@
   </div>
 
   <script>
-    // Дорожный коэффициент (перевод расстояния по прямой в реальный пробег по дорогам)
     const ROAD_FACTOR = 1.3;
 
     const I18N = {
@@ -524,10 +523,10 @@
       center: { name: 'Senden', plz: '48308', lat: 51.8528, lng: 7.4847 },
       radiusKm: 35,
       category: 'all',
-      periodFilter: 'all', // 'all' | 'weekend' | '7d' | '30d'
-      dayFilter: 'all',    // 'all' | 'sat' | 'sun' | 'weekday'
+      periodFilter: 'all',
+      dayFilter: 'all',
       indoorOnly: false,
-      sortBy: 'distance',  // 'distance' | 'date'
+      sortBy: 'distance',
       viewMode: 'list'
     };
 
@@ -632,7 +631,7 @@
       const todayStr = toIsoLocal(today);
 
       if (state.periodFilter === 'weekend') {
-        const dow = today.getDay(); // 0 = Sun, 6 = Sat
+        const dow = today.getDay();
         let sat = new Date(today);
         let sun = new Date(today);
         if (dow === 0) {
@@ -670,7 +669,6 @@
       const endDt = parseIsoDate(ev.endDate || ev.date);
 
       if (startDt && endDt) {
-        // Для многодневных ярмарок проверяем, попадает ли хоть один день диапазона на нужный день недели
         const spanDays = Math.min(14, Math.round((endDt - startDt) / 86400000));
         for (let i = 0; i <= Math.max(0, spanDays); i++) {
           const d = new Date(startDt);
