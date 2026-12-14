@@ -325,7 +325,7 @@ FAIR_KEYWORDS = (
 FLOHMARKT_KEYWORDS = (
     "flohmarkt", "trödel", "antik", "secondhand", "second-hand", "second hand",
     "kinderbasar", "basar", "kleidermarkt", "börse", "mädelsflohmarkt",
-    "nachtflohmarkt", "schallplatten", "spielzeug", "modellbahn",
+    "nachtflohmarkt", "hallenflohmarkt", "schallplatten", "spielzeug", "modellbahn",
     "filmbörse", "comic", "retro games", "kleiderwirbel", "mädchen klamotte",
 )
 
@@ -390,12 +390,12 @@ def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "") ->
     return t[:120]
 
 
-def build_event_descriptions(category: str, indoor: bool, raw_text: str = "") -> tuple[str, str, str]:
+def build_event_descriptions(category: str, indoor: bool, raw_text: str = "", title: str = "") -> tuple[str, str, str]:
     """
-    Формирует аккуратное, единообразное описание события на RU / UA / DE
-    с учётом категории, крытой/уличной площадки, бесплатного входа и организатора.
+    Формирует точное тематическое описание события на RU / UA / DE
+    по названию, категории, типу площадки и организатору без мусорных хвостов.
     """
-    low = (raw_text or "").lower()
+    combined = f"{title} {raw_text}".lower()
 
     if category == "christmas":
         base_ru = "Рождественская ярмарка, угощения и праздничные сувениры"
@@ -406,25 +406,63 @@ def build_event_descriptions(category: str, indoor: bool, raw_text: str = "") ->
         base_ua = "Міський ярмарок, атракціони та святкова торгівля"
         base_de = "Stadt- & Jahrmarkt mit buntem Marktbetrieb"
     else:
-        if indoor:
-            base_ru = "Крытый блошиный рынок, винтаж и антиквариат"
-            base_ua = "Критий блошиний ринок, вінтаж та антикваріат"
-            base_de = "Überdachter Floh- & Trödelmarkt"
+        if any(k in combined for k in ("mädels", "mädchen klamotte", "frauenflohmarkt", "kleiderwirbel", "kleidermarkt", "modeflohmarkt")):
+            base_ru = "Женский маркет одежды, обуви и аксессуаров"
+            base_ua = "Жіночий маркет одягу, взуття та аксесуарів"
+            base_de = "Mädels- & Modeflohmarkt für Kleidung & Accessoires"
+        elif any(k in combined for k in ("kinderbasar", "babybasar", "kindersachen", "kinderflohmarkt")):
+            base_ru = "Детский базар одежды, игрушек и колясок"
+            base_ua = "Дитячий базар одягу, іграшок та візочків"
+            base_de = "Kinder- & Babybasar für Kleidung & Spielzeug"
+        elif any(k in combined for k in ("modellbahn", "modellbau", "spielzeugbörse")):
+            base_ru = "Ярмарка моделей железных дорог и коллекционных игрушек"
+            base_ua = "Ярмарок моделей залізниць та колекційних іграшок"
+            base_de = "Modellbahn- & Spielzeugbörse für Sammler"
+        elif any(k in combined for k in ("schallplatten", "vinyl", "comic", "filmbörse", "retro games")):
+            base_ru = "Ярмарка виниловых пластинок, комиксов и медиа"
+            base_ua = "Ярмарок вінілових платівок, коміксів та медіа"
+            base_de = "Schallplatten-, Vinyl- & Medienbörse"
+        elif any(k in combined for k in ("bücher", "büchermarkt")):
+            base_ru = "Книжная ярмарка и букинистический рынок"
+            base_ua = "Книжковий ярмарок та букіністичний ринок"
+            base_de = "Bücher- & Antiquariatsmarkt"
+        elif any(k in combined for k in ("design", "handgemacht", "kunsthandwerk")):
+            base_ru = "Маркет дизайна, хендмейда и авторских изделий"
+            base_ua = "Маркет дизайну, хендмейду та авторських виробів"
+            base_de = "Design- & Kunsthandwerkermarkt"
+        elif any(k in combined for k in ("nachtflohmarkt", "abendflohmarkt")):
+            base_ru = "Вечерний блошиный рынок с музыкой и стритфудом"
+            base_ua = "Вечірній блошиний ринок з музикою та стрітфудом"
+            base_de = "Nacht- & Abendflohmarkt mit Musik & Streetfood"
+        elif "antik" in combined:
+            base_ru = "Ярмарка антиквариата, винтажа и редких вещей"
+            base_ua = "Ярмарок антикваріату, вінтажу та рідкісних речей"
+            base_de = "Antik- & Sammlermarkt"
         else:
-            base_ru = "Уличный блошиный рынок, винтаж и антиквариат"
-            base_ua = "Вуличний блошиний ринок, вінтаж та антикваріат"
-            base_de = "Floh- & Trödelmarkt unter freiem Himmel"
+            base_ru = "Блошиный рынок, винтаж и товары с рук"
+            base_ua = "Блошиний ринок, вінтаж та речі з рук"
+            base_de = "Floh- & Trödelmarkt"
 
     extra_ru, extra_ua, extra_de = [], [], []
 
-    if "eintritt frei" in low or "бесплатно" in low:
+    if indoor:
+        extra_ru.append("в помещении")
+        extra_ua.append("у приміщенні")
+        extra_de.append("überdacht")
+
+    if "eintritt frei" in combined or "бесплатно" in combined:
         extra_ru.append("вход свободный")
         extra_ua.append("вхід вільний")
         extra_de.append("Eintritt frei")
 
-    m_org = re.search(r"Veranstalter\s*:\s*([A-Za-zÄÖÜäöüß0-9\-&., ]{3,38})", raw_text or "", re.I)
+    m_org = re.search(r"Veranstalter\s*:\s*([A-Za-zÄÖÜäöüß0-9\-&., ]{3,45})", raw_text or "", re.I)
     if m_org:
-        org = re.split(r"\b(?:Termin|Straße|Str\.|PLZ|Ort|Uhr|Details|Mehr)\b", m_org.group(1))[0].strip(" ,.-|:")
+        org = re.split(
+            r"\b(?:Alle\s+Termine|Weitere\s+Termine|Termine|Termin|Alle|Straße|Str\.|PLZ|Ort|Uhr|Details|Mehr|Zum)\b",
+            m_org.group(1),
+            flags=re.I,
+        )[0].strip(" ,.-|:")
+        org = re.sub(r"\s+Alle$", "", org, flags=re.I).strip(" ,.-|:")
         if len(org) >= 3:
             extra_ru.append(f"орг.: {org}")
             extra_ua.append(f"орг.: {org}")
@@ -505,99 +543,8 @@ def save_geo_cache(cache: dict) -> None:
         print(f"[warn] Не удалось сохранить geo_cache: {exc}")
 
 
-DE_TRANSLATABLE_WORDS = {
-    "flohmarkt", "flohmärkte", "trödelmarkt", "trödelmärkte", "trödel",
-    "antik", "antikmarkt", "sammlermarkt", "weihnachtsmarkt", "weihnachtsmärkte",
-    "weihnacht", "weihnachtsdorf", "wintermarkt", "winterdorf", "nikolausmarkt",
-    "christkindlmarkt", "adventsmarkt", "lichtermarkt", "jahrmarkt", "krammarkt",
-    "kram", "bücher", "büchermarkt", "indoor", "outdoor", "besitzerwechsel",
-    "veranstalter", "familien", "familienflohmarkt", "kinder", "kleidung",
-    "damen", "frauen", "spielzeug", "schallplatten", "vinyl", "kunst",
-    "handwerk", "kunsthandwerk", "hobby", "künstler", "frühjahr", "sommer",
-    "herbst", "winter", "sonntag", "samstag", "abend", "nacht", "haus", "hof",
-    "garten", "kirche", "dorf", "stadt", "viertel", "ufer", "brücke",
-    "stadtfest", "volksfest", "kirmes", "rummel", "schützenfest", "weinfest",
-    "bauernmarkt", "wochenmarkt", "ostermarkt", "herbstmarkt", "frühjahrsmarkt",
-    "pfingstmarkt", "kinderbasar", "basar", "kleidermarkt", "mädelsflohmarkt",
-    "nachtflohmarkt", "hallenflohmarkt", "schallplattenbörse", "modellbahnbörse",
-    "börse", "markt", "märkte", "großer", "große", "großes", "kleiner", "kleine",
-    "neuer", "neue", "alter", "alte", "historischer", "traditioneller",
-    "mittelalterlicher", "rund", "um", "am", "an", "der", "die", "das",
-    "dem", "den", "des", "im", "in", "bei", "beim", "auf", "zur", "zum",
-    "von", "vom", "für", "und", "mit", "vor", "hinter", "über", "unter",
-    "altstadt", "innenstadt", "zentrum", "schloss", "burg", "park", "see",
-    "museum", "halle", "messehalle", "stadthalle", "sporthalle", "turnhalle",
-}
-
-
-def prepare_german_for_translation(text: str) -> str:
-    s = re.sub(
-        r"([a-zäöüß])(Weihnachtsmarkt|Flohmarkt|Trödelmarkt|Jahrmarkt|Stadtfest|Wintermarkt|Nikolausmarkt)",
-        r"\1 \2",
-        text,
-    )
-    s = re.sub(r"\bHaltern\s+Am\s+See\b", "Haltern am See", s, flags=re.I)
-    s = re.sub(r"\bTrödelmärkte\b", "Flohmärkte", s, flags=re.I)
-    s = re.sub(r"\bTrödelmarkt\b", "Flohmarkt", s, flags=re.I)
-    return s
-
-
-def clean_translated_title(text: str) -> str:
-    s = re.sub(r"\bРынок\s+(?:барахла|хлама|старья)\b", "Блошиный рынок", text, flags=re.I)
-    s = re.sub(r"\bРинок\s+(?:сміття|мотлоху|барахла)\b", "Блошиний ринок", s, flags=re.I)
-    s = re.sub(r"\b(?:утром|ранку)\s+(?:См\.?|Дивіться)\s*:\s*", "", s, flags=re.I)
-    s = re.sub(r"\s+(?:См\.?|Дивіться)\s*:\s*", " — ", s, flags=re.I)
-    s = re.sub(r"(?<!\bStr)(?<!\bNr)\.$", "", s.strip())
-    return re.sub(r"\s+", " ", s).strip()
-
-
-def mask_german_toponyms(text: str) -> tuple[str, list[tuple[str, str]]]:
-    """
-    Заменяет немецкие названия улиц, городов и имена собственные на буквенные коды ZXQ...,
-    чтобы переводчик не перегонял их в кириллицу и не путал со временем/числами.
-    """
-    mapping: list[tuple[str, str]] = []
-    counter = 0
-
-    def next_token(original: str) -> str:
-        nonlocal counter
-        a = chr(65 + (counter // 26) % 26)
-        b = chr(65 + counter % 26)
-        tok = f"ZXQ{a}{b}"
-        counter += 1
-        mapping.append((tok, original))
-        return tok
-
-    masked = STREET_RE.sub(lambda m: next_token(m.group(1).strip()), text)
-
-    def is_translatable_token(word: str) -> bool:
-        parts = [p for p in word.split("-") if p]
-        if not parts:
-            return True
-        return all(p.lower() in DE_TRANSLATABLE_WORDS for p in parts)
-
-    def replace_proper_word(m: re.Match) -> str:
-        word = m.group(0)
-        if word.isdigit() or word.startswith("ZXQ"):
-            return word
-        if word[0].isupper() and not is_translatable_token(word):
-            return next_token(word)
-        return word
-
-    masked = re.sub(r"[A-Za-zÄÖÜäöüß\-]+", replace_proper_word, masked)
-    return masked, mapping
-
-
-def unmask_german_toponyms(text: str, mapping: list[tuple[str, str]]) -> str:
-    out = text
-    for tok, original in mapping:
-        out = re.sub(re.escape(tok), lambda _, orig=original: orig, out, flags=re.I)
-    return clean_translated_title(out)
-
-
 def tr_cache_key(source_lang: str, target_lang: str, text: str) -> str:
-    prefix = "de4" if source_lang == "de" else source_lang
-    return f"{prefix}>{target_lang}|{text}"
+    return f"{source_lang}>{target_lang}|{text}"
 
 
 def get_cached_tr(tr_store: dict, source_lang: str, target_lang: str, text: str) -> str:
@@ -616,7 +563,7 @@ def get_cached_tr(tr_store: dict, source_lang: str, target_lang: str, text: str)
 
 def translate_batch(texts: list[str], source_lang: str, target_lang: str, cache: dict) -> bool:
     """
-    Переводит список коротких строк с source_lang на target_lang ('ru', 'uk' или 'de')
+    Переводит список коротких строк с source_lang на target_lang ('uk' или 'de')
     и кэширует в cache['__tr__']. Возвращает True, если кэш обновился.
     """
     tr_store = cache.setdefault("__tr__", {})
@@ -650,19 +597,7 @@ def translate_batch(texts: list[str], source_lang: str, target_lang: str, cache:
 
     sep = "\n@@\n"
     for grp in chunks:
-        prepared_grp = []
-        mappings_grp = []
-        for orig_s in grp:
-            if source_lang == "de":
-                norm_de = prepare_german_for_translation(orig_s)
-                masked_s, mp = mask_german_toponyms(norm_de)
-                prepared_grp.append(masked_s)
-                mappings_grp.append(mp)
-            else:
-                prepared_grp.append(orig_s)
-                mappings_grp.append([])
-
-        joined = sep.join(prepared_grp)
+        joined = sep.join(grp)
         try:
             resp = requests.get(
                 "https://translate.googleapis.com/translate_a/single",
@@ -683,24 +618,22 @@ def translate_batch(texts: list[str], source_lang: str, target_lang: str, cache:
                 )
                 parts = [p.strip() for p in re.split(r"\s*@@\s*", translated_full)]
                 if len(parts) == len(grp):
-                    for orig_s, trans_s, mp in zip(grp, parts, mappings_grp):
-                        final_s = unmask_german_toponyms(trans_s, mp) if mp else trans_s
-                        if final_s:
-                            tr_store[tr_cache_key(source_lang, target_lang, orig_s)] = final_s
+                    for orig_s, trans_s in zip(grp, parts):
+                        if trans_s:
+                            tr_store[tr_cache_key(source_lang, target_lang, orig_s)] = trans_s
                             updated = True
                 else:
-                    for orig_s, prep_s, mp in zip(grp, prepared_grp, mappings_grp):
+                    for orig_s in grp:
                         r1 = requests.get(
                             "https://translate.googleapis.com/translate_a/single",
-                            params={"client": "gtx", "sl": source_lang, "tl": target_lang, "dt": "t", "q": prep_s},
+                            params={"client": "gtx", "sl": source_lang, "tl": target_lang, "dt": "t", "q": orig_s},
                             headers={"User-Agent": "Mozilla/5.0"},
                             timeout=8,
                         )
                         if r1.status_code == 200:
                             t1 = "".join(p[0] for p in r1.json()[0] if p and p[0]).strip()
-                            final_1 = unmask_german_toponyms(t1, mp) if mp else t1
-                            if final_1:
-                                tr_store[tr_cache_key(source_lang, target_lang, orig_s)] = final_1
+                            if t1:
+                                tr_store[tr_cache_key(source_lang, target_lang, orig_s)] = t1
                                 updated = True
                         time.sleep(0.15)
             time.sleep(0.25)
@@ -1045,7 +978,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "date": ev_date,
             "end_date": ev_end,
             "time": parse_time(text),
-            "indoor": detect_indoor(text),
+            "indoor": detect_indoor(f"{title} {text}"),
             "category": classify_category(f"{title} {text}", default_cat),
             "description": "",
             "source": "meine-flohmarkt-termine.de",
@@ -1310,8 +1243,6 @@ def main():
 
     geocoder = Geocoder(max_api_calls=55)
 
-    # Переводим только русскоязычные описания/заголовки (betep.de) на UA и DE;
-    # немецкие названия оставляем в чистом оригинале без искажений машинного перевода.
     ru_texts_to_translate = []
     for it in raw_items:
         if it.get("lang_origin") == "ru":
@@ -1367,7 +1298,7 @@ def main():
 
         date_label, day_type = format_date_ru(ev_date, ev_end)
         fallback_ru, fallback_ua, fallback_de = build_event_descriptions(
-            item["category"], item["indoor"], item.get("raw_text", "")
+            item["category"], item["indoor"], item.get("raw_text", ""), item["title"]
         )
 
         ev_obj = {
