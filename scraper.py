@@ -358,21 +358,28 @@ GERMAN_NAMED_NO_YEAR_RE = re.compile(
 )
 
 
+def short_city_label(city: str) -> str:
+    s = re.sub(r"\([^)]*\)", "", city or "")
+    s = re.sub(r"\s*-\s*", "-", s)
+    return re.sub(r"\s+", " ", s).strip(" ,.-")
+
+
 def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "") -> str:
+    city_short = short_city_label(fallback_city)
     t = re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", raw_title or "", flags=re.I)
     t = JUNK_BETEP_RE.sub("", t)
     t = re.sub(r"\s+", " ", t).strip(" *|/:;-·")
     if not t or BAD_TITLE_RE.fullmatch(t) or len(t) < 3:
-        if street_hint and fallback_city:
-            return f"Markt {street_hint} ({fallback_city})"[:120]
-        return f"Trödelmarkt {fallback_city}".strip()[:120]
+        if street_hint:
+            return f"Trödelmarkt {street_hint}"[:120]
+        return f"Trödelmarkt {city_short}".strip()[:120]
     if re.fullmatch(
         r"(?:[A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee))\s*\d+[a-z]?,?",
         t,
         re.I,
     ):
         clean_st = t.rstrip(",").strip()
-        return f"Markt {clean_st} ({fallback_city})".strip()[:120]
+        return f"Trödelmarkt {clean_st}".strip()[:120]
     return t[:120]
 
 
@@ -395,9 +402,23 @@ def save_geo_cache(cache: dict) -> None:
         print(f"[warn] Не удалось сохранить geo_cache: {exc}")
 
 
-def translate_ru_batch(texts: list[str], target_lang: str, cache: dict) -> bool:
+def get_cached_tr(tr_store: dict, source_lang: str, target_lang: str, text: str) -> str:
+    clean = (text or "").strip()
+    if not clean:
+        return ""
+    if source_lang == target_lang:
+        return clean
+    val = tr_store.get(f"{source_lang}>{target_lang}|{clean}")
+    if val:
+        return val
+    if source_lang == "ru":
+        return tr_store.get(f"{target_lang}|{clean}", "")
+    return ""
+
+
+def translate_batch(texts: list[str], source_lang: str, target_lang: str, cache: dict) -> bool:
     """
-    Переводит список коротких строк с русского на target_lang ('uk' или 'de')
+    Переводит список коротких строк с source_lang на target_lang ('ru', 'uk' или 'de')
     и кэширует в cache['__tr__']. Возвращает True, если кэш обновился.
     """
     tr_store = cache.setdefault("__tr__", {})
@@ -408,7 +429,7 @@ def translate_ru_batch(texts: list[str], target_lang: str, cache: dict) -> bool:
         if not clean or clean in seen_local:
             continue
         seen_local.add(clean)
-        if f"{target_lang}|{clean}" not in tr_store:
+        if not get_cached_tr(tr_store, source_lang, target_lang, clean):
             unique_missing.append(clean)
 
     if not unique_missing:
@@ -419,7 +440,7 @@ def translate_ru_batch(texts: list[str], target_lang: str, cache: dict) -> bool:
     chunk_len = 0
     chunks = []
     for item in unique_missing:
-        if chunk and (len(chunk) >= 10 or chunk_len + len(item) > 1500):
+        if chunk and (len(chunk) >= 12 or chunk_len + len(item) > 1500):
             chunks.append(chunk)
             chunk = [item]
             chunk_len = len(item)
@@ -437,7 +458,7 @@ def translate_ru_batch(texts: list[str], target_lang: str, cache: dict) -> bool:
                 "https://translate.googleapis.com/translate_a/single",
                 params={
                     "client": "gtx",
-                    "sl": "ru",
+                    "sl": source_lang,
                     "tl": target_lang,
                     "dt": "t",
                     "q": joined,
@@ -454,26 +475,25 @@ def translate_ru_batch(texts: list[str], target_lang: str, cache: dict) -> bool:
                 if len(parts) == len(grp):
                     for orig_s, trans_s in zip(grp, parts):
                         if trans_s:
-                            tr_store[f"{target_lang}|{orig_s}"] = trans_s
+                            tr_store[f"{source_lang}>{target_lang}|{orig_s}"] = trans_s
                             updated = True
                 else:
-                    # Поштучный запасной вариант для короткого батча
                     for orig_s in grp:
                         r1 = requests.get(
                             "https://translate.googleapis.com/translate_a/single",
-                            params={"client": "gtx", "sl": "ru", "tl": target_lang, "dt": "t", "q": orig_s},
+                            params={"client": "gtx", "sl": source_lang, "tl": target_lang, "dt": "t", "q": orig_s},
                             headers={"User-Agent": "Mozilla/5.0"},
                             timeout=8,
                         )
                         if r1.status_code == 200:
                             t1 = "".join(p[0] for p in r1.json()[0] if p and p[0]).strip()
                             if t1:
-                                tr_store[f"{target_lang}|{orig_s}"] = t1
+                                tr_store[f"{source_lang}>{target_lang}|{orig_s}"] = t1
                                 updated = True
                         time.sleep(0.15)
             time.sleep(0.25)
         except Exception as exc:
-            print(f"[tr] Ошибка перевода ({target_lang}): {exc}")
+            print(f"[tr] Ошибка перевода ({source_lang}->{target_lang}): {exc}")
             break
 
     return updated
@@ -1078,19 +1098,30 @@ def main():
 
     geocoder = Geocoder(max_api_calls=55)
 
-    # Переводим русскоязычные события (betep.de) на украинский и немецкий с кэшированием
+    # Переводим события между RU / UA / DE с кэшированием в geo_cache.json
     ru_texts_to_translate = []
+    de_texts_to_translate = []
     for it in raw_items:
-        if it.get("lang_origin") == "ru":
+        origin = it.get("lang_origin", "de")
+        if origin == "ru":
             if it.get("title"):
                 ru_texts_to_translate.append(it["title"])
             if it.get("description"):
                 ru_texts_to_translate.append(it["description"])
+        elif origin == "de":
+            if it.get("title"):
+                de_texts_to_translate.append(it["title"])
 
     if ru_texts_to_translate:
-        if translate_ru_batch(ru_texts_to_translate, "uk", geocoder.cache):
+        if translate_batch(ru_texts_to_translate, "ru", "uk", geocoder.cache):
             geocoder.dirty = True
-        if translate_ru_batch(ru_texts_to_translate, "de", geocoder.cache):
+        if translate_batch(ru_texts_to_translate, "ru", "de", geocoder.cache):
+            geocoder.dirty = True
+
+    if de_texts_to_translate:
+        if translate_batch(de_texts_to_translate, "de", "ru", geocoder.cache):
+            geocoder.dirty = True
+        if translate_batch(de_texts_to_translate, "de", "uk", geocoder.cache):
             geocoder.dirty = True
 
     tr_store = geocoder.cache.get("__tr__", {})
@@ -1154,20 +1185,31 @@ def main():
         if ev_end != ev_date:
             ev_obj["endDate"] = ev_end.isoformat()
 
-        if item.get("lang_origin") == "ru":
-            t_ua = tr_store.get(f"uk|{item['title']}")
-            t_de = tr_store.get(f"de|{item['title']}")
+        origin = item.get("lang_origin", "de")
+        if origin == "ru":
+            ev_obj["title_ru"] = item["title"]
+            t_ua = get_cached_tr(tr_store, "ru", "uk", item["title"])
+            t_de = get_cached_tr(tr_store, "ru", "de", item["title"])
             if t_ua:
                 ev_obj["title_ua"] = t_ua
             if t_de:
                 ev_obj["title_de"] = t_de
             if item["description"]:
-                d_ua = tr_store.get(f"uk|{item['description']}")
-                d_de = tr_store.get(f"de|{item['description']}")
+                ev_obj["description_ru"] = item["description"]
+                d_ua = get_cached_tr(tr_store, "ru", "uk", item["description"])
+                d_de = get_cached_tr(tr_store, "ru", "de", item["description"])
                 if d_ua:
                     ev_obj["description_ua"] = d_ua
                 if d_de:
                     ev_obj["description_de"] = d_de
+        elif origin == "de":
+            ev_obj["title_de"] = item["title"]
+            t_ru = get_cached_tr(tr_store, "de", "ru", item["title"])
+            t_ua = get_cached_tr(tr_store, "de", "uk", item["title"])
+            if t_ru:
+                ev_obj["title_ru"] = t_ru
+            if t_ua:
+                ev_obj["title_ua"] = t_ua
 
         normalized.append(ev_obj)
 
