@@ -232,7 +232,7 @@
       </div>
     </section>
 
-    <!-- ПЕРЕКЛЮЧАТЕЛЬ СПИСОК / ВСЕ НА КАРТЕ -->
+    <!-- ПЕРЕКЛЮЧАТЕЛЬ СПИСОК / НА КАРТЕ -->
     <section class="grid grid-cols-2 gap-2">
       <button
         id="btnViewList"
@@ -595,6 +595,37 @@
       return sourceName ? `${t('sourcePrefix')} ${sourceName}` : '';
     }
 
+    function formatLocationLine(ev) {
+      const city = (ev.city || '').trim();
+      const venue = (ev.venue || '').trim();
+      if (!venue || venue.toLowerCase() === city.toLowerCase()) {
+        return city;
+      }
+      if (
+        venue.toLowerCase().startsWith(city.toLowerCase() + ',') ||
+        venue.toLowerCase().startsWith(city.toLowerCase() + ' ')
+      ) {
+        return venue;
+      }
+      return `${city} — ${venue}`;
+    }
+
+    function buildMapsUrl(ev) {
+      const city = (ev.city || '').trim();
+      const venue = (ev.venue || ev.address || '').trim();
+      let destination = '';
+      if (venue && venue.toLowerCase() !== city.toLowerCase()) {
+        destination = venue;
+      } else {
+        const titleHint = (ev.title_de || ev.title || '').trim();
+        destination = [titleHint, city].filter(Boolean).join(', ');
+      }
+      if (!destination) {
+        destination = `${ev.lat},${ev.lng}`;
+      }
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
+    }
+
     function getCategoryMeta(cat) {
       if (cat === 'flohmarkt') {
         return { label: t('badgeFlohmarkt'), icon: '🛍️', color: '#f97316', badgeClass: 'bg-amber-950/80 text-amber-300 border-amber-700/60' };
@@ -623,12 +654,6 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
-    }
-
-    function buildMapsUrl(ev) {
-      const venueText = (ev && (ev.venue || ev.address)) ? String(ev.venue || ev.address).trim() : '';
-      const destination = venueText || `${ev.lat},${ev.lng}`;
-      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
     }
 
     function toIsoLocal(dt) {
@@ -958,6 +983,7 @@
           const titleText = getEventTitle(ev);
           const descText = getEventDescription(ev);
           const sourceLine = getEventSourceLine(ev);
+          const locationLine = formatLocationLine(ev);
 
           return `
             <article class="bg-slate-900 rounded-2xl border ${isSaved ? 'border-amber-400/80' : 'border-slate-800'} p-4 space-y-3">
@@ -983,7 +1009,7 @@
                   <span>🕒 ${escapeHtml(ev.time || '11:00 – 17:00')}</span>
                 </div>
                 <div class="text-xs text-slate-400">
-                  📍 ${escapeHtml(ev.city)} — ${escapeHtml(ev.venue || '')}
+                  📍 ${escapeHtml(locationLine)}
                 </div>
                 <p class="text-xs text-slate-300/90 leading-relaxed pt-1">
                   ${escapeHtml(descText)}
@@ -1066,6 +1092,7 @@
           const mapsUrl = buildMapsUrl(ev);
           const formattedDate = formatEventDate(ev);
           const titleText = getEventTitle(ev);
+          const locationLine = formatLocationLine(ev);
 
           const markerIcon = L.divIcon({
             className: 'custom-div-icon',
@@ -1078,7 +1105,7 @@
           const popupHtml = `
             <div class="space-y-1.5 text-slate-900">
               <div class="text-sm font-extrabold">${escapeHtml(titleText)}</div>
-              <div class="text-xs text-slate-600">${escapeHtml(formattedDate)} • ${escapeHtml(ev.venue || ev.city)}</div>
+              <div class="text-xs text-slate-600">${escapeHtml(formattedDate)} • ${escapeHtml(locationLine)}</div>
               <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="block text-center py-1.5 px-2 rounded-lg bg-slate-900 text-white text-xs font-bold no-underline">${escapeHtml(t('btnRoute'))}</a>
             </div>
           `;
@@ -1241,7 +1268,7 @@
           title: document.getElementById('newTitle').value.trim(),
           category: document.getElementById('newCategory').value,
           city: state.center.name,
-          venue: document.getElementById('newAddress').value.trim() || state.center.name,
+          venue: document.getElementById('newAddress').value.trim(),
           lat: state.center.lat,
           lng: state.center.lng,
           date: todayIso,

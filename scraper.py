@@ -329,14 +329,40 @@ FLOHMARKT_KEYWORDS = (
     "filmbörse", "comic", "retro games", "kleiderwirbel", "mädchen klamotte",
 )
 
+NON_STREET_WORDS = {
+    "verkaufsplatz", "parkplatz", "ausstellungsplatz", "standplatz",
+    "flohmarktplatz", "veranstaltungsplatz", "rundweg", "fußweg",
+    "radweg", "schleichweg", "ausweg", "umweg",
+}
+
+MARKET_TITLE_WORDS = (
+    "markt", "floh", "trödel", "basar", "börse", "messe", "fest",
+    "kirmes", "advent", "weihnacht", "nikolaus", "klamotte", "antik",
+    "vinyl", "bücher", "kleider", "kinder", "design", "gipfel",
+    "ярмар", "рынок", "барахол",
+)
+
 GERMAN_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
 DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\s*[–—-]\s*(\d{1,2})\.(\d{1,2})(?:\.(20\d{2}))?\b")
 TIME_RE = re.compile(r"\b(\d{1,2}[:.]\d{2})\s*(?:[-–—]|bis|до)\s*(\d{1,2}[:.]\d{2})\b", re.I)
 PLZ_CITY_RE = re.compile(r"\b(\d{5})\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-/() ]{1,42})")
+
 STREET_RE = re.compile(
-    r"([A-ZÄÖÜ][a-zäöüß\-]+(?:straße|strasse|str\.|weg|platz|allee|ring|damm|chaussee|gasse|ufer|brücke|bruecke)\s*\d*[a-z]?)",
+    r"\b((?:(?:[Aa]n\s+der|[Aa]m|[Aa]uf\s+der|[Aa]uf\s+dem|[Ii]m|[Ii]n\s+der|[Uu]nter\s+den|[Vv]or\s+dem|[Zz]u\s+den|[Zz]um|[Zz]ur)\s+)?"
+    r"(?:[A-ZÄÖÜ][a-zäöüß\-]+\s+)?"
+    r"[A-ZÄÖÜ][a-zäöüß\-]*(?:[Ss]traße|[Ss]trasse|[Ss]tr\.|[Ww]eg|[Pp]latz|[Aa]llee|[Rr]ing|[Dd]amm|[Cc]haussee|[Gg]asse|[Uu]fer|[Bb]rücke|[Bb]ruecke|[Zz]iegelei)"
+    r"(?:\s*\d+[a-zA-Z]?)?)"
+)
+
+LANDMARK_RE = re.compile(
+    r"\b(Aegidiimarkt|Prinzipalmarkt|Überwasserkirche|Lambertikirchplatz|Mühlenhof|Alter\s+Markt|"
+    r"Domplatz|Roncalliplatz|Heumarkt|Neumarkt|Rudolfplatz|Hansaplatz|CentrO|"
+    r"Stadthalle\s+[A-ZÄÖÜ][a-zäöüß\-]+|Westfalenhalle[n]?|Vestlandhalle|Zentralhallen|"
+    r"Halle\s+Münsterland|Schloss\s+[A-ZÄÖÜ][a-zäöüß\-]+|Burg\s+[A-ZÄÖÜ][a-zäöüß\-]+|"
+    r"Möbel\s+Roller|POCO|IKEA|Edeka\s+Center|Kaufland|Marktkauf)\b",
     re.I,
 )
+
 BAD_TITLE_RE = re.compile(r"^\[?\s*mehr\s*\]?$|^details$|^info$|^karte$|^подробности$", re.I)
 JUNK_BETEP_RE = re.compile(
     r"\(?\s*сайт организатора[^)]*\)?|\(?\s*откроется в новой вкладке\s*\)?",
@@ -358,6 +384,25 @@ GERMAN_NAMED_NO_YEAR_RE = re.compile(
 )
 
 
+def extract_clean_street(text: str) -> str:
+    for m in STREET_RE.finditer(text or ""):
+        cand = re.sub(r"\s+", " ", m.group(1)).strip(" ,.-")
+        first_word = cand.split()[0].lower()
+        if first_word in NON_STREET_WORDS:
+            continue
+        if len(cand) < 5:
+            continue
+        return cand[0].upper() + cand[1:]
+    return ""
+
+
+def extract_landmark(text: str) -> str:
+    m = LANDMARK_RE.search(text or "")
+    if m:
+        return re.sub(r"\s+", " ", m.group(1)).strip(" ,.-")
+    return ""
+
+
 def short_city_label(city: str) -> str:
     s = re.sub(r"\([^)]*\)", "", city or "")
     s = re.sub(r"\s*-\s*", "-", s)
@@ -376,25 +421,26 @@ def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "") ->
     t = re.sub(r"\bHaltern\s+Am\s+See\b", "Haltern am See", t, flags=re.I)
     t = re.sub(r"\s+", " ", t).strip(" *|/:;-·")
     t = re.sub(r"(?<!\bStr)(?<!\bNr)\.$", "", t).strip()
+
     if not t or BAD_TITLE_RE.fullmatch(t) or len(t) < 3:
         if street_hint:
             return f"Trödelmarkt {street_hint}"[:120]
         return f"Trödelmarkt {city_short}".strip()[:120]
-    if re.fullmatch(
-        r"(?:[A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee))\s*\d+[a-z]?,?",
-        t,
-        re.I,
-    ):
-        clean_st = t.rstrip(",").strip()
-        return f"Trödelmarkt {clean_st}".strip()[:120]
+
+    t = t[0].upper() + t[1:]
+    low_t = t.lower()
+    has_market_word = any(w in low_t for w in MARKET_TITLE_WORDS)
+    looks_like_bare_street = bool(
+        STREET_RE.fullmatch(t)
+        or re.match(r"^(?:Am|An\s+der|Auf\s+der|Auf\s+dem|Im|In\s+der|Ecke|Parkplatz)\b", t, re.I)
+    )
+    if not has_market_word and looks_like_bare_street:
+        return f"Trödelmarkt {t}"[:120]
+
     return t[:120]
 
 
 def build_event_descriptions(category: str, indoor: bool, raw_text: str = "", title: str = "") -> tuple[str, str, str]:
-    """
-    Формирует точное тематическое описание события на RU / UA / DE
-    по названию, категории, типу площадки и организатору без мусорных хвостов.
-    """
     combined = f"{title} {raw_text}".lower()
 
     if category == "christmas":
@@ -474,10 +520,21 @@ def build_event_descriptions(category: str, indoor: bool, raw_text: str = "", ti
     return desc_ru, desc_ua, desc_de
 
 
-def merge_consecutive_events(events: list[dict]) -> list[dict]:
-    """
-    Объединяет одинаковые события, идущие подряд по дням, в одну карточку с диапазоном дат.
-    """
+def event_location_fingerprint(ev: dict) -> str:
+    combined = f"{ev.get('title', '')} {ev.get('venue', '')} {ev.get('description', '')}"
+    st = extract_clean_street(combined)
+    if st:
+        st_norm = st.lower().replace("straße", "str").replace("strasse", "str")
+        st_norm = re.sub(r"\W+", "", st_norm)
+        if len(st_norm) >= 5:
+            return f"st:{st_norm}"
+    lm = extract_landmark(combined)
+    if lm:
+        return f"lm:{re.sub(r'\W+', '', lm.lower())}"
+    return f"tt:{re.sub(r'\W+', '', ev.get('title', '').lower())[:24]}"
+
+
+def deduplicate_and_merge_events(events: list[dict]) -> list[dict]:
     if not events:
         return []
 
@@ -485,7 +542,8 @@ def merge_consecutive_events(events: list[dict]) -> list[dict]:
         events,
         key=lambda e: (
             e.get("city", "").lower(),
-            re.sub(r"\W+", "", e.get("title", "").lower())[:26],
+            e.get("category", ""),
+            event_location_fingerprint(e),
             e.get("date", "9999-12-31"),
         ),
     )
@@ -497,16 +555,19 @@ def merge_consecutive_events(events: list[dict]) -> list[dict]:
             continue
 
         prev = merged[-1]
-        prev_norm = re.sub(r"\W+", "", prev.get("title", "").lower())[:26]
-        curr_norm = re.sub(r"\W+", "", ev.get("title", "").lower())[:26]
+        same_city = prev.get("city", "").lower() == ev.get("city", "").lower()
+        same_cat = prev.get("category", "") == ev.get("category", "")
+        same_fp = event_location_fingerprint(prev) == event_location_fingerprint(ev)
 
-        if prev.get("city", "").lower() == ev.get("city", "").lower() and prev_norm == curr_norm:
+        if same_city and same_cat and same_fp:
             try:
                 p_start = date.fromisoformat(prev["date"])
                 p_end = date.fromisoformat(prev.get("endDate") or prev["date"])
                 c_start = date.fromisoformat(ev["date"])
                 c_end = date.fromisoformat(ev.get("endDate") or ev["date"])
-                if -1 <= (c_start - p_end).days <= 1:
+
+                overlaps_or_adjacent = (c_start <= p_end + timedelta(days=1)) and (p_start <= c_end + timedelta(days=1))
+                if overlaps_or_adjacent:
                     new_start = min(p_start, c_start)
                     new_end = max(p_end, c_end)
                     prev["date"] = new_start.isoformat()
@@ -515,6 +576,19 @@ def merge_consecutive_events(events: list[dict]) -> list[dict]:
                     date_label, day_type = format_date_ru(new_start, new_end)
                     prev["dateLabel"] = date_label
                     prev["dayType"] = day_type
+
+                    prev_v = prev.get("venue", "")
+                    curr_v = ev.get("venue", "")
+                    if len(curr_v) > len(prev_v) or (re.search(r"\b\d{5}\b", curr_v) and not re.search(r"\b\d{5}\b", prev_v)):
+                        prev["venue"] = curr_v
+
+                    for field in ("title_ru", "title_ua", "title_de", "description_ru", "description_ua", "description_de"):
+                        if ev.get(field) and (not prev.get(field) or len(ev[field]) > len(prev[field])):
+                            prev[field] = ev[field]
+
+                    if ev.get("description") and len(ev["description"]) > len(prev.get("description", "")):
+                        prev["description"] = ev["description"]
+
                     continue
             except ValueError:
                 pass
@@ -562,10 +636,6 @@ def get_cached_tr(tr_store: dict, source_lang: str, target_lang: str, text: str)
 
 
 def translate_batch(texts: list[str], source_lang: str, target_lang: str, cache: dict) -> bool:
-    """
-    Переводит список коротких строк с source_lang на target_lang ('uk' или 'de')
-    и кэширует в cache['__tr__']. Возвращает True, если кэш обновился.
-    """
     tr_store = cache.setdefault("__tr__", {})
     unique_missing = []
     seen_local = set()
@@ -655,10 +725,9 @@ class Geocoder:
         city_clean = re.sub(r"\s+", " ", (city or "").strip())
         city_base = re.split(r"[,(/]| - ", city_clean)[0].strip()
 
-        street_hint = ""
-        m_st = STREET_RE.search(f"{venue or ''} {city_clean}")
-        if m_st and any(ch.isdigit() for ch in m_st.group(1)):
-            street_hint = m_st.group(1).strip()
+        street_hint = extract_clean_street(f"{venue or ''} {city_clean}")
+        if street_hint and not any(ch.isdigit() for ch in street_hint):
+            street_hint = ""
 
         if street_hint and self.api_calls < self.max_api_calls:
             street_key = f"st|{street_hint.lower()}|{plz}|{city_clean.lower()}"
@@ -893,8 +962,7 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             head_part = re.split(r"\b\d{5}\b|\b\d{1,2}\.\d{1,2}\.20\d{2}\b", text, maxsplit=1)[0]
             raw_title = head_part
 
-        m_st = STREET_RE.search(text)
-        street_hint = m_st.group(1).strip() if m_st else ""
+        street_hint = extract_clean_street(text)
         title = sanitize_title(raw_title, city, street_hint)
 
         venue_raw = re.split(
@@ -965,8 +1033,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             d_match = GERMAN_DATE_RE.search(text)
             raw_title = text[d_match.end(): m_plz.start()].strip(" .,-|")
 
-        m_st = STREET_RE.search(text)
-        street_hint = m_st.group(1).strip() if m_st else ""
+        street_hint = extract_clean_street(text)
         title = sanitize_title(raw_title, city, street_hint)
         venue = f"{plz} {after_plz}"[:130]
 
@@ -1020,11 +1087,6 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         window_lines = lines[max(0, idx - 3): min(len(lines), idx + 3)]
         window_text = " ".join(window_lines)
 
-        street_part = ""
-        m_str = STREET_RE.search(ln) or STREET_RE.search(window_text)
-        if m_str:
-            street_part = m_str.group(1).strip()
-
         raw_title = ""
         for back in (1, 2):
             if idx - back >= 0:
@@ -1032,6 +1094,11 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                 if prev_ln and not parse_any_german_date(prev_ln) and plz not in prev_ln and len(prev_ln) >= 4:
                     raw_title = prev_ln
                     break
+
+        street_part = extract_clean_street(ln) or extract_clean_street(raw_title) or extract_clean_street(window_text)
+        if not street_part and raw_title:
+            if re.match(r"^(?:Am|An\s+der|Auf\s+der|Auf\s+dem|Im|In\s+der|Ecke)\b", raw_title, re.I):
+                street_part = raw_title[0].upper() + raw_title[1:]
 
         title = sanitize_title(raw_title, city, street_part)
         venue = ", ".join([p for p in [street_part, f"{plz} {city}".strip()] if p])[:130]
@@ -1146,7 +1213,7 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                     if TIME_RE.search(cl):
                         time_str = parse_time(cl)
                     low_cl = cl.lower()
-                    if "на карте" in low_cl or "бесплатно" in low_cl or "вход" in low_cl or STREET_RE.search(cl):
+                    if "на карте" in low_cl or "бесплатно" in low_cl or "вход" in low_cl or extract_clean_street(cl):
                         cleaned_addr = re.sub(
                             r"\s*(?:бесплатно|платно|на карте|вход[^,·]*)\s*",
                             " ",
@@ -1158,8 +1225,11 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                     elif len(cl) > 25 and not desc_parts:
                         desc_parts.append(cl)
 
-                venue = f"{addr_clean}, {current_city_de}".strip(", ") if addr_clean else current_city_de
                 full_text = " ".join([title] + card_lines)
+                if not addr_clean:
+                    addr_clean = extract_clean_street(full_text) or extract_landmark(full_text)
+
+                venue = f"{addr_clean}, {current_city_de}".strip(", ") if addr_clean else ""
                 desc_text = desc_parts[0][:180] if desc_parts else ""
 
                 local_key = (start_d.isoformat(), current_city_de.lower(), re.sub(r"\W+", "", title.lower())[:24])
@@ -1344,7 +1414,7 @@ def main():
 
         normalized.append(ev_obj)
 
-    normalized = merge_consecutive_events(normalized)
+    normalized = deduplicate_and_merge_events(normalized)
 
     if geocoder.dirty:
         save_geo_cache(geocoder.cache)
