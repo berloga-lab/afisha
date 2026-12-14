@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 18:52 CET",
+  "updated_at": "2026-12-14 19:04 CET",
   "region": "Europe / NRW",
   "events": [
     {
@@ -15,9 +15,14 @@
       "lat": 51.4556,
       "lng": 7.0116,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Юбилейный рождественский рынок с вращающейся елью, детской ярмаркой и железнодорожной деревней. На сцене выступают известные немецкие артисты.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2027-01-03"
+      "endDate": "2027-01-03",
+      "title_ua": "50-й Штеєлерський різдвяний ринок",
+      "title_de": "50. Steeler-Weihnachtsmarkt",
+      "description_ua": "Ювілейний різдвяний ринок з ялинкою, що обертається, дитячим ярмарком і залізничним селом. На сцені виступають найвідоміші німецькі артисти.",
+      "description_de": "Jubiläums-Weihnachtsmarkt mit rotierendem Baum, Kinderkirmes und Eisenbahnerdorf. Berühmte deutsche Künstler treten auf der Bühne auf."
     },
     {
       "id": "ev-006aeabeba41",
@@ -32,9 +37,14 @@
       "lat": 51.45598,
       "lng": 7.00299,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественская деревня с ярмарочными киосками в Дattельне.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2027-01-01"
+      "endDate": "2027-01-01",
+      "title_ua": "Різдвяне село Даттельн",
+      "title_de": "Weihnachtsdorf Datteln",
+      "description_ua": "Різдвяне село з кіосками ярмарку в Даттельні.",
+      "description_de": "Weihnachtsdorf mit Marktständen in Datteln."
     },
     {
       "id": "ev-7d853b4d1250",
@@ -49,9 +59,14 @@
       "lat": 51.5472,
       "lng": 7.3114,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественская деревня с ярмаркой, которая работает почти весь декабрь.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "title_ua": "Касторпське різдвяне село",
+      "title_de": "Weihnachtsdorf Kastorp",
+      "description_ua": "Різдвяне село з ярмарок, який працює майже весь грудень.",
+      "description_de": "Ein Weihnachtsdorf mit einem Jahrmarkt, der fast den ganzen Dezember über stattfindet."
     },
     {
       "id": "ev-f22c47935005",
@@ -66,9 +81,14 @@
       "lat": 51.4344,
       "lng": 6.7623,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок в центре Дуйсбурга: более 100 украшенных деревянных домиков, новое рождественское дерев​ня с подарками и декором. Есть большая ледовая арена, световые инсталля",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок на Кенігштрассе",
+      "title_de": "Weihnachtsmarkt in der Königstraße",
+      "description_ua": "Різдвяний ринок у центрі Дуйсбурга: понад 100 прикрашених дерев'яних будиночків, нове різдвяне село з подарунками та декором. Є велика льодова арена, світлові установки",
+      "description_de": "Weihnachtsmarkt im Zentrum von Duisburg: über 100 geschmückte Holzhäuser, ein neues Weihnachtsdorf mit Geschenken und Dekorationen. Es gibt eine große Eisarena und Lichtinstallationen"
     },
     {
       "id": "ev-fa36e6357fb2",
@@ -83,9 +103,14 @@
       "lat": 51.45158,
       "lng": 7.01437,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок перед ратушей с двумя дорожками для айсштока и турнирами для взрослых и детей; 11 декабря в 17:00 с балкона ратуши играет духовой хор. Сезон закрывается «Abglühen» 19⁠–⁠20 де",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Різдвяний ринок «Weihnachtszauber»",
+      "title_de": "Weihnachtsmarkt „Weihnachtszauber“",
+      "description_ua": "Ринок перед ратушею з двома доріжками для айсштока та турнірами для дорослих та дітей; 11 грудня о 17:00 із балкону ратуші грає духовий хор. Сезон закривається «Abglühen» 19⁠–⁠20 де",
+      "description_de": "Markt vor dem Rathaus mit zwei Eisstockbahnen und Turnieren für Erwachsene und Kinder; Am 11. Dezember um 17:00 Uhr spielt ein Blechbläserchor vom Balkon des Rathauses. Saisonabschluss „Abglühen“ 19.–20. Dez"
     },
     {
       "id": "ev-cec7fb2775f8",
@@ -100,9 +125,14 @@
       "lat": 51.46417,
       "lng": 7.00151,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Ларьки с едой и напитками на двух площадях центра, дорожка для керлинга (Eisstockbahn) и две детские карусели.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний сезон",
+      "title_de": "Weihnachtszeit",
+      "description_ua": "Ларки з їжею та напоями на двох площах центру, доріжка для керлінгу (Eisstockbahn) та дві дитячі каруселі.",
+      "description_de": "Stände mit Speisen und Getränken auf zwei Plätzen des Zentrums, eine Curlingbahn (Eisstockbahn) und zwei Kinderkarussells."
     },
     {
       "id": "ev-613fc8159425",
@@ -117,9 +147,12 @@
       "lat": 51.53411,
       "lng": 7.20126,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок у центрі Херне",
+      "title_de": "Weihnachtsmarkt im Zentrum von Herne"
     },
     {
       "id": "ev-cf4ff42942a7",
@@ -134,9 +167,14 @@
       "lat": 50.95213,
       "lng": 6.91799,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Небольшой районный рынок в биргартене с товарами местных производителей. Вместо глинтвейна предлагают необычный напиток «Warmer Himmel».",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок Bumann & Sohn",
+      "title_de": "Bumann & Sohn Weihnachtsmarkt",
+      "description_ua": "Невеликий районний ринок у біргартені з товарами місцевих виробників. Замість глінтвейну пропонують незвичайний напій Warmer Himmel.",
+      "description_de": "Ein kleiner regionaler Markt in einem Biergarten mit Waren von lokalen Produzenten. Statt Glühwein gibt es das ungewöhnliche Getränk „Warmer Himmel“."
     },
     {
       "id": "ev-ccf6edb09775",
@@ -151,9 +189,12 @@
       "lat": 51.45282,
       "lng": 7.01114,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок в центре Эссена идёт параллельно с Essener Lichtwochen; на Flachsmarkt работает средневековый рынок, а на рынке можно пройти квест-игру «Glühwein-Krimi». Посуда многоразовая ",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Міжнародний різдвяний ринок",
+      "title_de": "Internationaler Weihnachtsmarkt"
     },
     {
       "id": "ev-f3b1c8217c37",
@@ -168,9 +209,14 @@
       "lat": 51.44448,
       "lng": 7.01344,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Крупный рождественский рынок с более чем 130 деревянными домиками, австрийской альпийской деревней «Зальцбургер Ланд», рестораном-хижиной на 190 мест и семейной санной трассой с ис",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок на Centro",
+      "title_de": "Weihnachtsmarkt im Centro",
+      "description_ua": "Великий різдвяний ринок з більш ніж 130 дерев'яними будиночками, австрійським альпійським селом «Зальцбургер Ланд», рестораном-хижиною на 190 місць та сімейною санною трасою",
+      "description_de": "Großer Weihnachtsmarkt mit über 130 Holzhütten, dem österreichischen Almdorf „Salzburger Land“, einem Hüttenrestaurant mit 190 Sitzplätzen und einer Familienrodelbahn mit..."
     },
     {
       "id": "ev-792c3d17f400",
@@ -185,9 +231,14 @@
       "lat": 51.44898,
       "lng": 6.99895,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок с глинтвейном и угощениями на террасах у реки Эмс в центре Райне.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Різдвяний ринок «Емсцаубер»",
+      "title_de": "Emszauber Weihnachtsmarkt",
+      "description_ua": "Ринок з глінтвейном та частуваннями на терасах біля річки Емс у центрі Райне.",
+      "description_de": "Markt mit Glühwein und Leckereien auf Terrassen an der Ems im Zentrum von Rheine."
     },
     {
       "id": "ev-61d961bd7508",
@@ -202,9 +253,14 @@
       "lat": 51.46619,
       "lng": 7.00133,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Городская рождественская ярмарка с ларьками и угощениями.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Різдвяний ярмарок Унни",
+      "title_de": "Unnaer Weihnachtsmarkt",
+      "description_ua": "Міський різдвяний ярмарок з кіосками та частуваннями.",
+      "description_de": "Städtischer Weihnachtsmarkt mit Ständen und Leckereien."
     },
     {
       "id": "ev-bec21f25c27e",
@@ -219,9 +275,14 @@
       "lat": 50.93897,
       "lng": 6.96363,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок на набережной Рейна в Rheinauhafen перед Музеем шоколада, ларьки стилизованы под порт. После Рождества работает как новогодний рынок до 3 января.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2027-01-03"
+      "endDate": "2027-01-03",
+      "title_ua": "Портовий різдвяний ринок біля Музею шоколаду",
+      "title_de": "Hafenweihnachtsmarkt im Schokoladenmuseum",
+      "description_ua": "Ринок на набережній Рейну в Rheinauhafen перед Музеєм шоколаду, кіоски стилізовані під порт. Після Різдва працює як новорічний ринок до 3 січня.",
+      "description_de": "Markt am Rheinufer im Rheinauhafen vor dem Schokoladenmuseum, zum Hafen stilisierte Stände. Nach Weihnachten ist er bis zum 3. Januar ein Neujahrsmarkt."
     },
     {
       "id": "ev-ece312d8b9fb",
@@ -236,9 +297,14 @@
       "lat": 50.9436,
       "lng": 6.95913,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Небольшой рынок в старом городском парке у Бельгийского квартала, с упором на дизайнерские и ремесленные товары.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок у Stadtgarten",
+      "title_de": "Weihnachtsmarkt im Stadtgarten",
+      "description_ua": "Невеликий ринок у старому міському парку біля Бельгійського кварталу, з упором на дизайнерські та ремісничі товари.",
+      "description_de": "Ein kleiner Markt im alten Stadtpark in der Nähe des Belgischen Viertels mit Schwerpunkt auf Designer- und Kunsthandwerkswaren."
     },
     {
       "id": "ev-488ececeeed3",
@@ -253,9 +319,14 @@
       "lat": 51.1805,
       "lng": 6.4428,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок на рыночной площади Райдта: живая музыка чт–сб с 18:00 и вс с 16:00, кукольный театр Puppenbühne Rheinland для детей. 17 декабря — общее пение рождественских песен.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок у Райдті (Менхенгладбах)",
+      "title_de": "Weihnachtsmarkt in Rheidt (Mönchengladbach)",
+      "description_ua": "Ринок на ринковій площі Райдта: жива музика чт-сб з 18:00 та нд з 16:00, ляльковий театр Puppenbühne Rheinland для дітей. 17 грудня - спільний спів різдвяних пісень.",
+      "description_de": "Markt am Rheidter Marktplatz: Live-Musik Do–Sa ab 18:00 Uhr und So ab 16:00 Uhr, Puppenbühne Rheinland. 17. Dezember – allgemeines Singen von Weihnachtsliedern."
     },
     {
       "id": "ev-6b12c6577edb",
@@ -270,9 +341,14 @@
       "lat": 51.17772,
       "lng": 6.44238,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок в старом городе с большой глинтвейновой пирамидой, вафлями, жареным миндалём и небольшими лавками с украшениями и шарфами.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-29"
+      "endDate": "2026-12-29",
+      "title_ua": "Різдво на Alter Markt",
+      "title_de": "Weihnachtsdorf am Alten Markt",
+      "description_ua": "Ринок у старому місті з великою глінтвейновою пірамідою, вафлями, смаженим мигдалем та невеликими лавками з прикрасами та шарфами.",
+      "description_de": "Markt in der Altstadt mit großer Glühweinpyramide, Waffeln, gebrannten Mandeln und kleinen Läden mit Schmuck und Schals."
     },
     {
       "id": "ev-6e4ed9884881",
@@ -287,9 +363,14 @@
       "lat": 51.18097,
       "lng": 6.43893,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "пн–чт 11:00⁠–⁠20:00, пт–сб 11:00⁠–⁠21:30, вс 13:00⁠–⁠19:00; закрыто 22.11, 25.12 и 26.12",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок на Хінденбургштрассе",
+      "title_de": "Weihnachtsmarkt in der Hindenburgstraße",
+      "description_ua": "пн–чт 11:00⁠–⁠20:00, пт–сб 11:00⁠–⁠21:30, нд 13:00⁠–⁠19:00; закрито 22.11, 25.12 та 26.12",
+      "description_de": "Mo–Do 11:00–⁠20:00, Fr–Sa 11:00–⁠21:30, So 13:00–⁠19:00; geschlossen am 22.11, 25.12 und 26.12"
     },
     {
       "id": "ev-eaa22ba7b278",
@@ -304,9 +385,14 @@
       "lat": 51.17812,
       "lng": 6.44073,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественская ярмарка с ларьками, угощениями и праздничной музыкой.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ярмарок",
+      "title_de": "Weihnachtsmarkt",
+      "description_ua": "Різдвяний ярмарок з кіосками, частування і святкової музики.",
+      "description_de": "Weihnachtsmarkt mit Ständen, Leckereien und festlicher Musik."
     },
     {
       "id": "ev-d31181076229",
@@ -321,9 +407,14 @@
       "lat": 51.2014,
       "lng": 6.68798,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Альтернативный адвент-рынок в квартале Am Konvent, который курирует инициатива городского центра ZIN. Работает до 6 января.",
+      "source": "betep.de",
       "dayType": "sat",
-      "endDate": "2027-01-06"
+      "endDate": "2027-01-06",
+      "title_ua": "Адвент-ринок Advent am Konvent",
+      "title_de": "Adventsmarkt Advent am Konvent",
+      "description_ua": "Альтернативний адвент-ринок у кварталі Am Konvent, який займається ініціативою міського центру ZIN. Працює до 6 січня.",
+      "description_de": "Alternativer Adventsmarkt im Viertel Am Konvent, kuratiert von der Innenstadtinitiative ZIN. Geöffnet bis 6. Januar."
     },
     {
       "id": "ev-a7dd03ae575e",
@@ -338,9 +429,14 @@
       "lat": 51.44707,
       "lng": 7.02175,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок на Ратушной площади с двумя ледовыми дорожками для кёрлинга на стульях и вечерними afterwork-вечеринками с живой музыкой по средам.",
+      "source": "betep.de",
       "dayType": "sun",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок Remscheider Weihnachtstreff",
+      "title_de": "Weihnachtsmarkt Remscheider Weihnachtstreff",
+      "description_ua": "Ринок на Ратушній площі з двома льодовими доріжками для керлінгу на стільцях та вечірніми afterwork-вечірками з живою музикою по середах.",
+      "description_de": "Markt am Rathausplatz mit zwei Eisbahnen zum Curling und abendlichen Afterwork-Partys mit Live-Musik am Mittwoch."
     },
     {
       "id": "ev-fb440d013e7e",
@@ -355,9 +451,14 @@
       "lat": 50.9916,
       "lng": 7.1368,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Семейный рынок-деревня с детскими аттракционами, дорожкой для керлинга и горной хижиной с раклетом.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяне село в Рефраті",
+      "title_de": "Weihnachtsdorf in Refrath",
+      "description_ua": "Сімейний ринок-село з дитячими атракціонами, доріжкою для керлінгу та гірською хатиною з раклетом.",
+      "description_de": "Familienmarktdorf mit Kinderattraktionen, Curlingbahn und Raclettehütte."
     },
     {
       "id": "ev-04bd85fa4edb",
@@ -372,9 +473,14 @@
       "lat": 51.4651,
       "lng": 7.01076,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "пн–ср и вс 11:00⁠–⁠22:00, чт–пт 11:00⁠–⁠23:00, сб 10:00⁠–⁠23:00; 24.12 и 31.12 11:00⁠–⁠14:00; в календаре нет дат 22.11 и 25⁠–⁠26.12",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-31"
+      "endDate": "2026-12-31",
+      "title_ua": "Різдвяний ярмарок Люденшайда",
+      "title_de": "Lüdenscheider Weihnachtsmarkt",
+      "description_ua": "пн–ср та нд 11:00⁠–⁠22:00, чт–пт 11:00⁠–⁠23:00, сб 10:00⁠–⁠23:00; 24.12 та 31.12 11:00⁠–⁠14:00; у календарі немає дат 22.11 та 25⁠–⁠26.12",
+      "description_de": "Mo–Mi und So 11:00–⁠22:00, Do–Fr 11:00–⁠23:00, Sa 10:00–⁠23:00; 24.12 und 31.12 11:00–14:00 Uhr; Im Kalender sind keine Termine eingetragen: 22.11 und 25.–26.12"
     },
     {
       "id": "ev-6699d925fa59",
@@ -389,9 +495,14 @@
       "lat": 50.9375,
       "lng": 6.9603,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Традиционная рождественская ярмарка у Кёльнского собора с ремесленными изделиями, концертной программой и 25-метровой елью с 50 000 лампочек.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ярмарок біля собору",
+      "title_de": "Weihnachtsmarkt am Dom",
+      "description_ua": "Традиційний різдвяний ярмарок біля Кельнського собору з ремісничими виробами, концертною програмою та 25-метровою ялиною з 50 000 лампочок.",
+      "description_de": "Traditioneller Weihnachtsmarkt am Kölner Dom mit Kunsthandwerk, Konzertprogramm und einer 25 Meter hohen Tanne mit 50.000 Lichtern."
     },
     {
       "id": "ev-7ae1c19a2170",
@@ -406,9 +517,14 @@
       "lat": 50.93829,
       "lng": 6.95654,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок на Neumarkt с мерцающими звёздами в кронах деревьев. Атмосферное место для прогулки по вечернему городу.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Ринок ангелів",
+      "title_de": "Engelsmarkt",
+      "description_ua": "Різдвяний ринок на Neumarkt з мерехтливими зірками в кронах дерев. Атмосферне місце для прогулянки вечірнім містом.",
+      "description_de": "Weihnachtsmarkt am Neumarkt mit funkelnden Sternen in den Bäumen. Ein stimmungsvoller Ort für einen Spaziergang durch die abendliche Stadt."
     },
     {
       "id": "ev-be49812bcae9",
@@ -423,9 +539,14 @@
       "lat": 50.93968,
       "lng": 6.95482,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок на Фризенплатц на площади около 2000 м² с большим павильоном глинтвейна, фонтаном и сценой. Программа сцены в тексте не раскрыта.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок Heavenue",
+      "title_de": "Heavenue Weihnachtsmarkt",
+      "description_ua": "Ринок на Фрізенплатц на площі близько 2000 м² з великим павільйоном глінтвейну, фонтаном та сценою. Програма сцени в тексті не розкрита.",
+      "description_de": "Der Markt am Friesenplatz umfasst eine Fläche von ca. 2000 m² mit großem Glühweinpavillon, Brunnen und Bühne. Das Programm der Szene wird im Text nicht offenbart."
     },
     {
       "id": "ev-222e11e906d7",
@@ -440,9 +561,14 @@
       "lat": 50.93545,
       "lng": 6.96587,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Камерный семейный рынок на Кирхплац без большой толпы, с развлекательной программой. Есть крытые зоны для корпоративных праздников.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок біля церкви Св. Апостолів",
+      "title_de": "Weihnachtsmarkt an der Kirche der Heiligen Apostel",
+      "description_ua": "Камерний сімейний ринок на Кірхплац без натовпу, з розважальною програмою. Є криті зони для корпоративних свят.",
+      "description_de": "Gemütlicher Familienmarkt am Kirchplatz ohne großen Andrang, mit Unterhaltungsprogramm. Für Firmenveranstaltungen stehen Innenbereiche zur Verfügung."
     },
     {
       "id": "ev-e5502d32ff0b",
@@ -457,9 +583,14 @@
       "lat": 51.17462,
       "lng": 6.38649,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Новый рождественский рынок у стадиона «Боруссии», проходит впервые в 2026 году.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Зимовий ринок Winterzauber біля стадіону Borussia-Park",
+      "title_de": "Winterzauber-Wintermarkt in der Nähe des Borussia-Park-Stadions",
+      "description_ua": "Новий різдвяний ринок біля стадіону «Борусії» проходить вперше у 2026 році.",
+      "description_de": "Der neue Weihnachtsmarkt im Borussia-Stadion wird 2026 erstmals stattfinden."
     },
     {
       "id": "ev-7e2c9f888458",
@@ -474,9 +605,14 @@
       "lat": 50.7374,
       "lng": 7.0982,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественская ярмарка с праздничной атмосферой и глинтвейном.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Боннський різдвяний ринок",
+      "title_de": "Bonner Weihnachtsmarkt",
+      "description_ua": "Різдвяний ярмарок зі святковою атмосферою та глінтвейном.",
+      "description_de": "Weihnachtsmarkt mit festlicher Atmosphäre und Glühwein."
     },
     {
       "id": "ev-83342df063c2",
@@ -491,9 +627,14 @@
       "lat": 51.46168,
       "lng": 7.013,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок на рыночной площади в центре города; открытие 18 ноября около 17:00.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Різдвяний ринок",
+      "title_de": "Weihnachtsmarkt",
+      "description_ua": "Ринок на ринковій площі у центрі міста; відкриття 18 листопада близько 17.00.",
+      "description_de": "Markt auf dem Marktplatz in der Innenstadt; Eröffnung am 18. November um ca. 17:00 Uhr."
     },
     {
       "id": "ev-17bc5facbd0e",
@@ -508,9 +649,14 @@
       "lat": 50.92246,
       "lng": 6.94352,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Небольшой рынок в пивном саду парка Volksgarten, который ведут волонтёры; выручка идёт местным социальным проектам, по вечерам выступают музыканты.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-19"
+      "endDate": "2026-12-19",
+      "title_ua": "«Найменший різдвяний ринок міста» у Volksgarten",
+      "title_de": "„Der kleinste Weihnachtsmarkt der Stadt“ im Volksgarten",
+      "description_ua": "Невеликий ринок у пивному саду парку Volksgarten, який ведуть волонтери; виторг йде місцевим соціальним проектам, вечорами виступають музиканти.",
+      "description_de": "Ein kleiner Markt im Biergarten Volksgarten, der von Freiwilligen betrieben wird; Der Erlös geht an soziale Projekte vor Ort, abends treten Musiker auf."
     },
     {
       "id": "ev-34635459a38a",
@@ -525,9 +671,14 @@
       "lat": 51.2042,
       "lng": 6.6879,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Главный рынок города у базилики Святого Квирина: подарки, украшения и еда. Подсветку улиц включают 23 ноября.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок",
+      "title_de": "Weihnachtsmarkt",
+      "description_ua": "Головний ринок міста біля базиліки Святого Квіріна: подарунки, прикраси та їжа. Підсвічування вулиць включають 23 листопада.",
+      "description_de": "Der Hauptmarkt der Stadt an der Basilika St. Quirinus: Geschenke, Dekorationen und Lebensmittel. Die Straßenbeleuchtung wird am 23. November eingeschaltet."
     },
     {
       "id": "ev-76df8395466d",
@@ -542,9 +693,14 @@
       "lat": 50.88104,
       "lng": 8.02157,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Крытая зимняя площадка в здании Sparkasse — часть зигенской ярмарки, работает до 3 января.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2027-01-03"
+      "endDate": "2027-01-03",
+      "title_ua": "«Зимове чаклунство» в Sieg-Carré",
+      "title_de": "„Winterzauber“ im Sieg-Carré",
+      "description_ua": "Критий зимовий майданчик у будівлі Sparkasse - частина зигенського ярмарку, працює до 3 січня.",
+      "description_de": "Der Indoor-Winterbereich im Sparkassengebäude ist Teil der Siegener Messe und bis zum 3. Januar geöffnet."
     },
     {
       "id": "ev-5f883aab74d0",
@@ -559,9 +715,14 @@
       "lat": 50.98909,
       "lng": 7.13855,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Давний традиционный рынок в центре города с ремесленными товарами и едой.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок у центрі Бергіш-Гладбаха",
+      "title_de": "Weihnachtsmarkt im Zentrum von Bergisch Gladbach",
+      "description_ua": "Давній традиційний ринок у центрі міста з ремісничими товарами та їжею.",
+      "description_de": "Traditionsreicher Markt im Stadtzentrum mit Kunsthandwerk und Lebensmitteln."
     },
     {
       "id": "ev-6ebbe6db3184",
@@ -576,9 +737,14 @@
       "lat": 52.0302,
       "lng": 8.5325,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок с ярмарочными киосками и праздничным настроением в центре Бильфельда.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок у Білефельді",
+      "title_de": "Weihnachtsmarkt in Bielefeld",
+      "description_ua": "Різдвяний ринок з ярмарковими кіосками та святковим настроєм у центрі Більфельда.",
+      "description_de": "Weihnachtsmarkt mit Kirmesständen und festlicher Stimmung im Zentrum von Bielfeld."
     },
     {
       "id": "ev-1662c3efc1ca",
@@ -593,9 +759,14 @@
       "lat": 51.4818,
       "lng": 7.2162,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Большой рождественский рынок в центре Бохума с около 150 ларьками и праздничной атмосферой, особенно вечером. Работает 34 дня.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Різдвяний ринок зі 150 кіосками",
+      "title_de": "Weihnachtsmarkt mit 150 Ständen",
+      "description_ua": "Великий різдвяний ринок у центрі Бохума з близько 150 кіосками та святковою атмосферою, особливо увечері. Працює 34 дні.",
+      "description_de": "Großer Weihnachtsmarkt im Zentrum von Bochum mit ca. 150 Ständen und festlicher Atmosphäre, besonders am Abend. Wirkt 34 Tage lang."
     },
     {
       "id": "ev-d093b5139b78",
@@ -610,9 +781,14 @@
       "lat": 51.5136,
       "lng": 7.4653,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Один из крупнейших рождественских рынков Европы: более 250 ларьков на десяти площадях центра города. Здесь есть классические рыночные угощения, ремесленные изделия и необычная гаст",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок Дортмунда",
+      "title_de": "Weihnachtsmarkt Dortmund",
+      "description_ua": "Один із найбільших різдвяних ринків Європи: понад 250 кіосків на десяти площах центру міста. Тут є класичні ринкові частування, ремісничі вироби та незвичайна гостина.",
+      "description_de": "Einer der größten Weihnachtsmärkte Europas: mehr als 250 Stände auf zehn Plätzen in der Innenstadt. Es gibt klassische Marktleckereien, Kunsthandwerk und ungewöhnliches Ghast"
     },
     {
       "id": "ev-e9e7ec6b0382",
@@ -627,9 +803,14 @@
       "lat": 51.2277,
       "lng": 6.7735,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "вс–чт 11:00⁠–⁠20:00, пт–сб 11:00⁠–⁠21:00; 25.12 закрыто",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок у центрі",
+      "title_de": "Weihnachtsmarkt im Zentrum",
+      "description_ua": "нд–чт 11:00⁠–⁠20:00, пт–сб 11:00⁠–⁠21:00; 25.12 закрито",
+      "description_de": "So–Do 11:00–⁠20:00, Fr–Sa 11:00–⁠21:00; 25.12 geschlossen"
     },
     {
       "id": "ev-3b8f8f484604",
@@ -644,9 +825,14 @@
       "lat": 51.22896,
       "lng": 6.77,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Несколько рождественских ярмарок, которые работают до конца декабря, а в некоторых городах праздничная атмосфера сохраняется и в новом году.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяні ярмарки Дюсельдорфа",
+      "title_de": "Weihnachtsmärkte in Düsseldorf",
+      "description_ua": "Декілька різдвяних ярмарків, які працюють до кінця грудня, а в деяких містах святкова атмосфера зберігається і в новому році.",
+      "description_de": "Es gibt mehrere Weihnachtsmärkte, die bis Ende Dezember geöffnet sind, und in einigen Städten hält die festliche Atmosphäre auch im neuen Jahr an."
     },
     {
       "id": "ev-5caf10e8290e",
@@ -661,9 +847,14 @@
       "lat": 51.22938,
       "lng": 6.77663,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественская ярмарка вдоль Рейнской набережной с нарядными торговыми ларьками для прогулок.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Roncallis Weihnachtspromenade",
+      "title_de": "Roncallis Weihnachtspromenade",
+      "description_ua": "Різдвяний ярмарок уздовж Рейнської набережної з ошатними торговими кіосками для прогулянок.",
+      "description_de": "Weihnachtsmarkt am Rheinufer mit eleganten Einkaufsständen zum Bummeln."
     },
     {
       "id": "ev-694a4b900e2b",
@@ -678,9 +869,12 @@
       "lat": 51.22566,
       "lng": 6.77081,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Ринок тисячі вогнів",
+      "title_de": "Markt der tausend Lichter"
     },
     {
       "id": "ev-8bb4e7b5a6c7",
@@ -695,9 +889,14 @@
       "lat": 51.23019,
       "lng": 6.7717,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок в районе Рат с ларьками, катанием на ледяных стульях-кёрлинге и семейными программами.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Adventszauber am Quartiersplatz",
+      "title_de": "Adventszauber am Quartiersplatz",
+      "description_ua": "Різдвяний ринок у районі Рат з кіосками, катанням на крижаних стільцях-керлінгу та сімейними програмами.",
+      "description_de": "Rather Weihnachtsmarkt mit Ständen, Eisstockschießen und Familienprogrammen."
     },
     {
       "id": "ev-c034353e4d53",
@@ -712,9 +911,14 @@
       "lat": 51.45664,
       "lng": 7.0177,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "вс–чт 12:00⁠–⁠21:00, пт–сб 12:00⁠–⁠22:00; 19.11 и 23.12 12:00⁠–⁠22:00; 22.11 закрыт",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ярмарок Віттена",
+      "title_de": "Wittener Weihnachtsmarkt",
+      "description_ua": "нд–чт 12:00⁠–⁠21:00, пт–сб 12:00⁠–⁠22:00; 19.11 та 23.12 12:00⁠–⁠22:00; 22.11 закритий",
+      "description_de": "So–Do 12:00–⁠21:00, Fr–Sa 12:00–⁠22:00; 19.11. und 23.12. 12:00–22:00 Uhr; 22.11 geschlossen"
     },
     {
       "id": "ev-eeb38f463f70",
@@ -729,9 +933,14 @@
       "lat": 51.46344,
       "lng": 7.01157,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок на главной площади с ремесленными ларьками, детской каруселью и «живым вертепом»; по средам проходят электронные вечера Beats and Bells.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок",
+      "title_de": "Weihnachtsmarkt",
+      "description_ua": "Ринок на головній площі з ремісничими кіосками, дитячою каруселлю та «живим вертепом»; Середами проходять електронні вечори Beats and Bells.",
+      "description_de": "Markt am Hauptplatz mit Kunsthandwerksständen, Kinderkarussell und „lebender Krippe“; Mittwochs gibt es elektronische Beats-and-Bells-Abende."
     },
     {
       "id": "ev-ab86fb5c24bf",
@@ -746,9 +955,14 @@
       "lat": 51.44809,
       "lng": 7.00844,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "По пятницам и субботам в 18:00 на сцене у старой ратуши живая музыка, 6 декабря — детская программа с Николаусом. В сочельник в полдень проходит экуменическая служба под открытым н",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-24"
+      "endDate": "2026-12-24",
+      "title_ua": "Різдвяний ярмарок Ізерлона «Ліс, місто, Різдво»",
+      "title_de": "Iserlohner Weihnachtsmarkt „Wald, Stadt, Weihnachten“",
+      "description_ua": "Щоп'ятниці та суботи о 18:00 на сцені біля старої ратуші жива музика, 6 грудня — дитяча програма з Ніколаусом. У святвечір опівдні проходить екуменічна служба під відкритим н",
+      "description_de": "Freitags und samstags gibt es um 18:00 Uhr Live-Musik auf der Bühne am Alten Rathaus, am 6. Dezember ein Kinderprogramm mit Nikolaus. Am Heiligabend findet um die Mittagszeit ein ökumenischer Gottesdienst unter freiem Himmel statt."
     },
     {
       "id": "ev-cf7fc4c5066e",
@@ -763,9 +977,14 @@
       "lat": 51.44907,
       "lng": 7.02129,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественская ярмарка в центре Лүнена с украшенными елями, звёздами Гернгутер и мастерскими хижинами с ремесленными изделиями.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Weihnachtsmarkt in der Sternengasse",
+      "title_de": "Weihnachtsmarkt in der Sternengasse",
+      "description_ua": "Різдвяний ярмарок у центрі Лүнена з прикрашеними ялинками, зірками Гернгутер та майстернями з ремісничими виробами.",
+      "description_de": "Weihnachtsmarkt im Zentrum von Lünen mit geschmückten Tannenbäumen, Herrnhuter Sternen und Werkstatthütten mit Kunsthandwerk."
     },
     {
       "id": "ev-70ec54a0fe91",
@@ -780,9 +999,14 @@
       "lat": 51.44289,
       "lng": 7.00869,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Городская рождественская ярмарка с ларьками и угощениями.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "59-й різдвяний ярмарок Хагена",
+      "title_de": "59. Hagener Weihnachtsmarkt",
+      "description_ua": "Міський різдвяний ярмарок з кіосками та частуваннями.",
+      "description_de": "Städtischer Weihnachtsmarkt mit Ständen und Leckereien."
     },
     {
       "id": "ev-825eb6523985",
@@ -797,9 +1021,14 @@
       "lat": 50.93481,
       "lng": 6.96139,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Новый рынок на территории бывшей парфюмерной фабрики 4711 в Bickendorf: около 4000 м² частично крытой обогреваемой зоны и каток на 500 м² с керлингом.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок Köln-West на колишній фабриці 4711",
+      "title_de": "Weihnachtsmarkt Köln-West in der ehemaligen Fabrik 4711",
+      "description_ua": "Новий ринок на території колишньої парфумерної фабрики 4711 у Bickendorf: близько 4000 м² частково критої зони, що обігрівається, і ковзанка на 500 м² з керлінгом.",
+      "description_de": "Neuer Markt auf dem Gelände der ehemaligen Parfümfabrik 4711 in Bickendorf: ca. 4.000 m² teilweise überdachte beheizte Fläche und eine 500 m² große Eislaufbahn mit Eisstockschießen."
     },
     {
       "id": "ev-03c0beff5023",
@@ -814,9 +1043,14 @@
       "lat": 50.9354,
       "lng": 6.9577,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Новый рождественский рынок в Mediapark с ларьками в форме подарочных коробок и блюдами из классической немецкой и международной кухни. Есть Eisstock-Arena, закрытые лаунджи на крыш",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок Santa's в Mediapark",
+      "title_de": "Weihnachtsmarkt des Weihnachtsmanns im Mediapark",
+      "description_ua": "Новий різдвяний ринок у Mediapark з кіосками у формі подарункових коробок та стравами з класичної німецької та міжнародної кухні. Є Eisstock-Arena, закриті лаунджі на дахах",
+      "description_de": "Neuer Weihnachtsmarkt im Mediapark mit Ständen in Form von Geschenkboxen und klassischer deutscher und internationaler Küche. Es gibt eine Eisstock-Arena, Indoor-Lounges auf dem Dach"
     },
     {
       "id": "ev-36be7d0f76ae",
@@ -831,9 +1065,12 @@
       "lat": 50.94015,
       "lng": 6.95904,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Плавучий різдвяний ярмарок Winterdeck",
+      "title_de": "Schwimmender Weihnachtsmarkt Winterdeck"
     },
     {
       "id": "ev-dc697746fa2e",
@@ -848,9 +1085,14 @@
       "lat": 50.9323,
       "lng": 6.95568,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Районный рынок в Южном городе (Südstadt) из 15 домиков, где торгуют в основном местные магазины и заведения; один домик отдан некоммерческим организациям.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок на Chlodwigplatz",
+      "title_de": "Weihnachtsmarkt am Chlodwigplatz",
+      "description_ua": "Районний ринок у Південному місті (Südstadt) з 15 будиночків, де торгують переважно місцеві магазини та заклади; один будиночок віддано некомерційним організаціям.",
+      "description_de": "Bezirksmarkt in der Südstadt mit 15 Häusern, auf dem hauptsächlich lokale Geschäfte und Betriebe verkaufen; Ein Haus wird an gemeinnützige Organisationen vergeben."
     },
     {
       "id": "ev-0602b4238d5a",
@@ -865,9 +1107,12 @@
       "lat": 50.94175,
       "lng": 6.95406,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Маленький ринок на площі Карла Шверінга",
+      "title_de": "Kleiner Markt am Karl-Schwering-Platz"
     },
     {
       "id": "ev-2c42cf158aee",
@@ -882,9 +1127,14 @@
       "lat": 51.0459,
       "lng": 7.0192,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Главный рынок Леверкузена в пешеходной зоне Висдорфа; перед Rathaus-Galerie работает «зимняя деревня» с вечеринками в стиле après-ski. В 2026 году рынок длится 41 день — дольше, че",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок «ChristkindchenMarkt» у Вісдорфі",
+      "title_de": "Weihnachtsmarkt „ChristkindchenMarkt“ in Wiesdorf",
+      "description_ua": "Головний ринок Леверкузена у пішохідній зоні Вісдорфа; перед Rathaus-Galerie працює «зимове село» з вечірками у стилі après-ski. У 2026 році ринок триває 41 день — довше, ніж",
+      "description_de": "Leverkusens Hauptmarkt in der Fußgängerzone von Wiesdorf; Vor der Rathaus-Galerie befindet sich ein „Winterdorf“ mit Après-Ski-Partys. Im Jahr 2026 dauert der Markt 41 Tage – länger als"
     },
     {
       "id": "ev-32e8f2129b7c",
@@ -899,9 +1149,14 @@
       "lat": 51.04315,
       "lng": 7.01843,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок в пешеходной зоне Опладена; сцена с живой музыкой стоит перед капеллой Св. Алоизия.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок «Бергське село» в Опладені",
+      "title_de": "Weihnachtsmarkt „Bergdorf“ in Opladen",
+      "description_ua": "Ринок у пішохідній зоні Оплодена; сцена з живою музикою стоїть перед капеллою Св. Алоізія.",
+      "description_de": "Markt in der Fußgängerzone von Opladen; Vor der St.-Aloysius-Kapelle steht eine Bühne mit Live-Musik."
     },
     {
       "id": "ev-735f2155687a",
@@ -916,9 +1171,14 @@
       "lat": 51.1652,
       "lng": 7.0671,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Главная ярмарка в центре Золингена; в 2026 году её впервые проводит компания Veranstaltungsservice Ott из Лангенфельда.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-21"
+      "endDate": "2026-12-21",
+      "title_ua": "Різдвяний ярмарок Золінгена на Mühlenplatz",
+      "title_de": "Solinger Weihnachtsmarkt am Mühlenplatz",
+      "description_ua": "Головний ярмарок у центрі Золінгена; 2026 року її вперше проводить компанія Veranstaltungsservice Ott з Лангенфельда.",
+      "description_de": "Die Hauptmesse im Zentrum von Solingen; 2026 wird sie erstmals vom Veranstaltungsservice Ott aus Langenfeld durchgeführt."
     },
     {
       "id": "ev-81a2840d94da",
@@ -933,9 +1193,14 @@
       "lat": 51.2562,
       "lng": 7.1508,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Почти каждый день на Neumarkt выступают музыканты или фокусники; главная точка — передвижная смотровая башня высотой 71 м с круговым видом на город. Открытие — 19 ноября в 17:00.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-28"
+      "endDate": "2026-12-28",
+      "title_ua": "Різдвяний ярмарок в Ельберфельді",
+      "title_de": "Weihnachtsmarkt in Elberfeld",
+      "description_ua": "Майже щодня на Neumarkt виступають музиканти чи фокусники; головна точка - пересувна оглядова вежа заввишки 71 м із круговим видом на місто. Відкриття - 19 листопада о 17:00.",
+      "description_de": "Fast täglich treten am Neumarkt Musiker oder Zauberer auf; Der Hauptpunkt ist ein 71 m hoher mobiler Aussichtsturm mit 360-Grad-Blick auf die Stadt. Eröffnung – 19. November um 17:00 Uhr."
     },
     {
       "id": "ev-f4a2004a5f8c",
@@ -950,9 +1215,14 @@
       "lat": 51.2534,
       "lng": 7.151,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Зимний городок с катком 10 × 20 м, дорожкой для айсштока, альпийской хижиной и отапливаемыми «иглу» для компаний; по воскресеньям в хижине живая музыка.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-28"
+      "endDate": "2026-12-28",
+      "title_ua": "«Зимове чаклунство» на Laurentiusplatz",
+      "title_de": "„Winterzauber“ am Laurentiusplatz",
+      "description_ua": "Зимове містечко з катком 10 × 20 м, доріжкою для айсштока, альпійською хатиною та опалювальною «голку» для компаній; по неділях у хатині жива музика.",
+      "description_de": "Winterstadt mit 10 x 20 m großer Eisbahn, Eisstockbahn, Almhütte und beheizten Iglus für Gruppen; Sonntags gibt es Live-Musik in der Hütte."
     },
     {
       "id": "ev-dd847de65a49",
@@ -967,9 +1237,14 @@
       "lat": 51.47925,
       "lng": 7.2178,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественские домики с горячими напитками, картофелем, вафлями и чурросами в торговом центре Ruhr Park. Работает до начала января.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2027-01-09"
+      "endDate": "2027-01-09",
+      "title_ua": "Зимовий ринок у Westfield Ruhr Park",
+      "title_de": "Wintermarkt im Westfield Ruhr Park",
+      "description_ua": "Різдвяні будиночки з гарячими напоями, картоплею, вафлями та чуросами в торговому центрі Ruhr Park. Працює на початок січня.",
+      "description_de": "Weihnachtshütten mit Heißgetränken, Kartoffeln, Waffeln und Churros im Einkaufszentrum Ruhr Park. Geöffnet bis Anfang Januar."
     },
     {
       "id": "ev-f62c249c2d61",
@@ -984,9 +1259,14 @@
       "lat": 50.73528,
       "lng": 7.10076,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок в центре Бад-Годесберга; с 28 по 30 декабря проходит короткое продолжение.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Миколаївський ринок у Бад-Годесберзі",
+      "title_de": "Nikolausmarkt in Bad Godesberg",
+      "description_ua": "Різдвяний ринок у центрі Бад-Годесберга; з 28 по 30 грудня відбувається коротке продовження.",
+      "description_de": "Weihnachtsmarkt im Zentrum von Bad Godesberg; Eine kurze Fortsetzung gibt es vom 28. bis 30. Dezember."
     },
     {
       "id": "ev-a5aef189bfa0",
@@ -1001,9 +1281,14 @@
       "lat": 51.43436,
       "lng": 6.70996,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "В биргартене у Рейна в Kaiser & Krawall совмещаются вечеринки и небольшой рождественский рынок. Работает по пятницам и субботам.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-19"
+      "endDate": "2026-12-19",
+      "title_ua": "Біргартен у Рейну з різдвяним ринком",
+      "title_de": "Biergarten am Rhein mit Weihnachtsmarkt",
+      "description_ua": "У біргартені у Рейну в Kaiser & Krawall поєднуються вечірки та невеликий різдвяний ринок. Працює щоп'ятниці та суботи.",
+      "description_de": "Der Biergarten am Rhein im Kaiser & Krawall vereint Partys und einen kleinen Weihnachtsmarkt. Freitags und samstags geöffnet."
     },
     {
       "id": "ev-b6a559a2106f",
@@ -1018,9 +1303,14 @@
       "lat": 51.22491,
       "lng": 6.77378,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Бесплатная адвент-ярмарка на площади перед замком Бенрат с ремесленными изделиями, глинтвейном и ретропоездом для детей.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Різдвяний ринок у Schloss Benrath",
+      "title_de": "Weihnachtsmarkt auf Schloss Benrath",
+      "description_ua": "Безкоштовний адвент-ярмарок на площі перед замком Бенрат із ремісничими виробами, глінтвейном та ретропоїздом для дітей.",
+      "description_de": "Kostenloser Adventsmarkt auf dem Platz vor Schloss Benrath mit Kunsthandwerk, Glühwein und Retro-Eisenbahn für Kinder."
     },
     {
       "id": "ev-04e95166a67b",
@@ -1035,9 +1325,14 @@
       "lat": 51.45647,
       "lng": 7.00788,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Один из крупнейших рождественских рынков NRW с традиционными ахенскими принтен и блестящей иллюминацией. Ежегодно его посещают более миллиона человек.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок біля Ахенського собору",
+      "title_de": "Weihnachtsmarkt am Aachener Dom",
+      "description_ua": "Один з найбільших різдвяних ринків NRW з традиційними Ахен принтен і блискучою ілюмінацією. Щороку його відвідують понад мільйон людей.",
+      "description_de": "Einer der größten Weihnachtsmärkte NRWs mit traditionellen Aachener Drucken und brillanter Beleuchtung. Jedes Jahr besuchen es mehr als eine Million Menschen."
     },
     {
       "id": "ev-3691098d5439",
@@ -1052,9 +1347,14 @@
       "lat": 51.45387,
       "lng": 7.00852,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Традиционный рынок с новыми аттракционами, который проходит через весь Старый город от ворот до ворот. По субботам в Адвент Святой Николай угощает детей сладостями с 15 до 17 часов",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок у Старому місті",
+      "title_de": "Weihnachtsmarkt in der Altstadt",
+      "description_ua": "Традиційний ринок з новими атракціонами, що проходить через все Старе місто від воріт до воріт. По суботах в Адвент Святий Миколай пригощає дітей солодощами з 15 до 17 години",
+      "description_de": "Ein traditioneller Markt mit neuen Attraktionen, der sich von Tor zu Tor durch die gesamte Altstadt zieht. An Samstagen im Advent verwöhnt der Nikolaus Kinder von 15 bis 17 Uhr mit Süßigkeiten"
     },
     {
       "id": "ev-517cd17f550c",
@@ -1069,9 +1369,14 @@
       "lat": 51.45236,
       "lng": 7.02159,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Адвент-ярмарка в средневековом стиле с жонглёрами, менестрелями и ремесленниками, без световых гирлянд и фонограммы. Работает 33 дня, есть мастер-классы для детей.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Середньовічний різдвяний ринок",
+      "title_de": "Mittelalterlicher Weihnachtsmarkt",
+      "description_ua": "Адвент-ярмарок у середньовічному стилі з жонглерами, менестрелями та ремісниками, без світлових гірлянд та фонограми. Працює 33 дні, є майстер-класи для дітей.",
+      "description_de": "Adventsmarkt im mittelalterlichen Stil mit Gauklern, Spielleuten und Kunsthandwerkern, ohne Lichterketten und Musik. 33 Tage lang geöffnet, es gibt Meisterkurse für Kinder."
     },
     {
       "id": "ev-06e98cfa9fda",
@@ -1086,9 +1391,14 @@
       "lat": 51.45134,
       "lng": 7.0261,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "вс–чт 11:00⁠–⁠21:00, пт–сб 11:00⁠–⁠22:00 (часть ларьков до 20:00); закрыт 22.11",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок",
+      "title_de": "Weihnachtsmarkt",
+      "description_ua": "нд–чт 11:00⁠–⁠21:00, пт–сб 11:00⁠–⁠22:00 (частина кіосків до 20:00); закрито 22.11",
+      "description_de": "So–Do 11:00–⁠21:00, Fr–Sa 11:00–⁠22:00 (einige Stände bis 20:00 Uhr); geschlossen 22.11"
     },
     {
       "id": "ev-fc75c79d7e6a",
@@ -1103,9 +1413,14 @@
       "lat": 51.51503,
       "lng": 7.08686,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Открытие рождественского рынка в центре города с новой семейной горкой, живой музыкой, ремесленными изделиями и акциями для детей.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок у центрі Гельзенкірхена",
+      "title_de": "Weihnachtsmarkt im Zentrum von Gelsenkirchen",
+      "description_ua": "Відкриття різдвяного ринку у центрі міста з новою сімейною гіркою, живою музикою, ремісничими виробами та акціями для дітей.",
+      "description_de": "Der Weihnachtsmarkt im Stadtzentrum eröffnet mit einer neuen Familienrutsche, Live-Musik, Kunsthandwerk und Aktivitäten für Kinder."
     },
     {
       "id": "ev-cb26dccd4e12",
@@ -1120,9 +1435,14 @@
       "lat": 50.93945,
       "lng": 6.96595,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Зимний рынок у озера в Штадтвальде, который работает дольше Рождества и уже шестой раз встречает гостей. Есть горячие напитки, гриль-домик и детская карусель.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-27"
+      "endDate": "2026-12-27",
+      "title_ua": "Зимове чаклунство біля озера",
+      "title_de": "Winterzauber am See",
+      "description_ua": "Зимовий ринок біля озера в Штадтвальді, який працює довше за Різдво і вже вшосте зустрічає гостей. Є гарячі напої, гриль-будиночок та дитяча карусель.",
+      "description_de": "Der Wintermarkt am See im Stadtwald, der länger als Weihnachten dauert und bereits zum sechsten Mal Gäste begrüßt. Es gibt Heißgetränke, ein Grillhaus und ein Kinderkarussell."
     },
     {
       "id": "ev-2e0a01794299",
@@ -1137,9 +1457,14 @@
       "lat": 51.17993,
       "lng": 6.44664,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок в парке барочного замка на воде Викрат: ремесленные лавки, живая музыка и прогулка по территории замка.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Різдвяний ринок у Schloss Wickrath",
+      "title_de": "Weihnachtsmarkt auf Schloss Wickrath",
+      "description_ua": "Ринок у парку барокового замку на воді Вікрат: ремісничі лавки, жива музика та прогулянка територією замку.",
+      "description_de": "Markt im Park des Barockschlosses am Wasser von Vikrat: Kunsthandwerksstände, Live-Musik und ein Spaziergang durch das Schlossgelände."
     },
     {
       "id": "ev-bacd843bfd4e",
@@ -1154,9 +1479,14 @@
       "lat": 50.90027,
       "lng": 8.03601,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Городская рождественская ярмарка с ларьками и праздничной атмосферой.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ярмарок Зігена біля Нижнього замку",
+      "title_de": "Siegener Weihnachtsmarkt im Unteren Schloss",
+      "description_ua": "Міський різдвяний ярмарок з кіосками та святковою атмосферою.",
+      "description_de": "Städtischer Weihnachtsmarkt mit Ständen und festlicher Atmosphäre."
     },
     {
       "id": "ev-a1542fb28a9e",
@@ -1171,9 +1501,14 @@
       "lat": 50.8838,
       "lng": 8.0209,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Ярмарку у ратуши в Верхнем городе устраивает объединение ISG Oberstadt; с башни Nikolaikirche играют трубачи.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Адвентський ярмарок «Кренхендорф» у Верхньому місті Зігена",
+      "title_de": "Adventsmarkt „Krönchendorf“ in der Siegener Oberstadt",
+      "description_ua": "Ярмарок біля ратуші у Верхньому місті влаштовує об'єднання ISG Oberstadt; з вежі Nikolaikirche грати трубачі.",
+      "description_de": "Die Messe im Rathaus der Oberstadt wird von der ISG Oberstadt veranstaltet; Trompeter spielen vom Turm der Nikolaikirche."
     },
     {
       "id": "ev-820b7d2f0482",
@@ -1188,9 +1523,14 @@
       "lat": 51.45167,
       "lng": 7.0021,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Традиционная рождественская ярмарка в центре города с глинтвейном и местными угощениями. Работает почти весь ноябрь и декабрь.",
+      "source": "betep.de",
       "dayType": "sat",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Різдвяний ринок на ринковій площі",
+      "title_de": "Weihnachtsmarkt auf dem Marktplatz",
+      "description_ua": "Традиційний різдвяний ярмарок у центрі міста з глінтвейном та місцевими частуваннями. Працює майже весь листопад та грудень.",
+      "description_de": "Traditioneller Weihnachtsmarkt in der Innenstadt mit Glühwein und lokalen Leckereien. Fast den ganzen November und Dezember geöffnet."
     },
     {
       "id": "ev-e24703c4f64a",
@@ -1205,9 +1545,14 @@
       "lat": 51.46593,
       "lng": 7.01767,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "ежедневно 11:00⁠–⁠21:00; 22.11 (Totensonntag) с 18:00",
+      "source": "betep.de",
       "dayType": "sat",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Різдвяний ринок",
+      "title_de": "Weihnachtsmarkt",
+      "description_ua": "щодня 11:00⁠–⁠21:00; 22.11 (Totensonntag) з 18:00",
+      "description_de": "täglich 11:00–⁠21:00; 22.11 (Totensonntag) ab 18:00 Uhr"
     },
     {
       "id": "ev-faf0c5e36232",
@@ -1222,9 +1567,14 @@
       "lat": 52.02742,
       "lng": 8.53294,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественская ярмарка у озера Оберзе с глювейном, братвурстом, вафлями и игрой в эйсштокшисен.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-28"
+      "endDate": "2026-12-28",
+      "title_ua": "Різдвяний світ біля озера Оберзе",
+      "title_de": "Weihnachtswelt am Obersee",
+      "description_ua": "Різдвяний ярмарок біля озера Оберзе з глювейном, братвурстом, вафлями та грою в ейсштокшісен.",
+      "description_de": "Weihnachtsmarkt am Obersee mit Glühwein, Bratwurst, Waffeln und einer Partie Eisstockschisen."
     },
     {
       "id": "ev-d54b0887a598",
@@ -1239,9 +1589,14 @@
       "lat": 51.45675,
       "lng": 7.01517,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Около 70 домиков среди фахверковых зданий старого города; на Salzhof стоит 12-метровая рождественская пирамида с резными фигурами, над речкой Salze подвешены три светящихся парусни",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок «Вайнахтстраум»",
+      "title_de": "Weihnachtsmarkt „Weinachtstraum“",
+      "description_ua": "Близько 70 будиночків серед фахверкових будівель старого міста; на Salzhof стоїть 12-метрова різдвяна піраміда з різьбленими фігурами, над річкою Salze підвішені три парусні, що світяться.",
+      "description_de": "Etwa 70 Häuser inmitten der Fachwerkbauten der Altstadt; Auf dem Salzhof steht eine 12 Meter hohe Weihnachtspyramide mit geschnitzten Figuren, drei leuchtende Segel hängen über der Salze"
     },
     {
       "id": "ev-9cb4c770d2fe",
@@ -1256,9 +1611,14 @@
       "lat": 51.45726,
       "lng": 7.01742,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок проходит с 1981 года на рыночной площади, перед ратушей и на улицах пешеходной зоны; открывается в понедельник после Totensonntag и работает до сочельника.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-24"
+      "endDate": "2026-12-24",
+      "title_ua": "Різдвяний ринок",
+      "title_de": "Weihnachtsmarkt",
+      "description_ua": "Ринок проходить з 1981 року на ринковій площі, перед ратушею та на вулицях пішохідної зони; відкривається в понеділок після Totensonntag і працює до святвечора.",
+      "description_de": "Der Markt findet seit 1981 auf dem Marktplatz, vor dem Rathaus und auf den Straßen der Fußgängerzone statt; öffnet am Montag nach dem Totensonntag und läuft bis Heiligabend."
     },
     {
       "id": "ev-8390740aa223",
@@ -1273,9 +1633,14 @@
       "lat": 51.46295,
       "lng": 7.0154,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественская ярмарка в исторической части Зеста с примерно 100 ларьками, украшениями, подарками и традиционной едой. Работает четыре недели.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Різдвяний ярмарок Зоста",
+      "title_de": "Soester Weihnachtsmarkt",
+      "description_ua": "Різдвяний ярмарок в історичній частині Зеста з приблизно 100 кіосками, прикрасами, подарунками та традиційною їжею. Працює чотири тижні.",
+      "description_de": "Weihnachtsmarkt im historischen Teil von Zest mit etwa 100 Ständen, Dekorationen, Geschenken und traditionellen Speisen. Es wirkt vier Wochen lang."
     },
     {
       "id": "ev-a60748b6c827",
@@ -1290,9 +1655,14 @@
       "lat": 51.46843,
       "lng": 7.01323,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "пн–сб 9:00⁠–⁠17:00 в ноябре; ежедневно 9:00⁠–⁠17:00 в декабре",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Рубка різдвяних ялинок на фермі Tacke",
+      "title_de": "Weihnachtsbaumschneiden auf der Tacke Farm",
+      "description_ua": "пн–сб 9:00⁠–⁠17:00 у листопаді; щодня 9:00⁠–⁠17:00 у грудні",
+      "description_de": "Mo–Sa 9:00–⁠17:00 im November; im Dezember täglich 9:00–⁠17:00 Uhr"
     },
     {
       "id": "ev-b537cc4e1fcd",
@@ -1307,9 +1677,14 @@
       "lat": 51.44395,
       "lng": 7.0193,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественская ярмарка с ларьками и праздничными угощениями.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ярмарок Хамма",
+      "title_de": "Hamm Weihnachtsmarkt",
+      "description_ua": "Різдвяний ярмарок з кіосками та святковими частуваннями.",
+      "description_de": "Weihnachtsmarkt mit Ständen und festlichen Leckereien."
     },
     {
       "id": "ev-45dd30d0c523",
@@ -1324,9 +1699,14 @@
       "lat": 51.3992,
       "lng": 7.1856,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Старый центр Хаттингена превращается в ностальгическую рождественскую деревню с фахверковыми домиками, глинтвейном и местными ремесленными изделиями. Ежедневно с 17:00 на Старой ра",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-21"
+      "endDate": "2026-12-21",
+      "title_ua": "Різдвяне село у старому місті",
+      "title_de": "Weihnachtsdorf in der Altstadt",
+      "description_ua": "Старий центр Хаттінгена перетворюється на ностальгічне різдвяне село з фахверковими будиночками, глінтвейном та місцевими ремісничими виробами. Щодня з 17:00 на Старій ра",
+      "description_de": "Die Altstadt von Hattingen verwandelt sich in ein nostalgisches Weihnachtsdorf mit Fachwerkhäusern, Glühwein und lokalem Kunsthandwerk. Jeden Tag ab 17:00 Uhr auf Old Ra"
     },
     {
       "id": "ev-68effe185b9f",
@@ -1341,9 +1721,12 @@
       "lat": 51.39712,
       "lng": 7.18822,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок в Старом городе среди фахверковых домов с ремесленными лавками, сладостями и тысячами огней. В 17:00 у Старой ратуши открывается окно адвент-календаря с конфетами, а с башни ",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Ностальгічний різдвяний ринок Хаттінген",
+      "title_de": "Nostalgischer Weihnachtsmarkt in Hattingen"
     },
     {
       "id": "ev-198e78d466b0",
@@ -1358,9 +1741,14 @@
       "lat": 50.9345,
       "lng": 6.96496,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Зимний рынок с большим катком, где можно кататься на коньках и играть в эйсштокс. Работает и после Рождества.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2027-01-10"
+      "endDate": "2027-01-10",
+      "title_ua": "Зимовий ринок на Хоймаркт",
+      "title_de": "Wintermarkt am Heumarkt",
+      "description_ua": "Зимовий ринок з великою ковзанкою, де можна кататися на ковзанах і грати в ейсштокс. Працює і після Різдва.",
+      "description_de": "Wintermarkt mit großer Eisbahn, wo Sie Schlittschuhlaufen und Eisstockschießen können. Funktioniert auch nach Weihnachten."
     },
     {
       "id": "ev-e81e04abd7a2",
@@ -1375,9 +1763,14 @@
       "lat": 50.93929,
       "lng": 6.95455,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Вторая часть рынка «Heinzels Wintermärchen» — на площади Alter Markt перед ратушей, в окружении старинных домов Старого города.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "\"Зимова казка хайнцелей\" на Alter Markt",
+      "title_de": "„Des Heinzels Wintermärchen“ am Alten Markt",
+      "description_ua": "Друга частина ринку \"Heinzels Wintermärchen\" - на площі Alter Markt перед ратушею, в оточенні старовинних будинків Старого міста.",
+      "description_de": "Der zweite Teil des Heinzel-Wintermärchens findet auf dem Alten Markt vor dem Rathaus statt, umgeben von alten Häusern der Altstadt."
     },
     {
       "id": "ev-b8b8ed7c8ba7",
@@ -1392,9 +1785,14 @@
       "lat": 50.93303,
       "lng": 6.96069,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Деревянные домики на площади Зюльца с глювайном, горячим джином и ресторанными стендами, а также детская карусель. Рынок открыли местные жители и рестораторы вместе с районной иниц",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяне село Зюльця",
+      "title_de": "Weihnachtsdorf Sülz",
+      "description_ua": "Дерев'яні будиночки на площі Зюльця з глювайном, гарячим джином та ресторанними стендами, а також дитяча карусель. Ринок відкрили місцеві жителі та ресторатори разом із районною іницею",
+      "description_de": "Holzhütten am Sülzplatz mit Glühwein, heißem Gin und Restaurantständen sowie einem Kinderkarussell. Der Markt wurde von Anwohnern und Gastronomen gemeinsam mit der Bezirksinitiative eröffnet"
     },
     {
       "id": "ev-906093e192d5",
@@ -1409,9 +1807,14 @@
       "lat": 51.96408,
       "lng": 7.63331,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Старейший и самый крупный из рождественских рынков Мюнстера, во внутреннем дворе исторической ратуши у Принципальмаркта.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок у Ратуші",
+      "title_de": "Weihnachtsmarkt im Rathaus",
+      "description_ua": "Найстаріший і найбільший із різдвяних ринків Мюнстера, у внутрішньому дворі історичної ратуші біля Принципальмаркту.",
+      "description_de": "Der älteste und größte Weihnachtsmarkt Münsters im Innenhof des historischen Rathauses am Prinzipalmarkt."
     },
     {
       "id": "ev-3c9713f34cf2",
@@ -1426,9 +1829,14 @@
       "lat": 51.95602,
       "lng": 7.62049,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "вс–чт 11:00⁠–⁠20:00, пт–сб 11:00⁠–⁠21:00",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяні ринки",
+      "title_de": "Weihnachtsmärkte",
+      "description_ua": "нд–чт 11:00⁠–⁠20:00, пт–сб 11:00⁠–⁠21:00",
+      "description_de": "So–Do 11:00–⁠20:00, Fr–Sa 11:00–⁠21:00"
     },
     {
       "id": "ev-f6f80890a274",
@@ -1443,9 +1851,14 @@
       "lat": 51.968,
       "lng": 7.6221,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок в историческом центре Мюнстера с глинтвейном и видом на старинные арочные дома. Недалеко работают и другие рынки города, включая самый большой и старый.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок на Принципальмаркт",
+      "title_de": "Weihnachtsmarkt am Prinzipalmarkt",
+      "description_ua": "Різдвяний ринок в історичному центрі Мюнстера з глінтвейном і видом на vintage арочні будинки. Неподалік працюють і інші ринки міста, включаючи найбільший та старий.",
+      "description_de": "Weihnachtsmarkt in der Altstadt von Münster mit Glühwein und Blick auf die alten Bogenhäuser. In der Nähe gibt es weitere Märkte in der Stadt, darunter den größten und ältesten."
     },
     {
       "id": "ev-03ec6a928733",
@@ -1460,9 +1873,14 @@
       "lat": 51.95894,
       "lng": 7.6368,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок перед церковью Либфрауэн-Юбервассер, названный по домикам-ларькам с фронтонами («гибельхюскес» на местном диалекте).",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Різдвяний ринок «Гібельхюскес» біля церкви Überwasserkirche",
+      "title_de": "Weihnachtsmarkt „Giebelhuskes“ an der Überwasserkirche",
+      "description_ua": "Ринок перед церквою Лібфрауен-Юбервассер, названий по будиночках-кіосках з фронтонами («загибельхюскес» на місцевому діалекті).",
+      "description_de": "Der Markt vor der Liebfrauen-Überwasser-Kirche, benannt nach den Budenhäusern mit Giebeln („Giebelhuskes“ im lokalen Dialekt)."
     },
     {
       "id": "ev-1d5b810070d3",
@@ -1477,9 +1895,14 @@
       "lat": 51.95657,
       "lng": 7.61677,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Небольшой рынок у подножия церкви Святого Ламберта, освещённый гирляндами и свечами; закрывается на день раньше остальных рынков центра.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Різдвяний ринок біля церкви Святого Ламберта",
+      "title_de": "Weihnachtsmarkt in der St.-Lambert-Kirche",
+      "description_ua": "Невеликий ринок біля підніжжя церкви Святого Ламберта, освітлений гірляндами та свічками; закривається на день раніше за інші ринки центру.",
+      "description_de": "Ein kleiner Markt am Fuße der St.-Lambert-Kirche, beleuchtet mit Girlanden und Kerzen; schließt einen Tag früher als andere Märkte im Zentrum."
     },
     {
       "id": "ev-46f592d8233e",
@@ -1494,9 +1917,14 @@
       "lat": 51.96471,
       "lng": 7.63553,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок вокруг памятника Кипенкерлю — бродячему торговцу с заплечной корзиной, символу Мюнстерланда.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок біля пам'ятника Кіпенкерлю",
+      "title_de": "Weihnachtsmarkt am Kipenkerl-Denkmal",
+      "description_ua": "Ринок навколо пам'ятника Кіпенкерлю — бродячому торговцю із заплечним кошиком, символом Мюнстерланду.",
+      "description_de": "Der Markt rund um das Denkmal des Kipenkerls – ein wandernder Kaufmann mit einem Korb auf dem Rücken, ein Symbol des Münsterlandes."
     },
     {
       "id": "ev-2ab1bf6970dd",
@@ -1511,9 +1939,14 @@
       "lat": 51.9531,
       "lng": 7.62879,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок во внутреннем дворе торгового комплекса Aegidiimarkt в южной части старого города.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок Егідії",
+      "title_de": "Weihnachtsmarkt von Ägidien",
+      "description_ua": "Ринок у внутрішньому дворі торгового комплексу Aegidiimarkt у південній частині старого міста.",
+      "description_de": "Markt im Innenhof des Einkaufskomplexes Aegidiimarkt im südlichen Teil der Altstadt."
     },
     {
       "id": "ev-cc9eb27c7688",
@@ -1528,9 +1961,14 @@
       "lat": 51.96685,
       "lng": 7.61929,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок на площади Харзевинкельплац рядом со скульптурой Томаса Шютте «Вишнёвая колонна».",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Різдвяний ринок X-MS на Харзевінкельплац",
+      "title_de": "X-MS Weihnachtsmarkt am Harsewinkelplatz",
+      "description_ua": "Ринок на площі Харзевінкельплац поряд із скульптурою Томаса Шютте «Вишнева колона».",
+      "description_de": "Markt am Harsewinkelplatz neben Thomas Schuttes Skulptur „Die Kirschsäule“."
     },
     {
       "id": "ev-661821fac868",
@@ -1545,9 +1983,14 @@
       "lat": 51.24382,
       "lng": 6.71352,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок в старых цехах и на территории бывшего сталелитейного завода Böhler на границе Дюссельдорфа и Мербуша.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Різдвяне диво на Areal Böhler",
+      "title_de": "Weihnachtszauber im Areal Böhler",
+      "description_ua": "Різдвяний ринок у старих цехах та на території колишнього сталеливарного заводу Böhler на кордоні Дюссельдорфа та Мербуша.",
+      "description_de": "Weihnachtsmarkt in den alten Hallen und Geländen des ehemaligen Böhler-Stahlwerks an der Grenze zwischen Düsseldorf und Meerbusch."
     },
     {
       "id": "ev-8239dfb10fe3",
@@ -1562,9 +2005,14 @@
       "lat": 51.45997,
       "lng": 7.02344,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "пн–чт 12:00⁠–⁠21:00, пт–сб 12:00⁠–⁠22:00, вс 12:00⁠–⁠20:00; 23.12 до 22:00, 24.12 11:00⁠–⁠14:00; закрыт 25⁠–⁠26.12",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок",
+      "title_de": "Weihnachtsmarkt",
+      "description_ua": "пн–чт 12:00⁠–⁠21:00, пт–сб 12:00⁠–⁠22:00, нд 12:00⁠–⁠20:00; 23.12 до 22:00, 24.12 11:00⁠–⁠14:00; закрито 25⁠–⁠26.12",
+      "description_de": "Mo–Do 12:00–⁠21:00, Fr–Sa 12:00–⁠22:00, So 12:00–⁠20:00; 23.12 bis 22:00 Uhr, 24.12 11:00–14:00 Uhr; 25.–26.12. geschlossen"
     },
     {
       "id": "ev-dc8ba9b07c02",
@@ -1579,9 +2027,14 @@
       "lat": 51.44763,
       "lng": 7.00431,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественская ярмарка в ренессансном замке на воде с ремесленными изделиями, региональным искусством и световыми инсталляциями. Каждый день выступают Christkindl, Святая Лючия, Св",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Романтичний різдвяний ярмарок у замку Мероде",
+      "title_de": "Romantischer Weihnachtsmarkt auf Schloss Merode",
+      "description_ua": "Різдвяний ярмарок у ренесансному замку на воді з ремісничими виробами, регіональним мистецтвом та світловими інсталяціями. Щодня виступають Christkindl, Свята Лючія, Св",
+      "description_de": "Weihnachtsmarkt im Renaissanceschloss am Wasser mit Kunsthandwerk, regionaler Kunst und Lichtinstallationen. Täglich gibt es Auftritte von Christkindl, St. Lucia, St."
     },
     {
       "id": "ev-02ed9d528466",
@@ -1596,9 +2049,12 @@
       "lat": 51.45751,
       "lng": 7.00593,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-22"
+      "endDate": "2026-12-22",
+      "title_ua": "Різдвяний ринок",
+      "title_de": "Weihnachtsmarkt"
     },
     {
       "id": "ev-2579e38e212b",
@@ -1613,9 +2069,14 @@
       "lat": 51.45184,
       "lng": 7.00476,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок в районе Нидерорт с гастрономией, детскими развлечениями и катанием на ледяных стульях (Eisstockschießen).",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Weihnachtsmarkt am Niederort",
+      "title_de": "Weihnachtsmarkt am Niederort",
+      "description_ua": "Різдвяний ринок у районі Нідерорт з гастрономією, дитячими розвагами та катанням на крижаних стільцях (Eisstockschießen).",
+      "description_de": "Weihnachtsmarkt im Ortsteil Niederort mit Gastronomie, Kinderanimation und Eisstockschießen."
     },
     {
       "id": "ev-3e442c3bd507",
@@ -1630,9 +2091,14 @@
       "lat": 51.45162,
       "lng": 7.01818,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Предрождественская программа на площади Курта Шумахера: каток, окружённый деревушкой из домиков. Работает по выходным до четвёртого адвент-воскресенья.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Зимова казка з ковзанкою",
+      "title_de": "Wintermärchen mit Eislaufbahn",
+      "description_ua": "Передріздвяна програма на площі Курта Шумахера: ковзанка, оточена селом із будиночків. Працює у вихідні до четвертої адвент-неділі.",
+      "description_de": "Vorweihnachtliches Programm am Kurt-Schumacher-Platz: eine Eisbahn, umgeben von einem Häuserdorf. Am Wochenende bis zum vierten Adventssonntag geöffnet."
     },
     {
       "id": "ev-0f0bdb73a7d6",
@@ -1647,9 +2113,14 @@
       "lat": 51.5369,
       "lng": 7.2009,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Средневековая рождественская ярмарка у замка Штрюнкеде: около 50 ремесленных и торговых палаток, жонглёры, огнеглотатели, музыканты и подсвеченный фасад замка. Работает по всем чет",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Середньовічний адвент у замку Штрюнкеде",
+      "title_de": "Mittelalterlicher Advent auf der Burg Strunkede",
+      "description_ua": "Середньовічний різдвяний ярмарок біля замку Штрюнкеде: близько 50 ремісничих та торгових наметів, жонглери, вогнеглотачі, музиканти та підсвічений фасад замку. Працює з усіх пар",
+      "description_de": "Mittelalterlicher Weihnachtsmarkt auf der Burg Strunkede: etwa 50 Handwerks- und Handelsstände, Gaukler, Feuerschlucker, Musikanten und eine beleuchtete Burgfassade. Funktioniert bei allen Gelegenheiten"
     },
     {
       "id": "ev-fc5b25ebbf81",
@@ -1664,9 +2135,14 @@
       "lat": 51.51081,
       "lng": 7.46492,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "пт 16:00⁠–⁠21:00, сб 14:00⁠–⁠21:00, вс 12:00⁠–⁠19:00; еда и напитки пт и сб до 23:00, вс до 22:00",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Wischlinger Weihnachtszauber",
+      "title_de": "Wischlinger Weihnachtszauber",
+      "description_ua": "пт 16:00⁠–⁠21:00, сб 14:00⁠–⁠21:00, нд 12:00⁠–⁠19:00; їжа та напої пт і сб до 23:00, нд до 22:00",
+      "description_de": "Fr 16:00–⁠21:00, Sa 14:00–⁠21:00, So 12:00–⁠19:00; Speisen und Getränke Fr und Sa bis 23:00 Uhr, So bis 22:00 Uhr"
     },
     {
       "id": "ev-5322764b9bb0",
@@ -1681,9 +2157,14 @@
       "lat": 51.45826,
       "lng": 7.01038,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок в лесу на собственном хозяйстве, где около 220 торговых мест. Можно совместить с выбором и срубом собственной ели.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Лісовий різдвяний ринок на хуторі Шульце Бейкель",
+      "title_de": "Waldweihnachtsmarkt am Bauernhof Schulze Beikel",
+      "description_ua": "Різдвяний ринок у лісі на власному господарстві, де близько 220 торгових місць. Можна поєднати з вибором та зрубом власної ялини.",
+      "description_de": "Weihnachtsmarkt im Wald auf dem eigenen Bauernhof, wo es rund 220 Handelsplätze gibt. Kombinierbar mit der Auswahl und dem Schnitt Ihrer eigenen Fichte."
     },
     {
       "id": "ev-e88186029d4b",
@@ -1698,9 +2179,14 @@
       "lat": 51.45185,
       "lng": 7.00817,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественская ярмарка в форме «леса» из елей с ремесленными ларьками, глинтвейном и вечерним ночным сторожем. Работает 24 дня.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Різдвяний лісок у Варендорфі",
+      "title_de": "Weihnachtswald in Warendorf",
+      "description_ua": "Різдвяний ярмарок у формі «лісу» з ялинок з ремісничими скриньками, глінтвейном та вечірнім нічним сторожем. Працює 24 дні.",
+      "description_de": "Ein Weihnachtsmarkt in Form eines „Tannenwaldes“ mit Kunsthandwerksständen, Glühwein und einem abendlichen Nachtwächter. 24 Tage geöffnet."
     },
     {
       "id": "ev-651251c76642",
@@ -1715,9 +2201,14 @@
       "lat": 51.44944,
       "lng": 7.01161,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок у исторической ратуши в центре Дормагена; самая насыщенная программа — в открывающие выходные 27⁠–⁠29 ноября.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Різдвяний ринок",
+      "title_de": "Weihnachtsmarkt",
+      "description_ua": "Ринок біля історичної ратуші у центрі Дормагена; найнасиченіша програма — у вихідні, що відкривають 27⁠–⁠29 листопада.",
+      "description_de": "Markt am historischen Rathaus in der Dormagener Innenstadt; Das intensivste Programm findet am Eröffnungswochenende vom 27. bis 29. November statt."
     },
     {
       "id": "ev-4f362dfea537",
@@ -1732,9 +2223,14 @@
       "lat": 51.45731,
       "lng": 7.02471,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок в центре города с живыми животными, большими яслями и праздничной атмосферой. Для детей есть представление о яслях и почтовый ящик для писем Христу-младенцу.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Різдвяний ринок з яслами",
+      "title_de": "Weihnachtsmarkt mit Krippe",
+      "description_ua": "Різдвяний ринок у центрі міста з живими тваринами, великими яслами та святковою атмосферою. Для дітей є уявлення про ясла та поштову скриньку для листів Христу-немовляті.",
+      "description_de": "Weihnachtsmarkt in der Innenstadt mit lebenden Tieren, großer Krippe und festlicher Atmosphäre. Für Kinder gibt es eine Krippenschau und einen Briefkasten für Briefe an das Christuskind."
     },
     {
       "id": "ev-364f4ddeb9b9",
@@ -1749,9 +2245,14 @@
       "lat": 51.459,
       "lng": 7.02899,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Масштабная лесная ярмарка с примерно 150 участниками, миллионом огней и детской железной дорогой. Есть рождественский квест, выпечка на палочке и региональная еда.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Weihnachtsmarkt auf Landgut Krumme",
+      "title_de": "Weihnachtsmarkt auf Landgut Krumme",
+      "description_ua": "Масштабний лісовий ярмарок із приблизно 150 учасниками, мільйоном вогнів та дитячою залізницею. Є різдвяний квест, випічка на паличці та регіональна їжа.",
+      "description_de": "Eine große Waldmesse mit rund 150 Teilnehmern, einer Million Lichtern und einer Kindereisenbahn. Es gibt eine Weihnachtsquest, Backwaren und regionales Essen."
     },
     {
       "id": "ev-97bfa1f68958",
@@ -1766,9 +2267,14 @@
       "lat": 51.44952,
       "lng": 6.99571,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Крытая рождественская деревня в Бюргерзале с домиками мастеров, поделками, открытками и фотооткрытками.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-29"
+      "endDate": "2026-12-29",
+      "title_ua": "Крите різдвяне село в Грюйтені",
+      "title_de": "Indoor-Weihnachtsdorf in Gruiten",
+      "description_ua": "Крите різдвяне село в Бюргерзалі з будиночками майстрів, виробами, листівками та листівками.",
+      "description_de": "Indoor-Weihnachtsdorf in der Bürgershall mit Handwerkshäusern, Kunsthandwerk, Postkarten und Fotopostkarten."
     },
     {
       "id": "ev-4344b531db29",
@@ -1783,9 +2289,14 @@
       "lat": 51.5177,
       "lng": 7.0857,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Частная рождественская деревня во дворе жилого дома с иллюминацией и игрушечной железной дорогой, которую спасли соседи и волонтёры. В День святого Николая для детей готовят сюрпри",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-23"
+      "endDate": "2026-12-23",
+      "title_ua": "Приватне різдвяне село Адріано Гобба",
+      "title_de": "Adriano Gobbas privates Weihnachtsdorf",
+      "description_ua": "Приватне різдвяне село у дворі житлового будинку з ілюмінацією та іграшковою залізницею, яку врятували сусіди та волонтери. У День святого Миколая для дітей готують сюрпрі",
+      "description_de": "Ein privates Weihnachtsdorf im Innenhof eines Wohnhauses mit Beleuchtung und Spielzeugeisenbahn, das von Nachbarn und Freiwilligen gerettet wurde. Am Nikolaustag werden Überraschungen für Kinder vorbereitet"
     },
     {
       "id": "ev-c294e51f7c62",
@@ -1800,9 +2311,14 @@
       "lat": 50.5553,
       "lng": 6.2414,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок в средневековом центре Моншау с украшенными домиками и местными угощениями, такими как принты и моншауский горчица.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Романтичний різдвяний ярмарок",
+      "title_de": "Romantischer Weihnachtsmarkt",
+      "description_ua": "Різдвяний ринок у середньовічному центрі Моншау з прикрашеними будиночками та місцевими частуваннями, такими як принти та моншауська гірчиця.",
+      "description_de": "Weihnachtsmarkt im mittelalterlichen Zentrum von Monschau mit geschmückten Häusern und lokalen Leckereien wie Drucken und Monschauer Senf."
     },
     {
       "id": "ev-2b3e331bfc05",
@@ -1817,9 +2333,14 @@
       "lat": 51.16314,
       "lng": 7.06975,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок в парке замка Грюневальд с более чем 100 авторами и полностью освещённым парком. Есть гастрономия и украшенные светом дорожки.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Романтичний різдвяний ринок Schloss Grünewald",
+      "title_de": "Romantischer Weihnachtsmarkt auf Schloss Grünewald",
+      "description_ua": "Різдвяний ринок у парку замку Грюневальд з більш ніж 100 авторами та повністю освітленим парком. Є гастрономія та прикрашені світлом доріжки.",
+      "description_de": "Weihnachtsmarkt im Schlosspark Grunewald mit über 100 Anbietern und einem voll beleuchteten Park. Es gibt Gastronomie und lichtgeschmückte Wege."
     },
     {
       "id": "ev-6430d24bf16e",
@@ -1834,9 +2355,14 @@
       "lat": 52.0305,
       "lng": 8.5286,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Каждую адвентскую субботу в деревне Sentana угощения и встречи.",
+      "source": "betep.de",
       "dayType": "sat",
-      "endDate": "2026-12-18"
+      "endDate": "2026-12-18",
+      "title_ua": "Адвентські суботи у селі Сентана",
+      "title_de": "Adventsamstage im Dorf Sentana",
+      "description_ua": "Кожної адвентської суботи у селі Sentana частування та зустрічі.",
+      "description_de": "An jedem Adventsamstag gibt es im Dorf Sentana Einkehr und Treffen."
     },
     {
       "id": "ev-6f07f9a075de",
@@ -1851,9 +2377,14 @@
       "lat": 51.46089,
       "lng": 7.0035,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественская ярмарка на территории водного замка: около 130 мастеров, ремесла, подарки и местные деликатесы. Есть живой вертеп в парке, детский паровозик и вечерняя световая инст",
+      "source": "betep.de",
       "dayType": "sat",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Weihnachtsmarkt Schloss Dyck",
+      "title_de": "Weihnachtsmarkt Schloss Dyck",
+      "description_ua": "Різдвяний ярмарок на території водного замку: близько 130 майстрів, ремесла, подарунки та місцеві делікатеси. Є живий вертеп у парку, дитячий паровозик та вечірня світлова інст.",
+      "description_de": "Weihnachtsmarkt auf dem Gelände des Wasserschlosses: ca. 130 Handwerker, Kunsthandwerk, Geschenke und lokale Köstlichkeiten. Im Park gibt es eine lebende Krippe, eine Kindereisenbahn und eine abendliche Lichtershow"
     },
     {
       "id": "ev-27a7bb07994d",
@@ -1868,9 +2399,14 @@
       "lat": 51.45735,
       "lng": 6.9985,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок в замке с городским зимним настроением и средневековым рождественским представлением, которое играют несколько раз в день. Для детей есть мастерская Деда Мороза, где можно чт",
+      "source": "betep.de",
       "dayType": "sat",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Різдвяний ринок у замку Сацвей",
+      "title_de": "Weihnachtsmarkt auf der Burg Satzvey",
+      "description_ua": "Ринок у замку з міським зимовим настроєм та середньовічною різдвяною виставою, яку грають кілька разів на день. Для дітей є майстерня Діда Мороза, де можна чт",
+      "description_de": "Der Burgmarkt vermittelt urbanes Winterflair und bietet mehrmals täglich eine mittelalterliche Weihnachtsshow. Für Kinder gibt es eine Weihnachtsmannwerkstatt, in der Sie teilnehmen können"
     },
     {
       "id": "ev-002d89a37fc0",
@@ -1885,9 +2421,14 @@
       "lat": 50.5527,
       "lng": 6.24286,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рождественский рынок в старом центре с фахверковыми домами: более 30 ларьков с продуктами из разных стран и местным сенаturn. Для детей есть мастерская Wichtelwerkstatt и визит Ник",
+      "source": "betep.de",
       "dayType": "sat",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Різдвяний ринок",
+      "title_de": "Weihnachtsmarkt",
+      "description_ua": "Різдвяний ринок у старому центрі з фахверковими будинками: понад 30 яток з продуктами з різних країн і місцевим сенаturn. Для дітей є майстерня Wichtelwerkstatt та візит Нік",
+      "description_de": "Weihnachtsmarkt in der Altstadt mit Fachwerkhäusern: mehr als 30 Stände mit Produkten aus verschiedenen Ländern und lokaler Heuwende. Für Kinder gibt es einen Wichtelwerkstatt-Workshop und einen Besuch bei Nick"
     },
     {
       "id": "ev-7f320750e809",
@@ -1902,9 +2443,14 @@
       "lat": 51.95005,
       "lng": 7.59914,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Рынок среди старинных крестьянских построек музея: показы ремёсел, выпечка хлеба в исторической пекарне, программа для семей.",
+      "source": "betep.de",
       "dayType": "sat",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Вестфальський різдвяний ринок у музеї просто неба Мюленхоф",
+      "title_de": "Westfälischer Weihnachtsmarkt im Freilichtmuseum Mühlenhof",
+      "description_ua": "Ринок серед старовинних селянських будівель музею: покази ремесел, випікання хліба в історичній пекарні, програма для сімей.",
+      "description_de": "Markt zwischen den alten Bauerngebäuden des Museums: Handwerksvorführungen, Brotbacken in einer historischen Bäckerei, Programm für Familien."
     },
     {
       "id": "ev-2e036e9a40bd",
@@ -1919,9 +2465,14 @@
       "lat": 50.93149,
       "lng": 6.96217,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "пн–пт 16:00⁠–⁠22:00, сб–вс 14:00⁠–⁠22:00",
+      "source": "betep.de",
       "dayType": "sun",
-      "endDate": "2026-12-20"
+      "endDate": "2026-12-20",
+      "title_ua": "Адвент на Geisselmarkt в Еренфельді",
+      "title_de": "Advent auf dem Geisselmarkt in Ehrenfeld",
+      "description_ua": "пн–пт 16:00⁠–⁠22:00, сб–нд 14:00⁠–⁠22:00",
+      "description_de": "Mo–Fr 16:00–⁠22:00, Sa–So 14:00–⁠22:00"
     },
     {
       "id": "ev-970beece21bf",
@@ -1936,9 +2487,14 @@
       "lat": 51.45628,
       "lng": 7.02017,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Около 56 ларьков (20 ремесленных и 36 с едой) в парке у Детмольдского замка; впервые работает историческое колесо обозрения 1929 года, в замковом дворе проходят совместные рождеств",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2026-12-30"
+      "endDate": "2026-12-30",
+      "title_ua": "Різдвяний ринок у замковому парку Детмольда",
+      "title_de": "Weihnachtsmarkt im Schlosspark Detmold",
+      "description_ua": "Близько 56 кіосків (20 ремісників і 36 з їжею) у парку біля Детмольдського замку; вперше працює історичне колесо огляду 1929 року, у замковому дворі проходять спільні різдва",
+      "description_de": "Etwa 56 Stände (20 Kunsthandwerks- und 36 Essensstände) im Park beim Schloss Detmold; Das historische Riesenrad aus dem Jahr 1929 ist erstmals in Betrieb und im Schlosshof finden gemeinsame Weihnachtsfeiern statt."
     },
     {
       "id": "ev-da0b10c45037",
@@ -1953,9 +2509,14 @@
       "lat": 51.46003,
       "lng": 7.01064,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "Зимняя деревня на городской площади в Зауэрланде с деревянными домиками, глёшвайном и ледовым катком. Работает до начала января, в том числе в Рождество.",
+      "source": "betep.de",
       "dayType": "weekday",
-      "endDate": "2027-01-04"
+      "endDate": "2027-01-04",
+      "title_ua": "Зимове село з ковзанкою",
+      "title_de": "Winterdorf mit Eislaufbahn",
+      "description_ua": "Зимове село на міській площі в Зауерланді з дерев'яними будиночками, глешвайном та льодовиком. Працює до початку січня, у тому числі на Різдво.",
+      "description_de": "Winterdorf am Stadtplatz im Sauerland mit Holzhäusern, Glöschwein und Eislaufplatz. Geöffnet bis Anfang Januar, auch Weihnachten."
     },
     {
       "id": "ev-b54181116f86",
@@ -1970,7 +2531,8 @@
       "lat": 51.48261,
       "lng": 7.21003,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -1986,7 +2548,8 @@
       "lat": 51.51465,
       "lng": 7.4568,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2002,7 +2565,8 @@
       "lat": 51.46145,
       "lng": 7.03027,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2018,7 +2582,8 @@
       "lat": 51.46818,
       "lng": 6.99374,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2034,7 +2599,8 @@
       "lat": 51.45584,
       "lng": 7.03669,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2050,7 +2616,8 @@
       "lat": 51.50383,
       "lng": 7.06093,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2066,7 +2633,8 @@
       "lat": 51.5147,
       "lng": 7.09036,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2082,7 +2650,8 @@
       "lat": 51.6719,
       "lng": 7.81326,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2098,7 +2667,8 @@
       "lat": 51.39941,
       "lng": 7.18951,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2114,7 +2684,8 @@
       "lat": 51.59278,
       "lng": 7.66169,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2130,7 +2701,8 @@
       "lat": 51.6766,
       "lng": 8.3463,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2146,7 +2718,8 @@
       "lat": 51.61411,
       "lng": 7.5301,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2162,7 +2735,8 @@
       "lat": 51.65445,
       "lng": 7.09692,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2178,7 +2752,8 @@
       "lat": 51.42843,
       "lng": 6.8788,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2194,7 +2769,8 @@
       "lat": 51.97015,
       "lng": 7.62766,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2210,7 +2786,8 @@
       "lat": 51.9646,
       "lng": 7.62247,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2226,7 +2803,8 @@
       "lat": 51.95156,
       "lng": 7.62984,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2242,7 +2820,8 @@
       "lat": 51.95775,
       "lng": 7.61343,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2258,7 +2837,8 @@
       "lat": 51.96885,
       "lng": 7.633,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2274,7 +2854,8 @@
       "lat": 51.9495,
       "lng": 7.62575,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2290,7 +2871,8 @@
       "lat": 52.39559,
       "lng": 7.08391,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2306,7 +2888,8 @@
       "lat": 51.6141,
       "lng": 7.1979,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2322,7 +2905,8 @@
       "lat": 52.2769,
       "lng": 7.43677,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2338,7 +2922,8 @@
       "lat": 51.57334,
       "lng": 8.10585,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2354,7 +2939,8 @@
       "lat": 51.5349,
       "lng": 7.6889,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2370,7 +2956,8 @@
       "lat": 51.9531,
       "lng": 7.9912,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2386,7 +2973,8 @@
       "lat": 51.20579,
       "lng": 8.51823,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2402,7 +2990,8 @@
       "lat": 51.48552,
       "lng": 7.21969,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2418,7 +3007,8 @@
       "lat": 51.51465,
       "lng": 7.4738,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2434,7 +3024,8 @@
       "lat": 51.442,
       "lng": 7.00431,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2450,7 +3041,8 @@
       "lat": 51.44921,
       "lng": 6.98816,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2466,7 +3058,8 @@
       "lat": 51.4749,
       "lng": 7.0068,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2482,7 +3075,8 @@
       "lat": 51.51865,
       "lng": 7.08201,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2498,7 +3092,8 @@
       "lat": 51.516,
       "lng": 7.0799,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2514,7 +3109,8 @@
       "lat": 51.6767,
       "lng": 7.81597,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2530,7 +3126,8 @@
       "lat": 51.39658,
       "lng": 7.1842,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2546,7 +3143,8 @@
       "lat": 51.59105,
       "lng": 7.66911,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2562,7 +3160,8 @@
       "lat": 51.67381,
       "lng": 8.34599,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2578,7 +3177,8 @@
       "lat": 51.6188,
       "lng": 7.52601,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2594,7 +3194,8 @@
       "lat": 51.65184,
       "lng": 7.09834,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2610,7 +3211,8 @@
       "lat": 51.42847,
       "lng": 6.88618,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2626,7 +3228,8 @@
       "lat": 51.9619,
       "lng": 7.62352,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2642,7 +3245,8 @@
       "lat": 51.96874,
       "lng": 7.61519,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2658,7 +3262,8 @@
       "lat": 51.95514,
       "lng": 7.63971,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2674,7 +3279,8 @@
       "lat": 51.95571,
       "lng": 7.61206,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2690,7 +3296,8 @@
       "lat": 51.96769,
       "lng": 7.63836,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2706,7 +3313,8 @@
       "lat": 51.95074,
       "lng": 7.63326,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2722,7 +3330,8 @@
       "lat": 52.39351,
       "lng": 7.08653,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2738,7 +3347,8 @@
       "lat": 51.61204,
       "lng": 7.20055,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2754,7 +3364,8 @@
       "lat": 52.28008,
       "lng": 7.43292,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2770,7 +3381,8 @@
       "lat": 51.57223,
       "lng": 8.11179,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2786,7 +3398,8 @@
       "lat": 51.53266,
       "lng": 7.69125,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2802,7 +3415,8 @@
       "lat": 51.95035,
       "lng": 7.99195,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2818,7 +3432,8 @@
       "lat": 51.20347,
       "lng": 8.52042,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2834,7 +3449,8 @@
       "lat": 51.47757,
       "lng": 7.21412,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2850,7 +3466,8 @@
       "lat": 51.55356,
       "lng": 6.7332,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2866,7 +3483,8 @@
       "lat": 51.51499,
       "lng": 7.46189,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2882,7 +3500,8 @@
       "lat": 51.50944,
       "lng": 7.45894,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2898,7 +3517,8 @@
       "lat": 51.46424,
       "lng": 6.99519,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2914,7 +3534,8 @@
       "lat": 51.44448,
       "lng": 7.03419,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2930,7 +3551,8 @@
       "lat": 51.44746,
       "lng": 6.98664,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2946,7 +3568,8 @@
       "lat": 51.5013,
       "lng": 7.06261,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2962,7 +3585,8 @@
       "lat": 51.52059,
       "lng": 7.09049,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2978,7 +3602,8 @@
       "lat": 51.67114,
       "lng": 7.82094,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -2994,7 +3619,8 @@
       "lat": 51.40199,
       "lng": 7.18589,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3010,7 +3636,8 @@
       "lat": 51.59013,
       "lng": 7.66206,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3026,7 +3653,8 @@
       "lat": 51.67786,
       "lng": 8.3428,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3042,7 +3670,8 @@
       "lat": 51.61721,
       "lng": 7.53245,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3058,7 +3687,8 @@
       "lat": 51.65625,
       "lng": 7.09392,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3074,7 +3704,8 @@
       "lat": 51.42584,
       "lng": 6.87935,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3090,7 +3721,8 @@
       "lat": 51.9607,
       "lng": 7.6261,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "weekday"
     },
     {
@@ -3106,7 +3738,8 @@
       "lat": 51.96594,
       "lng": 7.61903,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3122,7 +3755,8 @@
       "lat": 51.96737,
       "lng": 7.61068,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3138,7 +3772,8 @@
       "lat": 51.96805,
       "lng": 7.64091,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3154,7 +3789,8 @@
       "lat": 51.9507,
       "lng": 7.61473,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3170,7 +3806,8 @@
       "lat": 51.97342,
       "lng": 7.62324,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3186,7 +3823,8 @@
       "lat": 51.95053,
       "lng": 7.63717,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3202,7 +3840,8 @@
       "lat": 52.398,
       "lng": 7.08192,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3218,7 +3857,8 @@
       "lat": 51.61489,
       "lng": 7.19414,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3234,7 +3874,8 @@
       "lat": 52.28062,
       "lng": 7.4405,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3250,7 +3891,8 @@
       "lat": 51.69987,
       "lng": 6.83499,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3266,7 +3908,8 @@
       "lat": 51.56866,
       "lng": 8.10627,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3282,7 +3925,8 @@
       "lat": 51.53735,
       "lng": 7.68701,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3298,7 +3942,8 @@
       "lat": 51.95524,
       "lng": 7.98866,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3314,7 +3959,8 @@
       "lat": 51.20761,
       "lng": 8.51525,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3330,7 +3976,8 @@
       "lat": 51.58086,
       "lng": 8.18659,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3346,7 +3993,8 @@
       "lat": 51.48227,
       "lng": 7.21233,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3362,7 +4010,8 @@
       "lat": 51.4755,
       "lng": 7.30467,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3378,7 +4027,8 @@
       "lat": 51.48398,
       "lng": 7.21072,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3394,7 +4044,8 @@
       "lat": 51.48011,
       "lng": 7.22201,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3410,7 +4061,8 @@
       "lat": 51.47871,
       "lng": 7.20874,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3426,7 +4078,8 @@
       "lat": 51.51492,
       "lng": 7.52773,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3442,7 +4095,8 @@
       "lat": 51.52113,
       "lng": 7.46223,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3458,7 +4112,8 @@
       "lat": 51.44909,
       "lng": 7.02984,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3474,7 +4129,8 @@
       "lat": 51.44752,
       "lng": 6.99464,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3490,7 +4146,8 @@
       "lat": 51.46698,
       "lng": 7.03394,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3506,7 +4163,8 @@
       "lat": 51.43795,
       "lng": 6.99968,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3522,7 +4180,8 @@
       "lat": 51.51366,
       "lng": 7.08298,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3538,7 +4197,8 @@
       "lat": 51.67557,
       "lng": 7.81018,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3554,7 +4214,8 @@
       "lat": 51.3962,
       "lng": 7.19026,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3570,7 +4231,8 @@
       "lat": 51.53912,
       "lng": 7.19852,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3586,7 +4248,8 @@
       "lat": 51.59443,
       "lng": 7.66446,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3602,7 +4265,8 @@
       "lat": 51.67703,
       "lng": 8.35017,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3618,7 +4282,8 @@
       "lat": 51.61515,
       "lng": 7.52533,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3634,7 +4299,8 @@
       "lat": 51.65404,
       "lng": 7.1008,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3650,7 +4316,8 @@
       "lat": 51.43017,
       "lng": 6.88367,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3666,7 +4333,8 @@
       "lat": 51.95639,
       "lng": 7.63799,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3682,7 +4350,8 @@
       "lat": 51.9565,
       "lng": 7.60905,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3698,7 +4367,8 @@
       "lat": 51.61361,
       "lng": 7.20176,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3714,7 +4384,8 @@
       "lat": 51.57365,
       "lng": 8.10981,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3730,7 +4401,8 @@
       "lat": 51.53486,
       "lng": 7.69282,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3746,7 +4418,8 @@
       "lat": 51.20652,
       "lng": 8.52201,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3762,7 +4435,8 @@
       "lat": 51.57833,
       "lng": 8.18827,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3778,7 +4452,8 @@
       "lat": 51.48204,
       "lng": 7.22011,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3794,7 +4469,8 @@
       "lat": 51.4872,
       "lng": 7.22036,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3810,7 +4486,8 @@
       "lat": 51.47589,
       "lng": 7.21865,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3826,7 +4503,8 @@
       "lat": 51.48518,
       "lng": 7.20899,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3842,7 +4520,8 @@
       "lat": 51.50907,
       "lng": 7.47426,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3858,7 +4537,8 @@
       "lat": 51.51908,
       "lng": 7.40646,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3874,7 +4554,8 @@
       "lat": 51.46895,
       "lng": 7.01974,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3890,7 +4571,8 @@
       "lat": 51.50628,
       "lng": 7.05904,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3906,7 +4588,8 @@
       "lat": 51.67544,
       "lng": 7.82189,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3922,7 +4605,8 @@
       "lat": 51.53741,
       "lng": 7.20475,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3938,7 +4622,8 @@
       "lat": 51.58818,
       "lng": 7.66919,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3954,7 +4639,8 @@
       "lat": 51.67458,
       "lng": 8.34359,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3970,7 +4656,8 @@
       "lat": 51.61939,
       "lng": 7.52749,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -3986,7 +4673,8 @@
       "lat": 51.95229,
       "lng": 7.61984,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4002,7 +4690,8 @@
       "lat": 51.56824,
       "lng": 8.11303,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4018,7 +4707,8 @@
       "lat": 51.53294,
       "lng": 7.6861,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4034,7 +4724,8 @@
       "lat": 51.35797,
       "lng": 8.3878,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4050,7 +4741,8 @@
       "lat": 51.48207,
       "lng": 7.21446,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4066,7 +4758,8 @@
       "lat": 51.48016,
       "lng": 7.21302,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4082,7 +4775,8 @@
       "lat": 51.44576,
       "lng": 7.26819,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4098,7 +4792,8 @@
       "lat": 51.48622,
       "lng": 7.22221,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4114,7 +4809,8 @@
       "lat": 51.55076,
       "lng": 6.73309,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4130,7 +4826,8 @@
       "lat": 51.51524,
       "lng": 7.46848,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4146,7 +4843,8 @@
       "lat": 51.51176,
       "lng": 7.46234,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4162,7 +4860,8 @@
       "lat": 51.51262,
       "lng": 7.45441,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4178,7 +4877,8 @@
       "lat": 51.51628,
       "lng": 7.40635,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4194,7 +4894,8 @@
       "lat": 51.44058,
       "lng": 7.02026,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4210,7 +4911,8 @@
       "lat": 51.46022,
       "lng": 6.9898,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4226,7 +4928,8 @@
       "lat": 51.5053,
       "lng": 7.06426,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4242,7 +4945,8 @@
       "lat": 51.5174,
       "lng": 7.0896,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4258,7 +4962,8 @@
       "lat": 51.66514,
       "lng": 7.82826,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4274,7 +4979,8 @@
       "lat": 51.53438,
       "lng": 7.19918,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4290,7 +4996,8 @@
       "lat": 51.61342,
       "lng": 7.53287,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4306,7 +5013,8 @@
       "lat": 51.4275,
       "lng": 6.8825,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4322,7 +5030,8 @@
       "lat": 51.95818,
       "lng": 7.62781,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sat"
     },
     {
@@ -4338,7 +5047,8 @@
       "lat": 51.69753,
       "lng": 6.83714,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4354,7 +5064,8 @@
       "lat": 51.6224,
       "lng": 7.6355,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -4370,7 +5081,8 @@
       "lat": 51.35523,
       "lng": 8.38699,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4386,7 +5098,8 @@
       "lat": 51.48459,
       "lng": 7.21582,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4402,7 +5115,8 @@
       "lat": 51.8437,
       "lng": 6.8581,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4418,7 +5132,8 @@
       "lat": 51.53294,
       "lng": 6.98207,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4434,7 +5149,8 @@
       "lat": 51.6601,
       "lng": 6.9647,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4450,7 +5166,8 @@
       "lat": 51.51632,
       "lng": 7.46434,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4466,7 +5183,8 @@
       "lat": 51.51921,
       "lng": 7.47297,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4482,7 +5200,8 @@
       "lat": 51.52039,
       "lng": 7.403,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4498,7 +5217,8 @@
       "lat": 51.46845,
       "lng": 7.02549,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4514,7 +5234,8 @@
       "lat": 51.3671,
       "lng": 7.4633,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -4530,7 +5251,8 @@
       "lat": 51.7429,
       "lng": 7.1892,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4546,7 +5268,8 @@
       "lat": 51.5395,
       "lng": 7.19946,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4562,7 +5285,8 @@
       "lat": 51.61845,
       "lng": 7.52283,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4578,7 +5302,8 @@
       "lat": 51.42516,
       "lng": 6.88465,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -4594,7 +5319,8 @@
       "lat": 51.96181,
       "lng": 7.6225,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -4610,7 +5336,8 @@
       "lat": 51.44471,
       "lng": 6.99473,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4626,7 +5353,8 @@
       "lat": 51.50133,
       "lng": 7.05917,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4642,7 +5370,8 @@
       "lat": 51.47118,
       "lng": 7.00519,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4658,7 +5387,8 @@
       "lat": 51.51512,
       "lng": 7.08419,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4674,7 +5404,8 @@
       "lat": 51.55516,
       "lng": 6.72998,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4690,7 +5421,8 @@
       "lat": 51.50998,
       "lng": 7.46899,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4706,7 +5438,8 @@
       "lat": 51.45571,
       "lng": 7.03434,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4722,7 +5455,8 @@
       "lat": 51.5066,
       "lng": 7.06153,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4738,7 +5472,8 @@
       "lat": 51.96032,
       "lng": 7.62998,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "weekday"
     },
     {
@@ -4754,7 +5489,8 @@
       "lat": 51.70211,
       "lng": 6.83264,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4770,7 +5506,8 @@
       "lat": 51.44865,
       "lng": 6.98848,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4786,7 +5523,8 @@
       "lat": 51.49985,
       "lng": 7.06382,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -4802,7 +5540,8 @@
       "lat": 51.55424,
       "lng": 6.737,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4818,7 +5557,8 @@
       "lat": 51.49651,
       "lng": 7.45693,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4834,7 +5574,8 @@
       "lat": 51.51186,
       "lng": 7.45952,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4850,7 +5591,8 @@
       "lat": 51.51471,
       "lng": 7.47138,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4866,7 +5608,8 @@
       "lat": 51.46466,
       "lng": 7.03325,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4882,7 +5625,8 @@
       "lat": 51.43903,
       "lng": 7.02115,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4898,7 +5642,8 @@
       "lat": 51.50524,
       "lng": 7.05498,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4914,7 +5659,8 @@
       "lat": 51.52033,
       "lng": 7.08437,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4930,7 +5676,8 @@
       "lat": 51.66273,
       "lng": 7.83025,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4946,7 +5693,8 @@
       "lat": 51.4013,
       "lng": 7.18301,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4962,7 +5710,8 @@
       "lat": 51.70079,
       "lng": 6.83869,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -4978,9 +5727,12 @@
       "lat": 50.73974,
       "lng": 7.09604,
       "price": "",
-      "description": "(сайт организатора, откроется в новой вкладке) · Источник: betep.de",
+      "description": "",
+      "source": "betep.de",
       "dayType": "sun",
-      "endDate": "2027-01-06"
+      "endDate": "2027-01-06",
+      "title_ua": "Ринок Трьох королів",
+      "title_de": "Dreikönigsmarkt"
     },
     {
       "id": "ev-f5e0706698c4",
@@ -4995,7 +5747,8 @@
       "lat": 51.51284,
       "lng": 7.53035,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5011,7 +5764,8 @@
       "lat": 51.49246,
       "lng": 7.37202,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5027,7 +5781,8 @@
       "lat": 51.58603,
       "lng": 7.0345,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -5043,7 +5798,8 @@
       "lat": 51.66538,
       "lng": 7.82436,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5059,7 +5815,8 @@
       "lat": 52.0322,
       "lng": 7.0978,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5075,7 +5832,8 @@
       "lat": 51.6167,
       "lng": 7.5286,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5091,7 +5849,8 @@
       "lat": 51.93285,
       "lng": 7.63236,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -5107,7 +5866,8 @@
       "lat": 51.90143,
       "lng": 7.64003,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5123,7 +5883,8 @@
       "lat": 51.47453,
       "lng": 6.84302,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5139,7 +5900,8 @@
       "lat": 51.55091,
       "lng": 6.73195,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -5155,7 +5917,8 @@
       "lat": 51.50933,
       "lng": 7.4634,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -5171,7 +5934,8 @@
       "lat": 51.9592,
       "lng": 7.62279,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "weekday"
     },
     {
@@ -5187,7 +5951,8 @@
       "lat": 51.69837,
       "lng": 6.83168,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -5203,7 +5968,8 @@
       "lat": 51.44323,
       "lng": 7.26987,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5219,7 +5985,8 @@
       "lat": 51.55595,
       "lng": 6.73116,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5235,7 +6002,8 @@
       "lat": 51.51586,
       "lng": 7.45988,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5251,7 +6019,8 @@
       "lat": 51.5112,
       "lng": 7.47059,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5267,7 +6036,8 @@
       "lat": 51.66614,
       "lng": 7.83192,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5283,7 +6053,8 @@
       "lat": 51.96348,
       "lng": 7.62564,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sat"
     },
     {
@@ -5299,7 +6070,8 @@
       "lat": 51.70236,
       "lng": 6.83319,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5315,7 +6087,8 @@
       "lat": 51.61843,
       "lng": 7.6585,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -5331,7 +6104,8 @@
       "lat": 51.48009,
       "lng": 7.22199,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5347,7 +6121,8 @@
       "lat": 51.56588,
       "lng": 7.30914,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5363,7 +6138,8 @@
       "lat": 51.36432,
       "lng": 7.46374,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -5379,7 +6155,8 @@
       "lat": 51.6739,
       "lng": 7.816,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -5395,7 +6172,8 @@
       "lat": 51.65542,
       "lng": 8.34617,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5411,7 +6189,8 @@
       "lat": 51.95774,
       "lng": 7.6308,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -5427,7 +6206,8 @@
       "lat": 52.2797,
       "lng": 7.4368,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5443,7 +6223,8 @@
       "lat": 52.0339,
       "lng": 6.8261,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -5459,7 +6240,8 @@
       "lat": 51.5505,
       "lng": 6.73778,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -5475,7 +6257,8 @@
       "lat": 51.51277,
       "lng": 7.45676,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -5491,7 +6274,8 @@
       "lat": 51.96159,
       "lng": 7.61995,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "weekday"
     },
     {
@@ -5507,7 +6291,8 @@
       "lat": 51.69644,
       "lng": 6.83902,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -5523,7 +6308,8 @@
       "lat": 51.44697,
       "lng": 7.26466,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5539,7 +6325,8 @@
       "lat": 51.5525,
       "lng": 6.72711,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5555,7 +6342,8 @@
       "lat": 51.51929,
       "lng": 7.46861,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5571,7 +6359,8 @@
       "lat": 51.50892,
       "lng": 7.47091,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5587,7 +6376,8 @@
       "lat": 51.6626,
       "lng": 7.82661,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5603,7 +6393,8 @@
       "lat": 51.5917,
       "lng": 7.6653,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5619,7 +6410,8 @@
       "lat": 51.9619,
       "lng": 7.63214,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sat"
     },
     {
@@ -5635,7 +6427,8 @@
       "lat": 51.69788,
       "lng": 6.82937,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5651,7 +6444,8 @@
       "lat": 51.82119,
       "lng": 7.54251,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5667,7 +6461,8 @@
       "lat": 51.51684,
       "lng": 7.52488,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5683,7 +6478,8 @@
       "lat": 51.5063,
       "lng": 7.56556,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5699,7 +6495,8 @@
       "lat": 51.70232,
       "lng": 7.79981,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -5715,7 +6512,8 @@
       "lat": 51.66789,
       "lng": 7.82753,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5731,7 +6529,8 @@
       "lat": 51.5889,
       "lng": 7.66527,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5747,7 +6546,8 @@
       "lat": 51.96552,
       "lng": 7.60019,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5763,7 +6563,8 @@
       "lat": 51.89888,
       "lng": 7.64163,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5779,7 +6580,8 @@
       "lat": 51.8842,
       "lng": 7.482,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -5795,7 +6597,8 @@
       "lat": 52.03139,
       "lng": 6.82785,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5811,7 +6614,8 @@
       "lat": 51.55678,
       "lng": 6.73757,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -5827,7 +6631,8 @@
       "lat": 51.95622,
       "lng": 7.6263,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "weekday"
     },
     {
@@ -5843,7 +6648,8 @@
       "lat": 51.70255,
       "lng": 6.84002,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -5859,7 +6665,8 @@
       "lat": 51.67124,
       "lng": 7.81724,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -5875,7 +6682,8 @@
       "lat": 51.54935,
       "lng": 6.73106,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5891,7 +6699,8 @@
       "lat": 51.67582,
       "lng": 7.81315,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5907,7 +6716,8 @@
       "lat": 51.9646,
       "lng": 7.62302,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sat"
     },
     {
@@ -5923,7 +6733,8 @@
       "lat": 51.69551,
       "lng": 6.83357,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -5939,7 +6750,8 @@
       "lat": 51.62003,
       "lng": 7.63759,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -5955,7 +6767,8 @@
       "lat": 51.53016,
       "lng": 6.98157,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5971,7 +6784,8 @@
       "lat": 51.6575,
       "lng": 6.96616,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -5987,7 +6801,8 @@
       "lat": 51.36795,
       "lng": 7.45956,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -6003,7 +6818,8 @@
       "lat": 51.67308,
       "lng": 7.81975,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6019,7 +6835,8 @@
       "lat": 51.96099,
       "lng": 7.63236,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -6035,7 +6852,8 @@
       "lat": 51.96244,
       "lng": 7.60038,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6051,7 +6869,8 @@
       "lat": 51.4963,
       "lng": 6.8638,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6067,7 +6886,8 @@
       "lat": 51.55701,
       "lng": 6.72919,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -6083,7 +6903,8 @@
       "lat": 51.95563,
       "lng": 7.62119,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "weekday"
     },
     {
@@ -6099,7 +6920,8 @@
       "lat": 51.70388,
       "lng": 6.83219,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -6115,7 +6937,8 @@
       "lat": 51.55127,
       "lng": 6.73859,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6131,7 +6954,8 @@
       "lat": 51.96684,
       "lng": 7.62536,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sat"
     },
     {
@@ -6147,7 +6971,8 @@
       "lat": 51.70113,
       "lng": 6.84101,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6163,7 +6988,8 @@
       "lat": 51.36818,
       "lng": 7.46692,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -6179,7 +7005,8 @@
       "lat": 51.70585,
       "lng": 7.823,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6195,7 +7022,8 @@
       "lat": 51.9303,
       "lng": 7.63396,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -6211,7 +7039,8 @@
       "lat": 51.95557,
       "lng": 7.63088,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "weekday"
     },
     {
@@ -6227,7 +7056,8 @@
       "lat": 51.96408,
       "lng": 7.61889,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sat"
     },
     {
@@ -6243,7 +7073,8 @@
       "lat": 51.58337,
       "lng": 7.03574,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -6259,7 +7090,8 @@
       "lat": 51.36502,
       "lng": 7.46067,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -6275,7 +7107,8 @@
       "lat": 51.66318,
       "lng": 7.8339,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6291,7 +7124,8 @@
       "lat": 51.69498,
       "lng": 7.75992,
       "price": "",
-      "description": "Источник: braunsmaerkte.de",
+      "description": "",
+      "source": "braunsmaerkte.de",
       "dayType": "sun"
     },
     {
@@ -6307,7 +7141,8 @@
       "lat": 51.96309,
       "lng": 7.60214,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6323,7 +7158,8 @@
       "lat": 52.0357,
       "lng": 6.8231,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -6339,7 +7175,8 @@
       "lat": 51.66373,
       "lng": 7.8223,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6355,7 +7192,8 @@
       "lat": 51.66923,
       "lng": 7.83082,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6371,7 +7209,8 @@
       "lat": 51.66073,
       "lng": 7.82933,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6387,7 +7226,8 @@
       "lat": 51.66864,
       "lng": 7.82435,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6403,7 +7243,8 @@
       "lat": 51.66289,
       "lng": 7.83368,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6419,7 +7260,8 @@
       "lat": 51.81909,
       "lng": 7.5451,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6435,7 +7277,8 @@
       "lat": 51.67317,
       "lng": 8.14737,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6451,7 +7294,8 @@
       "lat": 51.95989,
       "lng": 7.60198,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6467,7 +7311,8 @@
       "lat": 51.5711,
       "lng": 8.1082,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -6483,7 +7328,8 @@
       "lat": 51.66335,
       "lng": 7.82001,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6499,7 +7345,8 @@
       "lat": 51.67085,
       "lng": 7.83149,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6515,7 +7362,8 @@
       "lat": 51.66116,
       "lng": 7.83484,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6531,7 +7379,8 @@
       "lat": 51.56857,
       "lng": 8.10988,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6547,7 +7396,8 @@
       "lat": 52.1489,
       "lng": 7.3366,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6563,7 +7413,8 @@
       "lat": 51.66732,
       "lng": 7.82019,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6579,7 +7430,8 @@
       "lat": 51.82592,
       "lng": 8.16045,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6595,7 +7447,8 @@
       "lat": 51.66977,
       "lng": 7.83395,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6611,7 +7464,8 @@
       "lat": 51.66084,
       "lng": 7.82208,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6627,7 +7481,8 @@
       "lat": 52.21548,
       "lng": 7.02759,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6643,7 +7498,8 @@
       "lat": 52.03322,
       "lng": 6.8299,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -6659,7 +7515,8 @@
       "lat": 51.9453,
       "lng": 7.1674,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6675,7 +7532,8 @@
       "lat": 52.1661,
       "lng": 7.50738,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "weekday"
     },
     {
@@ -6691,7 +7549,8 @@
       "lat": 52.16337,
       "lng": 7.50824,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6707,7 +7566,8 @@
       "lat": 51.8223,
       "lng": 7.53891,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6723,7 +7583,8 @@
       "lat": 52.16798,
       "lng": 7.50448,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6739,7 +7600,8 @@
       "lat": 52.03943,
       "lng": 7.85164,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     },
     {
@@ -6755,7 +7617,8 @@
       "lat": 51.96489,
       "lng": 7.59849,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6771,7 +7634,8 @@
       "lat": 52.032,
       "lng": 6.82322,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sat"
     },
     {
@@ -6787,7 +7651,8 @@
       "lat": 51.96154,
       "lng": 7.60409,
       "price": "",
-      "description": "Источник: meine-flohmarkt-termine.de",
+      "description": "",
+      "source": "meine-flohmarkt-termine.de",
       "dayType": "sun"
     }
   ]
