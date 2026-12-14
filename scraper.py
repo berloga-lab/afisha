@@ -730,7 +730,6 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
 
 def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
-    """Парсер для braunsmaerkte.de — поддерживает главную страницу и /termine."""
     results = []
     seen_local = set()
 
@@ -802,7 +801,6 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
 
 def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
-    """Парсер рождественских ярмарок NRW с betep.de/rozhdestvenskie-yarmarki/."""
     results = []
     seen_local = set()
     ref_year = datetime.now(TZ).year
