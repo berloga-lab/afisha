@@ -387,8 +387,10 @@ GERMAN_NAMED_NO_YEAR_RE = re.compile(
 def extract_clean_street(text: str) -> str:
     for m in STREET_RE.finditer(text or ""):
         cand = re.sub(r"\s+", " ", m.group(1)).strip(" ,.-")
-        first_word = cand.split()[0].lower()
-        if first_word in NON_STREET_WORDS:
+        if re.search(r"[а-яА-ЯёЁ]", cand):
+            continue
+        words_clean = [re.sub(r"\W+", "", w).lower() for w in cand.split()]
+        if any(w in NON_STREET_WORDS for w in words_clean):
             continue
         if len(cand) < 5:
             continue
@@ -894,7 +896,7 @@ def parse_time(text: str) -> str:
 def clean_city_name(raw_city: str) -> str:
     city = raw_city.strip(" ,.-|/:;*")
     city = re.split(
-        r"\s+(?:Veranstalter|Floh|Trödel|Antik|Weihnacht|Freigelände|überdacht|teilweise|"
+        r"\s+(?:Veranstalter|Verkaufsplatz|Parkplatz|Floh|Trödel|Antik|Weihnacht|Freigelände|überdacht|teilweise|"
         r"ab|am|im|in|bei|von|bis|Uhr|Sa\.|So\.|Mo\.|Di\.|Mi\.|Do\.|Fr\.)\b",
         city,
     )[0].strip(" ,.-|/:;*")
@@ -1098,7 +1100,9 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         street_part = extract_clean_street(ln) or extract_clean_street(raw_title) or extract_clean_street(window_text)
         if not street_part and raw_title:
             if re.match(r"^(?:Am|An\s+der|Auf\s+der|Auf\s+dem|Im|In\s+der|Ecke)\b", raw_title, re.I):
-                street_part = raw_title[0].upper() + raw_title[1:]
+                first_seg = re.split(r"\s+-\s+", raw_title)[0].strip(" ,.-")
+                if not re.search(r"\b(?:Verkaufsplatz|Parkplatz)\b", first_seg, re.I):
+                    street_part = first_seg[0].upper() + first_seg[1:]
 
         title = sanitize_title(raw_title, city, street_part)
         venue = ", ".join([p for p in [street_part, f"{plz} {city}".strip()] if p])[:130]
@@ -1203,6 +1207,10 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
             if card_lines:
                 raw_title = card_lines[0]
+                if re.fullmatch(r"рождественские\s+рынки(?:\s+в\s+[а-яё\-]+)?", raw_title.strip(), re.I):
+                    i = j
+                    continue
+
                 title = sanitize_title(raw_title, current_city_de)
 
                 desc_parts = []
@@ -1212,17 +1220,22 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                 for cl in card_lines[1:]:
                     if TIME_RE.search(cl):
                         time_str = parse_time(cl)
+                        if len(cl) <= 45:
+                            continue
                     low_cl = cl.lower()
-                    if "на карте" in low_cl or "бесплатно" in low_cl or "вход" in low_cl or extract_clean_street(cl):
+                    is_long_desc = len(cl) > 55 or any(
+                        w in low_cl for w in ("рынков", "тематических", "изделиями", "глинтвейном", "угощениями", "атмосфер")
+                    )
+                    if not is_long_desc and ("на карте" in low_cl or "бесплатно" in low_cl or "вход" in low_cl or extract_clean_street(cl)):
                         cleaned_addr = re.sub(
                             r"\s*(?:бесплатно|платно|на карте|вход[^,·]*)\s*",
                             " ",
                             cl,
                             flags=re.I,
                         ).strip(" ,.-·")
-                        if cleaned_addr and len(cleaned_addr) >= 3 and not addr_clean:
+                        if cleaned_addr and 3 <= len(cleaned_addr) <= 55 and not addr_clean:
                             addr_clean = cleaned_addr
-                    elif len(cl) > 25 and not desc_parts:
+                    elif len(cl) > 20 and not desc_parts:
                         desc_parts.append(cl)
 
                 full_text = " ".join([title] + card_lines)
