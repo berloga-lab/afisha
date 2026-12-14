@@ -11,6 +11,7 @@ import os
 import re
 import time
 from datetime import date, datetime, timedelta
+from urllib.parse import parse_qs, unquote, urlparse
 from zoneinfo import ZoneInfo
 
 import requests
@@ -19,6 +20,7 @@ from bs4 import BeautifulSoup
 TZ = ZoneInfo("Europe/Berlin")
 OUTPUT_FILE = "events.json"
 GEO_CACHE_FILE = "geo_cache.json"
+DISCOVERED_SOURCES_FILE = "discovered_sources.json"
 
 HEADERS = {
     "User-Agent": (
@@ -69,6 +71,20 @@ SOURCES = [
     ("mft", "christmas", "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/59"),
     ("mft", "christmas", "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/44"),
     ("mft", "christmas", "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/45"),
+]
+
+KNOWN_DOMAINS = {
+    "braunsmaerkte.de", "betep.de", "krencky24.de", "marktcom.de",
+    "meine-flohmarkt-termine.de", "facebook.com", "instagram.com",
+    "youtube.com", "wikipedia.org", "amazon.de", "ebay.de", "kleinanzeigen.de",
+    "google.com", "google.de", "bing.com", "duckduckgo.com", "pinterest.de",
+}
+
+DISCOVERY_QUERIES = [
+    "Flohmarkt Trödelmarkt Termine 48308 Senden Münsterland",
+    "Trödelmarkt Termine NRW 48 59 aktuell",
+    "Weihnachtsmarkt Termine Münsterland NRW",
+    "Flohmarkt Veranstalter NRW Termine",
 ]
 
 CITY_COORDS = {
@@ -550,8 +566,133 @@ def event_location_fingerprint(ev: dict) -> str:
     if lm:
         lm_norm = re.sub(r"\W+", "", lm.lower())
         return f"lm:{lm_norm}"
-    tt_norm = re.sub(r"\W+", "", ev.get('title', '').lower())[:24]
-    return f"tt:{tt_norm}"
+    title_clean = re.sub(r"\W+", "", ev.get("title", "").lower())[:24]
+    return f"tt:{title_clean}"
+
+
+def load_discovered_sources() -> dict:
+    if os.path.exists(DISCOVERED_SOURCES_FILE):
+        try:
+            with open(DISCOVERED_SOURCES_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                return data if isinstance(data, dict) else {"candidates": []}
+        except Exception:
+            return {"candidates": []}
+    return {"candidates": []}
+
+
+def save_discovered_sources(payload: dict) -> None:
+    try:
+        with open(DISCOVERED_SOURCES_FILE, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+    except Exception as exc:
+        print(f"[warn] Не удалось сохранить {DISCOVERED_SOURCES_FILE}: {exc}")
+
+
+def extract_real_url(href: str) -> str:
+    if not href:
+        return ""
+    if "duckduckgo.com/l/?" in href:
+        qs = parse_qs(urlparse(href).query)
+        if "uddg" in qs and qs["uddg"]:
+            return unquote(qs["uddg"][0])
+    if href.startswith("http://") or href.startswith("https://"):
+        return href
+    return ""
+
+
+def discover_new_market_sites(today: date) -> dict:
+    """
+    Автоматический поиск новых сайтов-каталогов с ярмарками и барахолками в NRW.
+    Проверяет найденные страницы на наличие актуальных немецких дат и индексов PLZ.
+    """
+    existing = load_discovered_sources()
+    by_domain = {item["domain"]: item for item in existing.get("candidates", []) if item.get("domain")}
+    candidate_urls = []
+
+    for q in DISCOVERY_QUERIES:
+        try:
+            resp = requests.post(
+                "https://html.duckduckgo.com/html/",
+                data={"q": q, "kl": "de-de"},
+                headers=HEADERS,
+                timeout=15,
+            )
+            if resp.status_code != 200:
+                continue
+            soup = BeautifulSoup(resp.text, "html.parser")
+            for a in soup.select("a.result__a, a[href*='uddg=']"):
+                real_url = extract_real_url(a.get("href", ""))
+                if not real_url:
+                    continue
+                netloc = urlparse(real_url).netloc.lower().removeprefix("www.")
+                if not netloc or any(netloc == kd or netloc.endswith("." + kd) for kd in KNOWN_DOMAINS):
+                    continue
+                candidate_urls.append((netloc, real_url, q))
+            time.sleep(0.8)
+        except Exception as exc:
+            print(f"[discover] Ошибка поиска '{q}': {exc}")
+
+    checked_domains = set()
+    for domain, url, query_used in candidate_urls:
+        if domain in checked_domains or len(checked_domains) >= 12:
+            continue
+        checked_domains.add(domain)
+
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=12)
+            if r.status_code != 200:
+                continue
+            page_soup = BeautifulSoup(r.text, "html.parser")
+            title_tag = page_soup.find("title")
+            page_title = re.sub(r"\s+", " ", title_tag.get_text(strip=True))[:100] if title_tag else domain
+            text = re.sub(r"\s+", " ", page_soup.get_text(" ", strip=True))
+
+            future_dates = 0
+            for m in GERMAN_DATE_RE.finditer(text):
+                try:
+                    d = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+                    if today <= d <= today + timedelta(days=180):
+                        future_dates += 1
+                except ValueError:
+                    pass
+
+            plz_hits = len(PLZ_CITY_RE.findall(text))
+            has_market_words = any(w in text.lower() for w in ("flohmarkt", "trödelmarkt", "weihnachtsmarkt", "jahrmarkt"))
+
+            if has_market_words and (future_dates >= 2 or plz_hits >= 2):
+                prev = by_domain.get(domain, {})
+                by_domain[domain] = {
+                    "domain": domain,
+                    "url": url,
+                    "page_title": page_title,
+                    "future_dates_found": max(future_dates, prev.get("future_dates_found", 0)),
+                    "plz_addresses_found": max(plz_hits, prev.get("plz_addresses_found", 0)),
+                    "query": query_used,
+                    "first_seen": prev.get("first_seen", today.isoformat()),
+                    "last_checked": today.isoformat(),
+                    "status": "ready_to_add",
+                }
+                print(f"[discover] Найден новый живой сайт: {domain} (дат: {future_dates}, адресов: {plz_hits})")
+            time.sleep(0.5)
+        except Exception:
+            continue
+
+    sorted_candidates = sorted(
+        by_domain.values(),
+        key=lambda x: (x.get("future_dates_found", 0), x.get("plz_addresses_found", 0)),
+        reverse=True,
+    )[:40]
+
+    result_payload = {
+        "updated_at": datetime.now(TZ).strftime("%Y-%m-%d %H:%M %Z"),
+        "note": "Новые сайты с ярмарками и барахолками NRW, найденные автоматически",
+        "candidates": sorted_candidates,
+    }
+    save_discovered_sources(result_payload)
+    return result_payload
+
+
 def deduplicate_and_merge_events(events: list[dict]) -> list[dict]:
     if not events:
         return []
@@ -1370,12 +1511,12 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     return results
 
 
-def fetch_source(source_type: str, default_cat: str, url: str) -> list[dict]:
+def fetch_source(source_type: str, default_cat: str, url: str) -> tuple[list[dict], bool]:
     try:
         resp = requests.get(url, headers=HEADERS, timeout=20)
         if resp.status_code != 200:
             print(f"[skip] {source_type} ({url}) -> HTTP {resp.status_code}")
-            return []
+            return [], False
         soup = BeautifulSoup(resp.text, "html.parser")
         if source_type == "marktcom":
             items = parse_marktcom(soup, default_cat)
@@ -1388,10 +1529,10 @@ def fetch_source(source_type: str, default_cat: str, url: str) -> list[dict]:
         else:
             items = parse_mft(soup, default_cat)
         print(f"[ok]   {source_type} ({url}) -> найдено {len(items)}")
-        return items
+        return items, True
     except Exception as exc:
         print(f"[err]  {source_type} ({url}) -> {exc}")
-        return []
+        return [], False
 
 
 def load_existing_events() -> list[dict]:
@@ -1420,9 +1561,18 @@ def main():
     print(f"=== Старт обновления MarktRadar: {now_dt.strftime('%Y-%m-%d %H:%M %Z')} ===")
 
     raw_items = []
+    source_stats = {}
     for source_type, default_cat, url in SOURCES:
-        raw_items.extend(fetch_source(source_type, default_cat, url))
+        fetched, ok = fetch_source(source_type, default_cat, url)
+        raw_items.extend(fetched)
+        st = source_stats.setdefault(source_type, {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+        st["total_urls"] += 1
+        if ok:
+            st["ok_urls"] += 1
+        st["raw_found"] += len(fetched)
         time.sleep(0.35)
+
+    discovered_info = discover_new_market_sites(today)
 
     geocoder = Geocoder(max_api_calls=75)
 
@@ -1561,6 +1711,8 @@ def main():
     payload = {
         "updated_at": now_dt.strftime("%Y-%m-%d %H:%M %Z"),
         "region": "Europe / NRW",
+        "source_health": source_stats,
+        "discovered_candidates_count": len(discovered_info.get("candidates", [])),
         "events": final_events,
     }
 
