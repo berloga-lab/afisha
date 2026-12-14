@@ -551,32 +551,48 @@
       return raw.replace(/(?<!\bStr)(?<!\bNr)\.$/, '').trim();
     }
 
-    function getEventMetaLine(ev) {
+    function getFallbackDescription(ev) {
+      const cat = ev.category || 'fair';
+      const indoor = Boolean(ev.indoor);
+      if (state.lang === 'ua') {
+        if (cat === 'christmas') return 'Різдвяний ярмарок, частування та святкові сувеніри';
+        if (cat === 'fair') return 'Міський ярмарок, атракціони та святкова торгівля';
+        return indoor ? 'Критий блошиний ринок, вінтаж та антикваріат' : 'Вуличний блошиний ринок, вінтаж та антикваріат';
+      }
+      if (state.lang === 'de') {
+        if (cat === 'christmas') return 'Weihnachtsmarkt mit Glühwein, Ständen & Geschenkideen';
+        if (cat === 'fair') return 'Stadt- & Jahrmarkt mit buntem Marktbetrieb';
+        return indoor ? 'Überdachter Floh- & Trödelmarkt' : 'Floh- & Trödelmarkt unter freiem Himmel';
+      }
+      if (cat === 'christmas') return 'Рождественская ярмарка, угощения и праздничные сувениры';
+      if (cat === 'fair') return 'Городская ярмарка, аттракционы и праздничная торговля';
+      return indoor ? 'Крытый блошиный рынок, винтаж и антиквариат' : 'Уличный блошиный рынок, винтаж и антиквариат';
+    }
+
+    function getEventDescription(ev) {
       let rawDesc = '';
       if (state.lang === 'ru' && ev.description_ru) rawDesc = ev.description_ru;
       else if (state.lang === 'ua' && ev.description_ua) rawDesc = ev.description_ua;
       else if (state.lang === 'de' && ev.description_de) rawDesc = ev.description_de;
       else rawDesc = ev.description || '';
 
-      // Вырезаем случайные служебные подписи и старый префикс "Источник:"
       rawDesc = rawDesc
         .replace(/\(?\s*сайт организатора[^)]*\)?/gi, '')
         .replace(/\(?\s*откроется в новой вкладке\s*\)?/gi, '')
+        .replace(/(?:·\s*)?Источник:\s*[^\s·]+\s*$/i, '')
+        .replace(/^[·•:\-\s]+|[·•:\-\s]+$/g, '')
         .trim();
 
+      return rawDesc || getFallbackDescription(ev);
+    }
+
+    function getEventSourceLine(ev) {
       let sourceName = (ev.source || '').trim();
-      const srcMatch = rawDesc.match(/(?:·\s*)?Источник:\s*([^\s·]+)\s*$/i);
-      if (srcMatch) {
-        if (!sourceName) sourceName = srcMatch[1];
-        rawDesc = rawDesc.slice(0, srcMatch.index).trim();
+      if (!sourceName && ev.description) {
+        const m = String(ev.description).match(/Источник:\s*([^\s·]+)/i);
+        if (m) sourceName = m[1];
       }
-
-      rawDesc = rawDesc.replace(/^[·•:\-\s]+|[·•:\-\s]+$/g, '');
-
-      const parts = [];
-      if (rawDesc) parts.push(rawDesc);
-      if (sourceName) parts.push(`${t('sourcePrefix')} ${sourceName}`);
-      return parts.join(' · ');
+      return sourceName ? `${t('sourcePrefix')} ${sourceName}` : '';
     }
 
     function getCategoryMeta(cat) {
@@ -709,7 +725,7 @@
       const endDt = parseIsoDate(ev.endDate || ev.date);
 
       if (startDt && endDt) {
-        const spanDays = Math.min(14, Math.round((endDt - startDt) / 86400000));
+        const spanDays = Math.min(45, Math.round((endDt - startDt) / 86400000));
         for (let i = 0; i <= Math.max(0, spanDays); i++) {
           const d = new Date(startDt);
           d.setDate(startDt.getDate() + i);
@@ -940,7 +956,8 @@
           const mapsUrl = buildMapsUrl(ev);
           const formattedDate = formatEventDate(ev);
           const titleText = getEventTitle(ev);
-          const metaLine = getEventMetaLine(ev);
+          const descText = getEventDescription(ev);
+          const sourceLine = getEventSourceLine(ev);
 
           return `
             <article class="bg-slate-900 rounded-2xl border ${isSaved ? 'border-amber-400/80' : 'border-slate-800'} p-4 space-y-3">
@@ -968,7 +985,10 @@
                 <div class="text-xs text-slate-400">
                   📍 ${escapeHtml(ev.city)} — ${escapeHtml(ev.venue || '')}
                 </div>
-                ${metaLine ? `<div class="text-[11px] text-slate-500 pt-0.5">${escapeHtml(metaLine)}</div>` : ''}
+                <p class="text-xs text-slate-300/90 leading-relaxed pt-1">
+                  ${escapeHtml(descText)}
+                </p>
+                ${sourceLine ? `<div class="text-[11px] text-slate-500 pt-0.5">${escapeHtml(sourceLine)}</div>` : ''}
               </div>
 
               <div class="grid grid-cols-2 gap-2 pt-1">

@@ -390,6 +390,102 @@ def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "") ->
     return t[:120]
 
 
+def build_event_descriptions(category: str, indoor: bool, raw_text: str = "") -> tuple[str, str, str]:
+    """
+    Формирует аккуратное, единообразное описание события на RU / UA / DE
+    с учётом категории, крытой/уличной площадки, бесплатного входа и организатора.
+    """
+    low = (raw_text or "").lower()
+
+    if category == "christmas":
+        base_ru = "Рождественская ярмарка, угощения и праздничные сувениры"
+        base_ua = "Різдвяний ярмарок, частування та святкові сувеніри"
+        base_de = "Weihnachtsmarkt mit Glühwein, Ständen & Geschenkideen"
+    elif category == "fair":
+        base_ru = "Городская ярмарка, аттракционы и праздничная торговля"
+        base_ua = "Міський ярмарок, атракціони та святкова торгівля"
+        base_de = "Stadt- & Jahrmarkt mit buntem Marktbetrieb"
+    else:
+        if indoor:
+            base_ru = "Крытый блошиный рынок, винтаж и антиквариат"
+            base_ua = "Критий блошиний ринок, вінтаж та антикваріат"
+            base_de = "Überdachter Floh- & Trödelmarkt"
+        else:
+            base_ru = "Уличный блошиный рынок, винтаж и антиквариат"
+            base_ua = "Вуличний блошиний ринок, вінтаж та антикваріат"
+            base_de = "Floh- & Trödelmarkt unter freiem Himmel"
+
+    extra_ru, extra_ua, extra_de = [], [], []
+
+    if "eintritt frei" in low or "бесплатно" in low:
+        extra_ru.append("вход свободный")
+        extra_ua.append("вхід вільний")
+        extra_de.append("Eintritt frei")
+
+    m_org = re.search(r"Veranstalter\s*:\s*([A-Za-zÄÖÜäöüß0-9\-&., ]{3,38})", raw_text or "", re.I)
+    if m_org:
+        org = re.split(r"\b(?:Termin|Straße|Str\.|PLZ|Ort|Uhr|Details|Mehr)\b", m_org.group(1))[0].strip(" ,.-|:")
+        if len(org) >= 3:
+            extra_ru.append(f"орг.: {org}")
+            extra_ua.append(f"орг.: {org}")
+            extra_de.append(f"Veranstalter: {org}")
+
+    desc_ru = " · ".join([base_ru] + extra_ru)
+    desc_ua = " · ".join([base_ua] + extra_ua)
+    desc_de = " · ".join([base_de] + extra_de)
+    return desc_ru, desc_ua, desc_de
+
+
+def merge_consecutive_events(events: list[dict]) -> list[dict]:
+    """
+    Объединяет одинаковые события, идущие подряд по дням, в одну карточку с диапазоном дат.
+    """
+    if not events:
+        return []
+
+    sorted_evs = sorted(
+        events,
+        key=lambda e: (
+            e.get("city", "").lower(),
+            re.sub(r"\W+", "", e.get("title", "").lower())[:26],
+            e.get("date", "9999-12-31"),
+        ),
+    )
+
+    merged: list[dict] = []
+    for ev in sorted_evs:
+        if not merged:
+            merged.append(ev)
+            continue
+
+        prev = merged[-1]
+        prev_norm = re.sub(r"\W+", "", prev.get("title", "").lower())[:26]
+        curr_norm = re.sub(r"\W+", "", ev.get("title", "").lower())[:26]
+
+        if prev.get("city", "").lower() == ev.get("city", "").lower() and prev_norm == curr_norm:
+            try:
+                p_start = date.fromisoformat(prev["date"])
+                p_end = date.fromisoformat(prev.get("endDate") or prev["date"])
+                c_start = date.fromisoformat(ev["date"])
+                c_end = date.fromisoformat(ev.get("endDate") or ev["date"])
+                if -1 <= (c_start - p_end).days <= 1:
+                    new_start = min(p_start, c_start)
+                    new_end = max(p_end, c_end)
+                    prev["date"] = new_start.isoformat()
+                    if new_end != new_start:
+                        prev["endDate"] = new_end.isoformat()
+                    date_label, day_type = format_date_ru(new_start, new_end)
+                    prev["dateLabel"] = date_label
+                    prev["dayType"] = day_type
+                    continue
+            except ValueError:
+                pass
+
+        merged.append(ev)
+
+    return merged
+
+
 def load_geo_cache() -> dict:
     if os.path.exists(GEO_CACHE_FILE):
         try:
@@ -1214,30 +1310,20 @@ def main():
 
     geocoder = Geocoder(max_api_calls=55)
 
-    # Переводим события между RU / UA / DE с кэшированием в geo_cache.json
+    # Переводим только русскоязычные описания/заголовки (betep.de) на UA и DE;
+    # немецкие названия оставляем в чистом оригинале без искажений машинного перевода.
     ru_texts_to_translate = []
-    de_texts_to_translate = []
     for it in raw_items:
-        origin = it.get("lang_origin", "de")
-        if origin == "ru":
+        if it.get("lang_origin") == "ru":
             if it.get("title"):
                 ru_texts_to_translate.append(it["title"])
             if it.get("description"):
                 ru_texts_to_translate.append(it["description"])
-        elif origin == "de":
-            if it.get("title"):
-                de_texts_to_translate.append(it["title"])
 
     if ru_texts_to_translate:
         if translate_batch(ru_texts_to_translate, "ru", "uk", geocoder.cache):
             geocoder.dirty = True
         if translate_batch(ru_texts_to_translate, "ru", "de", geocoder.cache):
-            geocoder.dirty = True
-
-    if de_texts_to_translate:
-        if translate_batch(de_texts_to_translate, "de", "ru", geocoder.cache):
-            geocoder.dirty = True
-        if translate_batch(de_texts_to_translate, "de", "uk", geocoder.cache):
             geocoder.dirty = True
 
     tr_store = geocoder.cache.get("__tr__", {})
@@ -1265,7 +1351,7 @@ def main():
             continue
         base_lat, base_lng = coords
 
-        norm_title = re.sub(r"\W+", "", item["title"].lower())[:22]
+        norm_title = re.sub(r"\W+", "", item["title"].lower())[:26]
         dedup_key = (city.lower(), ev_date.isoformat(), norm_title)
         if dedup_key in seen_keys:
             continue
@@ -1280,6 +1366,9 @@ def main():
             lat, lng = apply_small_jitter(base_lat, base_lng, item["title"] + ev_date.isoformat(), idx)
 
         date_label, day_type = format_date_ru(ev_date, ev_end)
+        fallback_ru, fallback_ua, fallback_de = build_event_descriptions(
+            item["category"], item["indoor"], item.get("raw_text", "")
+        )
 
         ev_obj = {
             "id": make_event_id(city, ev_date.isoformat(), item["title"]),
@@ -1294,7 +1383,10 @@ def main():
             "lat": lat,
             "lng": lng,
             "price": "",
-            "description": item["description"],
+            "description": item["description"] or fallback_ru,
+            "description_ru": fallback_ru,
+            "description_ua": fallback_ua,
+            "description_de": fallback_de,
             "source": item.get("source", ""),
             "dayType": day_type,
         }
@@ -1318,16 +1410,10 @@ def main():
                     ev_obj["description_ua"] = d_ua
                 if d_de:
                     ev_obj["description_de"] = d_de
-        elif origin == "de":
-            ev_obj["title_de"] = item["title"]
-            t_ru = get_cached_tr(tr_store, "de", "ru", item["title"])
-            t_ua = get_cached_tr(tr_store, "de", "uk", item["title"])
-            if t_ru:
-                ev_obj["title_ru"] = t_ru
-            if t_ua:
-                ev_obj["title_ua"] = t_ua
 
         normalized.append(ev_obj)
+
+    normalized = merge_consecutive_events(normalized)
 
     if geocoder.dirty:
         save_geo_cache(geocoder.cache)
