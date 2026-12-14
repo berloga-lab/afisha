@@ -215,5 +215,33 @@
   "st|von-liebig-straße 11|48346|ostbevern": [
     52.03943,
     7.85164
+  ],
+  "st|bartholomäus-schink-straße 2||köln": [
+    50.95213,
+    6.91799
+  ],
+  "st|volksgartenstraße 27||köln": [
+    50.92246,
+    6.94352
+  ],
+  "st|hansaallee 321||düsseldorf": [
+    51.24382,
+    6.71352
+  ],
+  "st|theo-breider-weg 1||münster": [
+    51.95005,
+    7.59914
+  ],
+  "st|hennes-weisweiler-allee 1||mönchengladbach": [
+    51.17462,
+    6.38649
+  ],
+  "st|wilhelmallee 14||duisburg": [
+    51.43436,
+    6.70996
+  ],
+  "st|schmiedestraße 6||siegen": [
+    50.90027,
+    8.03601
   ]
 }
