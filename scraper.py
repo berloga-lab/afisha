@@ -548,10 +548,10 @@ def event_location_fingerprint(ev: dict) -> str:
             return f"st:{st_norm}"
     lm = extract_landmark(combined)
     if lm:
-        return f"lm:{re.sub(r'\W+', '', lm.lower())}"
-    return f"tt:{re.sub(r'\W+', '', ev.get('title', '').lower())[:24]}"
-
-
+        lm_norm = re.sub(r"\W+", "", lm.lower())
+        return f"lm:{lm_norm}"
+    tt_norm = re.sub(r"\W+", "", ev.get('title', '').lower())[:24]
+    return f"tt:{tt_norm}"
 def deduplicate_and_merge_events(events: list[dict]) -> list[dict]:
     if not events:
         return []
