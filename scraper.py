@@ -458,7 +458,7 @@ def unmask_german_toponyms(text: str, mapping: list[tuple[str, str]]) -> str:
 
 
 def tr_cache_key(source_lang: str, target_lang: str, text: str) -> str:
-    prefix = "de2" if source_lang == "de" else source_lang
+    prefix = "de3" if source_lang == "de" else source_lang
     return f"{prefix}>{target_lang}|{text}"
 
 
