@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Автоматический сборщик барахолок, ярмарок и рождественских рынков
-для NRW и Мюнстерланда (приложение Афиша NRW — berloga-lab/afisha).
+для приложения MarktRadar (berloga-lab/afisha).
 """
 
 import hashlib
@@ -27,7 +27,7 @@ HEADERS = {
         "Chrome/128.0.0.0 Safari/537.36"
     ),
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "de-DE,de;q=0.9,en;q=0.7",
+    "Accept-Language": "de-DE,de;q=0.9,ru;q=0.8,en;q=0.7",
 }
 
 MONTHS_RU = [
@@ -39,6 +39,7 @@ WEEKDAYS_RU = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
 SOURCES = [
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/"),
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/termine"),
+    ("betep", "christmas", "https://betep.de/rozhdestvenskie-yarmarki/"),
     ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=48"),
     ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=59"),
     ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=44"),
@@ -169,7 +170,130 @@ CITY_COORDS = {
     "paderborn": (51.7189, 8.7575),
     "soest": (51.5711, 8.1082),
     "lippstadt": (51.6766, 8.3463),
+    "aachen": (50.7753, 6.0839),
+    "mönchengladbach": (51.1805, 6.4428),
+    "krefeld": (51.3388, 6.5853),
+    "neuss": (51.2042, 6.6879),
+    "solingen": (51.1652, 7.0671),
+    "remscheid": (51.1787, 7.1897),
+    "leverkusen": (51.0459, 7.0192),
+    "bergisch gladbach": (50.9916, 7.1368),
+    "siegen": (50.8838, 8.0209),
+    "hattingen": (51.3992, 7.1856),
+    "monschau": (50.5553, 6.2414),
     "osnabrück": (52.2799, 8.0472),
+}
+
+RU_TO_DE_CITY = {
+    "кёльн": "Köln",
+    "кельн": "Köln",
+    "дюссельдорф": "Düsseldorf",
+    "мюнстер": "Münster",
+    "билефельд": "Bielefeld",
+    "мёнхенгладбах": "Mönchengladbach",
+    "дортмунд": "Dortmund",
+    "ахен": "Aachen",
+    "бонн": "Bonn",
+    "вупперталь": "Wuppertal",
+    "эссен": "Essen",
+    "бергиш-гладбах": "Bergisch Gladbach",
+    "бохум": "Bochum",
+    "дормаген": "Dormagen",
+    "зиген": "Siegen",
+    "кастроп-рауксель": "Castrop-Rauxel",
+    "леверкузен": "Leverkusen",
+    "ален": "Ahlen",
+    "арнсберг": "Arnsberg",
+    "ботроп": "Bottrop",
+    "верне": "Werne",
+    "гельзенкирхен": "Gelsenkirchen",
+    "гревен": "Greven",
+    "дорстен": "Dorsten",
+    "дуйсбург": "Duisburg",
+    "золинген": "Solingen",
+    "кирххеллен": "Kirchhellen",
+    "крефельд": "Krefeld",
+    "моншау": "Monschau",
+    "нойс": "Neuss",
+    "ойскирхен": "Euskirchen",
+    "райне": "Rheine",
+    "рекклингхаузен": "Recklinghausen",
+    "ремшайд": "Remscheid",
+    "фельберт": "Velbert",
+    "хаген": "Hagen",
+    "хаттинген": "Hattingen",
+    "херне": "Herne",
+    "шверте": "Schwerte",
+    "ахаус": "Ahaus",
+    "ашеберг": "Ascheberg",
+    "бад-зальцуфлен": "Bad Salzuflen",
+    "бад-мюнстерайфель": "Bad Münstereifel",
+    "боркен": "Borken",
+    "бохольт": "Bocholt",
+    "брюль": "Brühl",
+    "варендорф": "Warendorf",
+    "велен": "Velen",
+    "винтерберг": "Winterberg",
+    "виттен": "Witten",
+    "гронау": "Gronau",
+    "гютерсло": "Gütersloh",
+    "даттельн": "Datteln",
+    "детмольд": "Detmold",
+    "динслакен": "Dinslaken",
+    "дюрен": "Düren",
+    "зигбург": "Siegburg",
+    "зост": "Soest",
+    "изерлон": "Iserlohn",
+    "кевелар": "Kevelaer",
+    "косфельд": "Coesfeld",
+    "ленгерих": "Lengerich",
+    "люденшайд": "Lüdenscheid",
+    "люнен": "Lünen",
+    "марль": "Marl",
+    "меттман": "Mettmann",
+    "минден": "Minden",
+    "мюльхайм-ан-дер-рур": "Mülheim an der Ruhr",
+    "мёрс": "Moers",
+    "оберхаузен": "Oberhausen",
+    "падерборн": "Paderborn",
+    "расфельд": "Raesfeld",
+    "ратинген": "Ratingen",
+    "тельгте": "Telgte",
+    "тросдорф": "Troisdorf",
+    "унна": "Unna",
+    "фирзен": "Viersen",
+    "хальтерн-ам-зе": "Haltern am See",
+    "хамм": "Hamm",
+    "херфорд": "Herford",
+    "штадтлон": "Stadtlohn",
+    "штольберг": "Stolberg",
+    "дюльмен": "Dülmen",
+    "зельм": "Selm",
+    "зенден": "Senden",
+    "зенденхорст": "Sendenhorst",
+    "людингхаузен": "Lüdinghausen",
+    "нордкирхен": "Nordkirchen",
+    "ноттульн": "Nottuln",
+    "ольфен": "Olfen",
+    "остбеверн": "Ostbevern",
+    "охтруп": "Ochtrup",
+    "реда-виденбрюкк": "Rheda-Wiedenbrück",
+    "реде": "Rhede",
+    "рекен": "Reken",
+    "розендаль": "Rosendahl",
+    "теккленбург": "Tecklenburg",
+    "штайнфурт": "Steinfurt",
+    "эмсдеттен": "Emsdetten",
+    "эверсвинкель": "Everswinkel",
+    "хавиксбекк": "Havixbeck",
+    "биллербек": "Billerbeck",
+    "альтенберге": "Altenberge",
+    "дренштайнфурт": "Drensteinfurt",
+    "иббенбюрен": "Ibbenbüren",
+    "липпштадт": "Lippstadt",
+    "везель": "Wesel",
+    "ксантен": "Xanten",
+    "клеве": "Kleve",
 }
 
 SPAM_KEYWORDS = (
@@ -183,11 +307,12 @@ INDOOR_KEYWORDS = (
     "turnhalle", "mehrzweckhalle", "westfalenhalle", "vestlandhalle",
     "parkhaus", "einkaufszentrum", "eventcenter", "mensa", "seestadthalle",
     "schützenhalle", "ladenpassage", "trödelhalle", "trödelscheune",
-    "wetterunabhängig",
+    "wetterunabhängig", "крытой", "в залах", "павильон",
 )
 
 CHRISTMAS_KEYWORDS = (
     "weihnacht", "advent", "nikolaus", "christkind", "glühwein", "winterdorf",
+    "рождествен", "новогодн",
 )
 
 FAIR_KEYWORDS = (
@@ -205,10 +330,11 @@ FLOHMARKT_KEYWORDS = (
 )
 
 GERMAN_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
-TIME_RE = re.compile(r"\b(\d{1,2}[:.]\d{2})\s*(?:[-–—]|bis)\s*(\d{1,2}[:.]\d{2})\b", re.I)
+DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\s*[–—-]\s*(\d{1,2})\.(\d{1,2})\b")
+TIME_RE = re.compile(r"\b(\d{1,2}[:.]\d{2})\s*(?:[-–—]|bis|до)\s*(\d{1,2}[:.]\d{2})\b", re.I)
 PLZ_CITY_RE = re.compile(r"\b(\d{5})\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-/() ]{1,42})")
 STREET_RE = re.compile(
-    r"([A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee)\s*\d+[a-z]?)",
+    r"([A-ZÄÖÜ][a-zäöüß\-]+(?:straße|str\.|weg|platz|allee|ring|damm|chaussee)\s*\d*[a-z]?)",
     re.I,
 )
 BAD_TITLE_RE = re.compile(r"^\[?\s*mehr\s*\]?$|^details$|^info$|^karte$|^подробности$", re.I)
@@ -226,11 +352,11 @@ GERMAN_NAMED_NO_YEAR_RE = re.compile(
     r"\b(\d{1,2})\.?\s+(Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b",
     re.I,
 )
-SLASH_PLZ_RE = re.compile(r"\b(\d{5})\b")
 
 
 def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "") -> str:
     t = re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", raw_title or "", flags=re.I)
+    t = re.sub(r"\s*\(сайт организатора[^)]*\)", "", t, flags=re.I)
     t = re.sub(r"\s+", " ", t).strip(" *|/:;-")
     if not t or BAD_TITLE_RE.fullmatch(t) or len(t) < 3:
         if street_hint and fallback_city:
@@ -266,7 +392,7 @@ def save_geo_cache(cache: dict) -> None:
 
 
 class Geocoder:
-    def __init__(self, max_api_calls: int = 35):
+    def __init__(self, max_api_calls: int = 55):
         self.cache = load_geo_cache()
         self.api_calls = 0
         self.max_api_calls = max_api_calls
@@ -278,7 +404,7 @@ class Geocoder:
 
         street_hint = ""
         m_st = STREET_RE.search(f"{venue or ''} {city_clean}")
-        if m_st:
+        if m_st and any(ch.isdigit() for ch in m_st.group(1)):
             street_hint = m_st.group(1).strip()
 
         if street_hint and self.api_calls < self.max_api_calls:
@@ -296,7 +422,7 @@ class Geocoder:
                     resp = requests.get(
                         "https://nominatim.openstreetmap.org/search",
                         params={"format": "json", "limit": 1, "countrycodes": "de", "q": query_st},
-                        headers={"User-Agent": "AfishaNRW-PersonalBot/1.0 (berloga-lab)"},
+                        headers={"User-Agent": "MarktRadar-Bot/1.0 (berloga-lab)"},
                         timeout=10,
                     )
                     if resp.status_code == 200:
@@ -343,7 +469,7 @@ class Geocoder:
             resp = requests.get(
                 "https://nominatim.openstreetmap.org/search",
                 params={"format": "json", "limit": 1, "countrycodes": "de", "q": query},
-                headers={"User-Agent": "AfishaNRW-PersonalBot/1.0 (berloga-lab)"},
+                headers={"User-Agent": "MarktRadar-Bot/1.0 (berloga-lab)"},
                 timeout=10,
             )
             if resp.status_code == 200:
@@ -385,9 +511,13 @@ def is_spam(text: str) -> bool:
     return any(k in low for k in SPAM_KEYWORDS)
 
 
-def format_date_ru(d: date) -> tuple[str, str]:
+def format_date_ru(d: date, end_d: date = None) -> tuple[str, str]:
     wd = d.weekday()
-    label = f"{d.day} {MONTHS_RU[d.month]} ({WEEKDAYS_RU[wd]})"
+    if end_d and end_d > d:
+        label = f"{d.day} {MONTHS_RU[d.month]} – {end_d.day} {MONTHS_RU[end_d.month]}"
+    else:
+        label = f"{d.day} {MONTHS_RU[d.month]} ({WEEKDAYS_RU[wd]})"
+
     if wd == 5:
         day_type = "sat"
     elif wd == 6:
@@ -456,6 +586,14 @@ def clean_city_name(raw_city: str) -> str:
     return city[:40]
 
 
+def ru_city_to_de(ru_name: str) -> str:
+    clean = re.sub(r"\s+", " ", (ru_name or "").strip())
+    low = clean.lower()
+    if low in RU_TO_DE_CITY:
+        return RU_TO_DE_CITY[low]
+    return clean
+
+
 def make_event_id(city: str, ev_date: str, title: str) -> str:
     clean_t = re.sub(r"\W+", "", title.lower())[:30]
     raw = f"{city.lower().strip()}|{ev_date}|{clean_t}"
@@ -519,6 +657,7 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "plz": plz,
             "venue": venue[:130],
             "date": ev_date,
+            "end_date": ev_date,
             "time": parse_time(text),
             "indoor": detect_indoor(text),
             "category": classify_category(f"{title} {text}", default_cat),
@@ -578,6 +717,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "plz": plz,
             "venue": venue,
             "date": ev_date,
+            "end_date": ev_date,
             "time": parse_time(text),
             "indoor": detect_indoor(text),
             "category": classify_category(f"{title} {text}", default_cat),
@@ -590,22 +730,18 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
 
 def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
-    """Парсер для braunsmaerkte.de — поддерживает главную страницу (NÄCHSTER TERMIN) и /termine."""
+    """Парсер для braunsmaerkte.de — поддерживает главную страницу и /termine."""
     results = []
     seen_local = set()
 
-    # Построчный разбор всей страницы надёжно ловит связку:
-    # "13 Dezember" -> "Senden (Münster)-Bösensell, MÖBEL ROLLER" -> "Bahnhofstraße 80 / 48308 Senden (Münster)-Bösensell"
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in soup.get_text("\n").splitlines()]
     lines = [ln for ln in lines if ln]
 
     current_date = None
     for idx, ln in enumerate(lines):
-        # Пропускаем блоки отмены
         if "abgesagt" in ln.lower():
             continue
 
-        # Проверяем, не строка ли это с датой (например "13 Dezember" или "13. Dezember 2026")
         d_cand = parse_any_german_date(ln)
         if d_cand and len(ln) <= 45:
             current_date = d_cand
@@ -614,7 +750,6 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         if not current_date:
             continue
 
-        # Ищем строку с 5-значным индексом (например "Bahnhofstraße 80 / 48308 Senden (Münster)-Bösensell")
         m_plz = PLZ_CITY_RE.search(ln)
         if not m_plz:
             continue
@@ -624,7 +759,6 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         if not city or len(city) < 2:
             continue
 
-        # Ищем улицу в текущей строке или в соседних строках
         window_lines = lines[max(0, idx - 3): min(len(lines), idx + 3)]
         window_text = " ".join(window_lines)
 
@@ -633,7 +767,6 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         if m_str:
             street_part = m_str.group(1).strip()
 
-        # Ищем название события в 1-2 строках выше адреса (например "Senden (Münster)-Bösensell, MÖBEL ROLLER")
         raw_title = ""
         for back in (1, 2):
             if idx - back >= 0:
@@ -656,6 +789,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "plz": plz,
             "venue": venue,
             "date": current_date,
+            "end_date": current_date,
             "time": parse_time(window_text),
             "indoor": detect_indoor(window_text),
             "category": classify_category(f"{title} {window_text}", default_cat),
@@ -663,6 +797,107 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "source": "brauns",
             "raw_text": window_text,
         })
+
+    return results
+
+
+def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
+    """Парсер рождественских ярмарок NRW с betep.de/rozhdestvenskie-yarmarki/."""
+    results = []
+    seen_local = set()
+    ref_year = datetime.now(TZ).year
+
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in soup.get_text("\n").splitlines()]
+    lines = [ln for ln in lines if ln]
+
+    current_city_de = ""
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+
+        # Определяем заголовок города: строка с названием города перед строкой "N ярмарок/ярмарка/ярмарки"
+        if i + 1 < len(lines) and re.fullmatch(r"\d+\s+ярмар(?:ка|ки|ок)", lines[i + 1], re.I):
+            current_city_de = ru_city_to_de(ln)
+            i += 2
+            continue
+
+        # Ищем строку с диапазоном дат ярмарки, например "Рынки и ярмарки 16.11–23.12" или "16.11–23.12"
+        m_range = DATE_RANGE_SHORT_RE.search(ln)
+        if m_range and current_city_de and len(ln) <= 60:
+            try:
+                d1, m1 = int(m_range.group(1)), int(m_range.group(2))
+                d2, m2 = int(m_range.group(3)), int(m_range.group(4))
+                y1 = ref_year if m1 >= 10 else ref_year
+                y2 = y1 + 1 if (m1 >= 10 and m2 <= 3) else y1
+                start_d = date(y1, m1, d1)
+                end_d = date(y2, m2, d2)
+            except ValueError:
+                i += 1
+                continue
+
+            # Собираем строки карточки до следующей ярмарки или следующего города
+            card_lines = []
+            j = i + 1
+            while j < len(lines) and len(card_lines) < 7:
+                nxt = lines[j]
+                if j + 1 < len(lines) and re.fullmatch(r"\d+\s+ярмар(?:ка|ки|ок)", lines[j + 1], re.I):
+                    break
+                if DATE_RANGE_SHORT_RE.search(nxt) and len(nxt) <= 60:
+                    break
+                if re.match(r"^(?:идёт|откроется)\b", nxt, re.I) and card_lines:
+                    break
+                card_lines.append(nxt)
+                j += 1
+
+            if card_lines:
+                raw_title = card_lines[0]
+                title = sanitize_title(raw_title, current_city_de)
+
+                desc_parts = []
+                time_str = "11:00 – 21:00"
+                addr_clean = ""
+
+                for cl in card_lines[1:]:
+                    if TIME_RE.search(cl):
+                        time_str = parse_time(cl)
+                    if "на карте" in cl.lower() or "бесплатно" in cl.lower() or "вход" in cl.lower():
+                        cleaned_addr = re.sub(
+                            r"\s*(?:бесплатно|платно|на карте|вход[^,]*)\s*",
+                            " ",
+                            cl,
+                            flags=re.I,
+                        ).strip(" ,.-")
+                        if cleaned_addr:
+                            addr_clean = cleaned_addr
+                    elif len(cl) > 25 and not desc_parts:
+                        desc_parts.append(cl)
+
+                venue = f"{addr_clean}, {current_city_de}".strip(", ") if addr_clean else current_city_de
+                full_text = " ".join([title] + card_lines)
+                desc_text = f"{desc_parts[0][:140]} · Источник: betep.de" if desc_parts else "Источник: betep.de"
+
+                local_key = (start_d.isoformat(), current_city_de.lower(), re.sub(r"\W+", "", title.lower())[:24])
+                if local_key not in seen_local:
+                    seen_local.add(local_key)
+                    results.append({
+                        "title": title,
+                        "city": current_city_de,
+                        "plz": "",
+                        "venue": venue[:130],
+                        "date": start_d,
+                        "end_date": end_d,
+                        "time": time_str,
+                        "indoor": detect_indoor(full_text),
+                        "category": "christmas",
+                        "description": desc_text,
+                        "source": "betep",
+                        "raw_text": full_text,
+                    })
+
+            i = j
+            continue
+
+        i += 1
 
     return results
 
@@ -678,6 +913,8 @@ def fetch_source(source_type: str, default_cat: str, url: str) -> list[dict]:
             items = parse_marktcom(soup, default_cat)
         elif source_type == "brauns":
             items = parse_brauns(soup, default_cat)
+        elif source_type == "betep":
+            items = parse_betep(soup, default_cat)
         else:
             items = parse_mft(soup, default_cat)
         print(f"[ok]   {source_type} ({url}) -> найдено {len(items)}")
@@ -709,22 +946,23 @@ def apply_small_jitter(lat: float, lng: float, seed_str: str, index_at_spot: int
 def main():
     now_dt = datetime.now(TZ)
     today = now_dt.date()
-    max_date = today + timedelta(days=90)
-    print(f"=== Старт обновления: {now_dt.strftime('%Y-%m-%d %H:%M %Z')} ===")
+    max_date = today + timedelta(days=120)
+    print(f"=== Старт обновления MarktRadar: {now_dt.strftime('%Y-%m-%d %H:%M %Z')} ===")
 
     raw_items = []
     for source_type, default_cat, url in SOURCES:
         raw_items.extend(fetch_source(source_type, default_cat, url))
         time.sleep(0.4)
 
-    geocoder = Geocoder(max_api_calls=35)
+    geocoder = Geocoder(max_api_calls=55)
     normalized = []
     seen_keys = set()
     spot_counts = {}
 
     for item in raw_items:
         ev_date = item["date"]
-        if ev_date < today or ev_date > max_date:
+        ev_end = item.get("end_date") or ev_date
+        if ev_end < today or ev_date > max_date:
             continue
 
         full_text = f"{item['title']} {item['venue']} {item.get('raw_text', '')}"
@@ -751,9 +989,9 @@ def main():
         spot_counts[spot_key] = idx + 1
         lat, lng = apply_small_jitter(base_lat, base_lng, item["title"] + ev_date.isoformat(), idx)
 
-        date_label, day_type = format_date_ru(ev_date)
+        date_label, day_type = format_date_ru(ev_date, ev_end)
 
-        normalized.append({
+        ev_obj = {
             "id": make_event_id(city, ev_date.isoformat(), item["title"]),
             "title": item["title"],
             "category": item["category"],
@@ -768,7 +1006,11 @@ def main():
             "price": "",
             "description": item["description"],
             "dayType": day_type,
-        })
+        }
+        if ev_end != ev_date:
+            ev_obj["endDate"] = ev_end.isoformat()
+
+        normalized.append(ev_obj)
 
     if geocoder.dirty:
         save_geo_cache(geocoder.cache)
@@ -779,7 +1021,7 @@ def main():
     existing_future = []
     for ev in existing:
         try:
-            d = date.fromisoformat(ev.get("date", ""))
+            d = date.fromisoformat(ev.get("endDate") or ev.get("date", ""))
         except ValueError:
             continue
         if d >= today:
@@ -801,7 +1043,7 @@ def main():
 
     payload = {
         "updated_at": now_dt.strftime("%Y-%m-%d %H:%M %Z"),
-        "region": "NRW & Münsterland",
+        "region": "Europe / NRW",
         "events": final_events,
     }
 
