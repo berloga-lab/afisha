@@ -37,18 +37,33 @@ MONTHS_RU = [
 WEEKDAYS_RU = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
 
 SOURCES = [
-    ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/"),
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/termine"),
+    ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/"),
     ("betep", "christmas", "https://betep.de/rozhdestvenskie-yarmarki/"),
+    ("krencky", "flohmarkt", "https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_48.html"),
+    ("krencky", "flohmarkt", "https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_59.html"),
+    ("krencky", "flohmarkt", "https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_44.html"),
+    ("krencky", "flohmarkt", "https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_45.html"),
+    ("krencky", "flohmarkt", "https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_46.html"),
     ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=48"),
+    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?page=2&q%5Bevent_plz_start%5D=48"),
     ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=59"),
+    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?page=2&q%5Bevent_plz_start%5D=59"),
     ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=44"),
+    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?page=2&q%5Bevent_plz_start%5D=44"),
     ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=45"),
+    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?page=2&q%5Bevent_plz_start%5D=45"),
     ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=46"),
     ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/48"),
+    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/48?page=2"),
+    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/48?page=3"),
     ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/59"),
+    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/59?page=2"),
+    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/59?page=3"),
     ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/44"),
+    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/44?page=2"),
     ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/45"),
+    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/45?page=2"),
     ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/46"),
     ("mft", "christmas", "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/48"),
     ("mft", "christmas", "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/59"),
@@ -339,12 +354,13 @@ MARKET_TITLE_WORDS = (
     "markt", "floh", "trödel", "basar", "börse", "messe", "fest",
     "kirmes", "advent", "weihnacht", "nikolaus", "klamotte", "antik",
     "vinyl", "bücher", "kleider", "kinder", "design", "gipfel",
-    "ярмар", "рынок", "барахол",
+    "preußenstadion", "stadion", "ярмар", "рынок", "барахол",
 )
 
 GERMAN_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
 DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\s*[–—-]\s*(\d{1,2})\.(\d{1,2})(?:\.(20\d{2}))?\b")
 TIME_RE = re.compile(r"\b(\d{1,2}[:.]\d{2})\s*(?:[-–—]|bis|до)\s*(\d{1,2}[:.]\d{2})\b", re.I)
+TIME_UHR_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*Uhr\s*(?:[-–—]|bis)\s*(\d{1,2})(?::(\d{2}))?\s*Uhr\b", re.I)
 PLZ_CITY_RE = re.compile(r"\b(\d{5})\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-/() ]{1,42})")
 
 STREET_RE = re.compile(
@@ -356,14 +372,14 @@ STREET_RE = re.compile(
 
 LANDMARK_RE = re.compile(
     r"\b(Aegidiimarkt|Prinzipalmarkt|Überwasserkirche|Lambertikirchplatz|Mühlenhof|Alter\s+Markt|"
-    r"Domplatz|Roncalliplatz|Heumarkt|Neumarkt|Rudolfplatz|Hansaplatz|CentrO|"
+    r"Domplatz|Roncalliplatz|Heumarkt|Neumarkt|Rudolfplatz|Hansaplatz|CentrO|Preußenstadion|"
     r"Stadthalle\s+[A-ZÄÖÜ][a-zäöüß\-]+|Westfalenhalle[n]?|Vestlandhalle|Zentralhallen|"
     r"Halle\s+Münsterland|Schloss\s+[A-ZÄÖÜ][a-zäöüß\-]+|Burg\s+[A-ZÄÖÜ][a-zäöüß\-]+|"
     r"Möbel\s+Roller|POCO|IKEA|Edeka\s+Center|Kaufland|Marktkauf)\b",
     re.I,
 )
 
-BAD_TITLE_RE = re.compile(r"^\[?\s*mehr\s*\]?$|^details$|^info$|^karte$|^подробности$", re.I)
+BAD_TITLE_RE = re.compile(r"^\[?\s*(?:alle\s+)?(?:mehr|details|info|karte|подробности)\s*\]?$", re.I)
 JUNK_BETEP_RE = re.compile(
     r"\(?\s*сайт организатора[^)]*\)?|\(?\s*откроется в новой вкладке\s*\)?",
     re.I,
@@ -717,7 +733,7 @@ def translate_batch(texts: list[str], source_lang: str, target_lang: str, cache:
 
 
 class Geocoder:
-    def __init__(self, max_api_calls: int = 55):
+    def __init__(self, max_api_calls: int = 75):
         self.cache = load_geo_cache()
         self.api_calls = 0
         self.max_api_calls = max_api_calls
@@ -890,6 +906,11 @@ def parse_time(text: str) -> str:
     m = TIME_RE.search(text)
     if m:
         return f"{m.group(1).replace('.', ':')} – {m.group(2).replace('.', ':')}"
+    m_uhr = TIME_UHR_RE.search(text)
+    if m_uhr:
+        h1, min1 = int(m_uhr.group(1)), m_uhr.group(2) or "00"
+        h2, min2 = int(m_uhr.group(3)), m_uhr.group(4) or "00"
+        return f"{h1:02d}:{min1} – {h2:02d}:{min2}"
     return "11:00 – 17:00"
 
 
@@ -1057,57 +1078,48 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     return results
 
 
-def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
+def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     results = []
     seen_local = set()
 
-    lines = [re.sub(r"\s+", " ", ln).strip() for ln in soup.get_text("\n").splitlines()]
-    lines = [ln for ln in lines if ln]
-
-    current_date = None
-    for idx, ln in enumerate(lines):
-        if "abgesagt" in ln.lower():
+    for block in soup.find_all(["article", "li", "tr", "div"]):
+        text = re.sub(r"\s+", " ", block.get_text(" ", strip=True))
+        if len(text) < 28 or len(text) > 700:
+            continue
+        if "abgesagt" in text.lower():
             continue
 
-        d_cand = parse_any_german_date(ln)
-        if d_cand and len(ln) <= 45:
-            current_date = d_cand
+        dates = GERMAN_DATE_RE.findall(text)
+        if len(dates) != 1:
             continue
 
-        if not current_date:
-            continue
-
-        m_plz = PLZ_CITY_RE.search(ln)
+        m_plz = PLZ_CITY_RE.search(text)
         if not m_plz:
+            continue
+
+        try:
+            ev_date = date(int(dates[0][2]), int(dates[0][1]), int(dates[0][0]))
+        except ValueError:
             continue
 
         plz = m_plz.group(1)
         city = clean_city_name(m_plz.group(2))
-        if not city or len(city) < 2:
+        if not city:
             continue
 
-        window_lines = lines[max(0, idx - 3): min(len(lines), idx + 3)]
-        window_text = " ".join(window_lines)
-
         raw_title = ""
-        for back in (1, 2):
-            if idx - back >= 0:
-                prev_ln = re.sub(r"\b(?:Details|Mehr|Подробности)\b", "", lines[idx - back], flags=re.I).strip(" ,.-|>")
-                if prev_ln and not parse_any_german_date(prev_ln) and plz not in prev_ln and len(prev_ln) >= 4:
-                    raw_title = prev_ln
+        for tag in block.find_all(["h2", "h3", "h4", "strong", "a"]):
+            cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True))
+            if len(cand) >= 4 and not GERMAN_DATE_RE.search(cand) and plz not in cand:
+                if not BAD_TITLE_RE.fullmatch(cand.strip()):
+                    raw_title = cand
                     break
 
-        street_part = extract_clean_street(ln) or extract_clean_street(raw_title) or extract_clean_street(window_text)
-        if not street_part and raw_title:
-            if re.match(r"^(?:Am|An\s+der|Auf\s+der|Auf\s+dem|Im|In\s+der|Ecke)\b", raw_title, re.I):
-                first_seg = re.split(r"\s+-\s+", raw_title)[0].strip(" ,.-")
-                if not re.search(r"\b(?:Verkaufsplatz|Parkplatz)\b", first_seg, re.I):
-                    street_part = first_seg[0].upper() + first_seg[1:]
+        street_hint = extract_clean_street(text)
+        title = sanitize_title(raw_title, city, street_hint)
+        venue = ", ".join([p for p in [street_hint, f"{plz} {city}".strip()] if p])[:130]
 
-        title = sanitize_title(raw_title, city, street_part)
-        venue = ", ".join([p for p in [street_part, f"{plz} {city}".strip()] if p])[:130]
-
-        local_key = (current_date.isoformat(), city.lower(), re.sub(r"\W+", "", title.lower())[:24])
+        local_key = (ev_date.isoformat(), city.lower(), re.sub(r"\W+", "", title.lower())[:24])
         if local_key in seen_local:
             continue
         seen_local.add(local_key)
@@ -1117,8 +1129,94 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "city": city,
             "plz": plz,
             "venue": venue,
-            "date": current_date,
-            "end_date": current_date,
+            "date": ev_date,
+            "end_date": ev_date,
+            "time": parse_time(text),
+            "indoor": detect_indoor(f"{title} {text}"),
+            "category": classify_category(f"{title} {text}", default_cat),
+            "description": "",
+            "source": "krencky24.de",
+            "raw_text": text,
+        })
+
+    return results
+
+
+def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
+    results = []
+    seen_local = set()
+
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in soup.get_text("\n").splitlines()]
+    lines = [ln for ln in lines if ln]
+
+    for idx, ln in enumerate(lines):
+        m_plz = PLZ_CITY_RE.search(ln)
+        if not m_plz:
+            continue
+
+        plz = m_plz.group(1)
+        city = clean_city_name(m_plz.group(2))
+        if not city or len(city) < 2:
+            continue
+
+        # На braunsmaerkte.de/termine дата и название идут ниже строки с адресом,
+        # а в некоторых блоках — выше неё. Проверяем оба направления до следующего PLZ.
+        ev_date = None
+        for offset in (1, 2, 3, -1, -2):
+            pos = idx + offset
+            if 0 <= pos < len(lines):
+                if offset != 0 and PLZ_CITY_RE.search(lines[pos]):
+                    continue
+                d_cand = parse_any_german_date(lines[pos])
+                if d_cand and len(lines[pos]) <= 55:
+                    ev_date = d_cand
+                    break
+
+        if not ev_date:
+            continue
+
+        window_lines = lines[max(0, idx - 2): min(len(lines), idx + 5)]
+        window_text = " ".join(window_lines)
+        if "abgesagt" in window_text.lower():
+            continue
+
+        raw_title = ""
+        for offset in (2, 3, 4, 1, -1, -2):
+            pos = idx + offset
+            if 0 <= pos < len(lines):
+                cand = re.sub(
+                    r"\b(?:Alle\s+Termine|Details|Mehr|Подробности)\b", "", lines[pos], flags=re.I
+                ).strip(" ,.-|>")
+                if not cand or len(cand) < 4 or len(cand) > 90:
+                    continue
+                if PLZ_CITY_RE.search(cand) or parse_any_german_date(cand):
+                    continue
+                if TIME_RE.fullmatch(cand) or TIME_UHR_RE.fullmatch(cand):
+                    continue
+                raw_title = cand
+                break
+
+        street_part = extract_clean_street(ln) or extract_clean_street(raw_title) or extract_clean_street(window_text)
+        if not street_part:
+            before_plz = ln[:m_plz.start()].strip(" ,.-/")
+            if before_plz and not re.search(r"\b(?:Verkaufsplatz|Parkplatz)\b", before_plz, re.I):
+                street_part = before_plz[0].upper() + before_plz[1:]
+
+        title = sanitize_title(raw_title, city, street_part)
+        venue = ", ".join([p for p in [street_part, f"{plz} {city}".strip()] if p])[:130]
+
+        local_key = (ev_date.isoformat(), city.lower(), re.sub(r"\W+", "", title.lower())[:24])
+        if local_key in seen_local:
+            continue
+        seen_local.add(local_key)
+
+        results.append({
+            "title": title,
+            "city": city,
+            "plz": plz,
+            "venue": venue,
+            "date": ev_date,
+            "end_date": ev_date,
             "time": parse_time(window_text),
             "indoor": detect_indoor(window_text),
             "category": classify_category(f"{title} {window_text}", default_cat),
@@ -1285,6 +1383,8 @@ def fetch_source(source_type: str, default_cat: str, url: str) -> list[dict]:
             items = parse_brauns(soup, default_cat)
         elif source_type == "betep":
             items = parse_betep(soup, default_cat)
+        elif source_type == "krencky":
+            items = parse_krencky(soup, default_cat)
         else:
             items = parse_mft(soup, default_cat)
         print(f"[ok]   {source_type} ({url}) -> найдено {len(items)}")
@@ -1322,9 +1422,9 @@ def main():
     raw_items = []
     for source_type, default_cat, url in SOURCES:
         raw_items.extend(fetch_source(source_type, default_cat, url))
-        time.sleep(0.4)
+        time.sleep(0.35)
 
-    geocoder = Geocoder(max_api_calls=55)
+    geocoder = Geocoder(max_api_calls=75)
 
     ru_texts_to_translate = []
     for it in raw_items:
