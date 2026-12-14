@@ -1474,5 +1474,13 @@
   "st|messeplatz 1|45131|essen": [
     51.43024,
     6.9972
+  ],
+  "st|höfkerstraße 12||dortmund": [
+    51.51908,
+    7.40646
+  ],
+  "st|wambeler hellweg 1|44143|dortmund": [
+    51.51813,
+    7.51238
   ]
 }
