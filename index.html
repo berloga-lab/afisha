@@ -110,13 +110,17 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Переключатель языков RU / UA / DE / NL -->
-        <div id="langSwitcher" class="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-0.5">
-          <button type="button" data-lang="ru" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-extrabold transition">RU</button>
-          <button type="button" data-lang="ua" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-extrabold transition">UA</button>
-          <button type="button" data-lang="de" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-extrabold transition">DE</button>
-          <button type="button" data-lang="nl" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-extrabold transition">NL</button>
-        </div>
+        <!-- Выпадающий список языков -->
+        <select
+          id="langSelect"
+          aria-label="Language"
+          class="bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 focus:border-orange-500 rounded-xl px-2.5 py-2 text-xs font-extrabold outline-none transition cursor-pointer"
+        >
+          <option value="ru">🇷🇺 RU</option>
+          <option value="ua">🇺🇦 UA</option>
+          <option value="de">🇩🇪 DE</option>
+          <option value="nl">🇳🇱 NL</option>
+        </select>
 
         <button
           id="btnOpenAddModal"
@@ -189,13 +193,33 @@
         <span id="radiusStatusWrap">Радиус: <b id="radiusLabel" class="text-slate-200">35 км</b></span>
       </div>
 
-      <!-- Кнопки радиуса -->
+      <!-- Шкала (ползунок) километража: готов проехать до N км -->
+      <div id="radiusSliderBox" class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2.5 space-y-1.5">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span id="radiusSliderCaption" class="text-slate-400 font-semibold">Готов проехать:</span>
+          <span id="radiusSliderValue" class="font-extrabold text-orange-400">35 км</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="text-[11px] font-bold text-slate-500 shrink-0">5</span>
+          <input
+            id="radiusRange"
+            type="range"
+            min="5"
+            max="150"
+            step="5"
+            value="35"
+            class="w-full h-2 bg-slate-800 rounded-lg cursor-pointer"
+          />
+          <span class="text-[11px] font-bold text-slate-500 shrink-0">150</span>
+        </div>
+      </div>
+
+      <!-- Быстрые пресеты радиуса -->
       <div id="quickRadiusButtons" class="flex flex-wrap gap-1.5">
-        <button type="button" data-radius="10" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">10 км</button>
-        <button type="button" data-radius="20" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">20 км</button>
+        <button type="button" data-radius="15" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">15 км</button>
         <button type="button" data-radius="35" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">35 км</button>
-        <button type="button" data-radius="50" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">50 км</button>
-        <button type="button" data-radius="80" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">80 км</button>
+        <button type="button" data-radius="60" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">60 км</button>
+        <button type="button" data-radius="100" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">100 км</button>
         <button type="button" data-radius="999" id="btnRadiusAll" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Без лимита</button>
       </div>
 
@@ -345,6 +369,7 @@
         locateTitle: 'Моё местоположение',
         centerLabel: 'Центр:',
         radiusLabel: 'Радиус (дорога):',
+        radiusSliderCaption: 'Готов проехать:',
         kmUnit: 'км',
         allRegion: 'Без лимита',
         countryAll: '🌍 Все страны',
@@ -403,6 +428,7 @@
         locateTitle: 'Моє місцезнаходження',
         centerLabel: 'Центр:',
         radiusLabel: 'Радіус (дорога):',
+        radiusSliderCaption: 'Готовий проїхати:',
         kmUnit: 'км',
         allRegion: 'Без ліміту',
         countryAll: '🌍 Всі країни',
@@ -461,6 +487,7 @@
         locateTitle: 'Mein Standort',
         centerLabel: 'Zentrum:',
         radiusLabel: 'Umkreis (Straße):',
+        radiusSliderCaption: 'Max. Fahrstrecke:',
         kmUnit: 'km',
         allRegion: 'Alle km',
         countryAll: '🌍 Alle Länder',
@@ -519,6 +546,7 @@
         locateTitle: 'Mijn locatie',
         centerLabel: 'Centrum:',
         radiusLabel: 'Straal (route):',
+        radiusSliderCaption: 'Max. rijafstand:',
         kmUnit: 'km',
         allRegion: 'Geen limiet',
         countryAll: '🌍 Alle landen',
@@ -997,6 +1025,15 @@
 
       const radText = state.radiusKm === 999 ? t('allRegion') : `${state.radiusKm} ${t('kmUnit')}`;
       document.getElementById('radiusStatusWrap').innerHTML = `${t('radiusLabel')} <b id="radiusLabel" class="text-slate-200">${radText}</b>`;
+      const capEl = document.getElementById('radiusSliderCaption');
+      const valEl = document.getElementById('radiusSliderValue');
+      const rngEl = document.getElementById('radiusRange');
+      if (capEl) capEl.textContent = t('radiusSliderCaption');
+      if (valEl) valEl.textContent = radText;
+      if (rngEl && state.radiusKm !== 999) {
+        const clamped = Math.max(5, Math.min(150, Number(state.radiusKm)));
+        rngEl.value = String(clamped);
+      }
 
       document.querySelectorAll('.radius-btn').forEach((btn) => {
         const val = Number(btn.dataset.radius);
@@ -1026,12 +1063,10 @@
       document.getElementById('btnCancelAdd').textContent = t('modalCancel');
       document.getElementById('btnSubmitAdd').textContent = t('modalSave');
 
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        const active = btn.dataset.lang === state.lang;
-        btn.className = active
-          ? 'lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-extrabold transition bg-orange-500 text-white'
-          : 'lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white';
-      });
+      const langSel = document.getElementById('langSelect');
+      if (langSel && langSel.value !== state.lang) {
+        langSel.value = state.lang;
+      }
     }
 
     function updateControlsUI(filteredCount) {
@@ -1306,10 +1341,8 @@
     }
 
     function bindEvents() {
-      document.getElementById('langSwitcher').addEventListener('click', (e) => {
-        const btn = e.target.closest('.lang-btn');
-        if (!btn) return;
-        const nextLang = btn.dataset.lang;
+      document.getElementById('langSelect').addEventListener('change', (e) => {
+        const nextLang = e.target.value;
         if (I18N[nextLang]) {
           state.lang = nextLang;
           try {
@@ -1317,6 +1350,11 @@
           } catch {}
           renderAll();
         }
+      });
+
+      document.getElementById('radiusRange').addEventListener('input', (e) => {
+        state.radiusKm = Number(e.target.value);
+        renderAll();
       });
 
       document.getElementById('btnApplyCity').addEventListener('click', () => applyCitySearch());
