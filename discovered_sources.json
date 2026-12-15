@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 00:01 CET",
+  "updated_at": "2026-12-16 00:18 CET",
   "note": "Новые сайты с ярмарками и барахолками DE/NL, найденные автоматически",
   "candidates": [
     {
@@ -11,7 +11,7 @@
       "plz_addresses_found": 1,
       "query": "seed:www.weihnachtsmarkt-deutschland.de",
       "first_seen": "2026-12-15",
-      "last_checked": "2026-12-15",
+      "last_checked": "2026-12-16",
       "status": "ready_to_add"
     }
   ]
