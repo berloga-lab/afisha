@@ -2503,5 +2503,102 @@
   "DE|49593|bersenbrück": [
     52.56314,
     7.94399
+  ],
+  "st|NL|witteweg 3b||hoorn": [
+    53.02567,
+    4.74056
+  ],
+  "st|DE|strobelallee 45|44139|dortmund": [
+    51.49672,
+    7.458
+  ],
+  "st|DE|immermannstraße 29|44147|dortmund": [
+    51.53311,
+    7.45308
+  ],
+  "st|DE|am revierpark 40|44627|herne": [
+    51.53295,
+    7.25571
+  ],
+  "st|DE|turnstraße 9|44805|bochum": [
+    51.51912,
+    7.27917
+  ],
+  "st|DE|löhrhof 1|45657|recklinghausen": [
+    51.61253,
+    7.19894
+  ],
+  "st|DE|bergstraße 228|45768|marl": [
+    51.65376,
+    7.09797
+  ],
+  "st|DE|nienhausenstraße 42|45883|gelsenkirchen": [
+    51.50383,
+    7.06093
+  ],
+  "st|DE|sulterkamp 70|45356|essen": [
+    51.48659,
+    6.97167
+  ],
+  "st|DE|heifeskamp 32|45475|mülheim": [
+    51.45973,
+    6.88226
+  ],
+  "st|DE|messeplatz 1|45131|essen": [
+    51.43024,
+    6.9972
+  ],
+  "st|DE|werksstraße 31|45527|hattingen": [
+    51.40725,
+    7.18867
+  ],
+  "st|DE|oster-straße 2|45659|recklinghausen": [
+    51.59649,
+    7.20399
+  ],
+  "st|DE|humboldtring 13|45472|mülheim an der ruhr": [
+    51.43823,
+    6.9537
+  ],
+  "st|DE|norbertstraße 2|45131|essen": [
+    51.42847,
+    6.99671
+  ],
+  "st|DE|alleestraße 32|46535|dinslaken": [
+    51.55356,
+    6.7332
+  ],
+  "st|DE|eschstraße 118|46342|velen": [
+    51.93339,
+    6.96167
+  ],
+  "st|DE|rathausplatz 4651|46514|schermbeck": null,
+  "st|DE|ruhrölstraße 1|46240|bottrop": [
+    51.53294,
+    6.98207
+  ],
+  "st|DE|concordiastraße 32|46049|oberhausen": [
+    51.47494,
+    6.84263
+  ],
+  "st|DE|niebuhrstraße 61|46049|oberhausen": [
+    51.47031,
+    6.81972
+  ],
+  "st|DE|leopold-platz 1|46282|dorsten": [
+    51.67148,
+    6.98321
+  ],
+  "st|DE|bahnhofstraße 80|46145|oberhausen": [
+    51.51546,
+    6.85366
+  ],
+  "st|DE|grüttweg 42|46459|rees": [
+    51.76731,
+    6.38186
+  ],
+  "st|DE|düppelstraße 1|46045|oberhausen": [
+    51.47283,
+    6.8593
   ]
 }
