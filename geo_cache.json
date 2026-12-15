@@ -1899,5 +1899,99 @@
   "st|oerschbachstraße 75|40589|düsseldorf": [
     51.18816,
     6.84875
+  ],
+  "st|talstraße 15|58332|schwelm": [
+    51.29201,
+    7.28608
+  ],
+  "st|sedentalerstr.105|40699|erkrath": [
+    51.20771,
+    6.96014
+  ],
+  "st|benrath schützenplatz 4059|40597|düsseldorf": null,
+  "st|langenfeld 21|40764|langenfeld": [
+    51.11604,
+    6.93012
+  ],
+  "st|harffstraße 110a|40591|düsseldorf": [
+    51.19503,
+    6.8236
+  ],
+  "st|hansaallee 321|40549|düsseldorf": [
+    51.24382,
+    6.71352
+  ],
+  "st|spangerstraße 6|40599|düsseldorf": [
+    51.1799,
+    6.86405
+  ],
+  "st|friedrichstraße 133|40217|düsseldorf": [
+    51.20839,
+    6.77438
+  ],
+  "st|gressard-platz 1|40721|hilden": [
+    51.16699,
+    6.92901
+  ],
+  "st|molzhausweg 2|40724|hilden": [
+    51.1819,
+    6.93294
+  ],
+  "st|oststraße 17|40724|hilden": [
+    51.17035,
+    6.94822
+  ],
+  "st|auf der hindenburgstraße 4106|41061|mönchengladbach": null,
+  "st|jagenbergstraße 6|41468|neuss": [
+    51.1651,
+    6.75521
+  ],
+  "st|arnold-straße 3|41462|neuss": [
+    51.20825,
+    6.68498
+  ],
+  "st|genscher-straße 1|41564|kaarst": [
+    51.21088,
+    6.64126
+  ],
+  "st|heinemann-straße 9|41564|kaarst": [
+    51.22684,
+    6.60043
+  ],
+  "st|bataverstraße 93|41462|neuss": [
+    51.23133,
+    6.68492
+  ],
+  "st|am nordpark 299|41069|mönchengladbach": [
+    51.18127,
+    6.3868
+  ],
+  "st|schulring 6|41812|erkelenz": [
+    51.0823,
+    6.3084
+  ],
+  "st|hohenzollernstraße 15|41061|mönchengladbach": [
+    51.20028,
+    6.43641
+  ],
+  "st|schanzenstraße 1|41460|neuss": [
+    51.20093,
+    6.71547
+  ],
+  "st|oststraße 1|42551|velbert": [
+    51.3415,
+    7.04544
+  ],
+  "st|kattwinkelstraße 3|42929|wermelskirchen": [
+    51.13848,
+    7.21708
+  ],
+  "st|einstein-straße 20|42119|wuppertal": [
+    51.24118,
+    7.14768
+  ],
+  "st|norbertstraße 2|42131|essen": [
+    51.41842,
+    6.97897
   ]
 }
