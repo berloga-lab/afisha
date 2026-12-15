@@ -91,6 +91,10 @@ NL_SOURCES = [
     ("nl_market", "christmas", "https://www.kerstmarkten.net/noord-brabant/", ""),
     ("nl_market", "christmas", "https://www.kerststadvalkenburg.nl/", "Valkenburg"),
     ("nl_market", "fair", "https://www.visitzuidlimburg.nl/te-doen-in-zuid-limburg/agenda/", "Valkenburg"),
+    ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/", ""),
+    ("nl_market", "flohmarkt", "https://www.vlooienmarkt.nl/", ""),
+    ("nl_market", "fair", "https://www.evenementenkalender.nl/", ""),
+    ("nl_market", "christmas", "https://www.kerstmarkten-nederland.nl/", ""),
 ]
 
 # Официальные городские афиши (Veranstaltungskalender) вокруг Зендена, Косфельда, Дюльмена и Мюнстерланда
@@ -1028,7 +1032,10 @@ LANDMARK_RE = re.compile(
     re.I,
 )
 
-BAD_TITLE_RE = re.compile(r"^\[?\s*(?:alle\s+)?(?:mehr|details|info|karte|weiterlesen|подробности)\s*\]?$", re.I)
+BAD_TITLE_RE = re.compile(
+    r"^\[?\s*(?:alle\s+)?(?:mehr(?:\s+informatie|\s+info)?|details|info|karte|weiterlesen|bekijk(?:\s+meer)?|meer|подробности)\s*\]?$",
+    re.I,
+)
 JUNK_BETEP_RE = re.compile(
     r"\(?\s*сайт организатора[^)]*\)?|\(?\s*откроется в новой вкладке\s*\)?",
     re.I,
@@ -1052,6 +1059,8 @@ GERMAN_MONTHS = {
     "nov": 11,
     "december": 12, "dec": 12,
 }
+NL_SLASH_DATE_RE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(20\d{2})\b")
+ISO_DATE_RE = re.compile(r"\b(20\d{2})-(\d{2})-(\d{2})\b")
 _MONTH_NAMES_PAT = "|".join(sorted(GERMAN_MONTHS.keys(), key=len, reverse=True))
 GERMAN_NAMED_DATE_RE = re.compile(
     r"\b(\d{1,2})\.?\s+(" + _MONTH_NAMES_PAT + r")\.?\s+(20\d{2})\b",
@@ -1984,6 +1993,32 @@ def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date 
     if d_named:
         return d_named, d_named
 
+    slash_matches = NL_SLASH_DATE_RE.findall(text or "")
+    parsed_sl = []
+    for d_tup in slash_matches:
+        try:
+            parsed_sl.append(date(int(d_tup[2]), int(d_tup[1]), int(d_tup[0])))
+        except ValueError:
+            pass
+    if len(parsed_sl) >= 2:
+        s_sl, e_sl = min(parsed_sl), max(parsed_sl)
+        return (s_sl, e_sl) if (e_sl - s_sl).days <= 65 else (s_sl, s_sl)
+    if len(parsed_sl) == 1:
+        return parsed_sl[0], parsed_sl[0]
+
+    iso_matches = ISO_DATE_RE.findall(text or "")
+    parsed_iso = []
+    for d_tup in iso_matches:
+        try:
+            parsed_iso.append(date(int(d_tup[0]), int(d_tup[1]), int(d_tup[2])))
+        except ValueError:
+            pass
+    if len(parsed_iso) >= 2:
+        s_is, e_is = min(parsed_iso), max(parsed_iso)
+        return (s_is, e_is) if (e_is - s_is).days <= 65 else (s_is, s_is)
+    if len(parsed_iso) == 1:
+        return parsed_iso[0], parsed_iso[0]
+
     m_sd = NL_SHORT_DASH_DATE_RE.search(text or "")
     if m_sd:
         try:
@@ -2186,16 +2221,26 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
             continue
 
         raw_title = ""
-        for tag in block.find_all(["h2", "h3", "h4", "strong", "a"]):
+        for tag in block.find_all(["h1", "h2", "h3", "h4", "strong", "a"]):
             cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
             if len(cand) < 4 or len(cand) > 130:
                 continue
-            if GERMAN_DATE_RE.fullmatch(cand) or NL_DASH_DATE_RE.fullmatch(cand) or TIME_RE.fullmatch(cand):
+            if GERMAN_DATE_RE.fullmatch(cand) or NL_DASH_DATE_RE.fullmatch(cand) or NL_SLASH_DATE_RE.fullmatch(cand) or TIME_RE.fullmatch(cand):
                 continue
             if BAD_TITLE_RE.fullmatch(cand) or cand.lower() == city.lower():
                 continue
             raw_title = cand
             break
+
+        if not raw_title:
+            for ln_item in [x.strip() for x in raw_multiline.splitlines() if x.strip()]:
+                if len(ln_item) >= 4 and len(ln_item) <= 130:
+                    if BAD_TITLE_RE.fullmatch(ln_item) or ln_item.lower() == city.lower():
+                        continue
+                    if parse_date_span(ln_item, ref_year)[0] and len(ln_item) < 32:
+                        continue
+                    raw_title = ln_item
+                    break
 
         if not raw_title and block.name == "a":
             lines_a = [ln.strip() for ln in raw_multiline.splitlines() if ln.strip()]
