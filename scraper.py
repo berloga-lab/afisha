@@ -1100,6 +1100,11 @@ GERMAN_MONTHS = {
     "nov": 11,
     "december": 12, "dec": 12,
 }
+
+NL_WEEKDAY_RE = re.compile(
+    r"\b(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|ma|di|wo|do|vr|za|zo)\b",
+    re.I,
+)
 NL_SLASH_DATE_RE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(20\d{2})\b")
 ISO_DATE_RE = re.compile(r"\b(20\d{2})-(\d{2})-(\d{2})\b")
 _MONTH_NAMES_PAT = "|".join(sorted(GERMAN_MONTHS.keys(), key=len, reverse=True))
@@ -1504,11 +1509,22 @@ def extract_real_url(href: str) -> str:
     return ""
 
 
+SEED_CRAWL_PAGES = [
+    ("NL", "https://www.meukisleuk.nl/rommelmarkten"),
+    ("NL", "https://www.kerstmarkten.net/limburg/"),
+    ("NL", "https://www.kerststadvalkenburg.nl/"),
+    ("NL", "https://www.visitzuidlimburg.nl/te-doen-in-zuid-limburg/agenda/"),
+    ("DE", "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-nordrhein-westfalen.html"),
+    ("DE", "https://www.braunsmaerkte.de/termine"),
+]
+
+
 def discover_new_market_sites(today: date) -> dict:
     existing = load_discovered_sources()
     by_domain = {item["domain"]: item for item in existing.get("candidates", []) if item.get("domain")}
     candidate_urls = []
 
+    # 1. Пробуем поиск через DuckDuckGo HTML
     for kl, country_code, q in DISCOVERY_QUERIES:
         try:
             resp = requests.post(
@@ -1527,14 +1543,39 @@ def discover_new_market_sites(today: date) -> dict:
                 netloc = urlparse(real_url).netloc.lower().removeprefix("www.")
                 if not netloc or any(netloc == kd or netloc.endswith("." + kd) for kd in KNOWN_DOMAINS):
                     continue
-                candidate_urls.append((netloc, real_url, q, country_code))
-            time.sleep(0.5)
+                candidate_urls.append((netloc, real_url, f"ddg:{q}", country_code))
+            time.sleep(0.4)
         except Exception as exc:
             print(f"[discover] Ошибка поиска '{q}': {exc}")
 
+    # 2. Резервный обход внешних ссылок на организаторов и площадки со страниц-источников (работает в CI без поисковика)
+    for seed_country, seed_url in SEED_CRAWL_PAGES:
+        try:
+            r_seed = requests.get(seed_url, headers=HEADERS, timeout=14)
+            if r_seed.status_code != 200:
+                continue
+            s_soup = BeautifulSoup(r_seed.text, "html.parser")
+            for a_tag in s_soup.find_all("a", href=True):
+                raw_href = a_tag["href"].strip()
+                if raw_href.startswith(("mailto:", "tel:", "javascript:", "#")):
+                    continue
+                full_u = urljoin(seed_url, raw_href)
+                parsed_u = urlparse(full_u)
+                if parsed_u.scheme not in ("http", "https"):
+                    continue
+                netloc = parsed_u.netloc.lower().removeprefix("www.")
+                if not netloc or any(netloc == kd or netloc.endswith("." + kd) for kd in KNOWN_DOMAINS):
+                    continue
+                if any(skip_ext in parsed_u.path.lower() for skip_ext in (".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".pdf", ".css", ".js")):
+                    continue
+                candidate_urls.append((netloc, full_u, f"seed:{urlparse(seed_url).netloc}", seed_country))
+            time.sleep(0.25)
+        except Exception as exc:
+            print(f"[discover] Резервный обход '{seed_url}': {exc}")
+
     checked_domains = set()
     for domain, url, query_used, country_code in candidate_urls:
-        if domain in checked_domains or len(checked_domains) >= 14:
+        if domain in checked_domains or len(checked_domains) >= 18:
             continue
         checked_domains.add(domain)
 
@@ -1560,10 +1601,10 @@ def discover_new_market_sites(today: date) -> dict:
             plz_hits = len(PLZ_CITY_RE.findall(text)) + len(NL_PLZ_CITY_RE.findall(text))
             has_market_words = any(
                 w in text.lower()
-                for w in ("flohmarkt", "trödelmarkt", "weihnachtsmarkt", "jahrmarkt", "rommelmarkt", "vlooienmarkt", "kerstmarkt")
+                for w in ("flohmarkt", "trödelmarkt", "weihnachtsmarkt", "jahrmarkt", "rommelmarkt", "vlooienmarkt", "kerstmarkt", "markt", "evenement")
             )
 
-            if has_market_words and (future_dates >= 2 or plz_hits >= 2):
+            if has_market_words and (future_dates >= 1 or plz_hits >= 1):
                 prev = by_domain.get(domain, {})
                 by_domain[domain] = {
                     "domain": domain,
@@ -1578,7 +1619,7 @@ def discover_new_market_sites(today: date) -> dict:
                     "status": "ready_to_add",
                 }
                 print(f"[discover] Найден новый живой сайт ({country_code}): {domain} (дат: {future_dates}, адресов: {plz_hits})")
-            time.sleep(0.35)
+            time.sleep(0.3)
         except Exception:
             continue
 
@@ -2151,6 +2192,7 @@ def clean_nl_title(raw_title: str, city: str) -> str:
     if re.fullmatch(r"meer\s+(?:informatie|info)|bekijk(?:\s+meer)?|details|info", t, flags=re.I):
         return ""
     t = NL_BOILERPLATE_TAIL_RE.sub("", t).strip(" ,.-|")
+    t = re.sub(r"^(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\s+(?=\d{1,2}\b)", "", t, flags=re.I).strip(" ,.-|")
     t = NL_SAME_MONTH_RANGE_RE.split(t)[0].strip(" ,.-|")
     t = GERMAN_NAMED_DATE_RE.split(t)[0].strip(" ,.-|")
     t = GERMAN_NAMED_NO_YEAR_RE.split(t)[0].strip(" ,.-|")
@@ -3477,7 +3519,7 @@ def main():
         base_lat, base_lng = coords
 
         norm_title = re.sub(r"\W+", "", item["title"].lower())[:26]
-        dedup_key = (country, city.lower(), plz, ev_date.isoformat(), norm_title)
+        dedup_key = (country, city.lower(), ev_date.isoformat(), norm_title)
         if dedup_key in seen_keys:
             continue
         seen_keys.add(dedup_key)
@@ -3571,6 +3613,16 @@ def main():
             normalized = list(by_id_tmp.values())
 
     print(f"Итого новых актуальных событий с сайтов: {len(normalized)}")
+
+    # Сохраняем актуальные будущие события по NL из предыдущей базы, если свежий парсинг вернул мало карточек NL
+    new_nl_count = sum(1 for ev in normalized if (ev.get("country") or "DE").upper() == "NL")
+    if new_nl_count < 40 and existing_future:
+        existing_nl = [ev for ev in existing_future if (ev.get("country") or "DE").upper() == "NL"]
+        if existing_nl:
+            by_id_nl = {ev["id"]: ev for ev in normalized}
+            for ev in existing_nl:
+                by_id_nl.setdefault(ev["id"], ev)
+            normalized = list(by_id_nl.values())
 
     if len(normalized) >= 5:
         final_events = normalized
