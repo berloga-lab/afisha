@@ -46,7 +46,12 @@ NRW_PLZ_PREFIXES = [
 ]
 
 # Приграничные 2- и 3-значные зоны вокруг круга (Нижняя Саксония, Гессен, Рейнланд-Пфальц)
-BORDER_PLZ_PREFIXES = ["344", "345", "357", "545", "546", "552", "560", "562", "564", "565", "566", "567"]
+BORDER_PLZ_PREFIXES = [
+    "344", "345", "350", "355", "356", "357",
+    "542", "543", "544", "545", "546", "551", "552",
+    "560", "561", "562", "563", "564", "565", "566", "567",
+    "490", "491", "492", "493", "494", "495", "496", "497",
+]
 
 # Точечные 3-значные зоны Мюнстерланда и округа Косфельд (Дюльмен 48249, Косфельд 48653, Зенден 48308 и соседи)
 LOCAL_PLZ3_PREFIXES = ["482", "483", "486", "487"]
@@ -179,6 +184,8 @@ DISCOVERY_QUERIES = [
     ("nl-nl", "NL", "rommelmarkt vlooienmarkt agenda Limburg Valkenburg Maastricht"),
     ("nl-nl", "NL", "kerstmarkt kerststad Valkenburg Maastricht agenda"),
     ("nl-nl", "NL", "rommelmarkt vlooienmarkt Enschede Gelderland agenda"),
+    ("nl-nl", "NL", "kerstmarkt Valkenburg Maastricht Heerlen Roermond Venlo 2026"),
+    ("de-de", "DE", "Weihnachtsmarkt Koblenz Limburg Trier Marburg Eifel 2026"),
 ]
 
 # База координат городов и районов НРВ (250+ населённых пунктов)
@@ -1452,17 +1459,17 @@ def build_event_descriptions(category: str, indoor: bool, raw_text: str = "", ti
 def event_location_fingerprint(ev: dict) -> str:
     combined = f"{ev.get('title', '')} {ev.get('venue', '')} {ev.get('description', '')}"
     st = extract_clean_street(combined)
+    title_clean = re.sub(r"\W+", "", ev.get("title", "").lower())[:24]
     if st:
         st_norm = st.lower().replace("straße", "str").replace("strasse", "str")
         st_norm = re.sub(r"\W+", "", st_norm)
         if len(st_norm) >= 5:
-            return f"st:{st_norm}"
+            return f"st:{st_norm}:{title_clean[:12]}"
     lm = extract_landmark(combined)
     if lm:
         lm_norm = re.sub(r"\W+", "", lm.lower())
-        return f"lm:{lm_norm}"
+        return f"lm:{lm_norm}:{title_clean[:12]}"
     venue_norm = re.sub(r"\W+", "", ev.get("venue", "").lower())[:26]
-    title_clean = re.sub(r"\W+", "", ev.get("title", "").lower())[:24]
     return f"tt:{title_clean}:{venue_norm}"
 
 
@@ -3395,6 +3402,31 @@ def main():
         )
 
     discovered_info = discover_new_market_sites(today)
+
+    # 4c. Подтягиваем события со свежих кандидатов из discovered_sources.json (до 6 сайтов за прогон)
+    st_disc = source_stats.setdefault("discovered_sites", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+    for cand in discovered_info.get("candidates", [])[:6]:
+        c_url = cand.get("url", "")
+        c_country = (cand.get("country") or "DE").upper()
+        if not c_url:
+            continue
+        st_disc["total_urls"] += 1
+        try:
+            r_c = requests.get(c_url, headers=HEADERS, timeout=12)
+            if r_c.status_code == 200:
+                st_disc["ok_urls"] += 1
+                c_dom = urlparse(c_url).netloc.lower().removeprefix("www.")
+                c_soup = BeautifulSoup(r_c.text, "html.parser")
+                if c_country == "NL":
+                    c_items = parse_nl_markets(c_soup, "fair", c_dom, fallback_city="")
+                else:
+                    c_items = parse_mft(c_soup, "fair") or parse_weihnachtsmarkt_de(c_soup, "christmas")
+                st_disc["raw_found"] += len(c_items)
+                raw_items.extend(c_items)
+                print(f"[ok]   discovered ({c_dom}) -> найдено {len(c_items)}")
+            time.sleep(0.2)
+        except Exception:
+            pass
 
     geocoder = Geocoder(max_city_calls=140, max_street_calls=40)
 
