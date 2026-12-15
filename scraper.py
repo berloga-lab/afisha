@@ -26,7 +26,7 @@ HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/128.0.0.0 Safari/537.36"
+        "Chrome/131.0.0.0 Safari/537.36"
     ),
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "de-DE,de;q=0.9,ru;q=0.8,en;q=0.7",
@@ -38,39 +38,17 @@ MONTHS_RU = [
 ]
 WEEKDAYS_RU = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
 
-SOURCES = [
+# Все индексные зоны Северного Рейна-Вестфалии (NRW)
+NRW_PLZ_PREFIXES = [
+    "48", "59", "44", "45", "46", "47", "58",
+    "40", "41", "42", "50", "51", "52", "53",
+    "32", "33", "57", "49",
+]
+
+STATIC_SOURCES = [
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/termine"),
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/"),
     ("betep", "christmas", "https://betep.de/rozhdestvenskie-yarmarki/"),
-    ("krencky", "flohmarkt", "https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_48.html"),
-    ("krencky", "flohmarkt", "https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_59.html"),
-    ("krencky", "flohmarkt", "https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_44.html"),
-    ("krencky", "flohmarkt", "https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_45.html"),
-    ("krencky", "flohmarkt", "https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_46.html"),
-    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=48"),
-    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?page=2&q%5Bevent_plz_start%5D=48"),
-    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=59"),
-    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?page=2&q%5Bevent_plz_start%5D=59"),
-    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=44"),
-    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?page=2&q%5Bevent_plz_start%5D=44"),
-    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=45"),
-    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?page=2&q%5Bevent_plz_start%5D=45"),
-    ("marktcom", "flohmarkt", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=46"),
-    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/48"),
-    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/48?page=2"),
-    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/48?page=3"),
-    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/59"),
-    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/59?page=2"),
-    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/59?page=3"),
-    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/44"),
-    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/44?page=2"),
-    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/45"),
-    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/45?page=2"),
-    ("mft", "flohmarkt", "https://meine-flohmarkt-termine.de/de/plz-gebiet/46"),
-    ("mft", "christmas", "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/48"),
-    ("mft", "christmas", "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/59"),
-    ("mft", "christmas", "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/44"),
-    ("mft", "christmas", "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/45"),
 ]
 
 KNOWN_DOMAINS = {
@@ -82,12 +60,14 @@ KNOWN_DOMAINS = {
 
 DISCOVERY_QUERIES = [
     "Flohmarkt Trödelmarkt Termine 48308 Senden Münsterland",
-    "Trödelmarkt Termine NRW 48 59 aktuell",
-    "Weihnachtsmarkt Termine Münsterland NRW",
+    "Trödelmarkt Termine NRW Ruhrgebiet Rheinland aktuell",
     "Flohmarkt Veranstalter NRW Termine",
+    "Trödelmarkt Ostwestfalen Niederrhein Termine",
 ]
 
+# База координат городов и районов НРВ (240+ населённых пунктов)
 CITY_COORDS = {
+    # Münsterland & Kreis Coesfeld / Warendorf / Steinfurt / Borken
     "senden": (51.8528, 7.4847),
     "bösensell": (51.8842, 7.4820),
     "ottmarsbocholt": (51.8256, 7.5278),
@@ -101,7 +81,11 @@ CITY_COORDS = {
     "münster": (51.9607, 7.6261),
     "muenster": (51.9607, 7.6261),
     "hiltrup": (51.9039, 7.6414),
+    "rooxel": (51.9547, 7.5342),
+    "gievenbeck": (51.9639, 7.5750),
+    "wolbeck": (51.9175, 7.7214),
     "dülmen": (51.8308, 7.2793),
+    "buldern": (51.8594, 7.3756),
     "coesfeld": (51.9453, 7.1674),
     "billerbeck": (51.9792, 7.2950),
     "rosendahl": (52.0117, 7.2025),
@@ -122,16 +106,6 @@ CITY_COORDS = {
     "herbern": (51.7314, 7.6406),
     "olfen": (51.7082, 7.3789),
     "selm": (51.6939, 7.4622),
-    "haltern am see": (51.7429, 7.1892),
-    "haltern": (51.7429, 7.1892),
-    "hamm": (51.6739, 7.8160),
-    "werne": (51.6626, 7.6352),
-    "lünen": (51.6167, 7.5286),
-    "bergkamen": (51.6224, 7.6355),
-    "kamen": (51.5917, 7.6653),
-    "unna": (51.5349, 7.6889),
-    "bönen": (51.5983, 7.7586),
-    "werl": (51.5536, 7.9128),
     "warendorf": (51.9531, 7.9912),
     "telgte": (51.9822, 7.7852),
     "ostbevern": (52.0369, 7.8442),
@@ -143,6 +117,7 @@ CITY_COORDS = {
     "oelde": (51.8258, 8.1436),
     "ennigerloh": (51.8364, 8.0258),
     "sassenberg": (51.9886, 8.0408),
+    "wadersloh": (51.7392, 8.2511),
     "greven": (52.0919, 7.6083),
     "saerbeck": (52.1742, 7.6331),
     "ladbergen": (52.1375, 7.7375),
@@ -158,6 +133,12 @@ CITY_COORDS = {
     "wettringen": (52.2108, 7.3164),
     "ibbenbüren": (52.2775, 7.7166),
     "hörstel": (52.2975, 7.5861),
+    "westerkappeln": (52.3156, 7.8806),
+    "lotte": (52.2764, 7.9169),
+    "mettingen": (52.3167, 7.7833),
+    "recke": (52.3703, 7.7186),
+    "hopsten": (52.3806, 7.6014),
+    "lienen": (52.1456, 7.9736),
     "borken": (51.8437, 6.8581),
     "bocholt": (51.8388, 6.6153),
     "reken": (51.8322, 7.0439),
@@ -165,6 +146,22 @@ CITY_COORDS = {
     "heiden": (51.8256, 6.9331),
     "raesfeld": (51.7717, 6.8383),
     "rhede": (51.8361, 6.7014),
+    "isselbrug": (51.8375, 6.4792),
+    "isselburg": (51.8375, 6.4792),
+    "südlohn": (51.9436, 6.8658),
+
+    # Ruhrgebiet & Kreis Recklinghausen / Unna / Wesel
+    "haltern am see": (51.7429, 7.1892),
+    "haltern": (51.7429, 7.1892),
+    "hamm": (51.6739, 7.8160),
+    "werne": (51.6626, 7.6352),
+    "lünen": (51.6167, 7.5286),
+    "bergkamen": (51.6224, 7.6355),
+    "kamen": (51.5917, 7.6653),
+    "unna": (51.5349, 7.6889),
+    "bönen": (51.5983, 7.7586),
+    "holzwickede": (51.5019, 7.6194),
+    "fröndenberg": (51.4767, 7.7656),
     "recklinghausen": (51.6141, 7.1979),
     "herten": (51.5944, 7.1394),
     "marl": (51.6562, 7.0904),
@@ -174,45 +171,298 @@ CITY_COORDS = {
     "waltrop": (51.6225, 7.3972),
     "castrop-rauxel": (51.5472, 7.3114),
     "herne": (51.5369, 7.2009),
+    "wanne-eickel": (51.5317, 7.1631),
     "bochum": (51.4818, 7.2162),
+    "wattenscheid": (51.4811, 7.1333),
     "dortmund": (51.5136, 7.4653),
     "witten": (51.4439, 7.3532),
-    "hagen": (51.3671, 7.4633),
-    "schwerte": (51.4444, 7.5653),
-    "iserlohn": (51.3755, 7.6947),
-    "menden": (51.4381, 7.7958),
-    "arnsberg": (51.3967, 8.0644),
+    "hattingen": (51.3992, 7.1856),
+    "sprockhövel": (51.3683, 7.2494),
     "essen": (51.4556, 7.0116),
     "gelsenkirchen": (51.5177, 7.0857),
+    "buer": (51.5794, 7.0539),
     "bottrop": (51.5247, 6.9286),
+    "kirchhellen": (51.6033, 6.9219),
     "gladbeck": (51.5713, 6.9827),
     "oberhausen": (51.4963, 6.8638),
     "mülheim an der ruhr": (51.4275, 6.8825),
     "mülheim": (51.4275, 6.8825),
     "duisburg": (51.4344, 6.7623),
     "dinslaken": (51.5647, 6.7336),
+    "voerde": (51.5989, 6.6869),
     "wesel": (51.6586, 6.6178),
-    "wuppertal": (51.2562, 7.1508),
+    "hamminkeln": (51.7322, 6.5919),
+    "schermbeck": (51.6947, 6.8769),
+    "hünxe": (51.6422, 6.7675),
+    "moers": (51.4516, 6.6263),
+    "kamp-lintfort": (51.5000, 6.5333),
+    "rheinberg": (51.5467, 6.6006),
+    "neukirchen-vluyn": (51.4436, 6.5578),
+    "xanten": (51.6611, 6.4539),
+    "alpen": (51.5758, 6.5122),
+    "sonsbeck": (51.6108, 6.3764),
+
+    # Niederrhein & Rheinland (Düsseldorf, Köln, Bonn, Aachen, Bergisches Land)
     "düsseldorf": (51.2277, 6.7735),
-    "köln": (50.9375, 6.9603),
-    "bonn": (50.7374, 7.0982),
-    "bielefeld": (52.0302, 8.5325),
-    "gütersloh": (51.9032, 8.3858),
-    "paderborn": (51.7189, 8.7575),
-    "soest": (51.5711, 8.1082),
-    "lippstadt": (51.6766, 8.3463),
-    "aachen": (50.7753, 6.0839),
+    "ratingen": (51.2964, 6.8494),
+    "hilden": (51.1683, 6.9353),
+    "langenfeld": (51.1086, 6.9489),
+    "monheim am rhein": (51.0928, 6.8886),
+    "monheim": (51.0928, 6.8886),
+    "erkrath": (51.2239, 6.9147),
+    "mettmann": (51.2503, 6.9767),
+    "velbert": (51.3397, 7.0419),
+    "heiligenhaus": (51.3267, 6.9711),
+    "wülfrath": (51.2817, 7.0358),
+    "haan": (51.1931, 7.0131),
+    "neuss": (51.2042, 6.6879),
+    "dormagen": (51.0964, 6.8403),
+    "grevenbroich": (51.0883, 6.5875),
+    "kaarst": (51.2278, 6.6272),
+    "meerbusch": (51.2667, 6.6667),
+    "korschenbroich": (51.1833, 6.5167),
+    "jüchen": (51.1000, 6.5000),
+    "rommerskirchen": (51.0333, 6.6833),
     "mönchengladbach": (51.1805, 6.4428),
     "krefeld": (51.3388, 6.5853),
-    "neuss": (51.2042, 6.6879),
+    "viersen": (51.2556, 6.3919),
+    "willich": (51.2631, 6.5492),
+    "kempen": (51.3658, 6.4194),
+    "nettetal": (51.3167, 6.2833),
+    "tönisvorst": (51.3208, 6.4931),
+    "kleve": (51.7894, 6.1381),
+    "emmerich am rhein": (51.8353, 6.2453),
+    "emmerich": (51.8353, 6.2453),
+    "rees": (51.7586, 6.3983),
+    "goch": (51.6839, 6.1619),
+    "kevelaer": (51.5833, 6.2500),
+    "geldern": (51.5197, 6.3325),
+    "straelen": (51.4453, 6.2656),
+    "kalkar": (51.7389, 6.2928),
+    "wuppertal": (51.2562, 7.1508),
     "solingen": (51.1652, 7.0671),
     "remscheid": (51.1787, 7.1897),
+    "köln": (50.9375, 6.9603),
+    "koeln": (50.9375, 6.9603),
     "leverkusen": (51.0459, 7.0192),
     "bergisch gladbach": (50.9916, 7.1368),
-    "siegen": (50.8838, 8.0209),
-    "hattingen": (51.3992, 7.1856),
+    "rösrath": (50.8969, 7.1828),
+    "overath": (50.9325, 7.2842),
+    "kürten": (51.0500, 7.2667),
+    "odenthal": (51.0333, 7.1167),
+    "burscheid": (51.0833, 7.1167),
+    "leichlingen": (51.1083, 7.0167),
+    "wermelskirchen": (51.1392, 7.2219),
+    "hückeswagen": (51.1489, 7.3408),
+    "radevormwald": (51.2028, 7.3583),
+    "gummersbach": (51.0261, 7.5653),
+    "wiehl": (50.9456, 7.5439),
+    "waldbröl": (50.8789, 7.6156),
+    "wipperfürth": (51.1167, 7.4000),
+    "engelskirchen": (50.9889, 7.4069),
+    "brühl": (50.8286, 6.9039),
+    "hürth": (50.8775, 6.8761),
+    "frechen": (50.9103, 6.8111),
+    "pulheim": (51.0000, 6.8000),
+    "bergheim": (50.9553, 6.6394),
+    "kerpen": (50.8719, 6.6961),
+    "erftstadt": (50.8167, 6.7667),
+    "wesseling": (50.8208, 6.9786),
+    "bedburg": (51.0000, 6.5667),
+    "elsdorf": (50.9333, 6.5667),
+    "bonn": (50.7374, 7.0982),
+    "siegburg": (50.7994, 7.2044),
+    "troisdorf": (50.8161, 7.1556),
+    "sankt augustin": (50.7700, 7.1867),
+    "hennef": (50.7756, 7.2842),
+    "königswinter": (50.6744, 7.1914),
+    "bad honnef": (50.6450, 7.2269),
+    "bornheim": (50.7592, 6.9917),
+    "alfter": (50.7356, 7.0094),
+    "rheinbach": (50.6256, 6.9489),
+    "meckenheim": (50.6231, 7.0247),
+    "swisttal": (50.7083, 6.9333),
+    "lohmar": (50.8414, 7.2161),
+    "niederkassel": (50.8167, 7.0333),
+    "euskirchen": (50.6614, 6.7872),
+    "bad münstereifel": (50.5539, 6.7633),
+    "mechernich": (50.5931, 6.6522),
+    "zülpich": (50.6919, 6.6514),
+    "weilerswist": (50.7583, 6.8333),
+    "aachen": (50.7753, 6.0839),
+    "düren": (50.8022, 6.4828),
+    "jülich": (50.9222, 6.3583),
+    "eschweiler": (50.8186, 6.2628),
+    "stolberg": (50.7667, 6.2333),
+    "alsdorf": (50.8753, 6.1619),
+    "würselen": (50.8247, 6.1275),
+    "herzogenrath": (50.8694, 6.0964),
+    "baesweiler": (50.9056, 6.1833),
+    "heinsberg": (51.0631, 6.0964),
+    "erkelenz": (51.0800, 6.3156),
+    "hückelhoven": (51.0608, 6.2197),
+    "geilenkirchen": (50.9653, 6.1194),
+    "wegberg": (51.1422, 6.2789),
     "monschau": (50.5553, 6.2414),
+    "simmerath": (50.6000, 6.3000),
+
+    # Sauerland, Siegerland & Märkischer Kreis (57, 58, 59-Süd)
+    "hagen": (51.3671, 7.4633),
+    "schwerte": (51.4444, 7.5653),
+    "wetter": (51.3883, 7.3961),
+    "herdecke": (51.4000, 7.4333),
+    "gevelsberg": (51.3256, 7.3389),
+    "ennepetal": (51.3000, 7.3500),
+    "schwelm": (51.2867, 7.2972),
+    "iserlohn": (51.3755, 7.6947),
+    "menden": (51.4381, 7.7958),
+    "hemer": (51.3833, 7.7667),
+    "lüdenscheid": (51.2197, 7.6275),
+    "altena": (51.3000, 7.6667),
+    "plettenberg": (51.2167, 7.8833),
+    "werdohl": (51.2583, 7.7611),
+    "halver": (51.1833, 7.5000),
+    "kierspe": (51.1333, 7.5833),
+    "meinerzhagen": (51.1072, 7.6439),
+    "balve": (51.3333, 7.8667),
+    "neuenrade": (51.2833, 7.7833),
+    "werl": (51.5536, 7.9128),
+    "wickede": (51.4956, 7.8658),
+    "ense": (51.4667, 7.9667),
+    "soest": (51.5711, 8.1082),
+    "lippstadt": (51.6766, 8.3463),
+    "geseke": (51.6389, 8.5083),
+    "erwitte": (51.6167, 8.3333),
+    "warstein": (51.4439, 8.3522),
+    "rüthen": (51.4928, 8.4350),
+    "bad sassendorf": (51.5833, 8.1667),
+    "möhnesee": (51.4833, 8.1333),
+    "arnsberg": (51.3967, 8.0644),
+    "neheim": (51.4547, 7.9625),
+    "sundern": (51.3267, 8.0056),
+    "meschede": (51.3503, 8.2836),
+    "brilon": (51.3964, 8.5681),
+    "winterberg": (51.1950, 8.5300),
+    "schmallenberg": (51.1475, 8.2856),
+    "olsberg": (51.3556, 8.4861),
+    "marsberg": (51.4569, 8.8519),
+    "siegen": (50.8838, 8.0209),
+    "kreuztal": (50.9608, 7.9917),
+    "netphen": (50.9153, 8.1014),
+    "freudenberg": (50.8981, 7.8744),
+    "hilchenbach": (50.9967, 8.1089),
+    "wilnsdorf": (50.8222, 8.0972),
+    "neunkirchen (siegerland)": (50.7931, 7.9972),
+    "burbach": (50.7444, 8.0861),
+    "bad berleburg": (51.0494, 8.3958),
+    "bad laasphe": (50.9289, 8.4119),
+    "olpe": (51.0294, 7.8489),
+    "attendorn": (51.1272, 7.9036),
+    "lennestadt": (51.1239, 8.0681),
+    "finnentrop": (51.1744, 7.9739),
+    "wenden": (50.9667, 7.8667),
+    "drolshagen": (51.0250, 7.7750),
+
+    # Ostwestfalen-Lippe (32, 33)
+    "bielefeld": (52.0302, 8.5325),
+    "gütersloh": (51.9032, 8.3858),
+    "rheda-wiedenbrück": (51.8417, 8.3000),
+    "rietberg": (51.8017, 8.4319),
+    "verl": (51.8833, 8.5167),
+    "schloß holte-stukenbrock": (51.9000, 8.6167),
+    "harsewinkel": (51.9619, 8.2333),
+    "versmold": (52.0419, 8.1519),
+    "halle (westf.)": (52.0603, 8.3600),
+    "halle": (52.0603, 8.3600),
+    "steinhagen": (52.0056, 8.4167),
+    "werther": (52.0750, 8.4167),
+    "borgholzhausen": (52.1000, 8.3000),
+    "herford": (52.1144, 8.6733),
+    "bünde": (52.1986, 8.5911),
+    "löhne": (52.2000, 8.7000),
+    "enger": (52.1389, 8.5667),
+    "spenge": (52.1417, 8.4833),
+    "vlotho": (52.1667, 8.8583),
+    "hiddenhausen": (52.1667, 8.6167),
+    "kirchlengern": (52.2000, 8.6333),
+    "minden": (52.2895, 8.9145),
+    "bad oeynhausen": (52.2039, 8.7969),
+    "porta westfalica": (52.2417, 8.9250),
+    "lübbecke": (52.3083, 8.6222),
+    "espelkamp": (52.3772, 8.6328),
+    "petershagen": (52.3833, 8.9667),
+    "rahden": (52.4333, 8.6167),
+    "detmold": (51.9385, 8.8732),
+    "bad salzuflen": (52.0875, 8.7506),
+    "lemgo": (52.0278, 8.9000),
+    "lage": (51.9917, 8.7917),
+    "horn-bad meinberg": (51.8917, 8.9417),
+    "blomberg": (51.9431, 9.0903),
+    "oerlinghausen": (51.9667, 8.6667),
+    "leopoldshöhe": (52.0167, 8.7000),
+    "paderborn": (51.7189, 8.7575),
+    "delbrück": (51.7667, 8.5667),
+    "salzkotten": (51.6714, 8.6042),
+    "büren": (51.5536, 8.5586),
+    "bad lippspringe": (51.7833, 8.8167),
+    "hövelhof": (51.8222, 8.6556),
+    "höxter": (51.7747, 9.3811),
+    "warburg": (51.4886, 9.1464),
+    "bad driburg": (51.7333, 9.0167),
+    "brakel": (51.7167, 9.1833),
+    "steinheim": (51.8667, 9.0833),
     "osnabrück": (52.2799, 8.0472),
+}
+
+# Резервные координаты по 3-значному префиксу PLZ НРВ (если город/район не распознан по имени)
+NRW_PLZ3_COORDS = {
+    "320": (52.11, 8.67), "321": (52.09, 8.75), "322": (52.20, 8.59),
+    "323": (52.31, 8.62), "324": (52.29, 8.91), "325": (52.20, 8.80),
+    "326": (52.03, 8.90), "327": (51.94, 8.87), "328": (51.89, 9.05),
+    "330": (51.72, 8.76), "331": (51.72, 8.65), "333": (51.90, 8.39),
+    "334": (51.84, 8.35), "336": (52.03, 8.53), "337": (52.03, 8.53),
+    "338": (52.00, 8.42),
+    "402": (51.23, 6.77), "404": (51.26, 6.79), "405": (51.20, 6.73),
+    "406": (51.24, 6.67), "407": (51.15, 6.94), "408": (51.28, 6.86),
+    "410": (51.18, 6.44), "411": (51.16, 6.41), "412": (51.17, 6.44),
+    "413": (51.20, 6.35), "414": (51.20, 6.69), "415": (51.10, 6.72),
+    "417": (51.26, 6.39), "418": (51.08, 6.25),
+    "421": (51.26, 7.15), "422": (51.27, 7.20), "423": (51.24, 7.18),
+    "424": (51.18, 7.35), "425": (51.34, 7.04), "426": (51.17, 7.07),
+    "427": (51.16, 7.02), "428": (51.18, 7.19), "429": (51.14, 7.22),
+    "441": (51.51, 7.47), "442": (51.49, 7.49), "443": (51.55, 7.45),
+    "445": (51.58, 7.42), "446": (51.54, 7.20), "447": (51.48, 7.22),
+    "448": (51.48, 7.16),
+    "451": (51.46, 7.01), "452": (51.43, 7.04), "453": (51.49, 7.03),
+    "454": (51.43, 6.88), "455": (51.39, 7.20), "456": (51.61, 7.20),
+    "457": (51.66, 7.15), "458": (51.52, 7.09), "459": (51.57, 6.98),
+    "460": (51.49, 6.86), "461": (51.52, 6.86), "462": (51.54, 6.93),
+    "463": (51.84, 6.86), "464": (51.66, 6.62), "465": (51.58, 6.72),
+    "470": (51.43, 6.76), "471": (51.49, 6.76), "472": (51.39, 6.75),
+    "474": (51.46, 6.61), "475": (51.75, 6.25), "476": (51.55, 6.30),
+    "477": (51.34, 6.59), "478": (51.34, 6.55), "479": (51.33, 6.38),
+    "481": (51.96, 7.63), "482": (52.00, 7.48), "483": (51.88, 7.55),
+    "484": (52.26, 7.44), "485": (52.18, 7.20), "486": (51.98, 7.05),
+    "487": (51.98, 7.15),
+    "494": (52.27, 7.72), "495": (52.21, 7.83),
+    "501": (50.92, 6.66), "502": (50.94, 6.81), "503": (50.83, 6.87),
+    "506": (50.94, 6.96), "507": (50.98, 6.94), "508": (50.94, 6.91),
+    "509": (50.91, 6.93), "510": (50.97, 7.01), "511": (50.93, 7.04),
+    "513": (51.05, 7.02), "514": (50.99, 7.14), "515": (50.92, 7.35),
+    "516": (51.05, 7.52), "517": (51.02, 7.42),
+    "520": (50.78, 6.08), "521": (50.82, 6.14), "522": (50.79, 6.24),
+    "523": (50.80, 6.48), "524": (50.94, 6.30), "525": (51.05, 6.15),
+    "531": (50.74, 7.10), "532": (50.73, 7.13), "533": (50.70, 6.98),
+    "536": (50.67, 7.20), "537": (50.80, 7.20), "538": (50.82, 7.15),
+    "539": (50.62, 6.75),
+    "570": (50.88, 8.02), "572": (50.92, 8.02), "573": (51.08, 7.95),
+    "574": (51.03, 7.85), "575": (50.80, 7.95),
+    "580": (51.37, 7.46), "581": (51.36, 7.52), "582": (51.35, 7.36),
+    "583": (51.33, 7.33), "584": (51.44, 7.35), "585": (51.22, 7.63),
+    "586": (51.38, 7.69), "587": (51.42, 7.78), "588": (51.24, 7.82),
+    "590": (51.67, 7.82), "591": (51.59, 7.68), "592": (51.76, 7.95),
+    "593": (51.72, 7.56), "594": (51.55, 7.95), "595": (51.62, 8.22),
+    "597": (51.40, 8.06), "598": (51.35, 8.20), "599": (51.35, 8.55),
 }
 
 RU_TO_DE_CITY = {
@@ -356,7 +606,8 @@ FAIR_KEYWORDS = (
 FLOHMARKT_KEYWORDS = (
     "flohmarkt", "trödel", "antik", "secondhand", "second-hand", "second hand",
     "kinderbasar", "basar", "kleidermarkt", "börse", "mädelsflohmarkt",
-    "nachtflohmarkt", "hallenflohmarkt", "schallplatten", "spielzeug", "modellbahn",
+    "nachtflohmarkt", "hallenflohmarkt", "hoftrödel", "garagenflohmarkt",
+    "schallplatten", "spielzeug", "modellbahn",
     "filmbörse", "comic", "retro games", "kleiderwirbel", "mädchen klamotte",
 )
 
@@ -377,7 +628,7 @@ GERMAN_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
 DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\s*[–—-]\s*(\d{1,2})\.(\d{1,2})(?:\.(20\d{2}))?\b")
 TIME_RE = re.compile(r"\b(\d{1,2}[:.]\d{2})\s*(?:[-–—]|bis|до)\s*(\d{1,2}[:.]\d{2})\b", re.I)
 TIME_UHR_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*Uhr\s*(?:[-–—]|bis)\s*(\d{1,2})(?::(\d{2}))?\s*Uhr\b", re.I)
-PLZ_CITY_RE = re.compile(r"\b(\d{5})\s+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-/() ]{1,42})")
+PLZ_CITY_RE = re.compile(r"\b(\d{5})[\s,\-–]+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-/() ]{1,42})")
 
 STREET_RE = re.compile(
     r"\b((?:(?:[Aa]n\s+der|[Aa]m|[Aa]uf\s+der|[Aa]uf\s+dem|[Ii]m|[Ii]n\s+der|[Uu]nter\s+den|[Vv]or\s+dem|[Zz]u\s+den|[Zz]um|[Zz]ur)\s+)?"
@@ -414,6 +665,19 @@ GERMAN_NAMED_NO_YEAR_RE = re.compile(
     r"\b(\d{1,2})\.?\s+(Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b",
     re.I,
 )
+
+
+def is_nrw_plz(plz: str) -> bool:
+    """Проверяет, относится ли 5-значный индекс к НРВ (или ближайшей границе Osnabrück)."""
+    if not plz or len(plz) != 5 or not plz.isdigit():
+        return True
+    p2 = plz[:2]
+    if p2 in {"32", "33", "40", "41", "42", "44", "45", "46", "47", "48", "50", "51", "52", "53", "57", "58", "59"}:
+        return True
+    if p2 == "49":
+        # 494xx–495xx = Kreis Steinfurt (NRW), 490xx–491xx = Osnabrück рядом с границей НРВ
+        return plz[:3] in {"490", "491", "494", "495"}
+    return False
 
 
 def extract_clean_street(text: str) -> str:
@@ -566,8 +830,9 @@ def event_location_fingerprint(ev: dict) -> str:
     if lm:
         lm_norm = re.sub(r"\W+", "", lm.lower())
         return f"lm:{lm_norm}"
+    venue_norm = re.sub(r"\W+", "", ev.get("venue", "").lower())[:26]
     title_clean = re.sub(r"\W+", "", ev.get("title", "").lower())[:24]
-    return f"tt:{title_clean}"
+    return f"tt:{title_clean}:{venue_norm}"
 
 
 def load_discovered_sources() -> dict:
@@ -602,10 +867,6 @@ def extract_real_url(href: str) -> str:
 
 
 def discover_new_market_sites(today: date) -> dict:
-    """
-    Автоматический поиск новых сайтов-каталогов с ярмарками и барахолками в NRW.
-    Проверяет найденные страницы на наличие актуальных немецких дат и индексов PLZ.
-    """
     existing = load_discovered_sources()
     by_domain = {item["domain"]: item for item in existing.get("candidates", []) if item.get("domain")}
     candidate_urls = []
@@ -629,7 +890,7 @@ def discover_new_market_sites(today: date) -> dict:
                 if not netloc or any(netloc == kd or netloc.endswith("." + kd) for kd in KNOWN_DOMAINS):
                     continue
                 candidate_urls.append((netloc, real_url, q))
-            time.sleep(0.8)
+            time.sleep(0.6)
         except Exception as exc:
             print(f"[discover] Ошибка поиска '{q}': {exc}")
 
@@ -674,7 +935,7 @@ def discover_new_market_sites(today: date) -> dict:
                     "status": "ready_to_add",
                 }
                 print(f"[discover] Найден новый живой сайт: {domain} (дат: {future_dates}, адресов: {plz_hits})")
-            time.sleep(0.5)
+            time.sleep(0.4)
         except Exception:
             continue
 
@@ -874,36 +1135,39 @@ def translate_batch(texts: list[str], source_lang: str, target_lang: str, cache:
 
 
 class Geocoder:
-    def __init__(self, max_api_calls: int = 75):
+    def __init__(self, max_city_calls: int = 45, max_street_calls: int = 25):
         self.cache = load_geo_cache()
-        self.api_calls = 0
-        self.max_api_calls = max_api_calls
+        self.city_calls = 0
+        self.street_calls = 0
+        self.max_city_calls = max_city_calls
+        self.max_street_calls = max_street_calls
         self.dirty = False
 
     def lookup(self, city: str, plz: str = "", venue: str = ""):
         city_clean = re.sub(r"\s+", " ", (city or "").strip())
         city_base = re.split(r"[,(/]| - ", city_clean)[0].strip()
 
+        # 1. Проверяем кэш или выделенную квоту на точный адрес с номером дома
         street_hint = extract_clean_street(f"{venue or ''} {city_clean}")
         if street_hint and not any(ch.isdigit() for ch in street_hint):
             street_hint = ""
 
-        if street_hint and self.api_calls < self.max_api_calls:
+        if street_hint:
             street_key = f"st|{street_hint.lower()}|{plz}|{city_clean.lower()}"
             if street_key in self.cache:
                 val = self.cache[street_key]
                 if val:
                     return tuple(val)
-            else:
+            elif self.street_calls < self.max_street_calls:
                 query_st = f"{street_hint}, {plz} {city_clean}, Germany".strip()
                 query_st = re.sub(r"\s+", " ", query_st)
                 try:
-                    self.api_calls += 1
+                    self.street_calls += 1
                     time.sleep(1.05)
                     resp = requests.get(
                         "https://nominatim.openstreetmap.org/search",
                         params={"format": "json", "limit": 1, "countrycodes": "de", "q": query_st},
-                        headers={"User-Agent": "MarktRadar-Bot/1.0 (berloga-lab)"},
+                        headers={"User-Agent": "MarktRadar-Bot/1.1 (berloga-lab)"},
                         timeout=10,
                     )
                     if resp.status_code == 200:
@@ -921,6 +1185,7 @@ class Geocoder:
                 except Exception as exc:
                     print(f"[geo] Ошибка геокодинга улицы '{query_st}': {exc}")
 
+        # 2. Мгновенный поиск по базе 240+ городов и районов НРВ
         candidates = [city_clean.lower()]
         if "-" in city_clean:
             candidates.append(city_clean.split("-", 1)[-1].strip().lower())
@@ -934,38 +1199,43 @@ class Geocoder:
             if len(known) >= 5 and known in low:
                 return coords
 
+        # 3. Поиск в geo_cache.json или Nominatim по городу и PLZ
         cache_key = f"{plz}|{city_base.lower()}" if plz else city_base.lower()
         if cache_key in self.cache:
             val = self.cache[cache_key]
-            return tuple(val) if val else None
+            if val:
+                return tuple(val)
 
-        if self.api_calls >= self.max_api_calls or not (city_base or plz):
-            return None
+        if self.city_calls < self.max_city_calls and (city_base or plz):
+            query = f"{plz} {city_base}, Germany".strip()
+            query = re.sub(r"\s+", " ", query)
+            try:
+                self.city_calls += 1
+                time.sleep(1.05)
+                resp = requests.get(
+                    "https://nominatim.openstreetmap.org/search",
+                    params={"format": "json", "limit": 1, "countrycodes": "de", "q": query},
+                    headers={"User-Agent": "MarktRadar-Bot/1.1 (berloga-lab)"},
+                    timeout=10,
+                )
+                if resp.status_code == 200:
+                    data = resp.json()
+                    if data:
+                        lat = float(data[0]["lat"])
+                        lng = float(data[0]["lon"])
+                        if 50.3 <= lat <= 52.6 and 5.8 <= lng <= 9.5:
+                            self.cache[cache_key] = [round(lat, 5), round(lng, 5)]
+                            self.dirty = True
+                            return (round(lat, 5), round(lng, 5))
+                self.cache[cache_key] = None
+                self.dirty = True
+            except Exception as exc:
+                print(f"[geo] Ошибка геокодинга '{query}': {exc}")
 
-        query = f"{plz} {city_base}, Germany".strip()
-        query = re.sub(r"\s+", " ", query)
-        try:
-            self.api_calls += 1
-            time.sleep(1.05)
-            resp = requests.get(
-                "https://nominatim.openstreetmap.org/search",
-                params={"format": "json", "limit": 1, "countrycodes": "de", "q": query},
-                headers={"User-Agent": "MarktRadar-Bot/1.0 (berloga-lab)"},
-                timeout=10,
-            )
-            if resp.status_code == 200:
-                data = resp.json()
-                if data:
-                    lat = float(data[0]["lat"])
-                    lng = float(data[0]["lon"])
-                    if 50.3 <= lat <= 52.6 and 5.8 <= lng <= 9.5:
-                        self.cache[cache_key] = [round(lat, 5), round(lng, 5)]
-                        self.dirty = True
-                        return (round(lat, 5), round(lng, 5))
-            self.cache[cache_key] = None
-            self.dirty = True
-        except Exception as exc:
-            print(f"[geo] Ошибка геокодинга '{query}': {exc}")
+        # 4. Резервная привязка по 3-значному префиксу PLZ НРВ (чтобы ни одно событие не пропало)
+        if plz and len(plz) == 5 and plz[:3] in NRW_PLZ3_COORDS:
+            return NRW_PLZ3_COORDS[plz[:3]]
+
         return None
 
 
@@ -1089,6 +1359,7 @@ def make_event_id(city: str, ev_date: str, title: str) -> str:
 def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     results = []
     current_date = None
+    seen_hrefs = set()
 
     for el in soup.find_all(["h2", "h3", "h4", "li", "article", "div"]):
         if el.name in ("h2", "h3", "h4"):
@@ -1100,10 +1371,16 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             continue
 
         links = el.find_all("a", href=re.compile(r"/veranstaltung/"))
-        if len(links) != 1:
+        unique_hrefs = {a.get("href", "").split("#")[0] for a in links if a.get("href")}
+        if len(unique_hrefs) != 1:
             continue
+
+        href = next(iter(unique_hrefs))
+        if href in seen_hrefs:
+            continue
+
         text = re.sub(r"\s+", " ", el.get_text(" ", strip=True))
-        if len(text) < 25 or len(text) > 1200:
+        if len(text) < 25 or len(text) > 1400:
             continue
 
         ev_date = parse_german_date(text) or current_date
@@ -1114,15 +1391,22 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         if not m_plz:
             continue
         plz = m_plz.group(1)
+        if not is_nrw_plz(plz):
+            continue
         city = clean_city_name(m_plz.group(2))
         if not city:
             continue
 
-        raw_title = links[0].get_text(" ", strip=True)
-        if BAD_TITLE_RE.fullmatch(raw_title.strip()):
+        raw_title = ""
+        for a in links:
+            cand = a.get_text(" ", strip=True)
+            if cand and not BAD_TITLE_RE.fullmatch(cand.strip()):
+                raw_title = cand
+                break
+        if not raw_title:
             h = el.find(["h3", "h4", "h5", "strong"])
             raw_title = h.get_text(" ", strip=True) if h else ""
-        if BAD_TITLE_RE.fullmatch(raw_title.strip()):
+        if not raw_title or BAD_TITLE_RE.fullmatch(raw_title.strip()):
             head_part = re.split(r"\b\d{5}\b|\b\d{1,2}\.\d{1,2}\.20\d{2}\b", text, maxsplit=1)[0]
             raw_title = head_part
 
@@ -1130,12 +1414,13 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         title = sanitize_title(raw_title, city, street_hint)
 
         venue_raw = re.split(
-            r"\s+(?:Brauns|Krencky|Benu|K-Events|Höfges|Veranstalter|\d{2}\.\d{2}\.20\d{2})\b",
+            r"\s+(?:Brauns|Krencky|Benu|K-Events|Höfges|Melan|DHD|Veranstalter|\d{2}\.\d{2}\.20\d{2})\b",
             text[m_plz.start():],
             maxsplit=1,
         )[0].strip(" ,.-")
         venue = venue_raw if venue_raw else f"{plz} {city}"
 
+        seen_hrefs.add(href)
         results.append({
             "title": title,
             "city": city,
@@ -1156,29 +1441,37 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
 def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     results = []
+    seen_local = set()
 
     for block in soup.find_all(["article", "li", "tr", "div"]):
         text = re.sub(r"\s+", " ", block.get_text(" ", strip=True))
-        if len(text) < 30 or len(text) > 650:
+        if len(text) < 28 or len(text) > 850:
             continue
         dates = GERMAN_DATE_RE.findall(text)
-        if not (1 <= len(dates) <= 2):
+        if not (1 <= len(dates) <= 4):
             continue
         m_plz = PLZ_CITY_RE.search(text)
         if not m_plz:
             continue
 
-        try:
-            ev_date = date(int(dates[0][2]), int(dates[0][1]), int(dates[0][0]))
-            ev_end = ev_date
-            if len(dates) == 2:
-                cand_end = date(int(dates[1][2]), int(dates[1][1]), int(dates[1][0]))
-                if cand_end >= ev_date and (cand_end - ev_date).days <= 60:
-                    ev_end = cand_end
-        except ValueError:
+        plz = m_plz.group(1)
+        if not is_nrw_plz(plz):
             continue
 
-        plz = m_plz.group(1)
+        parsed_dates = []
+        for d_tup in dates:
+            try:
+                parsed_dates.append(date(int(d_tup[2]), int(d_tup[1]), int(d_tup[0])))
+            except ValueError:
+                pass
+        if not parsed_dates:
+            continue
+
+        ev_date = min(parsed_dates)
+        ev_end = max(parsed_dates)
+        if (ev_end - ev_date).days > 60:
+            ev_end = ev_date
+
         after_plz = text[m_plz.end() - len(m_plz.group(2)):]
         after_plz = re.split(r"\bVeranstalter\s*:", after_plz)[0].strip(" .,-")
         city = clean_city_name(after_plz)
@@ -1200,6 +1493,11 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         street_hint = extract_clean_street(text)
         title = sanitize_title(raw_title, city, street_hint)
         venue = f"{plz} {after_plz}"[:130]
+
+        local_key = (ev_date.isoformat(), plz, re.sub(r"\W+", "", title.lower())[:24])
+        if local_key in seen_local:
+            continue
+        seen_local.add(local_key)
 
         results.append({
             "title": title,
@@ -1225,25 +1523,37 @@ def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
     for block in soup.find_all(["article", "li", "tr", "div"]):
         text = re.sub(r"\s+", " ", block.get_text(" ", strip=True))
-        if len(text) < 28 or len(text) > 700:
+        if len(text) < 28 or len(text) > 850:
             continue
         if "abgesagt" in text.lower():
             continue
 
         dates = GERMAN_DATE_RE.findall(text)
-        if len(dates) != 1:
+        if not (1 <= len(dates) <= 3):
             continue
 
         m_plz = PLZ_CITY_RE.search(text)
         if not m_plz:
             continue
 
-        try:
-            ev_date = date(int(dates[0][2]), int(dates[0][1]), int(dates[0][0]))
-        except ValueError:
+        plz = m_plz.group(1)
+        if not is_nrw_plz(plz):
             continue
 
-        plz = m_plz.group(1)
+        parsed_dates = []
+        for d_tup in dates:
+            try:
+                parsed_dates.append(date(int(d_tup[2]), int(d_tup[1]), int(d_tup[0])))
+            except ValueError:
+                pass
+        if not parsed_dates:
+            continue
+
+        ev_date = min(parsed_dates)
+        ev_end = max(parsed_dates)
+        if (ev_end - ev_date).days > 14:
+            ev_end = ev_date
+
         city = clean_city_name(m_plz.group(2))
         if not city:
             continue
@@ -1260,7 +1570,7 @@ def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         title = sanitize_title(raw_title, city, street_hint)
         venue = ", ".join([p for p in [street_hint, f"{plz} {city}".strip()] if p])[:130]
 
-        local_key = (ev_date.isoformat(), city.lower(), re.sub(r"\W+", "", title.lower())[:24])
+        local_key = (ev_date.isoformat(), plz, re.sub(r"\W+", "", title.lower())[:24])
         if local_key in seen_local:
             continue
         seen_local.add(local_key)
@@ -1271,7 +1581,7 @@ def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "plz": plz,
             "venue": venue,
             "date": ev_date,
-            "end_date": ev_date,
+            "end_date": ev_end,
             "time": parse_time(text),
             "indoor": detect_indoor(f"{title} {text}"),
             "category": classify_category(f"{title} {text}", default_cat),
@@ -1300,8 +1610,6 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         if not city or len(city) < 2:
             continue
 
-        # На braunsmaerkte.de/termine дата и название идут ниже строки с адресом,
-        # а в некоторых блоках — выше неё. Проверяем оба направления до следующего PLZ.
         ev_date = None
         for offset in (1, 2, 3, -1, -2):
             pos = idx + offset
@@ -1535,6 +1843,35 @@ def fetch_source(source_type: str, default_cat: str, url: str) -> tuple[list[dic
         return [], False
 
 
+def scrape_paginated_plz(
+    source_type: str,
+    default_cat: str,
+    url_builder,
+    max_pages: int,
+    max_date: date,
+    source_stats: dict,
+) -> list[dict]:
+    collected = []
+    st = source_stats.setdefault(source_type, {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+    for page in range(1, max_pages + 1):
+        url = url_builder(page)
+        fetched, ok = fetch_source(source_type, default_cat, url)
+        st["total_urls"] += 1
+        if ok:
+            st["ok_urls"] += 1
+        st["raw_found"] += len(fetched)
+        collected.extend(fetched)
+        time.sleep(0.22)
+
+        if not ok or not fetched:
+            break
+        # Если самая ранняя дата на странице уже за пределами 120 дней, дальше листать нет смысла
+        earliest_on_page = min(it["date"] for it in fetched)
+        if earliest_on_page > max_date:
+            break
+    return collected
+
+
 def load_existing_events() -> list[dict]:
     if not os.path.exists(OUTPUT_FILE):
         return []
@@ -1558,11 +1895,13 @@ def main():
     now_dt = datetime.now(TZ)
     today = now_dt.date()
     max_date = today + timedelta(days=120)
-    print(f"=== Старт обновления MarktRadar: {now_dt.strftime('%Y-%m-%d %H:%M %Z')} ===")
+    print(f"=== Старт обновления MarktRadar (NRW Full): {now_dt.strftime('%Y-%m-%d %H:%M %Z')} ===")
 
     raw_items = []
     source_stats = {}
-    for source_type, default_cat, url in SOURCES:
+
+    # 1. Статичные источники (Brauns, Betep)
+    for source_type, default_cat, url in STATIC_SOURCES:
         fetched, ok = fetch_source(source_type, default_cat, url)
         raw_items.extend(fetched)
         st = source_stats.setdefault(source_type, {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
@@ -1570,11 +1909,73 @@ def main():
         if ok:
             st["ok_urls"] += 1
         st["raw_found"] += len(fetched)
-        time.sleep(0.35)
+        time.sleep(0.25)
+
+    # 2. Все 18 PLZ-зон НРВ по каталогам krencky24, marktcom и meine-flohmarkt-termine
+    for plz2 in NRW_PLZ_PREFIXES:
+        # krencky24.de
+        u_krencky = f"https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_{plz2}.html"
+        fetched, ok = fetch_source("krencky", "flohmarkt", u_krencky)
+        raw_items.extend(fetched)
+        st_k = source_stats.setdefault("krencky", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+        st_k["total_urls"] += 1
+        if ok:
+            st_k["ok_urls"] += 1
+        st_k["raw_found"] += len(fetched)
+        time.sleep(0.2)
+
+        # marktcom.de (до 4 страниц на PLZ-зону)
+        raw_items.extend(
+            scrape_paginated_plz(
+                "marktcom",
+                "flohmarkt",
+                lambda p, z=plz2: (
+                    f"https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D={z}"
+                    if p == 1
+                    else f"https://www.marktcom.de/termine/plz?page={p}&q%5Bevent_plz_start%5D={z}"
+                ),
+                max_pages=4,
+                max_date=max_date,
+                source_stats=source_stats,
+            )
+        )
+
+        # meine-flohmarkt-termine.de (общий каталог, до 4 страниц на PLZ-зону)
+        raw_items.extend(
+            scrape_paginated_plz(
+                "mft",
+                "flohmarkt",
+                lambda p, z=plz2: (
+                    f"https://meine-flohmarkt-termine.de/de/plz-gebiet/{z}"
+                    if p == 1
+                    else f"https://meine-flohmarkt-termine.de/de/plz-gebiet/{z}?page={p}"
+                ),
+                max_pages=4,
+                max_date=max_date,
+                source_stats=source_stats,
+            )
+        )
+
+        # Рождественские ярмарки на meine-flohmarkt-termine.de (актуальны в окт–дек)
+        if today.month in (10, 11, 12):
+            raw_items.extend(
+                scrape_paginated_plz(
+                    "mft",
+                    "christmas",
+                    lambda p, z=plz2: (
+                        f"https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/{z}"
+                        if p == 1
+                        else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/{z}?page={p}"
+                    ),
+                    max_pages=2,
+                    max_date=max_date,
+                    source_stats=source_stats,
+                )
+            )
 
     discovered_info = discover_new_market_sites(today)
 
-    geocoder = Geocoder(max_api_calls=75)
+    geocoder = Geocoder(max_city_calls=45, max_street_calls=25)
 
     ru_texts_to_translate = []
     for it in raw_items:
@@ -1602,6 +2003,10 @@ def main():
         if ev_end < today or ev_date > max_date:
             continue
 
+        plz = item.get("plz", "")
+        if plz and not is_nrw_plz(plz):
+            continue
+
         full_text = f"{item['title']} {item['venue']} {item.get('raw_text', '')}"
         if is_spam(full_text):
             continue
@@ -1610,13 +2015,13 @@ def main():
         if not city:
             continue
 
-        coords = item.get("preset_coords") or geocoder.lookup(city, item.get("plz", ""), item.get("venue", ""))
+        coords = item.get("preset_coords") or geocoder.lookup(city, plz, item.get("venue", ""))
         if not coords:
             continue
         base_lat, base_lng = coords
 
         norm_title = re.sub(r"\W+", "", item["title"].lower())[:26]
-        dedup_key = (city.lower(), ev_date.isoformat(), norm_title)
+        dedup_key = (city.lower(), plz, ev_date.isoformat(), norm_title)
         if dedup_key in seen_keys:
             continue
         seen_keys.add(dedup_key)
@@ -1710,7 +2115,7 @@ def main():
 
     payload = {
         "updated_at": now_dt.strftime("%Y-%m-%d %H:%M %Z"),
-        "region": "Europe / NRW",
+        "region": "Germany / NRW",
         "source_health": source_stats,
         "discovered_candidates_count": len(discovered_info.get("candidates", [])),
         "events": final_events,

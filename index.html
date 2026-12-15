@@ -1136,7 +1136,7 @@
       }
 
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`);
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q=${encodeURIComponent(query)}`);
         const data = await res.json();
         if (data && data.length > 0) {
           const shortName = data[0].display_name.split(',')[0];
