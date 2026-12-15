@@ -198,8 +198,14 @@
         <button type="button" data-radius="999" id="btnRadiusAll" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Без лимита</button>
       </div>
 
-      <!-- Фильтр по периоду дат -->
-      <div id="periodFilterButtons" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/80">
+      <!-- Фильтр по странам и периоду дат -->
+      <div id="countryFilterButtons" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/80">
+        <button type="button" data-country="all" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🌍 Все страны</button>
+        <button type="button" data-country="DE" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🇩🇪 Германия</button>
+        <button type="button" data-country="NL" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🇳🇱 Нидерланды</button>
+      </div>
+
+      <div id="periodFilterButtons" class="flex flex-wrap items-center gap-1.5 pt-1">
         <button type="button" data-period="all" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Все даты</button>
         <button type="button" data-period="weekend" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Эти выходные</button>
         <button type="button" data-period="7d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">7 дней</button>
@@ -340,6 +346,9 @@
         radiusLabel: 'Радиус (дорога):',
         kmUnit: 'км',
         allRegion: 'Без лимита',
+        countryAll: '🌍 Все страны',
+        countryDE: '🇩🇪 Германия',
+        countryNL: '🇳🇱 Нидерланды',
         periodAll: 'Все даты',
         periodWeekend: 'Эти выходные',
         period7d: '7 дней',
@@ -395,6 +404,9 @@
         radiusLabel: 'Радіус (дорога):',
         kmUnit: 'км',
         allRegion: 'Без ліміту',
+        countryAll: '🌍 Всі країни',
+        countryDE: '🇩🇪 Німеччина',
+        countryNL: '🇳🇱 Нідерланди',
         periodAll: 'Всі дати',
         periodWeekend: 'Ці вихідні',
         period7d: '7 днів',
@@ -450,6 +462,9 @@
         radiusLabel: 'Umkreis (Straße):',
         kmUnit: 'km',
         allRegion: 'Alle km',
+        countryAll: '🌍 Alle Länder',
+        countryDE: '🇩🇪 Deutschland',
+        countryNL: '🇳🇱 Niederlande',
         periodAll: 'Alle Termine',
         periodWeekend: 'Dieses WE',
         period7d: '7 Tage',
@@ -501,7 +516,20 @@
       { name: 'Dortmund', aliases: ['dortmund', 'дортмунд'], plz: '44135', lat: 51.5136, lng: 7.4653 },
       { name: 'Essen', aliases: ['essen', 'эссен', 'ессен'], plz: '45127', lat: 51.4556, lng: 7.0116 },
       { name: 'Düsseldorf', aliases: ['düsseldorf', 'дюссельдорф'], plz: '40213', lat: 51.2277, lng: 6.7735 },
-      { name: 'Köln', aliases: ['köln', 'koeln', 'кёльн', 'кельн'], plz: '50667', lat: 50.9375, lng: 6.9603 }
+      { name: 'Köln', aliases: ['köln', 'koeln', 'кёльн', 'кельн'], plz: '50667', lat: 50.9375, lng: 6.9603 },
+      { name: 'Valkenburg', aliases: ['valkenburg', 'valkenburg aan de geul', 'валкенбюрг', 'валкенбург'], plz: '6301', lat: 50.8652, lng: 5.8316 },
+      { name: 'Maastricht', aliases: ['maastricht', 'маастрихт'], plz: '6211', lat: 50.8514, lng: 5.6910 },
+      { name: 'Heerlen', aliases: ['heerlen', 'херлен'], plz: '6411', lat: 50.8882, lng: 5.9795 },
+      { name: 'Roermond', aliases: ['roermond', 'рурмонд'], plz: '6041', lat: 51.1942, lng: 5.9875 },
+      { name: 'Venlo', aliases: ['venlo', 'венло'], plz: '5911', lat: 51.3704, lng: 6.1724 },
+      { name: 'Enschede', aliases: ['enschede', 'энсхеде'], plz: '7511', lat: 52.2215, lng: 6.8937 },
+      { name: 'Arnhem', aliases: ['arnhem', 'арнем'], plz: '6811', lat: 51.9851, lng: 5.8987 },
+      { name: 'Nijmegen', aliases: ['nijmegen', 'неймеген'], plz: '6511', lat: 51.8126, lng: 5.8372 },
+      { name: 'Eindhoven', aliases: ['eindhoven', 'эйндховен'], plz: '5611', lat: 51.4416, lng: 5.4697 },
+      { name: 'Utrecht', aliases: ['utrecht', 'утрехт'], plz: '3511', lat: 52.0907, lng: 5.1214 },
+      { name: 'Amsterdam', aliases: ['amsterdam', 'амстердам'], plz: '1012', lat: 52.3676, lng: 4.9041 },
+      { name: 'Rotterdam', aliases: ['rotterdam', 'роттердам'], plz: '3011', lat: 51.9244, lng: 4.4777 },
+      { name: 'Den Haag', aliases: ['den haag', "'s-gravenhage", 'гаага'], plz: '2511', lat: 52.0705, lng: 4.3007 }
     ];
 
     const STORAGE_KEY_SAVED = 'afisha_nrw_saved_v4';
@@ -526,6 +554,7 @@
       center: { name: 'Senden', plz: '48308', lat: 51.8528, lng: 7.4847 },
       radiusKm: 35,
       category: 'all',
+      countryFilter: 'all',
       periodFilter: 'all',
       dayFilter: 'all',
       indoorOnly: false,
@@ -596,18 +625,19 @@
     }
 
     function formatLocationLine(ev) {
+      const flag = (ev.country || 'DE').toUpperCase() === 'NL' ? '🇳🇱 ' : '🇩🇪 ';
       const city = (ev.city || '').trim();
       let venue = (ev.venue || '').trim();
       // Отрезаем случайный хвост описания из старых записей кэша
       venue = venue.split(/\s+(?:ab\s+\d|Veranstalter\b|\d{2}\.\d{2}\.20\d{2})/i)[0].trim();
 
       if (!venue || venue.toLowerCase() === city.toLowerCase()) {
-        return city;
+        return flag + city;
       }
       if (city && venue.toLowerCase().includes(city.toLowerCase())) {
-        return venue;
+        return flag + venue;
       }
-      return `${city} — ${venue}`;
+      return `${flag}${city} — ${venue}`;
     }
 
     function buildMapsUrl(ev) {
@@ -823,6 +853,8 @@
         filtered = withDistance.filter((ev) => state.savedIds.includes(ev.id));
       } else {
         filtered = withDistance.filter((ev) => {
+          const evCountry = (ev.country || 'DE').toUpperCase();
+          if (state.countryFilter !== 'all' && evCountry !== state.countryFilter) return false;
           if (state.radiusKm !== 999 && ev.distKm > state.radiusKm) return false;
           if (state.category !== 'all' && ev.category !== state.category) return false;
           if (!matchesDatePeriod(ev)) return false;
@@ -879,6 +911,11 @@
         btn.textContent = val === 999 ? t('allRegion') : `${val} ${t('kmUnit')}`;
       });
 
+      const countryMap = { all: 'countryAll', DE: 'countryDE', NL: 'countryNL' };
+      document.querySelectorAll('.country-btn').forEach((btn) => {
+        btn.textContent = t(countryMap[btn.dataset.country]);
+      });
+
       const periodMap = { all: 'periodAll', weekend: 'periodWeekend', '7d': 'period7d', '30d': 'period30d' };
       document.querySelectorAll('.period-btn').forEach((btn) => {
         btn.textContent = t(periodMap[btn.dataset.period]);
@@ -924,6 +961,13 @@
         btn.className = active
           ? 'radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition bg-orange-500/20 text-orange-300 border-orange-500'
           : 'radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600';
+      });
+
+      document.querySelectorAll('.country-btn').forEach((btn) => {
+        const active = btn.dataset.country === state.countryFilter;
+        btn.className = active
+          ? 'country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition bg-orange-500/20 text-orange-300 border-orange-500'
+          : 'country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600';
       });
 
       document.querySelectorAll('.period-btn').forEach((btn) => {
@@ -1136,7 +1180,7 @@
       }
 
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q=${encodeURIComponent(query)}`);
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de,nl&q=${encodeURIComponent(query)}`);
         const data = await res.json();
         if (data && data.length > 0) {
           const shortName = data[0].display_name.split(',')[0];
@@ -1196,6 +1240,13 @@
         const btn = e.target.closest('.radius-btn');
         if (!btn) return;
         state.radiusKm = Number(btn.dataset.radius);
+        renderAll();
+      });
+
+      document.getElementById('countryFilterButtons').addEventListener('click', (e) => {
+        const btn = e.target.closest('.country-btn');
+        if (!btn) return;
+        state.countryFilter = btn.dataset.country;
         renderAll();
       });
 

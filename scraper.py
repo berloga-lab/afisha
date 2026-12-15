@@ -55,6 +55,23 @@ STATIC_SOURCES = [
     ("wmd", "christmas", "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-nordrhein-westfalen.html"),
 ]
 
+# Источники по Нидерландам (Лимбург / Валкенбюрг, приграничные провинции и общенациональные каталоги)
+NL_SOURCES = [
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/limburg", "Valkenburg"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/overijssel", "Enschede"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/gelderland", "Arnhem"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/noord-brabant", "Eindhoven"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/utrecht", "Utrecht"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/noord-holland", "Amsterdam"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/zuid-holland", "Rotterdam"),
+    ("nl_market", "flohmarkt", "https://www.vlooienmarktenkalender.nl/", ""),
+    ("nl_market", "christmas", "https://www.kerstmarkten.net/", ""),
+    ("nl_market", "christmas", "https://www.kerstmarkten.net/limburg/", "Valkenburg"),
+    ("nl_market", "christmas", "https://www.kerststadvalkenburg.nl/", "Valkenburg"),
+    ("nl_market", "fair", "https://www.visitzuidlimburg.nl/te-doen-in-zuid-limburg/agenda/", "Valkenburg"),
+]
+
 # Официальные городские афиши (Veranstaltungskalender) вокруг Зендена, Косфельда, Дюльмена и Мюнстерланда
 MUNICIPAL_SOURCES = [
     ("Coesfeld", "48653", [
@@ -113,16 +130,20 @@ KNOWN_DOMAINS = {
     "coesfeld.de", "senden-westfalen.de", "duelmen.de", "luedinghausen.de",
     "nottuln.de", "billerbeck.de", "havixbeck.de", "haltern-am-see.de",
     "stadt-muenster.de", "warendorf.de",
+    "meukisleuk.nl", "vlooienmarktenkalender.nl", "kerstmarkten.net",
+    "kerststadvalkenburg.nl", "visitzuidlimburg.nl",
     "facebook.com", "instagram.com", "youtube.com", "wikipedia.org",
     "amazon.de", "ebay.de", "kleinanzeigen.de", "google.com", "google.de",
     "bing.com", "duckduckgo.com", "pinterest.de",
 }
 
 DISCOVERY_QUERIES = [
-    "Flohmarkt Trödelmarkt Termine 48308 Senden Münsterland",
-    "Trödelmarkt Termine Dülmen Coesfeld Lüdinghausen aktuell",
-    "Weihnachtsmarkt Termine NRW Münsterland Ruhrgebiet",
-    "Flohmarkt Veranstalter NRW Termine",
+    ("de-de", "DE", "Flohmarkt Trödelmarkt Termine 48308 Senden Münsterland"),
+    ("de-de", "DE", "Trödelmarkt Termine Dülmen Coesfeld Lüdinghausen aktuell"),
+    ("de-de", "DE", "Weihnachtsmarkt Termine NRW Münsterland Ruhrgebiet"),
+    ("nl-nl", "NL", "rommelmarkt vlooienmarkt agenda Limburg Valkenburg Maastricht"),
+    ("nl-nl", "NL", "kerstmarkt kerststad Valkenburg Maastricht agenda"),
+    ("nl-nl", "NL", "rommelmarkt vlooienmarkt Enschede Gelderland agenda"),
 ]
 
 # База координат городов и районов НРВ (250+ населённых пунктов)
@@ -482,6 +503,80 @@ CITY_COORDS = {
     "osnabrück": (52.2799, 8.0472),
 }
 
+NL_CITY_COORDS = {
+    # Zuid-Limburg & Valkenburg (62xx–63xx)
+    "valkenburg": (50.8652, 5.8316),
+    "valkenburg aan de geul": (50.8652, 5.8316),
+    "maastricht": (50.8514, 5.6910),
+    "heerlen": (50.8882, 5.9795),
+    "kerkrade": (50.8659, 6.0625),
+    "landgraaf": (50.9081, 6.0286),
+    "sittard": (51.0017, 5.8694),
+    "geleen": (50.9711, 5.8292),
+    "sittard-geleen": (51.0017, 5.8694),
+    "gulpen": (50.8153, 5.8906),
+    "vaals": (50.7706, 6.0181),
+    "simpelveld": (50.8344, 5.9822),
+    "eijsden": (50.7778, 5.7111),
+    "meerssen": (50.8856, 5.7528),
+    "beek": (50.9394, 5.7961),
+    "stein": (50.9686, 5.7664),
+    "brunssum": (50.9456, 5.9708),
+    "hoensbroek": (50.9228, 5.9286),
+    "voerendaal": (50.8789, 5.9306),
+    "schin op geul": (50.8553, 5.8722),
+    "houthem": (50.8719, 5.7969),
+    # Noord- & Midden-Limburg
+    "roermond": (51.1942, 5.9875),
+    "weert": (51.2517, 5.7069),
+    "venlo": (51.3704, 6.1724),
+    "venray": (51.5256, 5.9747),
+    "echt": (51.1061, 5.8706),
+    "thorn": (51.1614, 5.8417),
+    # Overijssel & Gelderland (приграничные с НРВ)
+    "enschede": (52.2215, 6.8937),
+    "hengelo": (52.2659, 6.7931),
+    "almelo": (52.3567, 6.6625),
+    "oldenzaal": (52.3133, 6.9292),
+    "losser": (52.2611, 7.0042),
+    "haaksbergen": (52.1567, 6.7417),
+    "winterswijk": (51.9722, 6.7194),
+    "doetinchem": (51.9653, 6.2889),
+    "zutphen": (52.1383, 6.2017),
+    "deventer": (52.2550, 6.1639),
+    "apeldoorn": (52.2112, 5.9699),
+    "arnhem": (51.9851, 5.8987),
+    "nijmegen": (51.8126, 5.8372),
+    "zwolle": (52.5168, 6.0830),
+    # Noord-Brabant, Utrecht, Noord- & Zuid-Holland, Zeeland, Noord-NL
+    "eindhoven": (51.4416, 5.4697),
+    "tilburg": (51.5719, 5.0672),
+    "breda": (51.5719, 4.7683),
+    "'s-hertogenbosch": (51.6978, 5.3037),
+    "den bosch": (51.6978, 5.3037),
+    "helmond": (51.4793, 5.6570),
+    "utrecht": (52.0907, 5.1214),
+    "amersfoort": (52.1561, 5.3878),
+    "amsterdam": (52.3676, 4.9041),
+    "haarlem": (52.3874, 4.6462),
+    "alkmaar": (52.6324, 4.7534),
+    "rotterdam": (51.9244, 4.4777),
+    "den haag": (52.0705, 4.3007),
+    "'s-gravenhage": (52.0705, 4.3007),
+    "leiden": (52.1601, 4.4970),
+    "delft": (52.0116, 4.3571),
+    "dordrecht": (51.8133, 4.6901),
+    "gouda": (52.0115, 4.7105),
+    "groningen": (53.2194, 6.5665),
+    "leeuwarden": (53.2012, 5.7999),
+    "assen": (52.9925, 6.5649),
+    "middelburg": (51.4988, 3.6109),
+    "goes": (51.5046, 3.8889),
+    "vlissingen": (51.4426, 3.5736),
+}
+
+CITY_COORDS.update(NL_CITY_COORDS)
+
 NRW_PLZ3_COORDS = {
     "320": (52.11, 8.67), "321": (52.09, 8.75), "322": (52.20, 8.59),
     "323": (52.31, 8.62), "324": (52.29, 8.91), "325": (52.20, 8.80),
@@ -642,6 +737,25 @@ RU_TO_DE_CITY = {
     "везель": "Wesel",
     "ксантен": "Xanten",
     "клеве": "Kleve",
+    "валкенбюрг": "Valkenburg",
+    "валкенбург": "Valkenburg",
+    "маастрихт": "Maastricht",
+    "херлен": "Heerlen",
+    "керкраде": "Kerkrade",
+    "ситтард": "Sittard",
+    "рурмонд": "Roermond",
+    "венло": "Venlo",
+    "энсхеде": "Enschede",
+    "хенгело": "Hengelo",
+    "арнем": "Arnhem",
+    "неймеген": "Nijmegen",
+    "эйндховен": "Eindhoven",
+    "тилбург": "Tilburg",
+    "бреда": "Breda",
+    "утрехт": "Utrecht",
+    "амстердам": "Amsterdam",
+    "роттердам": "Rotterdam",
+    "гаага": "Den Haag",
 }
 
 SPAM_KEYWORDS = (
@@ -659,12 +773,15 @@ INDOOR_KEYWORDS = (
     "turnhalle", "mehrzweckhalle", "westfalenhalle", "vestlandhalle",
     "parkhaus", "einkaufszentrum", "eventcenter", "mensa", "seestadthalle",
     "schützenhalle", "ladenpassage", "trödelhalle", "trödelscheune",
-    "wetterunabhängig", "крытой", "в залах", "павильон",
+    "wetterunabhängig", "overdekt", "binnen", "sporthal", "evenementenhal",
+    "beurshal", "megaland", "mecc", "ijsselhallen", "brabanthallen", "jaarbeurs",
+    "крытой", "в залах", "павильон",
 )
 
 CHRISTMAS_KEYWORDS = (
     "weihnacht", "advent", "nikolaus", "christkind", "glühwein", "winterdorf",
     "winterzauber", "hüttenzauber", "lichtermarkt", "sternenmarkt", "krippenmarkt",
+    "kerstmarkt", "kerststad", "winterfair", "kerstfair", "kerstdorp", "winterwonderland",
     "x-mas", "xmas", "рождествен", "новогодн",
 )
 
@@ -675,6 +792,7 @@ FAIR_KEYWORDS = (
     "krammarkt", "wintermarkt", "rummel",
     "karneval", "fasching", "rosenmontag", "optocht", "umzug", "osterfeuer",
     "frühlingsfest", "herbstfest", "sommerfest", "open air", "open-air",
+    "jaarmarkt", "braderie", "stadsfeest", "kermis", "carnaval", "vrijmarkt", "koningsdag",
 )
 
 FLOHMARKT_KEYWORDS = (
@@ -683,12 +801,15 @@ FLOHMARKT_KEYWORDS = (
     "nachtflohmarkt", "hallenflohmarkt", "hoftrödel", "garagenflohmarkt",
     "schallplatten", "spielzeug", "modellbahn",
     "filmbörse", "comic", "retro games", "kleiderwirbel", "mädchen klamotte",
+    "rommelmarkt", "vlooienmarkt", "kofferbakmarkt", "curiosa", "brocante",
+    "verzamelbeurs", "tweedehands", "boekenmarkt", "platenbeurs", "snuffelmarkt",
 )
 
 STRICT_FLOH_TITLE_WORDS = (
     "flohmarkt", "floh- und trödelmarkt", "trödelmarkt", "trödel",
     "kinderbasar", "kleidermarkt", "mädelsflohmarkt", "nachtflohmarkt",
     "hallenflohmarkt", "modellbahn", "schallplatten", "filmbörse",
+    "rommelmarkt", "vlooienmarkt", "kofferbakmarkt", "brocante", "snuffelmarkt",
 )
 
 MUNICIPAL_RELEVANT_WORDS = (
@@ -757,13 +878,37 @@ GERMAN_MONTHS = {
     "januar": 1, "februar": 2, "märz": 3, "maerz": 3, "april": 4,
     "mai": 5, "juni": 6, "juli": 7, "august": 8,
     "september": 9, "oktober": 10, "november": 11, "dezember": 12,
+    # Нидерландские названия и сокращения месяцев
+    "januari": 1, "jan": 1,
+    "februari": 2, "feb": 2,
+    "maart": 3, "mrt": 3,
+    "apr": 4,
+    "mei": 5,
+    "juni": 6, "jun": 6,
+    "juli": 7, "jul": 7,
+    "augustus": 8, "aug": 8,
+    "sep": 9, "sept": 9,
+    "oktober": 10, "okt": 10,
+    "nov": 11,
+    "december": 12, "dec": 12,
 }
+_MONTH_NAMES_PAT = "|".join(sorted(GERMAN_MONTHS.keys(), key=len, reverse=True))
 GERMAN_NAMED_DATE_RE = re.compile(
-    r"\b(\d{1,2})\.?\s+(Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\s+(20\d{2})\b",
+    r"\b(\d{1,2})\.?\s+(" + _MONTH_NAMES_PAT + r")\.?\s+(20\d{2})\b",
     re.I,
 )
 GERMAN_NAMED_NO_YEAR_RE = re.compile(
-    r"\b(\d{1,2})\.?\s+(Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b",
+    r"\b(\d{1,2})\.?\s+(" + _MONTH_NAMES_PAT + r")\.?\b",
+    re.I,
+)
+NL_DASH_DATE_RE = re.compile(r"\b(\d{1,2})-(\d{1,2})-(20\d{2})\b")
+NL_PLZ_CITY_RE = re.compile(r"\b(\d{4}\s?[A-Z]{2})[\s,\-–]+([A-Z][A-Za-zÀ-ÿ\-/() ']{1,42})")
+NL_STREET_RE = re.compile(
+    r"\b([A-ZÀ-ÿ][a-zà-ÿ\-]+(?:straat|laan|plein|weg|markt|kade|singel|gracht|dreef|pad|hof|baan)(?:\s*\d{1,4}[a-zA-Z]?)?)\b"
+)
+NL_LANDMARK_RE = re.compile(
+    r"\b(Gemeentegrot|Fluweelengrot|MergelRijk|Wilhelminagrot|Kerststad\s+Valkenburg|"
+    r"Vrijthof|Marktplein|MECC\s+Maastricht|MECC|Brabanthallen|Jaarbeurs|IJsselhallen|Megaland)\b",
     re.I,
 )
 
@@ -801,6 +946,23 @@ CITY_BOUNDARY_PATTERNS = [
     for known in KNOWN_CITIES_BY_LEN
     if len(known) >= 4
 ]
+NL_CITIES_BY_LEN = sorted(NL_CITY_COORDS.keys(), key=len, reverse=True)
+NL_CITY_BOUNDARY_PATTERNS = [
+    (known, re.compile(r"\b" + re.escape(known) + r"\b", re.I))
+    for known in NL_CITIES_BY_LEN
+    if len(known) >= 4
+]
+
+
+def find_known_nl_city_in_text(text: str) -> str:
+    if not text:
+        return ""
+    for known, pat in NL_CITY_BOUNDARY_PATTERNS:
+        m = pat.search(text)
+        if m:
+            matched = m.group(0)
+            return matched[0].upper() + matched[1:]
+    return ""
 
 
 def normalize_de_ascii(s: str) -> str:
@@ -1113,11 +1275,11 @@ def discover_new_market_sites(today: date) -> dict:
     by_domain = {item["domain"]: item for item in existing.get("candidates", []) if item.get("domain")}
     candidate_urls = []
 
-    for q in DISCOVERY_QUERIES:
+    for kl, country_code, q in DISCOVERY_QUERIES:
         try:
             resp = requests.post(
                 "https://html.duckduckgo.com/html/",
-                data={"q": q, "kl": "de-de"},
+                data={"q": q, "kl": kl},
                 headers=HEADERS,
                 timeout=15,
             )
@@ -1131,14 +1293,14 @@ def discover_new_market_sites(today: date) -> dict:
                 netloc = urlparse(real_url).netloc.lower().removeprefix("www.")
                 if not netloc or any(netloc == kd or netloc.endswith("." + kd) for kd in KNOWN_DOMAINS):
                     continue
-                candidate_urls.append((netloc, real_url, q))
+                candidate_urls.append((netloc, real_url, q, country_code))
             time.sleep(0.5)
         except Exception as exc:
             print(f"[discover] Ошибка поиска '{q}': {exc}")
 
     checked_domains = set()
-    for domain, url, query_used in candidate_urls:
-        if domain in checked_domains or len(checked_domains) >= 12:
+    for domain, url, query_used, country_code in candidate_urls:
+        if domain in checked_domains or len(checked_domains) >= 14:
             continue
         checked_domains.add(domain)
 
@@ -1152,21 +1314,26 @@ def discover_new_market_sites(today: date) -> dict:
             text = re.sub(r"\s+", " ", page_soup.get_text(" ", strip=True))
 
             future_dates = 0
-            for m in GERMAN_DATE_RE.finditer(text):
-                try:
-                    d = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
-                    if today <= d <= today + timedelta(days=180):
-                        future_dates += 1
-                except ValueError:
-                    pass
+            for pat in (GERMAN_DATE_RE, NL_DASH_DATE_RE):
+                for m in pat.finditer(text):
+                    try:
+                        d = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+                        if today <= d <= today + timedelta(days=180):
+                            future_dates += 1
+                    except ValueError:
+                        pass
 
-            plz_hits = len(PLZ_CITY_RE.findall(text))
-            has_market_words = any(w in text.lower() for w in ("flohmarkt", "trödelmarkt", "weihnachtsmarkt", "jahrmarkt"))
+            plz_hits = len(PLZ_CITY_RE.findall(text)) + len(NL_PLZ_CITY_RE.findall(text))
+            has_market_words = any(
+                w in text.lower()
+                for w in ("flohmarkt", "trödelmarkt", "weihnachtsmarkt", "jahrmarkt", "rommelmarkt", "vlooienmarkt", "kerstmarkt")
+            )
 
             if has_market_words and (future_dates >= 2 or plz_hits >= 2):
                 prev = by_domain.get(domain, {})
                 by_domain[domain] = {
                     "domain": domain,
+                    "country": country_code,
                     "url": url,
                     "page_title": page_title,
                     "future_dates_found": max(future_dates, prev.get("future_dates_found", 0)),
@@ -1176,7 +1343,7 @@ def discover_new_market_sites(today: date) -> dict:
                     "last_checked": today.isoformat(),
                     "status": "ready_to_add",
                 }
-                print(f"[discover] Найден новый живой сайт: {domain} (дат: {future_dates}, адресов: {plz_hits})")
+                print(f"[discover] Найден новый живой сайт ({country_code}): {domain} (дат: {future_dates}, адресов: {plz_hits})")
             time.sleep(0.35)
         except Exception:
             continue
@@ -1185,11 +1352,11 @@ def discover_new_market_sites(today: date) -> dict:
         by_domain.values(),
         key=lambda x: (x.get("future_dates_found", 0), x.get("plz_addresses_found", 0)),
         reverse=True,
-    )[:40]
+    )[:50]
 
     result_payload = {
         "updated_at": datetime.now(TZ).strftime("%Y-%m-%d %H:%M %Z"),
-        "note": "Новые сайты с ярмарками и барахолками NRW, найденные автоматически",
+        "note": "Новые сайты с ярмарками и барахолками DE/NL, найденные автоматически",
         "candidates": sorted_candidates,
     }
     save_discovered_sources(result_payload)
@@ -1385,7 +1552,16 @@ class Geocoder:
         self.max_street_calls = max_street_calls
         self.dirty = False
 
-    def lookup(self, city: str, plz: str = "", venue: str = ""):
+    def _in_country_bounds(self, lat: float, lng: float, country: str) -> bool:
+        if country == "NL":
+            return 50.7 <= lat <= 53.6 and 3.3 <= lng <= 7.3
+        return 50.3 <= lat <= 52.6 and 5.8 <= lng <= 9.5
+
+    def lookup(self, city: str, plz: str = "", venue: str = "", country: str = "DE"):
+        country = (country or "DE").upper()
+        country_name = "Netherlands" if country == "NL" else "Germany"
+        cc_param = country.lower()
+
         city_clean = re.sub(r"\s+", " ", (city or "").strip())
         city_base = re.split(r"[,(/]| - ", city_clean)[0].strip()
 
@@ -1394,21 +1570,21 @@ class Geocoder:
             street_hint = ""
 
         if street_hint:
-            street_key = f"st|{street_hint.lower()}|{plz}|{city_clean.lower()}"
+            street_key = f"st|{country}|{street_hint.lower()}|{plz}|{city_clean.lower()}"
             if street_key in self.cache:
                 val = self.cache[street_key]
                 if val:
                     return tuple(val)
             elif self.street_calls < self.max_street_calls:
-                query_st = f"{street_hint}, {plz} {city_clean}, Germany".strip()
+                query_st = f"{street_hint}, {plz} {city_clean}, {country_name}".strip()
                 query_st = re.sub(r"\s+", " ", query_st)
                 try:
                     self.street_calls += 1
                     time.sleep(1.05)
                     resp = requests.get(
                         "https://nominatim.openstreetmap.org/search",
-                        params={"format": "json", "limit": 1, "countrycodes": "de", "q": query_st},
-                        headers={"User-Agent": "MarktRadar-Bot/1.5 (berloga-lab)"},
+                        params={"format": "json", "limit": 1, "countrycodes": cc_param, "q": query_st},
+                        headers={"User-Agent": "MarktRadar-Bot/1.6 (berloga-lab)"},
                         timeout=10,
                     )
                     if resp.status_code == 200:
@@ -1416,7 +1592,7 @@ class Geocoder:
                         if data:
                             lat = float(data[0]["lat"])
                             lng = float(data[0]["lon"])
-                            if 50.3 <= lat <= 52.6 and 5.8 <= lng <= 9.5:
+                            if self._in_country_bounds(lat, lng, country):
                                 coords_st = (round(lat, 5), round(lng, 5))
                                 self.cache[street_key] = list(coords_st)
                                 self.dirty = True
@@ -1426,37 +1602,38 @@ class Geocoder:
                 except Exception as exc:
                     print(f"[geo] Ошибка геокодинга улицы '{query_st}': {exc}")
 
+        coord_dict = NL_CITY_COORDS if country == "NL" else CITY_COORDS
         candidates = [city_clean.lower(), normalize_de_ascii(city_clean)]
-        if "-" in city_clean:
+        if "-" in city_clean and country != "NL":
             right_p = city_clean.split("-", 1)[-1].strip().lower()
             left_p = city_clean.split("-", 1)[0].strip().lower()
             candidates.extend([right_p, normalize_de_ascii(right_p), left_p, normalize_de_ascii(left_p)])
         candidates.extend([city_base.lower(), normalize_de_ascii(city_base)])
 
         for candidate in candidates:
-            if candidate in CITY_COORDS:
-                return CITY_COORDS[candidate]
+            if candidate in coord_dict:
+                return coord_dict[candidate]
         low = normalize_de_ascii(city_clean)
-        for known, coords in CITY_COORDS.items():
+        for known, coords in coord_dict.items():
             if len(known) >= 5 and known in low:
                 return coords
 
-        cache_key = f"{plz}|{city_base.lower()}" if plz else city_base.lower()
+        cache_key = f"{country}|{plz}|{city_base.lower()}" if plz else f"{country}|{city_base.lower()}"
         if cache_key in self.cache:
             val = self.cache[cache_key]
             if val:
                 return tuple(val)
 
         if self.city_calls < self.max_city_calls and (city_base or plz):
-            query = f"{plz} {city_base}, Germany".strip()
+            query = f"{plz} {city_base}, {country_name}".strip()
             query = re.sub(r"\s+", " ", query)
             try:
                 self.city_calls += 1
                 time.sleep(1.05)
                 resp = requests.get(
                     "https://nominatim.openstreetmap.org/search",
-                    params={"format": "json", "limit": 1, "countrycodes": "de", "q": query},
-                    headers={"User-Agent": "MarktRadar-Bot/1.5 (berloga-lab)"},
+                    params={"format": "json", "limit": 1, "countrycodes": cc_param, "q": query},
+                    headers={"User-Agent": "MarktRadar-Bot/1.6 (berloga-lab)"},
                     timeout=10,
                 )
                 if resp.status_code == 200:
@@ -1464,7 +1641,7 @@ class Geocoder:
                     if data:
                         lat = float(data[0]["lat"])
                         lng = float(data[0]["lon"])
-                        if 50.3 <= lat <= 52.6 and 5.8 <= lng <= 9.5:
+                        if self._in_country_bounds(lat, lng, country):
                             self.cache[cache_key] = [round(lat, 5), round(lng, 5)]
                             self.dirty = True
                             return (round(lat, 5), round(lng, 5))
@@ -1473,7 +1650,7 @@ class Geocoder:
             except Exception as exc:
                 print(f"[geo] Ошибка геокодинга '{query}': {exc}")
 
-        if plz and len(plz) == 5 and plz[:3] in NRW_PLZ3_COORDS:
+        if country == "DE" and plz and len(plz) == 5 and plz[:3] in NRW_PLZ3_COORDS:
             return NRW_PLZ3_COORDS[plz[:3]]
 
         return None
@@ -1552,6 +1729,54 @@ def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date 
     if len(parsed_full) == 1:
         return parsed_full[0], parsed_full[0]
 
+    dash_matches = NL_DASH_DATE_RE.findall(text or "")
+    parsed_dash = []
+    for d_tup in dash_matches:
+        try:
+            parsed_dash.append(date(int(d_tup[2]), int(d_tup[1]), int(d_tup[0])))
+        except ValueError:
+            pass
+    if len(parsed_dash) >= 2:
+        start_d = min(parsed_dash)
+        end_d = max(parsed_dash)
+        if (end_d - start_d).days <= 65:
+            return start_d, end_d
+        return start_d, start_d
+    if len(parsed_dash) == 1:
+        return parsed_dash[0], parsed_dash[0]
+
+    named_full = GERMAN_NAMED_DATE_RE.findall(text or "")
+    if len(named_full) >= 2:
+        parsed_nf = []
+        for m_tup in named_full:
+            mon = GERMAN_MONTHS.get(m_tup[1].lower())
+            if mon:
+                try:
+                    parsed_nf.append(date(int(m_tup[2]), mon, int(m_tup[0])))
+                except ValueError:
+                    pass
+        if len(parsed_nf) >= 2:
+            s_nf, e_nf = min(parsed_nf), max(parsed_nf)
+            if (e_nf - s_nf).days <= 65:
+                return s_nf, e_nf
+            return s_nf, s_nf
+
+    named_noyear = GERMAN_NAMED_NO_YEAR_RE.findall(text or "")
+    if len(named_noyear) >= 2 and not named_full:
+        parsed_ny = []
+        for m_tup in named_noyear:
+            mon = GERMAN_MONTHS.get(m_tup[1].lower())
+            if mon:
+                yr = ref_year + 1 if (ref_year == 2026 and mon <= 3) else ref_year
+                try:
+                    parsed_ny.append(date(yr, mon, int(m_tup[0])))
+                except ValueError:
+                    pass
+        if len(parsed_ny) >= 2:
+            s_ny, e_ny = min(parsed_ny), max(parsed_ny)
+            if (e_ny - s_ny).days <= 65:
+                return s_ny, e_ny
+
     d_named = parse_any_german_date(text or "", ref_year=ref_year)
     if d_named:
         return d_named, d_named
@@ -1617,10 +1842,177 @@ def ru_city_to_de(ru_name: str) -> str:
     return clean
 
 
-def make_event_id(city: str, ev_date: str, title: str) -> str:
+def make_event_id(city: str, ev_date: str, title: str, country: str = "DE") -> str:
     clean_t = re.sub(r"\W+", "", title.lower())[:30]
-    raw = f"{city.lower().strip()}|{ev_date}|{clean_t}"
+    raw = f"{country.upper()}|{city.lower().strip()}|{ev_date}|{clean_t}"
     return "ev-" + hashlib.md5(raw.encode("utf-8")).hexdigest()[:12]
+
+
+def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, fallback_city: str = "") -> list[dict]:
+    """Универсальный парсер нидерландских барахолок, ярмарок и рождественских рынков."""
+    results = []
+    seen_local = set()
+    ref_year = datetime.now(TZ).year
+
+    # 1. Проверяем JSON-LD Event (используется на visitzuidlimburg.nl, kerststadvalkenburg.nl и др.)
+    for script_tag in soup.find_all("script", type="application/ld+json"):
+        try:
+            raw_json = script_tag.string or script_tag.get_text()
+            if not raw_json:
+                continue
+            data = json.loads(raw_json)
+            nodes = data if isinstance(data, list) else (data.get("@graph", [data]) if isinstance(data, dict) else [])
+            for node in nodes:
+                if not isinstance(node, dict):
+                    continue
+                if "Event" not in str(node.get("@type", "")):
+                    continue
+                raw_title = re.sub(r"\s+", " ", str(node.get("name", ""))).strip()
+                desc = re.sub(r"\s+", " ", str(node.get("description", ""))).strip()
+                combined = f"{raw_title} {desc}"
+                if len(raw_title) < 4 or is_spam(combined):
+                    continue
+
+                start_raw = str(node.get("startDate", ""))[:10]
+                end_raw = str(node.get("endDate", ""))[:10] or start_raw
+                try:
+                    start_d = date.fromisoformat(start_raw)
+                    end_d = date.fromisoformat(end_raw)
+                except ValueError:
+                    continue
+
+                loc_obj = node.get("location") or {}
+                loc_name = loc_obj.get("name", "") if isinstance(loc_obj, dict) else ""
+                addr_obj = loc_obj.get("address", {}) if isinstance(loc_obj, dict) else {}
+                city_cand = ""
+                plz_cand = ""
+                street_str = ""
+                if isinstance(addr_obj, dict):
+                    city_cand = str(addr_obj.get("addressLocality", "")).strip()
+                    plz_cand = str(addr_obj.get("postalCode", "")).strip()
+                    street_str = str(addr_obj.get("streetAddress", "")).strip()
+                else:
+                    street_str = str(addr_obj)
+
+                city = find_known_nl_city_in_text(f"{city_cand} {loc_name} {combined}") or city_cand or fallback_city
+                if not city:
+                    continue
+
+                cat = classify_category(combined, default_cat, title=raw_title)
+                def_prefix = "Kerstmarkt" if cat == "christmas" else "Rommelmarkt"
+                title = sanitize_title(raw_title, city, default_prefix=def_prefix)
+                venue_parts = [p for p in [loc_name, street_str, f"{plz_cand} {city}".strip()] if p]
+                venue = ", ".join(dict.fromkeys(venue_parts))[:120]
+                time_str = parse_time(f"{node.get('startDate', '')} {combined}", default_time="10:00 – 17:00")
+
+                local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
+                if local_key not in seen_local:
+                    seen_local.add(local_key)
+                    results.append({
+                        "title": title,
+                        "city": city,
+                        "country": "NL",
+                        "plz": plz_cand,
+                        "venue": venue,
+                        "date": start_d,
+                        "end_date": end_d if end_d >= start_d else start_d,
+                        "time": time_str,
+                        "indoor": detect_indoor(combined),
+                        "category": cat,
+                        "description": "",
+                        "source": source_domain,
+                        "raw_text": combined[:400],
+                    })
+        except Exception:
+            continue
+
+    # 2. Разбор HTML-блоков и таблиц с датами и городами Нидерландов
+    for block in soup.find_all(["article", "li", "tr", "div"]):
+        raw_multiline = block.get_text("\n", strip=True)
+        text = re.sub(r"\s+", " ", raw_multiline).strip()
+        if len(text) < 22 or len(text) > 950:
+            continue
+        if len(block.find_all(["h2", "h3", "h4"])) > 1:
+            continue
+        if is_spam(text) or "geannuleerd" in text.lower() or "afgelast" in text.lower():
+            continue
+
+        start_d, end_d = parse_date_span(text, ref_year)
+        if not start_d:
+            continue
+
+        plz = ""
+        city = ""
+        m_nl_plz = NL_PLZ_CITY_RE.search(text)
+        if m_nl_plz:
+            plz = m_nl_plz.group(1).strip()
+            city = find_known_nl_city_in_text(m_nl_plz.group(2)) or m_nl_plz.group(2).split(",")[0].strip()[:35]
+
+        if not city:
+            city = find_known_nl_city_in_text(text) or fallback_city
+        if not city:
+            continue
+
+        raw_title = ""
+        for tag in block.find_all(["h2", "h3", "h4", "a", "strong"]):
+            cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
+            if len(cand) < 4 or len(cand) > 120:
+                continue
+            if GERMAN_DATE_RE.fullmatch(cand) or NL_DASH_DATE_RE.fullmatch(cand) or TIME_RE.fullmatch(cand):
+                continue
+            if BAD_TITLE_RE.fullmatch(cand) or cand.lower() == city.lower():
+                continue
+            raw_title = cand
+            break
+
+        if not raw_title:
+            continue
+
+        combined = f"{raw_title} {text}"
+        cat = classify_category(combined, default_cat, title=raw_title)
+        def_prefix = "Kerstmarkt" if cat == "christmas" else "Rommelmarkt"
+        title = sanitize_title(raw_title, city, default_prefix=def_prefix)
+
+        nl_street = ""
+        m_st = NL_STREET_RE.search(text)
+        if m_st:
+            nl_street = m_st.group(1).strip()
+        nl_lm = ""
+        m_lm = NL_LANDMARK_RE.search(text)
+        if m_lm:
+            nl_lm = m_lm.group(1).strip()
+
+        venue_parts = []
+        if nl_lm and nl_lm.lower() not in city.lower():
+            venue_parts.append(nl_lm)
+        if nl_street and nl_street.lower() not in city.lower():
+            venue_parts.append(nl_street)
+        venue_parts.append(f"{plz} {city}".strip())
+        venue = ", ".join(venue_parts)[:120]
+
+        def_time = "11:00 – 20:00" if cat == "christmas" else "09:30 – 16:30"
+        local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
+        if local_key in seen_local:
+            continue
+        seen_local.add(local_key)
+
+        results.append({
+            "title": title,
+            "city": city,
+            "country": "NL",
+            "plz": plz,
+            "venue": venue,
+            "date": start_d,
+            "end_date": end_d or start_d,
+            "time": parse_time(raw_multiline, default_time=def_time),
+            "indoor": detect_indoor(combined),
+            "category": cat,
+            "description": "",
+            "source": source_domain,
+            "raw_text": text[:400],
+        })
+
+    return results
 
 
 def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
@@ -2491,6 +2883,30 @@ def main():
                     break
                 time.sleep(0.2)
 
+    # 2b. Источники по Нидерландам (Лимбург / Валкенбюрг, приграничные провинции и общенациональные каталоги)
+    st_nl = source_stats.setdefault("nl_sources", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+    for _, nl_cat, nl_url, nl_fallback_city in NL_SOURCES:
+        st_nl["total_urls"] += 1
+        try:
+            resp = requests.get(nl_url, headers=HEADERS, timeout=18)
+            if resp.status_code == 200:
+                st_nl["ok_urls"] += 1
+                domain = urlparse(nl_url).netloc.lower().removeprefix("www.")
+                nl_items = parse_nl_markets(
+                    BeautifulSoup(resp.text, "html.parser"),
+                    nl_cat,
+                    domain,
+                    fallback_city=nl_fallback_city,
+                )
+                st_nl["raw_found"] += len(nl_items)
+                raw_items.extend(nl_items)
+                print(f"[ok]   nl_market ({nl_url}) -> найдено {len(nl_items)}")
+            else:
+                print(f"[skip] nl_market ({nl_url}) -> HTTP {resp.status_code}")
+        except Exception as exc:
+            print(f"[err]  nl_market ({nl_url}) -> {exc}")
+        time.sleep(0.25)
+
     # 3. Все 18 PLZ-зон НРВ
     for plz2 in NRW_PLZ_PREFIXES:
         pages_limit = 8 if plz2 in ("48", "59") else 4
@@ -2612,8 +3028,9 @@ def main():
         if ev_end < today or ev_date > max_date:
             continue
 
+        country = (item.get("country") or "DE").upper()
         plz = item.get("plz", "")
-        if plz and not is_nrw_plz(plz):
+        if country == "DE" and plz and not is_nrw_plz(plz):
             continue
 
         full_text = f"{item['title']} {item['venue']} {item.get('raw_text', '')}"
@@ -2624,13 +3041,13 @@ def main():
         if not city:
             continue
 
-        coords = item.get("preset_coords") or geocoder.lookup(city, plz, item.get("venue", ""))
+        coords = item.get("preset_coords") or geocoder.lookup(city, plz, item.get("venue", ""), country=country)
         if not coords:
             continue
         base_lat, base_lng = coords
 
         norm_title = re.sub(r"\W+", "", item["title"].lower())[:26]
-        dedup_key = (city.lower(), plz, ev_date.isoformat(), norm_title)
+        dedup_key = (country, city.lower(), plz, ev_date.isoformat(), norm_title)
         if dedup_key in seen_keys:
             continue
         seen_keys.add(dedup_key)
@@ -2649,7 +3066,8 @@ def main():
         )
 
         ev_obj = {
-            "id": make_event_id(city, ev_date.isoformat(), item["title"]),
+            "id": make_event_id(city, ev_date.isoformat(), item["title"], country=country),
+            "country": country,
             "title": item["title"],
             "category": item["category"],
             "city": city,
@@ -2733,7 +3151,7 @@ def main():
 
     payload = {
         "updated_at": now_dt.strftime("%Y-%m-%d %H:%M %Z"),
-        "region": "Germany / NRW",
+        "region": "Germany (NRW) & Netherlands",
         "source_health": source_stats,
         "discovered_candidates_count": len(discovered_info.get("candidates", [])),
         "events": final_events,
