@@ -1592,5 +1592,149 @@
   "50997|köln melan veranstaltungs gmbh buchen si": null,
   "50829|köln melan veranstaltungs gmbh buchen si": null,
   "50829|köln melan veranstaltungs gmbh bitte res": null,
-  "50825|köln tante astrid e": null
+  "50825|köln tante astrid e": null,
+  "st|rheinberg 11|47495|rheinberg": [
+    51.55171,
+    6.59321
+  ],
+  "st|im mediapark 7||köln": [
+    50.94859,
+    6.94347
+  ],
+  "st|neumarkt 30||köln": [
+    50.93661,
+    6.94499
+  ],
+  "st|am aegidiimarkt 48143|48143|münster": null,
+  "st|prinzipalmarkt 48143|48143|münster": [
+    51.96217,
+    7.62815
+  ],
+  "st|krammarkt 48155|48155|münster": null,
+  "st|am ring domagkstraße 61|48149|münster": [
+    51.96552,
+    7.60019
+  ],
+  "st|flohmarkt 48149|48149|münster": null,
+  "st|baumgartenplatz 48565|48565|steinfurt": null,
+  "st|coesfeld 07|48653|coesfeld": [
+    51.93602,
+    7.13345
+  ],
+  "st|dingstiege 71|48155|münster": [
+    51.98261,
+    7.67434
+  ],
+  "st|haidkamp 1|48739|legden": [
+    52.03899,
+    7.10657
+  ],
+  "st|trödelmarkt trödelmarkt 48565|48565|burgsteinfurt": null,
+  "st|trödelmarkt trödelmarkt 48653|48653|coesfeld": null,
+  "st|am bahnhof 1|48612|horstmar": [
+    52.0663,
+    7.32032
+  ],
+  "st|soester weihnachtsmarkt 59494|59494|soest": null,
+  "st|weihnachtsmarkt weihnachtsmarkt 10|59955|winterberg": null,
+  "st|trödelmarkt 59063|59063|hamm": null,
+  "st|modemarkt 59063|59063|hamm": null,
+  "59510|lippetal stahlwerk lippetaler": null,
+  "st|an der alten bahnhofstraße 166|44892|bochum": null,
+  "st|bochum ruhrpark 44791|44791|bochum": null,
+  "st|am revierpark 40|44627|herne": [
+    51.53295,
+    7.25571
+  ],
+  "st|löhrhof 1|45657|recklinghausen": [
+    51.61253,
+    7.19894
+  ],
+  "st|sulterkamp 70|45356|essen": [
+    51.48659,
+    6.97167
+  ],
+  "st|spielzeugmarkt 45527|45527|hattingen": null,
+  "47475|kamp": [
+    51.51581,
+    6.52022
+  ],
+  "42781|haan rieder-märkte regelmäßig stattfin": null,
+  "51702|bergneustadt grote": null,
+  "51702|bergneustadt": [
+    51.02851,
+    7.67975
+  ],
+  "51465|bergisch": [
+    50.99387,
+    7.15731
+  ],
+  "51427|bergisch": [
+    50.94954,
+    7.12921
+  ],
+  "52379|merode": [
+    50.7993,
+    6.39152
+  ],
+  "52538|gangelt back to the bits auch": null,
+  "52382|niederzier": [
+    50.89303,
+    6.475
+  ],
+  "53545|linz": [
+    50.57866,
+    7.30265
+  ],
+  "53557|bad hönningen": [
+    50.52896,
+    7.33296
+  ],
+  "53119|bonn geide-märkte": null,
+  "53489|sinzig verein der briefmarken- und mün": null,
+  "53804|much geide-märkte lfd": null,
+  "53225|beuel-mitte lauber live": null,
+  "53804|much": [
+    50.90048,
+    7.40692
+  ],
+  "53498|bad breisig": [
+    50.49682,
+    7.266
+  ],
+  "32694|dörentrup": [
+    52.03383,
+    9.03246
+  ],
+  "32289|rödinghausen": [
+    52.23581,
+    8.49733
+  ],
+  "33415|kaunitz": [
+    51.85544,
+    8.56603
+  ],
+  "33602|mitte lauber live": null,
+  "33449|langenberg": [
+    51.76711,
+    8.31913
+  ],
+  "57076|siefgen": [
+    50.89114,
+    6.20328
+  ],
+  "49186|bad iburg": [
+    52.14781,
+    8.05337
+  ],
+  "49459|lembruch birgit": null,
+  "49593|bersenbrück": [
+    52.56314,
+    7.94399
+  ],
+  "49082|osanbrück": null,
+  "49179|ostercappeln": [
+    52.37618,
+    8.20373
+  ]
 }
