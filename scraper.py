@@ -1033,7 +1033,7 @@ LANDMARK_RE = re.compile(
 )
 
 BAD_TITLE_RE = re.compile(
-    r"^\[?\s*(?:alle\s+)?(?:mehr(?:\s+informatie|\s+info)?|details|info|karte|weiterlesen|bekijk(?:\s+meer)?|meer|подробности)\s*\]?$",
+    r"^\[?\s*(alle\s+)?(mehr(\s+(informatie|info))?|details|info|karte|weiterlesen|bekijk(\s+meer)?|meer|подробности)\s*\]?$",
     re.I,
 )
 JUNK_BETEP_RE = re.compile(
@@ -2096,22 +2096,32 @@ def make_event_id(city: str, ev_date: str, title: str, country: str = "DE") -> s
     return "ev-" + hashlib.md5(raw.encode("utf-8")).hexdigest()[:12]
 
 
+NL_BOILERPLATE_TAIL_RE = re.compile(
+    r"\s*(?:\(Gemeente\b|\bLigt\s+aan\b|\bGelegen\s+aan\b|\bBurgermeester\b|\bBurgemeester\b|\bMeer\s+informatie\b).*$",
+    re.I,
+)
+
+
 def clean_nl_title(raw_title: str, city: str) -> str:
-    """Очищает заголовок нидерландской карточки от приклеенных дат, ', Nederland' и дубля города."""
+    """Очищает заголовок нидерландской карточки от приклеенных дат, описаний местности, ', Nederland' и дубля города."""
     t = re.sub(r"\s+", " ", raw_title or "").strip(" *|/:;-·")
-    # Отрезаем хвост начиная с даты в конце строки
+    if re.fullmatch(r"meer\s+(?:informatie|info)|bekijk(?:\s+meer)?|details|info", t, flags=re.I):
+        return ""
+    t = NL_BOILERPLATE_TAIL_RE.sub("", t).strip(" ,.-|")
     t = NL_SAME_MONTH_RANGE_RE.split(t)[0].strip(" ,.-|")
     t = GERMAN_NAMED_DATE_RE.split(t)[0].strip(" ,.-|")
     t = GERMAN_NAMED_NO_YEAR_RE.split(t)[0].strip(" ,.-|")
     t = NL_DASH_DATE_RE.split(t)[0].strip(" ,.-|")
     t = GERMAN_DATE_RE.split(t)[0].strip(" ,.-|")
-    # Убираем ", Nederland" / "Nederland" и повтор города в конце ("Valkenburg Valkenburg")
     t = re.sub(r",?\s*Nederland\b.*$", "", t, flags=re.I).strip(" ,.-|")
     if city:
         esc_c = re.escape(city)
         t = re.sub(rf"\b({esc_c})\s+\1\b", r"\1", t, flags=re.I)
         t = re.sub(rf"\s+{esc_c}$", "", t, flags=re.I).strip(" ,.-|")
-    return t
+    # Если после обрезки осталась только заглушка "Tolkamer (Lobith)", оставляем короткое имя локации
+    if re.fullmatch(r"Tolkamer\s*\(Lobith\)", t, flags=re.I):
+        return "Rommelmarkt Tolkamer (Lobith)"
+    return t[:110]
 
 
 def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, fallback_city: str = "") -> list[dict]:
@@ -2223,24 +2233,28 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
         raw_title = ""
         for tag in block.find_all(["h1", "h2", "h3", "h4", "strong", "a"]):
             cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
-            if len(cand) < 4 or len(cand) > 130:
+            if len(cand) < 4 or len(cand) > 160:
                 continue
             if GERMAN_DATE_RE.fullmatch(cand) or NL_DASH_DATE_RE.fullmatch(cand) or NL_SLASH_DATE_RE.fullmatch(cand) or TIME_RE.fullmatch(cand):
                 continue
-            if BAD_TITLE_RE.fullmatch(cand) or cand.lower() == city.lower():
+            if BAD_TITLE_RE.fullmatch(cand) or re.search(r"\bmeer\s+informatie\b", cand, re.I) or cand.lower() == city.lower():
                 continue
-            raw_title = cand
-            break
+            cand_cleaned = clean_nl_title(cand, city)
+            if len(cand_cleaned) >= 4:
+                raw_title = cand_cleaned
+                break
 
         if not raw_title:
             for ln_item in [x.strip() for x in raw_multiline.splitlines() if x.strip()]:
-                if len(ln_item) >= 4 and len(ln_item) <= 130:
-                    if BAD_TITLE_RE.fullmatch(ln_item) or ln_item.lower() == city.lower():
+                if len(ln_item) >= 4 and len(ln_item) <= 160:
+                    if BAD_TITLE_RE.fullmatch(ln_item) or re.search(r"\bmeer\s+informatie\b", ln_item, re.I) or ln_item.lower() == city.lower():
                         continue
                     if parse_date_span(ln_item, ref_year)[0] and len(ln_item) < 32:
                         continue
-                    raw_title = ln_item
-                    break
+                    c_ln = clean_nl_title(ln_item, city)
+                    if len(c_ln) >= 4:
+                        raw_title = c_ln
+                        break
 
         if not raw_title and block.name == "a":
             lines_a = [ln.strip() for ln in raw_multiline.splitlines() if ln.strip()]
