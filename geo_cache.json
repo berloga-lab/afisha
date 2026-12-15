@@ -3135,5 +3135,149 @@
   "st|DE|hatschiergasse 12|53111|bonn": [
     50.73914,
     7.10494
-  ]
+  ],
+  "st|DE|rheinstraße 201|53332|bornheim": [
+    50.77425,
+    7.04343
+  ],
+  "st|DE|bell-straße 2|53332|bornheim": [
+    50.75895,
+    7.02504
+  ],
+  "st|DE|siebengebirgsring 4|53340|meckenheim": [
+    50.62497,
+    7.04212
+  ],
+  "st|DE|alte heerstraße 53|53757|sankt augustin": [
+    50.76744,
+    7.19393
+  ],
+  "st|DE|breuer-straße 17|53225|bonn": [
+    50.73846,
+    7.11505
+  ],
+  "st|DE|friedensplatz 5311|53111|bonn": [
+    50.7367,
+    7.09791
+  ],
+  "st|DE|schmittstrasse 17|53123|bonn-duisdorf": [
+    50.71391,
+    7.04908
+  ],
+  "st|DE|heerstraße 137a|53111|bonn": [
+    50.73767,
+    7.09063
+  ],
+  "st|DE|burger-straße 1a|53721|siegburg": [
+    50.79956,
+    7.18742
+  ],
+  "st|DE|lemgoerstrasse 16|32694|dörentrup": [
+    52.03566,
+    8.98835
+  ],
+  "st|DE|schlossallee 1|32339|espelkamp": [
+    52.34444,
+    8.57618
+  ],
+  "st|DE|am gelskamp 15|32758|detmold": [
+    51.94955,
+    8.85992
+  ],
+  "st|DE|schloßstraße 36a|32108|bad salzuflen": [
+    52.07397,
+    8.75899
+  ],
+  "st|DE|telekomplatz 2|32107|bad salzuflen": [
+    52.08828,
+    8.72853
+  ],
+  "st|DE|viktoriastr. 3242|32423|minden grillepark - wez": null,
+  "st|DE|kronenplatz 3275|32756|detmold": [
+    51.94116,
+    8.87492
+  ],
+  "st|DE|klingenbergstraße 11|32758|detmold": [
+    51.94784,
+    8.85646
+  ],
+  "st|DE|goebenstraße 51|32051|herford": [
+    52.12592,
+    8.6698
+  ],
+  "st|DE|schlossplatz 7|32756|detmold": null,
+  "st|DE|salzuflen telekomplatz 2|32107|bad salzuflen": null,
+  "st|DE|bünderstraße 2|32051|herford": [
+    52.12061,
+    8.66304
+  ],
+  "st|DE|lindbergh-ring 20|32756|detmold": [
+    51.94686,
+    8.90195
+  ],
+  "st|DE|steinmeisterstraße 13|32257|bünde": [
+    52.19902,
+    8.58989
+  ],
+  "st|DE|bunsenstraße 39|32657|lemgo": [
+    52.01689,
+    8.9081
+  ],
+  "st|DE|ringstraße 18|32584|löhne": [
+    52.20539,
+    8.78149
+  ],
+  "st|DE|alte heidewaldstraße 2|33332|gütersloh": [
+    51.88759,
+    8.3934
+  ],
+  "st|DE|recke-straße 40|33161|hövelhof": [
+    51.82859,
+    8.66056
+  ],
+  "st|DE|bielefeld 20|33689|bielefeld": [
+    51.93379,
+    8.60877
+  ],
+  "st|DE|hövelhof 03|33161|hövelhof": [
+    51.83332,
+    8.65515
+  ],
+  "st|DE|bielefeld 17|33602|bielefeld": [
+    52.01643,
+    8.55316
+  ],
+  "st|DE|bielefeld 17|33609|bielefeld": [
+    52.04254,
+    8.60772
+  ],
+  "st|DE|hövelhof 07|33161|hövelhof": [
+    51.83332,
+    8.65515
+  ],
+  "st|DE|bielefeld 14|33602|bielefeld": [
+    52.02497,
+    8.53501
+  ],
+  "st|DE|bielefeld 28|33609|bielefeld": [
+    52.04254,
+    8.60772
+  ],
+  "st|DE|hövelhof 04|33161|hövelhof": [
+    51.83332,
+    8.65515
+  ],
+  "st|DE|bielefeld 04|33602|bielefeld": [
+    52.01308,
+    8.56845
+  ],
+  "st|DE|hansestraße 1|33689|bielefeld": [
+    51.95168,
+    8.57113
+  ],
+  "st|DE|schützenplatz 1|33102|paderborn": [
+    51.73024,
+    8.74902
+  ],
+  "st|DE|auf dem venghauss-platz 3382|33824|werther (westf.)": null
 }
