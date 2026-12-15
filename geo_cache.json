@@ -2837,5 +2837,167 @@
   "DE|55232|alzey weiss veranstaltungsservice alze": null,
   "DE|55268|nieder-olm": null,
   "DE|56424|ebernhahn sammlerboersefrank militaria": null,
-  "DE|56424|ebernhahn sammlerboersefrank": null
+  "DE|56424|ebernhahn sammlerboersefrank": null,
+  "st|DE|jagenbergstraße 6|41468|neuss": [
+    51.1651,
+    6.75521
+  ],
+  "st|DE|genscher-straße 1|41564|kaarst": [
+    51.21088,
+    6.64126
+  ],
+  "st|DE|heinemann-straße 9|41564|kaarst": [
+    51.22684,
+    6.60043
+  ],
+  "st|DE|bataverstraße 93|41462|neuss": [
+    51.23133,
+    6.68492
+  ],
+  "st|DE|am nordpark 299|41069|mönchengladbach": [
+    51.18127,
+    6.3868
+  ],
+  "st|DE|schulring 6|41812|erkelenz": [
+    51.0823,
+    6.3084
+  ],
+  "st|DE|hohenzollernstraße 15|41061|mönchengladbach": [
+    51.20028,
+    6.43641
+  ],
+  "st|DE|schanzenstraße 1|41460|neuss": [
+    51.20093,
+    6.71547
+  ],
+  "st|DE|oststraße 1|42551|velbert": [
+    51.33857,
+    7.04426
+  ],
+  "st|DE|kattwinkelstraße 3|42929|wermelskirchen": [
+    51.13848,
+    7.21708
+  ],
+  "st|DE|einstein-straße 20|42119|wuppertal": [
+    51.24118,
+    7.14768
+  ],
+  "st|DE|norbertstraße 2|42131|essen": [
+    51.41842,
+    6.97897
+  ],
+  "st|DE|am sportplatz 26|42489|wülfrath": [
+    51.29977,
+    7.02021
+  ],
+  "st|DE|schmiedestraße 81|42279|wuppertal": [
+    51.31007,
+    7.25544
+  ],
+  "st|DE|westring 74|42329|wuppertal": [
+    51.23076,
+    7.07462
+  ],
+  "st|DE|alte ladestraße 4249|42499|hückeswagen": [
+    51.15269,
+    7.34118
+  ],
+  "st|DE|landstraße 40|42781|haan": [
+    51.20225,
+    7.03582
+  ],
+  "st|DE|roncalliplatz 1|50667|köln": [
+    50.94086,
+    6.95836
+  ],
+  "st|DE|venloerstraße 40|50672|köln": [
+    50.94299,
+    6.93516
+  ],
+  "st|DE|rudolfplatz 1|50674|köln": [
+    50.93642,
+    6.9402
+  ],
+  "st|DE|scheibenstrasse 40|50737|köln": [
+    50.98392,
+    6.95207
+  ],
+  "st|DE|planck-straße 9|50858|köln": [
+    50.88666,
+    7.06796
+  ],
+  "st|DE|martinstraße 29|50667|köln": [
+    50.93662,
+    6.95882
+  ],
+  "st|DE|godorfer hauptstraße 171|50997|köln": [
+    50.8614,
+    6.97145
+  ],
+  "st|DE|christianstraße 82|50825|köln": [
+    50.95149,
+    6.90906
+  ],
+  "st|DE|europaallee 35|50226|frechen": [
+    50.92351,
+    6.83707
+  ],
+  "st|DE|butzweilerstraße 51|50829|köln": [
+    50.98455,
+    6.89741
+  ],
+  "st|DE|wilhelmplatz 5073|50733|köln": [
+    50.96309,
+    6.95221
+  ],
+  "st|DE|hünefeld-straße 100|50829|köln": [
+    50.98921,
+    6.89432
+  ],
+  "st|DE|hahn-straße 15|50997|köln": [
+    50.8572,
+    6.97075
+  ],
+  "st|DE|meitner-straße 3|50321|brühl": [
+    50.83411,
+    6.92335
+  ],
+  "st|DE|frenzenstraße 201|50374|erftstadt": [
+    50.81643,
+    6.76511
+  ],
+  "st|DE|köln südbrücke 5067|50678|köln": null,
+  "st|DE|messeplatz 1|50679|köln": [
+    50.94827,
+    6.98394
+  ],
+  "st|DE|christianstrasse 82|50825|köln": [
+    50.95149,
+    6.90906
+  ],
+  "st|DE|sünner-straße 8|51103|köln": [
+    50.93535,
+    7.00869
+  ],
+  "st|DE|oberstraße 96|51149|köln": [
+    50.90018,
+    7.02132
+  ],
+  "st|DE|hauptstraße 92|51545|waldbröl": [
+    50.89634,
+    7.65723
+  ],
+  "st|DE|hauptstraße 81|51674|wiehl": [
+    50.94921,
+    7.5568
+  ],
+  "st|DE|adenauer-platz 3|51465|bergisch gladbach": [
+    50.99206,
+    7.13114
+  ],
+  "DE|35039|marburg haas veranstaltungen die platz": null,
+  "DE|35510|butzbach haas veranstaltungen die plat": null,
+  "DE|35576|wetzlar weiss veranstaltungsservice fl": null,
+  "DE|54293|trier s": null,
+  "DE|54338|schweich schweicher schatzkistchen geö": null
 }
