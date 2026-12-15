@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MarktRadar</title>
 
+  <!-- Аналитика посещений (GoatCounter): укажи свой код сайта вместо YOUR_SITE_CODE и раскомментируй -->
+  <!--
+  <script data-goatcounter="https://YOUR_SITE_CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  -->
+
   <!-- PWA настройки (без агрессивного Service Worker кэша) -->
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#020617" />
@@ -121,6 +126,16 @@
           <option value="de">🇩🇪 DE</option>
           <option value="nl">🇳🇱 NL</option>
         </select>
+
+        <button
+          id="btnShareApp"
+          type="button"
+          title="Поделиться"
+          class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-bold transition shrink-0 flex items-center gap-1"
+        >
+          <span>📤</span>
+          <span id="shareBtnText" class="hidden sm:inline">Поделиться</span>
+        </button>
 
         <button
           id="btnOpenAddModal"
@@ -356,6 +371,9 @@
       ru: {
         subtitle: 'Барахолки и ярмарки',
         addBtn: '+ Своё',
+        shareBtn: 'Поделиться',
+        shareText: 'MarktRadar — барахолки, ярмарки и рождественские рынки рядом:',
+        toastCopied: 'Ссылка скопирована',
         updatedPrefix: 'Обновлено:',
         loadingDb: 'Загрузка базы...',
         sourcePrefix: 'Источник:',
@@ -415,6 +433,9 @@
       ua: {
         subtitle: 'Барахолки та ярмарки',
         addBtn: '+ Своє',
+        shareBtn: 'Поділитися',
+        shareText: 'MarktRadar — барахолки, ярмарки та різдвяні ринки поруч:',
+        toastCopied: 'Посилання скопійовано',
         updatedPrefix: 'Оновлено:',
         loadingDb: 'Завантаження бази...',
         sourcePrefix: 'Джерело:',
@@ -474,6 +495,9 @@
       de: {
         subtitle: 'Floh- & Jahrmärkte',
         addBtn: '+ Neu',
+        shareBtn: 'Teilen',
+        shareText: 'MarktRadar — Floh-, Weihnachts- & Jahrmärkte in der Nähe:',
+        toastCopied: 'Link kopiert',
         updatedPrefix: 'Aktualisiert:',
         loadingDb: 'Daten werden geladen...',
         sourcePrefix: 'Quelle:',
@@ -533,6 +557,9 @@
       nl: {
         subtitle: 'Rommel- & jaarmarkten',
         addBtn: '+ Nieuw',
+        shareBtn: 'Delen',
+        shareText: 'MarktRadar — rommel-, kerst- & jaarmarkten in de buurt:',
+        toastCopied: 'Link gekopieerd',
         updatedPrefix: 'Bijgewerkt:',
         loadingDb: 'Gegevens laden...',
         sourcePrefix: 'Bron:',
@@ -1004,6 +1031,10 @@
     function applyStaticTranslations() {
       document.documentElement.lang = state.lang === 'ua' ? 'uk' : state.lang;
       document.getElementById('subtitleLabel').textContent = t('subtitle');
+      const shareTxtEl = document.getElementById('shareBtnText');
+      if (shareTxtEl) shareTxtEl.textContent = t('shareBtn');
+      const shareBtnEl = document.getElementById('btnShareApp');
+      if (shareBtnEl) shareBtnEl.title = t('shareBtn');
       document.getElementById('btnOpenAddModal').textContent = t('addBtn');
       document.getElementById('cityInput').placeholder = t('cityPlaceholder');
       document.getElementById('btnApplyCity').textContent = t('findBtn');
@@ -1476,7 +1507,49 @@
       });
     }
 
+    async function shareApp() {
+      const shareUrl = window.location.href;
+      const sharePayload = {
+        title: 'MarktRadar',
+        text: `${t('shareText')} (${state.center.name})`,
+        url: shareUrl
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(sharePayload);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast(t('toastCopied'));
+          return;
+        }
+      } catch {}
+
+      try {
+        const tmp = document.createElement('input');
+        tmp.value = shareUrl;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showToast(t('toastCopied'));
+      } catch {
+        showToast(shareUrl);
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      const shareBtn = document.getElementById('btnShareApp');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', shareApp);
+      }
       bindEvents();
       loadEventsData();
     });
