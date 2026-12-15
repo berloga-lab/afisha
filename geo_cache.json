@@ -3279,5 +3279,56 @@
     51.73024,
     8.74902
   ],
-  "st|DE|auf dem venghauss-platz 3382|33824|werther (westf.)": null
+  "st|DE|auf dem venghauss-platz 3382|33824|werther (westf.)": null,
+  "st|DE|wilhelmstraße 3|33602|bielefeld": [
+    52.02385,
+    8.53478
+  ],
+  "st|DE|meerweg 50|33378|rheda-wiedenbrück": [
+    51.80289,
+    8.29943
+  ],
+  "st|DE|bentelerstraße 1|33449|langenberg": [
+    51.77585,
+    8.32034
+  ],
+  "st|DE|brandt-platz 1|33602|bielefeld": [
+    52.02863,
+    8.53548
+  ],
+  "st|DE|kumpf-straße 42|57368|lennestadt": [
+    51.10501,
+    8.07998
+  ],
+  "st|DE|koblenzerstraße 151|57075|siegen": [
+    50.86806,
+    8.01046
+  ],
+  "st|DE|martinstraße 65|57462|olpe": [
+    51.03009,
+    7.8546
+  ],
+  "st|DE|bismarckstraße 47|57076|siefgen": null,
+  "st|DE|marktplatz 5736|57368|lennestadt": [
+    51.10479,
+    8.07338
+  ],
+  "st|DE|eiserfeld 24|57080|siegen-eiserfeld g": null,
+  "st|DE|eiserfeld 29|57080|siegen-eiserfeld g": null,
+  "st|DE|hanseplatz 4918|49186|bad iburg": [
+    52.15764,
+    8.04571
+  ],
+  "st|DE|schlachthofstraße 48|49074|osnabrück": [
+    52.28335,
+    8.0672
+  ],
+  "st|DE|gemptplatz 1|49525|lengerich": [
+    52.18659,
+    7.85179
+  ],
+  "st|DE|benzstraße 17|49076|osnabrück": [
+    52.3044,
+    7.94873
+  ]
 }
