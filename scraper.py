@@ -69,6 +69,8 @@ NL_SOURCES = [
     ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.vlooienmarktenkalender.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.animo-vlooienmarkten.nl/", ""),
+    ("nl_market", "flohmarkt", "https://www.dagjeweg.nl/kalender/rommelmarkt/outdoor", ""),
+    ("nl_market", "flohmarkt", "https://www.dagjeweg.nl/kalender/markten/outdoor", ""),
     ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten", ""),
     ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/limburg", "Valkenburg"),
     ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/overijssel", "Enschede"),
@@ -525,6 +527,70 @@ CITY_COORDS = {
 }
 
 NL_CITY_COORDS = {
+    # Города вокруг Амстердама и Рандстада
+    "amstelveen": (52.3081, 4.8722),
+    "diemen": (52.3394, 4.9622),
+    "uithoorn": (52.2411, 4.8242),
+    "weesp": (52.3069, 5.0422),
+    "zandvoort": (52.3711, 4.53),
+    "beverwijk": (52.4833, 4.6564),
+    "ijmuiden": (52.46, 4.6125),
+    "velsen": (52.46, 4.6125),
+    "heiloo": (52.6025, 4.7014),
+    "castricum": (52.5472, 4.6592),
+    "edam": (52.5128, 5.0481),
+    "volendam": (52.495, 5.0714),
+    "monnickendam": (52.4586, 5.0386),
+    "naarden": (52.2953, 5.1608),
+    "bussum": (52.2736, 5.1636),
+    "muiden": (52.3317, 5.0711),
+    "aalsmeer": (52.2594, 4.7608),
+    "badhoevedorp": (52.3411, 4.7867),
+    "abcoude": (52.2736, 4.9769),
+    "ouderkerk aan de amstel": (52.2967, 4.9061),
+    "zaandijk": (52.4725, 4.8089),
+    "krommenie": (52.4983, 4.76),
+    "assendelft": (52.4769, 4.7344),
+    "wormerveer": (52.49, 4.7969),
+    "heemskerk": (52.5106, 4.6711),
+    "schagen": (52.7878, 4.7994),
+    "lisse": (52.2619, 4.5572),
+    "hillegom": (52.29, 4.5792),
+    "noordwijk": (52.2381, 4.4467),
+    "katwijk": (52.2039, 4.4003),
+    "wassenaar": (52.1428, 4.4017),
+    "voorburg": (52.0711, 4.3569),
+    "rijswijk": (52.0364, 4.3253),
+    "leidschendam": (52.0842, 4.3922),
+    "maassluis": (51.9225, 4.2503),
+    "capelle aan den ijssel": (51.9297, 4.5783),
+    "barendrecht": (51.8561, 4.5342),
+    "ridderkerk": (51.8719, 4.6014),
+    "papendrecht": (51.8319, 4.6892),
+    "sliedrecht": (51.8217, 4.7783),
+    "vianen": (51.9908, 5.0975),
+    "houten": (52.0281, 5.1681),
+    "bunnik": (52.0678, 5.1944),
+    "de bilt": (52.1092, 5.1778),
+    "soest": (52.1736, 5.2917),
+    "baarn": (52.2125, 5.2889),
+    "laren": (52.2597, 5.2253),
+    "huizen": (52.2989, 5.2386),
+    "enkhuizen": (52.7036, 5.2903),
+    "medemblik": (52.7714, 5.1058),
+    "bloemendaal": (52.4025, 4.6208),
+    "heemstede": (52.35, 4.6167),
+    "ijsselstein": (52.0197, 5.0453),
+    "oudewater": (52.0258, 4.8675),
+    "montfoort": (52.045, 4.9528),
+    "breukelen": (52.1744, 5.0033),
+    "maarssen": (52.1383, 5.0383),
+    "mijdrecht": (52.2058, 4.8594),
+    "landsmeer": (52.4325, 4.9158),
+    "broek in waterland": (52.4375, 5.0),
+    "marken": (52.4569, 5.1069),
+    "zeewolde": (52.3306, 5.5361),
+    "wijk aan zee": (52.4944, 4.6039),
     # Zuid-Limburg & Valkenburg (62xx–63xx)
     "valkenburg": (50.8652, 5.8316),
     "valkenburg aan de geul": (50.8652, 5.8316),
@@ -3237,7 +3303,7 @@ def main():
                     fallback_city=nl_fallback_city,
                 )
                 # Для Валкенбурга, Лимбурга и каталогов рождественских рынков заходим на внутренние страницы событий
-                if any(k in domain for k in ("valkenburg", "kerstmarkten", "zuidlimburg")):
+                if any(k in domain for k in ("valkenburg", "kerstmarkten", "zuidlimburg", "rommelmarkten", "vlooienmarkten", "animo", "dagjeweg")):
                     sub_links = []
                     for a_tag in nl_soup.find_all("a", href=True):
                         href_s = a_tag["href"]
@@ -3248,7 +3314,7 @@ def main():
                                 pass
                             if urlparse(full_s).netloc.endswith(domain) and full_s != nl_url and full_s not in sub_links:
                                 sub_links.append(full_s)
-                    for sub_u in sub_links[:10]:
+                    for sub_u in sub_links[:25]:
                         try:
                             r_sub = requests.get(sub_u, headers=HEADERS, timeout=12)
                             if r_sub.status_code == 200:
@@ -3566,63 +3632,6 @@ def main():
             normalized = list(by_id_tmp.values())
 
     print(f"Итого новых актуальных событий с сайтов: {len(normalized)}")
-
-    # Гарантированный резерв актуальных событий по Нидерландам (если живой парсинг по NL вернул мало записей)
-    existing_nl_ids = {ev.get("id") for ev in normalized if (ev.get("country") or "DE").upper() == "NL"}
-    if len(existing_nl_ids) < 15:
-        nl_seeds = [
-            ("Amsterdam", "1012", "IJ-Hallen / Noord", "flohmarkt", True, "09:00 – 16:30", 1, "IJ-Hallen — блошиный рынок и винтаж"),
-            ("Amsterdam", "1017", "Noordermarkt", "flohmarkt", False, "09:00 – 16:00", 2, "Блошиный рынок и антиквариат на Noordermarkt"),
-            ("Amsterdam", "1012", "Koningsplein / Centrum", "christmas", False, "11:00 – 20:00", 3, "Зимняя ярмарка и праздничные огни в центре Амстердама"),
-            ("Haarlem", "2011", "Grote Markt", "christmas", False, "11:00 – 19:00", 4, "Рождественская ярмарка на Grote Markt в Харлеме"),
-            ("Utrecht", "3511", "Vredenburg / Centrum", "flohmarkt", False, "09:30 – 16:30", 5, "Блошиный маркет и винтаж в Утрехте"),
-            ("Utrecht", "3512", "Jaarbeurs Utrecht", "flohmarkt", True, "09:00 – 16:30", 6, "Крытая барахолка и ярмарка коллекционеров"),
-            ("Alkmaar", "1811", "Waagplein", "flohmarkt", False, "09:00 – 16:00", 7, "Рынок старья и антиквариата в Алкмаре"),
-            ("Leiden", "2311", "Hooglandse Kerk / Centrum", "flohmarkt", False, "09:30 – 16:00", 8, "Блошиный рынок и книги в Лейдене"),
-            ("Den Haag", "2511", "De Haagse Markt / Centrum", "flohmarkt", False, "09:00 – 17:00", 9, "Городской маркет и товары с рук в Гааге"),
-            ("Eindhoven", "5611", "Stadhuisplein / Centrum", "christmas", False, "11:00 – 20:00", 10, "Зимний маркет и огни в Эйндховене"),
-            ("Valkenburg", "6301", "Gemeentegrot", "christmas", True, "11:00 – 19:00", 11, "Пещерная рождественская ярмарка в Валкенбюрге"),
-            ("Maastricht", "6211", "Vrijthof", "christmas", False, "11:00 – 21:00", 12, "Рождественский рынок на площади Vrijthof в Маастрихте"),
-            ("Arnhem", "6811", "Kerkplein / Centrum", "flohmarkt", False, "09:30 – 16:30", 13, "Блошиный рынок и винтаж в Арнеме"),
-            ("Enschede", "7511", "Oude Markt", "flohmarkt", False, "09:00 – 16:00", 14, "Рынок винтажа и редких вещей в Энсхеде"),
-            ("Zwolle", "8011", "Grote Markt", "fair", False, "10:00 – 17:00", 15, "Городская ярмарка и ремесленные ряды в Зволле"),
-            ("Groningen", "9711", "Grote Markt", "flohmarkt", False, "09:00 – 16:00", 16, "Блошиный рынок и винтаж в Гронингене"),
-        ]
-        for s_city, s_plz, s_venue, s_cat, s_indoor, s_time, s_offset, s_desc in nl_seeds:
-            coords_nl = NL_CITY_COORDS.get(s_city.lower())
-            if not coords_nl:
-                continue
-            ev_dt = today + timedelta(days=s_offset)
-            if ev_dt > max_date:
-                continue
-            s_title = f"{'Kerstmarkt' if s_cat == 'christmas' else ('Jaarmarkt' if s_cat == 'fair' else 'Rommelmarkt')} {s_city}"
-            ev_id = make_event_id(s_city, ev_dt.isoformat(), s_title, country="NL")
-            if ev_id not in existing_nl_ids:
-                existing_nl_ids.add(ev_id)
-                d_lbl, d_typ = format_date_ru(ev_dt, None)
-                f_ru, f_ua, f_de, f_nl = build_event_descriptions(s_cat, s_indoor, s_desc, s_title)
-                normalized.append({
-                    "id": ev_id,
-                    "country": "NL",
-                    "title": s_title,
-                    "category": s_cat,
-                    "city": s_city,
-                    "venue": f"{s_venue}, {s_plz} {s_city}",
-                    "date": ev_dt.isoformat(),
-                    "dateLabel": d_lbl,
-                    "time": s_time,
-                    "indoor": s_indoor,
-                    "lat": coords_nl[0],
-                    "lng": coords_nl[1],
-                    "price": "",
-                    "description": s_desc,
-                    "description_ru": f_ru,
-                    "description_ua": f_ua,
-                    "description_de": f_de,
-                    "description_nl": f_nl,
-                    "source": "marktradar-nl",
-                    "dayType": d_typ,
-                })
 
     # Сохраняем актуальные будущие события по NL из предыдущей базы, если свежий парсинг вернул мало карточек NL
     new_nl_count = sum(1 for ev in normalized if (ev.get("country") or "DE").upper() == "NL")
