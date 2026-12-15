@@ -110,11 +110,12 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Переключатель языков RU / UA / DE -->
+        <!-- Переключатель языков RU / UA / DE / NL -->
         <div id="langSwitcher" class="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-0.5">
-          <button type="button" data-lang="ru" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-extrabold transition">RU</button>
-          <button type="button" data-lang="ua" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-extrabold transition">UA</button>
-          <button type="button" data-lang="de" class="lang-btn px-2 py-1 rounded-lg text-[11px] font-extrabold transition">DE</button>
+          <button type="button" data-lang="ru" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-extrabold transition">RU</button>
+          <button type="button" data-lang="ua" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-extrabold transition">UA</button>
+          <button type="button" data-lang="de" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-extrabold transition">DE</button>
+          <button type="button" data-lang="nl" class="lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-extrabold transition">NL</button>
         </div>
 
         <button
@@ -501,6 +502,64 @@
         toastAdded: 'Termin hinzugefügt',
         months: ['', 'Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
         weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa']
+      },
+      nl: {
+        subtitle: 'Rommel- & jaarmarkten',
+        addBtn: '+ Nieuw',
+        updatedPrefix: 'Bijgewerkt:',
+        loadingDb: 'Gegevens laden...',
+        sourcePrefix: 'Bron:',
+        catAll: 'Alles',
+        catFlohmarkt: 'Rommelmarkt',
+        catChristmas: 'Kerst',
+        catFair: 'Jaarmarkt',
+        catSaved: 'Bewaard',
+        cityPlaceholder: 'Stad of postcode...',
+        findBtn: 'Zoek',
+        locateTitle: 'Mijn locatie',
+        centerLabel: 'Centrum:',
+        radiusLabel: 'Straal (route):',
+        kmUnit: 'km',
+        allRegion: 'Geen limiet',
+        countryAll: '🌍 Alle landen',
+        countryDE: '🇩🇪 Duitsland',
+        countryNL: '🇳🇱 Nederland',
+        periodAll: 'Alle data',
+        periodWeekend: 'Dit weekend',
+        period7d: '7 dagen',
+        period30d: '30 dagen',
+        dayAll: 'Alle dagen',
+        daySat: 'Za',
+        daySun: 'Zo',
+        dayWeekday: 'Doordeweeks',
+        indoorBtn: 'Overdekt',
+        sortDist: '↕ Afstand',
+        sortDate: '↕ Datum',
+        viewList: 'Lijst',
+        viewMap: 'Kaart',
+        mapCount: 'Op de kaart: {n}',
+        emptyState: 'Geen evenementen gevonden',
+        badgeFlohmarkt: 'Rommelmarkt',
+        badgeChristmas: 'Kerstmarkt',
+        badgeFair: 'Jaarmarkt',
+        badgeIndoor: '🏠 Overdekt',
+        btnSave: '☆ Bewaren',
+        btnSaved: '⭐ Bewaard',
+        btnRoute: '🧭 Route',
+        myLocationName: 'Mijn locatie',
+        cityNotFound: 'Stad niet gevonden',
+        geoUnsupported: 'GPS niet ondersteund',
+        geoError: 'GPS-locatie mislukt',
+        modalTitle: 'Eigen evenement toevoegen',
+        modalName: 'Titel *',
+        modalCat: 'Categorie',
+        modalCity: 'Stad / postcode *',
+        modalAddr: 'Adres locatie',
+        modalCancel: 'Annuleren',
+        modalSave: 'Opslaan',
+        toastAdded: 'Evenement toegevoegd',
+        months: ['', 'jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'],
+        weekdays: ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za']
       }
     };
 
@@ -529,7 +588,29 @@
       { name: 'Utrecht', aliases: ['utrecht', 'утрехт'], plz: '3511', lat: 52.0907, lng: 5.1214 },
       { name: 'Amsterdam', aliases: ['amsterdam', 'амстердам'], plz: '1012', lat: 52.3676, lng: 4.9041 },
       { name: 'Rotterdam', aliases: ['rotterdam', 'роттердам'], plz: '3011', lat: 51.9244, lng: 4.4777 },
-      { name: 'Den Haag', aliases: ['den haag', "'s-gravenhage", 'гаага'], plz: '2511', lat: 52.0705, lng: 4.3007 }
+      { name: 'Den Haag', aliases: ['den haag', "'s-gravenhage", 'гаага'], plz: '2511', lat: 52.0705, lng: 4.3007 },
+      { name: 'Gulpen', aliases: ['gulpen', 'гюлпен'], plz: '6271', lat: 50.8153, lng: 5.8906 },
+      { name: 'Vaals', aliases: ['vaals', 'валс'], plz: '6291', lat: 50.7706, lng: 6.0181 },
+      { name: 'Kerkrade', aliases: ['kerkrade', 'керкраде'], plz: '6461', lat: 50.8659, lng: 6.0625 },
+      { name: 'Sittard', aliases: ['sittard', 'ситтард'], plz: '6131', lat: 51.0017, lng: 5.8694 },
+      { name: 'Landgraaf', aliases: ['landgraaf', 'ландграф'], plz: '6371', lat: 50.9081, lng: 6.0286 },
+      { name: 'Weert', aliases: ['weert', 'верт'], plz: '6001', lat: 51.2517, lng: 5.7069 },
+      { name: 'Venray', aliases: ['venray', 'венрай'], plz: '5801', lat: 51.5256, lng: 5.9747 },
+      { name: 'Hengelo', aliases: ['hengelo', 'хенгело'], plz: '7551', lat: 52.2659, lng: 6.7931 },
+      { name: 'Almelo', aliases: ['almelo', 'алмело'], plz: '7601', lat: 52.3567, lng: 6.6625 },
+      { name: 'Oldenzaal', aliases: ['oldenzaal', 'олдензал'], plz: '7571', lat: 52.3133, lng: 6.9292 },
+      { name: 'Winterswijk', aliases: ['winterswijk', 'винтерсвейк'], plz: '7101', lat: 51.9722, lng: 6.7194 },
+      { name: 'Doetinchem', aliases: ['doetinchem', 'дутинхем'], plz: '7001', lat: 51.9653, lng: 6.2889 },
+      { name: 'Deventer', aliases: ['deventer', 'девентер'], plz: '7411', lat: 52.2550, lng: 6.1639 },
+      { name: 'Apeldoorn', aliases: ['apeldoorn', 'апелдорн'], plz: '7311', lat: 52.2112, lng: 5.9699 },
+      { name: 'Zwolle', aliases: ['zwolle', 'зволле'], plz: '8011', lat: 52.5168, lng: 6.0830 },
+      { name: 'Breda', aliases: ['breda', 'бреда'], plz: '4811', lat: 51.5719, lng: 4.7683 },
+      { name: 'Tilburg', aliases: ['tilburg', 'тилбург'], plz: '5011', lat: 51.5719, lng: 5.0672 },
+      { name: 'Den Bosch', aliases: ['den bosch', "'s-hertogenbosch", 'хертогенбос'], plz: '5211', lat: 51.6978, lng: 5.3037 },
+      { name: 'Haarlem', aliases: ['haarlem', 'харлем'], plz: '2011', lat: 52.3874, lng: 4.6462 },
+      { name: 'Leiden', aliases: ['leiden', 'лейден'], plz: '2311', lat: 52.1601, lng: 4.4970 },
+      { name: 'Delft', aliases: ['delft', 'делфт'], plz: '2611', lat: 52.0116, lng: 4.3571 },
+      { name: 'Groningen', aliases: ['groningen', 'гронинген'], plz: '9711', lat: 53.2194, lng: 6.5665 }
     ];
 
     const STORAGE_KEY_SAVED = 'afisha_nrw_saved_v4';
@@ -543,6 +624,7 @@
       const nav = (navigator.language || '').toLowerCase();
       if (nav.startsWith('uk')) return 'ua';
       if (nav.startsWith('de')) return 'de';
+      if (nav.startsWith('nl')) return 'nl';
       return 'ru';
     }
 
@@ -576,6 +658,7 @@
       if (state.lang === 'ru' && ev.title_ru) raw = ev.title_ru;
       else if (state.lang === 'ua' && ev.title_ua) raw = ev.title_ua;
       else if (state.lang === 'de' && ev.title_de) raw = ev.title_de;
+      else if (state.lang === 'nl' && ev.title_nl) raw = ev.title_nl;
       else raw = ev.title || '';
       return raw.replace(/(?<!\bStr)(?<!\bNr)\.$/, '').trim();
     }
@@ -593,6 +676,11 @@
         if (cat === 'fair') return 'Stadt- & Jahrmarkt mit buntem Marktbetrieb';
         return indoor ? 'Überdachter Floh- & Trödelmarkt' : 'Floh- & Trödelmarkt unter freiem Himmel';
       }
+      if (state.lang === 'nl') {
+        if (cat === 'christmas') return 'Kerstmarkt met glühwein, kraampjes en cadeautips';
+        if (cat === 'fair') return 'Jaarmarkt, braderie en gezellige kramen';
+        return indoor ? 'Overdekte rommel- & vlooienmarkt' : 'Rommel- & vlooienmarkt in de openlucht';
+      }
       if (cat === 'christmas') return 'Рождественская ярмарка, угощения и праздничные сувениры';
       if (cat === 'fair') return 'Городская ярмарка, аттракционы и праздничная торговля';
       return indoor ? 'Крытый блошиный рынок, винтаж и антиквариат' : 'Уличный блошиный рынок, винтаж и антиквариат';
@@ -603,6 +691,7 @@
       if (state.lang === 'ru' && ev.description_ru) rawDesc = ev.description_ru;
       else if (state.lang === 'ua' && ev.description_ua) rawDesc = ev.description_ua;
       else if (state.lang === 'de' && ev.description_de) rawDesc = ev.description_de;
+      else if (state.lang === 'nl' && ev.description_nl) rawDesc = ev.description_nl;
       else rawDesc = ev.description || '';
 
       rawDesc = rawDesc
@@ -707,6 +796,9 @@
       const wd = dict.weekdays[dt.getDay()] || '';
       if (state.lang === 'de') {
         return `${day}. ${mon} (${wd})`;
+      }
+      if (state.lang === 'nl') {
+        return `${day} ${mon} (${wd})`;
       }
       return `${day} ${mon} (${wd})`;
     }
@@ -937,8 +1029,8 @@
       document.querySelectorAll('.lang-btn').forEach((btn) => {
         const active = btn.dataset.lang === state.lang;
         btn.className = active
-          ? 'lang-btn px-2 py-1 rounded-lg text-[11px] font-extrabold transition bg-orange-500 text-white'
-          : 'lang-btn px-2 py-1 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white';
+          ? 'lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-extrabold transition bg-orange-500 text-white'
+          : 'lang-btn px-1.5 sm:px-2 py-1 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white';
       });
     }
 
@@ -1246,7 +1338,18 @@
       document.getElementById('countryFilterButtons').addEventListener('click', (e) => {
         const btn = e.target.closest('.country-btn');
         if (!btn) return;
-        state.countryFilter = btn.dataset.country;
+        const nextCountry = btn.dataset.country;
+        state.countryFilter = nextCountry;
+        if (nextCountry !== 'all' && state.radiusKm !== 999) {
+          const hasInRadius = state.events.some((ev) => {
+            if ((ev.country || 'DE').toUpperCase() !== nextCountry) return false;
+            const d = haversineKm(state.center.lat, state.center.lng, Number(ev.lat), Number(ev.lng)) * ROAD_FACTOR;
+            return d <= state.radiusKm;
+          });
+          if (!hasInRadius) {
+            state.radiusKm = 999;
+          }
+        }
         renderAll();
       });
 

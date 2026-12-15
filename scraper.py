@@ -57,17 +57,38 @@ STATIC_SOURCES = [
 
 # Источники по Нидерландам (Лимбург / Валкенбюрг, приграничные провинции и общенациональные каталоги)
 NL_SOURCES = [
+    # Общенациональные и провинциальные каталоги барахолок Нидерландов (meukisleuk.nl)
     ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/limburg", "Valkenburg"),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/overijssel", "Enschede"),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/gelderland", "Arnhem"),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/noord-brabant", "Eindhoven"),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/utrecht", "Utrecht"),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/noord-holland", "Amsterdam"),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/zuid-holland", "Rotterdam"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/dit-weekend", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/volgend-weekend", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/limburg", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/overijssel", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/gelderland", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/noord-brabant", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/utrecht", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/noord-holland", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/zuid-holland", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/zeeland", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/flevoland", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/drenthe", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/friesland", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/groningen", ""),
+    # Календари блошиных рынков и крупные организаторы крытых барахолок NL
     ("nl_market", "flohmarkt", "https://www.vlooienmarktenkalender.nl/", ""),
+    ("nl_market", "flohmarkt", "https://www.snuffelmarkt.nl/agenda", ""),
+    ("nl_market", "flohmarkt", "https://www.snuffelmarkt.nl/", ""),
+    ("nl_market", "flohmarkt", "https://www.donevents.nl/", ""),
+    ("nl_market", "flohmarkt", "https://www.org-buro-vitalis.nl/agenda/", ""),
+    ("nl_market", "flohmarkt", "https://www.org-buro-vitalis.nl/", ""),
+    ("nl_market", "flohmarkt", "https://www.animo-vlooienmarkten.nl/", ""),
+    ("nl_market", "flohmarkt", "https://www.bb-evenementen.nl/agenda/", ""),
+    ("nl_market", "flohmarkt", "https://www.mikado-markten.nl/", ""),
+    # Рождественские ярмарки и фестивали Нидерландов (включая Лимбург и Валкенбюрг)
     ("nl_market", "christmas", "https://www.kerstmarkten.net/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/limburg/", "Valkenburg"),
+    ("nl_market", "christmas", "https://www.kerstmarkten.net/limburg/", ""),
+    ("nl_market", "christmas", "https://www.kerstmarkten.net/gelderland/", ""),
+    ("nl_market", "christmas", "https://www.kerstmarkten.net/overijssel/", ""),
+    ("nl_market", "christmas", "https://www.kerstmarkten.net/noord-brabant/", ""),
     ("nl_market", "christmas", "https://www.kerststadvalkenburg.nl/", "Valkenburg"),
     ("nl_market", "fair", "https://www.visitzuidlimburg.nl/te-doen-in-zuid-limburg/agenda/", "Valkenburg"),
 ]
@@ -131,7 +152,9 @@ KNOWN_DOMAINS = {
     "nottuln.de", "billerbeck.de", "havixbeck.de", "haltern-am-see.de",
     "stadt-muenster.de", "warendorf.de",
     "meukisleuk.nl", "vlooienmarktenkalender.nl", "kerstmarkten.net",
-    "kerststadvalkenburg.nl", "visitzuidlimburg.nl",
+    "kerststadvalkenburg.nl", "visitzuidlimburg.nl", "snuffelmarkt.nl",
+    "donevents.nl", "org-buro-vitalis.nl", "animo-vlooienmarkten.nl",
+    "bb-evenementen.nl", "mikado-markten.nl",
     "facebook.com", "instagram.com", "youtube.com", "wikipedia.org",
     "amazon.de", "ebay.de", "kleinanzeigen.de", "google.com", "google.de",
     "bing.com", "duckduckgo.com", "pinterest.de",
@@ -573,6 +596,143 @@ NL_CITY_COORDS = {
     "middelburg": (51.4988, 3.6109),
     "goes": (51.5046, 3.8889),
     "vlissingen": (51.4426, 3.5736),
+    # Дополнительные города и посёлки Лимбурга, Брабанта, Гелдерланда, Оверэйссела и Голландии
+    "margraten": (50.8236, 5.8203),
+    "cadier en keer": (50.8317, 5.7667),
+    "slenaken": (50.7714, 5.8619),
+    "mechelen": (50.7950, 5.9267),
+    "wittem": (50.8139, 5.9125),
+    "wijlre": (50.8319, 5.8964),
+    "klimmen": (50.8758, 5.8819),
+    "nuth": (50.9167, 5.8833),
+    "schinnen": (50.9431, 5.8889),
+    "ulsestraten": (50.9033, 5.7819),
+    "bunde": (50.8964, 5.7333),
+    "elsloo": (50.9497, 5.7681),
+    "born": (51.0317, 5.8094),
+    "maasbracht": (51.1478, 5.8856),
+    "stevensweert": (51.1319, 5.8472),
+    "heel": (51.1806, 5.8958),
+    "heythuysen": (51.2489, 5.8986),
+    "nederweert": (51.2856, 5.7486),
+    "panningen": (51.3289, 5.9817),
+    "helden": (51.3183, 5.9986),
+    "horst": (51.4539, 6.0531),
+    "sevenum": (51.4125, 6.0361),
+    "tegelen": (51.3417, 6.1361),
+    "belfeld": (51.3167, 6.1167),
+    "arcen": (51.4750, 6.1833),
+    "bergen": (51.5994, 6.0339),
+    "gennep": (51.6964, 5.9736),
+    "boxmeer": (51.6467, 5.9472),
+    "cuijk": (51.7278, 5.8792),
+    "oss": (51.7650, 5.5181),
+    "uden": (51.6606, 5.6194),
+    "veghel": (51.6169, 5.5481),
+    "boxtel": (51.5911, 5.3278),
+    "best": (51.5083, 5.3917),
+    "veldhoven": (51.4200, 5.4050),
+    "valkenswaard": (51.3500, 5.4583),
+    "weert": (51.2517, 5.7069),
+    "someren": (51.3847, 5.7125),
+    "asten": (51.4031, 5.7472),
+    "deurne": (51.4639, 5.7944),
+    "gemert": (51.5556, 5.6833),
+    "rosmalen": (51.7167, 5.3667),
+    "waalwijk": (51.6878, 5.0708),
+    "oosterhout": (51.6450, 4.8597),
+    "roosendaal": (51.5308, 4.4653),
+    "bergen op zoom": (51.4944, 4.2872),
+    "wijchen": (51.8067, 5.7256),
+    "beuningen": (51.8600, 5.7683),
+    "elst": (51.9211, 5.8483),
+    "zevenaar": (51.9300, 6.0717),
+    "didam": (51.9383, 6.1283),
+    "ulft": (51.8933, 6.3817),
+    "lichtenvoorde": (51.9867, 6.5717),
+    "groenlo": (52.0433, 6.6167),
+    "aalten": (51.9250, 6.5800),
+    "eibergen": (52.1000, 6.6500),
+    "neede": (52.1333, 6.6167),
+    "borculo": (52.1167, 6.5217),
+    "lochem": (52.1600, 6.4133),
+    "goor": (52.2333, 6.5867),
+    "rijssen": (52.3067, 6.5183),
+    "nijverdal": (52.3650, 6.4633),
+    "wierden": (52.3583, 6.5917),
+    "vriezenveen": (52.4083, 6.6217),
+    "tubbergen": (52.4067, 6.7833),
+    "denekamp": (52.3750, 7.0050),
+    "ootmarsum": (52.4067, 6.8967),
+    "borne": (52.3000, 6.7500),
+    "delden": (52.2617, 6.7117),
+    "hardenberg": (52.5758, 6.6194),
+    "ommen": (52.5211, 6.4222),
+    "raalte": (52.3856, 6.2750),
+    "kampen": (52.5550, 5.9111),
+    "harderwijk": (52.3417, 5.6208),
+    "nunspeet": (52.3750, 5.7867),
+    "ermelo": (52.3000, 5.6250),
+    "putten": (52.2583, 5.6083),
+    "barneveld": (52.1400, 5.5850),
+    "ede": (52.0403, 5.6649),
+    "wageningen": (51.9692, 5.6654),
+    "veenendaal": (52.0286, 5.5589),
+    "tiel": (51.8867, 5.4283),
+    "culemborg": (51.9550, 5.2250),
+    "gorinchem": (51.8367, 4.9717),
+    "zeist": (52.0906, 5.2333),
+    "nieuwegein": (52.0292, 5.0806),
+    "woerden": (52.0850, 4.8833),
+    "hilversum": (52.2292, 5.1669),
+    "almere": (52.3508, 5.2647),
+    "lelystad": (52.5185, 5.4714),
+    "purmerend": (52.5050, 4.9597),
+    "zaandam": (52.4420, 4.8292),
+    "hoofddorp": (52.3025, 4.6889),
+    "heerhugowaard": (52.6681, 4.8419),
+    "hoorn": (52.6425, 5.0597),
+    "den helder": (52.9563, 4.7608),
+    "alphen aan den rijn": (52.1292, 4.6556),
+    "zoetermeer": (52.0575, 4.4931),
+    "schiedam": (51.9192, 4.3889),
+    "vlaardingen": (51.9125, 4.3417),
+    "spijkenisse": (51.8450, 4.3292),
+    "emmen": (52.7858, 6.8976),
+    "hoogeveen": (52.7283, 6.4783),
+    "meppel": (52.6958, 6.1944),
+    "heerenveen": (52.9592, 5.9186),
+    "sneek": (53.0325, 5.6589),
+    "drachten": (53.1125, 6.0989),
+    "stadskanaal": (52.9883, 6.9500),
+    "winschoten": (53.1442, 7.0347),
+}
+
+# Резервные координаты по 2-значному префиксу нидерландского индекса (10xx–99xx)
+NL_PLZ2_COORDS = {
+    "10": (52.37, 4.90), "11": (52.31, 4.95), "12": (52.23, 5.17), "13": (52.35, 5.26),
+    "14": (52.45, 4.90), "15": (52.45, 4.80), "16": (52.65, 5.06), "17": (52.80, 4.80),
+    "18": (52.63, 4.75), "19": (52.48, 4.65), "20": (52.39, 4.65), "21": (52.30, 4.68),
+    "22": (52.16, 4.49), "23": (52.16, 4.50), "24": (52.13, 4.66), "25": (52.07, 4.30),
+    "26": (52.01, 4.36), "27": (52.06, 4.49), "28": (52.01, 4.71), "29": (51.90, 4.60),
+    "30": (51.92, 4.48), "31": (51.92, 4.35), "32": (51.84, 4.33), "33": (51.81, 4.69),
+    "34": (52.03, 5.05), "35": (52.09, 5.12), "36": (52.17, 5.05), "37": (52.10, 5.25),
+    "38": (52.16, 5.39), "39": (52.03, 5.35), "40": (51.89, 5.43), "41": (51.95, 5.22),
+    "42": (51.84, 4.97), "43": (51.50, 3.61), "44": (51.50, 3.89), "45": (51.33, 3.83),
+    "46": (51.49, 4.29), "47": (51.53, 4.47), "48": (51.57, 4.77), "49": (51.65, 4.86),
+    "50": (51.57, 5.07), "51": (51.68, 5.07), "52": (51.70, 5.30), "53": (51.77, 5.52),
+    "54": (51.66, 5.62), "55": (51.42, 5.40), "56": (51.44, 5.47), "57": (51.48, 5.66),
+    "58": (51.55, 5.95), "59": (51.37, 6.17), "60": (51.19, 5.99), "61": (51.00, 5.85),
+    "62": (50.85, 5.69), "63": (50.87, 5.83), "64": (50.89, 5.98), "65": (51.81, 5.84),
+    "66": (51.86, 5.75), "67": (52.04, 5.66), "68": (51.99, 5.90), "69": (51.93, 6.07),
+    "70": (51.97, 6.29), "71": (51.97, 6.65), "72": (52.14, 6.30), "73": (52.21, 5.97),
+    "74": (52.26, 6.20), "75": (52.22, 6.89), "76": (52.36, 6.66), "77": (52.58, 6.62),
+    "78": (52.79, 6.90), "79": (52.72, 6.45), "80": (52.52, 6.08), "81": (52.39, 6.28),
+    "82": (52.52, 5.47), "83": (52.78, 5.95), "84": (52.96, 5.92), "85": (52.90, 5.65),
+    "86": (53.03, 5.66), "87": (53.05, 5.50), "88": (53.18, 5.55), "89": (53.20, 5.80),
+    "90": (53.25, 5.85), "91": (53.32, 6.00), "92": (53.11, 6.10), "93": (53.14, 6.42),
+    "94": (52.99, 6.56), "95": (52.99, 6.95), "96": (53.14, 7.03), "97": (53.22, 6.57),
+    "98": (53.25, 6.35), "99": (53.35, 6.75),
 }
 
 CITY_COORDS.update(NL_CITY_COORDS)
@@ -902,9 +1062,14 @@ GERMAN_NAMED_NO_YEAR_RE = re.compile(
     re.I,
 )
 NL_DASH_DATE_RE = re.compile(r"\b(\d{1,2})-(\d{1,2})-(20\d{2})\b")
+NL_SHORT_DASH_DATE_RE = re.compile(r"\b(\d{1,2})-(\d{1,2})(?!-\d)\b")
+NL_SAME_MONTH_RANGE_RE = re.compile(
+    r"\b(\d{1,2})\.?\s*(?:t/m|tot\s+en\s+met|tot|bis|[–—-])\s*(\d{1,2})\.?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*['’]?(20\d{2}|\d{2}))?\b",
+    re.I,
+)
 NL_PLZ_CITY_RE = re.compile(r"\b(\d{4}\s?[A-Z]{2})[\s,\-–]+([A-Z][A-Za-zÀ-ÿ\-/() ']{1,42})")
 NL_STREET_RE = re.compile(
-    r"\b([A-ZÀ-ÿ][a-zà-ÿ\-]+(?:straat|laan|plein|weg|markt|kade|singel|gracht|dreef|pad|hof|baan)(?:\s*\d{1,4}[a-zA-Z]?)?)\b"
+    r"\b([A-ZÀ-ÿ][a-zà-ÿ\-]+(?:straat|laan|plein|weg|kade|singel|gracht|dreef|pad|hof|baan)(?:\s*\d{1,4}[a-zA-Z]?)?)\b"
 )
 NL_LANDMARK_RE = re.compile(
     r"\b(Gemeentegrot|Fluweelengrot|MergelRijk|Wilhelminagrot|Kerststad\s+Valkenburg|"
@@ -1132,76 +1297,91 @@ def classify_category(text: str, default_cat: str, title: str = "") -> str:
     return default_cat
 
 
-def build_event_descriptions(category: str, indoor: bool, raw_text: str = "", title: str = "") -> tuple[str, str, str]:
+def build_event_descriptions(category: str, indoor: bool, raw_text: str = "", title: str = "") -> tuple[str, str, str, str]:
     combined = f"{title} {raw_text}".lower()
 
     if category == "christmas":
-        if any(k in combined for k in ("konzert", "singen", "lieder", "orchester", "chor")):
+        if any(k in combined for k in ("konzert", "singen", "lieder", "orchester", "chor", "concert", "koor")):
             base_ru = "Рождественский музыкальный вечер, песни и глинтвейн"
             base_ua = "Різдвяний музичний вечір, пісні та глінтвейн"
             base_de = "Advents- & Weihnachtsmusik mit Glühwein & Plätzchen"
+            base_nl = "Kerstmuziek & optredens met glühwein en lekkernijen"
         else:
             base_ru = "Рождественская ярмарка, угощения и праздничные сувениры"
             base_ua = "Різдвяний ярмарок, частування та святкові сувеніри"
             base_de = "Weihnachtsmarkt mit Glühwein, Ständen & Geschenkideen"
+            base_nl = "Kerstmarkt met glühwein, kraampjes en cadeautips"
     elif category == "fair":
-        if any(k in combined for k in ("karneval", "fasching", "rosenmontag", "optocht", "umzug")):
+        if any(k in combined for k in ("karneval", "fasching", "rosenmontag", "optocht", "umzug", "carnaval")):
             base_ru = "Карнавальное шествие, костюмы и уличный праздник"
             base_ua = "Карнавальна хода, костюми та вуличне свято"
             base_de = "Karnevalsumzug & Straßenkarneval"
+            base_nl = "Carnavalsoptocht, kostuums en straatfeest"
         else:
             base_ru = "Городская ярмарка, аттракционы и праздничная торговля"
             base_ua = "Міський ярмарок, атракціони та святкова торгівля"
             base_de = "Stadt- & Jahrmarkt mit buntem Marktbetrieb"
+            base_nl = "Jaarmarkt, braderie en gezellige kramen"
     else:
-        if any(k in combined for k in ("mädels", "mädchen klamotte", "frauenflohmarkt", "kleiderwirbel", "kleidermarkt", "modeflohmarkt")):
+        if any(k in combined for k in ("mädels", "mädchen klamotte", "frauenflohmarkt", "kleiderwirbel", "kleidermarkt", "modeflohmarkt", "kledingbeurs")):
             base_ru = "Женский маркет одежды, обуви и аксессуаров"
             base_ua = "Жіночий маркет одягу, взуття та аксесуарів"
             base_de = "Mädels- & Modeflohmarkt für Kleidung & Accessoires"
-        elif any(k in combined for k in ("kinderbasar", "babybasar", "kindersachen", "kinderflohmarkt")):
+            base_nl = "Kleding- & modebeurs voor dames en accessoires"
+        elif any(k in combined for k in ("kinderbasar", "babybasar", "kindersachen", "kinderflohmarkt", "kinderkledingbeurs", "speelgoedbeurs")):
             base_ru = "Детский базар одежды, игрушек и колясок"
             base_ua = "Дитячий базар одягу, іграшок та візочків"
             base_de = "Kinder- & Babybasar für Kleidung & Spielzeug"
-        elif any(k in combined for k in ("modellbahn", "modellbau", "spielzeugbörse")):
+            base_nl = "Kinderkleding- & speelgoedbeurs"
+        elif any(k in combined for k in ("modellbahn", "modellbau", "spielzeugbörse", "modelspoor")):
             base_ru = "Ярмарка моделей железных дорог и коллекционных игрушек"
             base_ua = "Ярмарок моделей залізниць та колекційних іграшок"
             base_de = "Modellbahn- & Spielzeugbörse für Sammler"
-        elif any(k in combined for k in ("schallplatten", "vinyl", "comic", "filmbörse", "retro games")):
+            base_nl = "Modelspoor- & verzamelaarsbeurs"
+        elif any(k in combined for k in ("schallplatten", "vinyl", "comic", "filmbörse", "retro games", "platenbeurs", "stripbeurs")):
             base_ru = "Ярмарка виниловых пластинок, комиксов и медиа"
             base_ua = "Ярмарок вінілових платівок, коміксів та медіа"
             base_de = "Schallplatten-, Vinyl- & Medienbörse"
-        elif any(k in combined for k in ("bücher", "büchermarkt")):
+            base_nl = "Platen-, vinyl- & mediabeurs"
+        elif any(k in combined for k in ("bücher", "büchermarkt", "boekenmarkt")):
             base_ru = "Книжная ярмарка и букинистический рынок"
             base_ua = "Книжковий ярмарок та букіністичний ринок"
             base_de = "Bücher- & Antiquariatsmarkt"
-        elif any(k in combined for k in ("design", "handgemacht", "kunsthandwerk")):
+            base_nl = "Boeken- & antiquariaatsmarkt"
+        elif any(k in combined for k in ("design", "handgemacht", "kunsthandwerk", "handgemaakt")):
             base_ru = "Маркет дизайна, хендмейда и авторских изделий"
             base_ua = "Маркет дизайну, хендмейду та авторських виробів"
             base_de = "Design- & Kunsthandwerkermarkt"
-        elif any(k in combined for k in ("nachtflohmarkt", "abendflohmarkt")):
+            base_nl = "Design- & kunstnijverheidsmarkt"
+        elif any(k in combined for k in ("nachtflohmarkt", "abendflohmarkt", "avondmarkt")):
             base_ru = "Вечерний блошиный рынок с музыкой и стритфудом"
             base_ua = "Вечірній блошиний ринок з музикою та стрітфудом"
             base_de = "Nacht- & Abendflohmarkt mit Musik & Streetfood"
-        elif "antik" in combined:
+            base_nl = "Avondrommelmarkt met muziek en streetfood"
+        elif "antik" in combined or "antiek" in combined or "brocante" in combined or "curiosa" in combined:
             base_ru = "Ярмарка антиквариата, винтажа и редких вещей"
             base_ua = "Ярмарок антикваріату, вінтажу та рідкісних речей"
             base_de = "Antik- & Sammlermarkt"
+            base_nl = "Antiek-, brocante- & curiosamarkt"
         else:
             base_ru = "Блошиный рынок, винтаж и товары с рук"
             base_ua = "Блошиний ринок, вінтаж та речі з рук"
             base_de = "Floh- & Trödelmarkt"
+            base_nl = "Rommel- & vlooienmarkt voor tweedehands & curiosa"
 
-    extra_ru, extra_ua, extra_de = [], [], []
+    extra_ru, extra_ua, extra_de, extra_nl = [], [], [], []
 
     if indoor:
         extra_ru.append("в помещении")
         extra_ua.append("у приміщенні")
         extra_de.append("überdacht")
+        extra_nl.append("overdekt")
 
-    if "eintritt frei" in combined or "бесплатно" in combined:
+    if any(w in combined for w in ("eintritt frei", "бесплатно", "gratis entree", "gratis toegang")):
         extra_ru.append("вход свободный")
         extra_ua.append("вхід вільний")
         extra_de.append("Eintritt frei")
+        extra_nl.append("gratis entree")
 
     m_org = re.search(r"Veranstalter\s*:\s*([A-Za-zÄÖÜäöüß0-9\-&., ]{3,45})", raw_text or "", re.I)
     if m_org:
@@ -1215,11 +1395,13 @@ def build_event_descriptions(category: str, indoor: bool, raw_text: str = "", ti
             extra_ru.append(f"орг.: {org}")
             extra_ua.append(f"орг.: {org}")
             extra_de.append(f"Veranstalter: {org}")
+            extra_nl.append(f"organisatie: {org}")
 
     desc_ru = " · ".join([base_ru] + extra_ru)
     desc_ua = " · ".join([base_ua] + extra_ua)
     desc_de = " · ".join([base_de] + extra_de)
-    return desc_ru, desc_ua, desc_de
+    desc_nl = " · ".join([base_nl] + extra_nl)
+    return desc_ru, desc_ua, desc_de, desc_nl
 
 
 def event_location_fingerprint(ev: dict) -> str:
@@ -1411,7 +1593,7 @@ def deduplicate_and_merge_events(events: list[dict]) -> list[dict]:
                     if len(curr_v) > len(prev_v) or (re.search(r"\b\d{5}\b", curr_v) and not re.search(r"\b\d{5}\b", prev_v)):
                         prev["venue"] = curr_v
 
-                    for field in ("title_ru", "title_ua", "title_de", "description_ru", "description_ua", "description_de"):
+                    for field in ("title_ru", "title_ua", "title_de", "title_nl", "description_ru", "description_ua", "description_de", "description_nl"):
                         if ev.get(field) and (not prev.get(field) or len(ev[field]) > len(prev[field])):
                             prev[field] = ev[field]
 
@@ -1652,6 +1834,8 @@ class Geocoder:
 
         if country == "DE" and plz and len(plz) == 5 and plz[:3] in NRW_PLZ3_COORDS:
             return NRW_PLZ3_COORDS[plz[:3]]
+        if country == "NL" and plz and len(plz) >= 4 and plz[:2] in NL_PLZ2_COORDS:
+            return NL_PLZ2_COORDS[plz[:2]]
 
         return None
 
@@ -1695,6 +1879,25 @@ def parse_german_date(text: str):
 
 
 def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date | None]:
+    m_same_mon = NL_SAME_MONTH_RANGE_RE.search(text or "")
+    if m_same_mon:
+        try:
+            d1 = int(m_same_mon.group(1))
+            d2 = int(m_same_mon.group(2))
+            mon = GERMAN_MONTHS.get(m_same_mon.group(3).lower(), 0)
+            yr_raw = m_same_mon.group(4)
+            if mon and 1 <= d1 <= 31 and 1 <= d2 <= 31:
+                if yr_raw:
+                    yr = int(yr_raw) if len(yr_raw) == 4 else (2000 + int(yr_raw))
+                else:
+                    yr = ref_year + 1 if (ref_year == 2026 and mon <= 3) else ref_year
+                s_sm = date(yr, mon, d1)
+                e_sm = date(yr, mon, d2)
+                if e_sm >= s_sm and (e_sm - s_sm).days <= 65:
+                    return s_sm, e_sm
+        except ValueError:
+            pass
+
     full_matches = GERMAN_DATE_RE.findall(text or "")
     parsed_full = []
     for d_tup in full_matches:
@@ -1781,6 +1984,16 @@ def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date 
     if d_named:
         return d_named, d_named
 
+    m_sd = NL_SHORT_DASH_DATE_RE.search(text or "")
+    if m_sd:
+        try:
+            d_num, m_num = int(m_sd.group(1)), int(m_sd.group(2))
+            if 1 <= d_num <= 31 and 1 <= m_num <= 12:
+                yr = ref_year + 1 if (ref_year == 2026 and m_num <= 3) else ref_year
+                return date(yr, m_num, d_num), date(yr, m_num, d_num)
+        except ValueError:
+            pass
+
     return None, None
 
 
@@ -1848,13 +2061,31 @@ def make_event_id(city: str, ev_date: str, title: str, country: str = "DE") -> s
     return "ev-" + hashlib.md5(raw.encode("utf-8")).hexdigest()[:12]
 
 
+def clean_nl_title(raw_title: str, city: str) -> str:
+    """Очищает заголовок нидерландской карточки от приклеенных дат, ', Nederland' и дубля города."""
+    t = re.sub(r"\s+", " ", raw_title or "").strip(" *|/:;-·")
+    # Отрезаем хвост начиная с даты в конце строки
+    t = NL_SAME_MONTH_RANGE_RE.split(t)[0].strip(" ,.-|")
+    t = GERMAN_NAMED_DATE_RE.split(t)[0].strip(" ,.-|")
+    t = GERMAN_NAMED_NO_YEAR_RE.split(t)[0].strip(" ,.-|")
+    t = NL_DASH_DATE_RE.split(t)[0].strip(" ,.-|")
+    t = GERMAN_DATE_RE.split(t)[0].strip(" ,.-|")
+    # Убираем ", Nederland" / "Nederland" и повтор города в конце ("Valkenburg Valkenburg")
+    t = re.sub(r",?\s*Nederland\b.*$", "", t, flags=re.I).strip(" ,.-|")
+    if city:
+        esc_c = re.escape(city)
+        t = re.sub(rf"\b({esc_c})\s+\1\b", r"\1", t, flags=re.I)
+        t = re.sub(rf"\s+{esc_c}$", "", t, flags=re.I).strip(" ,.-|")
+    return t
+
+
 def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, fallback_city: str = "") -> list[dict]:
     """Универсальный парсер нидерландских барахолок, ярмарок и рождественских рынков."""
     results = []
     seen_local = set()
     ref_year = datetime.now(TZ).year
 
-    # 1. Проверяем JSON-LD Event (используется на visitzuidlimburg.nl, kerststadvalkenburg.nl и др.)
+    # 1. Проверяем JSON-LD Event (visitzuidlimburg.nl, kerststadvalkenburg.nl и др.)
     for script_tag in soup.find_all("script", type="application/ld+json"):
         try:
             raw_json = script_tag.string or script_tag.get_text()
@@ -1900,7 +2131,7 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
 
                 cat = classify_category(combined, default_cat, title=raw_title)
                 def_prefix = "Kerstmarkt" if cat == "christmas" else "Rommelmarkt"
-                title = sanitize_title(raw_title, city, default_prefix=def_prefix)
+                title = sanitize_title(clean_nl_title(raw_title, city), city, default_prefix=def_prefix)
                 venue_parts = [p for p in [loc_name, street_str, f"{plz_cand} {city}".strip()] if p]
                 venue = ", ".join(dict.fromkeys(venue_parts))[:120]
                 time_str = parse_time(f"{node.get('startDate', '')} {combined}", default_time="10:00 – 17:00")
@@ -1926,13 +2157,14 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
         except Exception:
             continue
 
-    # 2. Разбор HTML-блоков и таблиц с датами и городами Нидерландов
-    for block in soup.find_all(["article", "li", "tr", "div"]):
+    # 2. Разбор HTML-карточек, таблиц и ссылок-карточек (article, li, tr, div, a)
+    for block in soup.find_all(["article", "li", "tr", "div", "a"]):
         raw_multiline = block.get_text("\n", strip=True)
         text = re.sub(r"\s+", " ", raw_multiline).strip()
-        if len(text) < 22 or len(text) > 950:
+        if len(text) < 20 or len(text) > 950:
             continue
-        if len(block.find_all(["h2", "h3", "h4"])) > 1:
+        # Пропускаем только крупные контейнеры с 3+ заголовками (карточки часто имеют 2 заголовка: название + дата/место)
+        if len(block.find_all(["h2", "h3", "h4"])) > 2:
             continue
         if is_spam(text) or "geannuleerd" in text.lower() or "afgelast" in text.lower():
             continue
@@ -1954,9 +2186,9 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
             continue
 
         raw_title = ""
-        for tag in block.find_all(["h2", "h3", "h4", "a", "strong"]):
+        for tag in block.find_all(["h2", "h3", "h4", "strong", "a"]):
             cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
-            if len(cand) < 4 or len(cand) > 120:
+            if len(cand) < 4 or len(cand) > 130:
                 continue
             if GERMAN_DATE_RE.fullmatch(cand) or NL_DASH_DATE_RE.fullmatch(cand) or TIME_RE.fullmatch(cand):
                 continue
@@ -1965,13 +2197,21 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
             raw_title = cand
             break
 
+        if not raw_title and block.name == "a":
+            lines_a = [ln.strip() for ln in raw_multiline.splitlines() if ln.strip()]
+            for ln_a in lines_a:
+                if len(ln_a) >= 4 and not parse_date_span(ln_a, ref_year)[0] and ln_a.lower() != city.lower():
+                    raw_title = ln_a
+                    break
+
         if not raw_title:
             continue
 
         combined = f"{raw_title} {text}"
         cat = classify_category(combined, default_cat, title=raw_title)
         def_prefix = "Kerstmarkt" if cat == "christmas" else "Rommelmarkt"
-        title = sanitize_title(raw_title, city, default_prefix=def_prefix)
+        cleaned_t = clean_nl_title(raw_title, city)
+        title = sanitize_title(cleaned_t, city, default_prefix=def_prefix)
 
         nl_street = ""
         m_st = NL_STREET_RE.search(text)
@@ -1988,7 +2228,7 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
         if nl_street and nl_street.lower() not in city.lower():
             venue_parts.append(nl_street)
         venue_parts.append(f"{plz} {city}".strip())
-        venue = ", ".join(venue_parts)[:120]
+        venue = ", ".join(dict.fromkeys(venue_parts))[:120]
 
         def_time = "11:00 – 20:00" if cat == "christmas" else "09:30 – 16:30"
         local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
@@ -3000,7 +3240,7 @@ def main():
 
     discovered_info = discover_new_market_sites(today)
 
-    geocoder = Geocoder(max_city_calls=45, max_street_calls=25)
+    geocoder = Geocoder(max_city_calls=90, max_street_calls=25)
 
     ru_texts_to_translate = []
     for it in raw_items:
@@ -3014,6 +3254,8 @@ def main():
         if translate_batch(ru_texts_to_translate, "ru", "uk", geocoder.cache):
             geocoder.dirty = True
         if translate_batch(ru_texts_to_translate, "ru", "de", geocoder.cache):
+            geocoder.dirty = True
+        if translate_batch(ru_texts_to_translate, "ru", "nl", geocoder.cache):
             geocoder.dirty = True
 
     tr_store = geocoder.cache.get("__tr__", {})
@@ -3061,7 +3303,7 @@ def main():
             lat, lng = apply_small_jitter(base_lat, base_lng, item["title"] + ev_date.isoformat(), idx)
 
         date_label, day_type = format_date_ru(ev_date, ev_end)
-        fallback_ru, fallback_ua, fallback_de = build_event_descriptions(
+        fallback_ru, fallback_ua, fallback_de, fallback_nl = build_event_descriptions(
             item["category"], item["indoor"], item.get("raw_text", ""), item["title"]
         )
 
@@ -3083,6 +3325,7 @@ def main():
             "description_ru": fallback_ru,
             "description_ua": fallback_ua,
             "description_de": fallback_de,
+            "description_nl": fallback_nl,
             "source": item.get("source", ""),
             "dayType": day_type,
         }
@@ -3094,18 +3337,24 @@ def main():
             ev_obj["title_ru"] = item["title"]
             t_ua = get_cached_tr(tr_store, "ru", "uk", item["title"])
             t_de = get_cached_tr(tr_store, "ru", "de", item["title"])
+            t_nl = get_cached_tr(tr_store, "ru", "nl", item["title"])
             if t_ua:
                 ev_obj["title_ua"] = t_ua
             if t_de:
                 ev_obj["title_de"] = t_de
+            if t_nl:
+                ev_obj["title_nl"] = t_nl
             if item["description"]:
                 ev_obj["description_ru"] = item["description"]
                 d_ua = get_cached_tr(tr_store, "ru", "uk", item["description"])
                 d_de = get_cached_tr(tr_store, "ru", "de", item["description"])
+                d_nl = get_cached_tr(tr_store, "ru", "nl", item["description"])
                 if d_ua:
                     ev_obj["description_ua"] = d_ua
                 if d_de:
                     ev_obj["description_de"] = d_de
+                if d_nl:
+                    ev_obj["description_nl"] = d_nl
 
         normalized.append(ev_obj)
 
