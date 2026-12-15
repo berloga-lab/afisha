@@ -3330,5 +3330,37 @@
   "st|DE|benzstraße 17|49076|osnabrück": [
     52.3044,
     7.94873
+  ],
+  "st|NL|willem barentszweg 69|5665VA|geldrop": [
+    51.41782,
+    5.57299
+  ],
+  "st|NL|barentszweg 69|5665VA|geldrop locatie binnen meer rommelm": null,
+  "NL|5665VA|geldrop locatie binnen meer rommelm": null,
+  "NL|9581HC|musselkanaal": [
+    52.96133,
+    6.97627
+  ],
+  "st|NL|witteweg 3b|1797RR|hoorn": [
+    53.02567,
+    4.74056
+  ],
+  "st|NL|boonsweg 63|3274LH|heinenoord": [
+    51.81472,
+    4.52109
+  ],
+  "st|NL|boonsweg 63|3274LH|heinenoord locatie binnen meer romm": null,
+  "NL|3274LH|heinenoord locatie binnen meer romm": null,
+  "NL|7561BP|deurningen": [
+    52.30217,
+    6.83937
+  ],
+  "NL|5061WB|oisterwijk": [
+    51.58282,
+    5.17443
+  ],
+  "NL|6613AH|balgoij": [
+    51.77929,
+    5.71667
   ]
 }
