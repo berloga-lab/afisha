@@ -2689,5 +2689,153 @@
   "st|DE|krefeld 04|47803|krefeld": [
     51.35281,
     6.54801
-  ]
+  ],
+  "st|DE|krefeld 03|47803|krefeld": [
+    51.35281,
+    6.54801
+  ],
+  "st|DE|krefeld 14|47809|krefeld": [
+    51.32775,
+    6.62389
+  ],
+  "st|DE|kolb-straße 2|47198|duisburg": [
+    51.45234,
+    6.6827
+  ],
+  "st|DE|mevissenstraße 45|47803|krefeld": [
+    51.34594,
+    6.53634
+  ],
+  "st|DE|hafelsstraße 200|47809|krefeld": [
+    51.31834,
+    6.59896
+  ],
+  "st|DE|peters-straße 20|47059|duisburg": [
+    51.38092,
+    6.73937
+  ],
+  "st|DE|emscherstraße 71|47137|duisburg": [
+    51.48102,
+    6.78349
+  ],
+  "st|DE|mevissenstraße 60|47803|krefeld": [
+    51.34542,
+    6.5329
+  ],
+  "st|DE|düsseldorfer landstraße 347|47259|duisburg": [
+    51.36262,
+    6.74974
+  ],
+  "st|DE|am sandthof 20|47574|goch": [
+    51.66664,
+    6.17653
+  ],
+  "st|DE|stadionstraße 161|47929|grefrath": [
+    51.34855,
+    6.34102
+  ],
+  "st|DE|volmestraße 58|58540|meinerzhagen": [
+    51.11405,
+    7.63821
+  ],
+  "st|DE|bergerstraße 25|58452|witten": [
+    51.43361,
+    7.33419
+  ],
+  "st|DE|reckenstraße 6|58511|lüdenscheid": [
+    51.2194,
+    7.64405
+  ],
+  "st|DE|raiffeisenstraße 5863|58638|iserlohn": [
+    51.38436,
+    7.67529
+  ],
+  "st|DE|mannesmannstraße 6|58455|witten": [
+    51.44062,
+    7.34595
+  ],
+  "st|DE|hademerplatz 44|58675|hemer": null,
+  "st|DE|raiffeisenstraße 5|58636|iserlohn": [
+    51.38363,
+    7.67449
+  ],
+  "st|DE|ruhrstr. 20|58239|schwerte": [
+    51.43746,
+    7.5705
+  ],
+  "st|DE|ostermann-straße 1|58454|witten": [
+    51.45281,
+    7.38987
+  ],
+  "st|DE|talstraße 15|58332|schwelm": [
+    51.29201,
+    7.28608
+  ],
+  "st|DE|böhlerstraße 1|40667|meerbusch": [
+    51.24348,
+    6.71265
+  ],
+  "st|DE|benrather schloßallee 102|40597|düsseldorf": [
+    51.16169,
+    6.86937
+  ],
+  "st|DE|ulenbergstraße 10|40223|düsseldorf": [
+    51.19759,
+    6.77361
+  ],
+  "st|DE|ulmenstraße 275|40468|düsseldorf": [
+    51.26057,
+    6.78056
+  ],
+  "st|DE|düsseldorf schützenplatz 4059|40597|düsseldorf": null,
+  "st|DE|oerschbachstraße 75|40589|düsseldorf": [
+    51.18816,
+    6.84875
+  ],
+  "st|DE|sedentalerstr.105|40699|erkrath": [
+    51.20771,
+    6.96014
+  ],
+  "st|DE|benrath schützenplatz 4059|40597|düsseldorf": null,
+  "st|DE|langenfeld 21|40764|langenfeld": [
+    51.11604,
+    6.93012
+  ],
+  "st|DE|harffstraße 110a|40591|düsseldorf": [
+    51.19503,
+    6.8236
+  ],
+  "st|DE|hansaallee 321|40549|düsseldorf": [
+    51.24466,
+    6.71503
+  ],
+  "st|DE|spangerstraße 6|40599|düsseldorf": [
+    51.1799,
+    6.86405
+  ],
+  "st|DE|friedrichstraße 133|40217|düsseldorf": [
+    51.20839,
+    6.77438
+  ],
+  "st|DE|gressard-platz 1|40721|hilden": [
+    51.16699,
+    6.92901
+  ],
+  "st|DE|molzhausweg 2|40724|hilden": [
+    51.1819,
+    6.93294
+  ],
+  "st|DE|oststraße 17|40724|hilden": [
+    51.17035,
+    6.94822
+  ],
+  "st|DE|auf der hindenburgstraße 4106|41061|mönchengladbach": null,
+  "st|DE|arnold-straße 3|41462|neuss": [
+    51.20735,
+    6.68495
+  ],
+  "DE|55232|alzey weiss veranstaltungsservice alze": null,
+  "DE|55268|nieder-olm": null,
+  "DE|56424|ebernhahn sammlerboersefrank militaria": null,
+  "DE|56424|ebernhahn sammlerboersefrank": null
 }
