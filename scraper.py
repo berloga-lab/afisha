@@ -81,6 +81,22 @@ NL_SOURCES = [
     ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/zuid-holland", "Den Haag"),
 ]
 
+# Проверенные вручную события по Нидерландам (источники: iamsterdam.com, rodi.nl, bartsboekje.com, yourlittleblackbook.me).
+# Прошедшие даты скрапер отбрасывает сам. Формат: (город, название, площадка, категория, крытое, время, начало, конец, источник)
+MANUAL_NL_EVENTS = [
+    ("Amsterdam", "Christmas Village Museumplein", "Museumplein", "christmas", False, "11:00 – 22:00", "2026-12-03", "2026-12-27", "iamsterdam.com"),
+    ("Amsterdam", "Duurzame Kerstmarkt De Ceuvel", "De Ceuvel, Amsterdam-Noord", "christmas", False, "11:00 – 18:00", "2026-12-19", "2026-12-20", "bartsboekje.com"),
+    ("Amsterdam", "Pure Markt Wintermarkt", "Park Frankendael, Amsterdam-Oost", "flohmarkt", False, "11:00 – 17:00", "2026-12-20", "2026-12-20", "iamsterdam.com"),
+    ("Amsterdam", "KerstbraderIJ De VerbroederIJ", "De Kromhouthal, Amsterdam-Noord", "christmas", True, "14:00 – 19:00", "2026-12-20", "2026-12-20", "rodi.nl"),
+    ("Amsterdam", "Funky Xmas Market / Sunday Market", "Westergasfabriek", "christmas", False, "10:00 – 17:00", "2026-12-20", "2026-12-20", "yourlittleblackbook.me"),
+    ("Amsterdam", "Maker Market XL", "Centrale Markthal", "fair", True, "11:00 – 19:00", "2026-12-19", "2026-12-23", "iamsterdam.com"),
+    ("Amsterdam", "Wintermarkt Leidseplein", "Leidseplein", "christmas", False, "11:00 – 22:00", "2026-11-13", "2027-01-03", "rodi.nl"),
+    ("Naarden", "Kerstmarkt Naarden", "Ruijsdaelplein, Utrechtse Poort", "christmas", False, "13:00 – 19:00", "2026-12-19", "2026-12-19", "iamsterdam.com"),
+    ("Purmerend", "Winters Purmerend", "Centrum", "christmas", False, "11:00 – 21:00", "2026-11-27", "2027-01-03", "rodi.nl"),
+    ("Leiden", "Kerstmarkt Leiden", "Centrum", "christmas", False, "11:00 – 20:00", "2026-12-17", "2026-12-20", "yourlittleblackbook.me"),
+    ("Rotterdam", "Rotterdamse Oogst Kerstmarkt", "Rotterdam", "christmas", False, "11:00 – 18:00", "2026-12-19", "2026-12-19", "yourlittleblackbook.me"),
+]
+
 # Официальные городские афиши (Veranstaltungskalender) вокруг Зендена, Косфельда, Дюльмена и Мюнстерланда
 MUNICIPAL_SOURCES = [
     ("Coesfeld", "48653", [
@@ -3338,6 +3354,24 @@ def main():
         except Exception as exc:
             print(f"[err]  nl_market ({nl_url}) -> {exc}")
         time.sleep(0.25)
+
+    # 2c. Вручную проверенные события по Нидерландам
+    for m_city, m_title, m_venue, m_cat, m_indoor, m_time, m_start, m_end, m_src in MANUAL_NL_EVENTS:
+        raw_items.append({
+            "title": m_title,
+            "city": m_city,
+            "country": "NL",
+            "plz": "",
+            "venue": m_venue,
+            "date": date.fromisoformat(m_start),
+            "end_date": date.fromisoformat(m_end),
+            "time": m_time,
+            "indoor": m_indoor,
+            "category": m_cat,
+            "description": "",
+            "source": m_src,
+            "raw_text": m_title,
+        })
 
     # 3. Все 18 PLZ-зон НРВ
     for plz2 in NRW_PLZ_PREFIXES:
