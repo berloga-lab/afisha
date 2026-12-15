@@ -1817,5 +1817,87 @@
   "st|krefeld 29|47829|krefeld": [
     51.34968,
     6.64659
+  ],
+  "st|krefeld 16|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|krefeld 03|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|krefeld 04|47803|krefeld": [
+    51.35281,
+    6.54801
+  ],
+  "st|mevissenstraße 60|47803|krefeld": [
+    51.34636,
+    6.53273
+  ],
+  "st|düsseldorfer landstraße 347|47259|duisburg": [
+    51.36262,
+    6.74974
+  ],
+  "st|am sandthof 20|47574|goch": [
+    51.66664,
+    6.17653
+  ],
+  "st|stadionstraße 161|47929|grefrath": [
+    51.34855,
+    6.34102
+  ],
+  "st|volmestraße 58|58540|meinerzhagen": [
+    51.11405,
+    7.63821
+  ],
+  "st|bergerstraße 25|58452|witten": [
+    51.43361,
+    7.33419
+  ],
+  "st|reckenstraße 6|58511|lüdenscheid": [
+    51.2194,
+    7.64405
+  ],
+  "st|raiffeisenstraße 5863|58638|iserlohn": [
+    51.38436,
+    7.67529
+  ],
+  "st|mannesmannstraße 6|58455|witten": [
+    51.44062,
+    7.34595
+  ],
+  "st|hademerplatz 44|58675|hemer": null,
+  "st|raiffeisenstraße 5|58636|iserlohn": [
+    51.38363,
+    7.67449
+  ],
+  "st|ruhrstr. 20|58239|schwerte": [
+    51.43746,
+    7.5705
+  ],
+  "st|ostermann-straße 1|58454|witten": [
+    51.45271,
+    7.38908
+  ],
+  "st|böhlerstraße 1|40667|meerbusch": [
+    51.24348,
+    6.71265
+  ],
+  "st|benrather schloßallee 102|40597|düsseldorf": [
+    51.16169,
+    6.86937
+  ],
+  "st|ulenbergstraße 10|40223|düsseldorf": [
+    51.19759,
+    6.77361
+  ],
+  "st|ulmenstraße 275|40468|düsseldorf": [
+    51.26057,
+    6.78056
+  ],
+  "st|düsseldorf schützenplatz 4059|40597|düsseldorf": null,
+  "st|oerschbachstraße 75|40589|düsseldorf": [
+    51.18816,
+    6.84875
   ]
 }
