@@ -1993,5 +1993,196 @@
   "st|norbertstraße 2|42131|essen": [
     51.41842,
     6.97897
-  ]
+  ],
+  "st|DE|infos sperberstraße 21a|45894|gelsenkirchen": null,
+  "st|DE|rheinberg 11|47495|rheinberg": [
+    51.55171,
+    6.59321
+  ],
+  "st|DE|im mediapark 7||köln": [
+    50.94859,
+    6.94347
+  ],
+  "st|DE|schink-straße 2||köln": [
+    50.95213,
+    6.91799
+  ],
+  "st|DE|volksgartenstraße 27||köln": [
+    50.92246,
+    6.94352
+  ],
+  "st|DE|hansaallee 321||düsseldorf": [
+    51.24466,
+    6.71503
+  ],
+  "st|DE|breider-weg 1||münster": [
+    51.95005,
+    7.59914
+  ],
+  "st|DE|weisweiler-allee 1||mönchengladbach": [
+    51.17462,
+    6.38649
+  ],
+  "st|DE|wilhelmallee 14||duisburg": [
+    51.43436,
+    6.70996
+  ],
+  "st|DE|schmiedestraße 6||siegen": [
+    50.90027,
+    8.03601
+  ],
+  "st|DE|höfkerstraße 12||dortmund": [
+    51.51908,
+    7.40646
+  ],
+  "st|DE|überwasserkirchplatz 3|48143|münster": [
+    51.9646,
+    7.62247
+  ],
+  "DE|48529|nordhorn": [
+    52.39559,
+    7.08391
+  ],
+  "st|DE|dingstiege 71|48155|münster": [
+    51.98261,
+    7.67434
+  ],
+  "st|DE|am ring domagkstraße 61|48149|münster": [
+    51.96552,
+    7.60019
+  ],
+  "st|DE|baumgartenplatz 4856|48565|steinfurt": null,
+  "st|DE|coesfeld 07|48653|coesfeld": [
+    51.93602,
+    7.13345
+  ],
+  "st|DE|haidkamp 1|48739|legden": [
+    52.03899,
+    7.10657
+  ],
+  "st|DE|westfalenstraße 197|48165|münster": [
+    51.90143,
+    7.64003
+  ],
+  "st|DE|dorfstraße 19|48308|senden": [
+    51.82119,
+    7.54251
+  ],
+  "st|DE|domagkstraße 61|48149|münster": [
+    51.96552,
+    7.60019
+  ],
+  "st|DE|domagkstraße 64|48149|münster": [
+    51.96399,
+    7.60012
+  ],
+  "st|DE|spinnereistraße 20|48599|gronau": [
+    52.21548,
+    7.02759
+  ],
+  "st|DE|taubenstraße 29|48282|emsdetten": [
+    52.1661,
+    7.50738
+  ],
+  "st|DE|liebig-straße 11|48346|ostbevern": [
+    52.03943,
+    7.85164
+  ],
+  "st|DE|am bahnhof 1|48612|horstmar": [
+    52.0663,
+    7.32032
+  ],
+  "DE|59909|bestwig": [
+    51.34058,
+    8.40104
+  ],
+  "DE|59909|bestwig a": null,
+  "DE|59075|hamm bockum-hövel": [
+    51.70566,
+    7.74856
+  ],
+  "DE|59510|lippetal stahlwerk lippetaler": null,
+  "DE|59510|lippetal": [
+    51.67475,
+    8.08885
+  ],
+  "DE|47574|goch fair-play marktveranstaltungen": null,
+  "DE|47929|grefrath mädchen klamotte": null,
+  "DE|47475|kamp": [
+    51.51581,
+    6.52022
+  ],
+  "DE|47929|grefrath": [
+    51.3407,
+    6.35032
+  ],
+  "DE|42781|haan rieder-märkte regelmäßig stattfin": null,
+  "DE|51702|bergneustadt grote": null,
+  "DE|51702|bergneustadt": [
+    51.02851,
+    7.67975
+  ],
+  "DE|51465|bergisch": [
+    50.99387,
+    7.15731
+  ],
+  "DE|51427|bergisch": [
+    50.94954,
+    7.12921
+  ],
+  "DE|52379|merode": [
+    50.7993,
+    6.39152
+  ],
+  "DE|52538|gangelt back to the bits auch": null,
+  "DE|52382|niederzier": [
+    50.89303,
+    6.475
+  ],
+  "DE|53545|linz": [
+    50.57866,
+    7.30265
+  ],
+  "DE|53557|bad hönningen": [
+    50.52896,
+    7.33296
+  ],
+  "DE|53119|bonn geide-märkte": null,
+  "DE|53489|sinzig verein der briefmarken- und mün": null,
+  "DE|53804|much geide-märkte lfd": null,
+  "DE|53225|beuel-mitte lauber live": null,
+  "DE|53804|much": [
+    50.90048,
+    7.40692
+  ],
+  "DE|53498|bad breisig": [
+    50.49682,
+    7.266
+  ],
+  "DE|32694|dörentrup": [
+    52.03383,
+    9.03246
+  ],
+  "DE|32289|rödinghausen": [
+    52.23581,
+    8.49733
+  ],
+  "DE|33415|kaunitz": [
+    51.85544,
+    8.56603
+  ],
+  "DE|33602|mitte lauber live": null,
+  "DE|33449|langenberg": [
+    51.76711,
+    8.31913
+  ],
+  "DE|57076|siefgen": [
+    50.89114,
+    6.20328
+  ],
+  "DE|49186|bad iburg": [
+    52.14781,
+    8.05337
+  ],
+  "DE|49459|lembruch birgit": null
 }
