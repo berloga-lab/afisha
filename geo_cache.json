@@ -2600,5 +2600,94 @@
   "st|DE|düppelstraße 1|46045|oberhausen": [
     51.47283,
     6.8593
+  ],
+  "st|DE|rathenau-straße 1|47166|duisburg": [
+    51.49892,
+    6.76688
+  ],
+  "st|DE|lewerentzstraße 104|47798|krefeld": [
+    51.32556,
+    6.55988
+  ],
+  "st|DE|violstraße 5|47800|krefeld": [
+    51.33717,
+    6.60109
+  ],
+  "st|DE|krefeld 19|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|DE|krefeld 27|47829|krefeld": [
+    51.34968,
+    6.64659
+  ],
+  "st|DE|krefeld 02|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|DE|krefeld 09|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|DE|krefeld 10|47809|krefeld": [
+    51.32775,
+    6.62389
+  ],
+  "st|DE|krefeld 16|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|DE|krefeld 23|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|DE|krefeld 30|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|DE|krefeld 31|47829|krefeld": [
+    51.34968,
+    6.64659
+  ],
+  "st|DE|krefeld 06|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|DE|krefeld 07|47803|krefeld": [
+    51.35281,
+    6.54801
+  ],
+  "st|DE|krefeld 13|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|DE|krefeld 20|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|DE|krefeld 27|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|DE|krefeld 28|47829|krefeld": [
+    51.34968,
+    6.64659
+  ],
+  "st|DE|krefeld 05|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|DE|edeka großparkplatz 14|47574|goch fair-play marktveranstaltungen": null,
+  "st|DE|krefeld 29|47829|krefeld": [
+    51.34968,
+    6.64659
+  ],
+  "st|DE|krefeld 03|47800|krefeld": [
+    51.36549,
+    6.59654
+  ],
+  "st|DE|krefeld 04|47803|krefeld": [
+    51.35281,
+    6.54801
   ]
 }
