@@ -45,6 +45,9 @@ NRW_PLZ_PREFIXES = [
     "32", "33", "57", "49",
 ]
 
+# Приграничные 2- и 3-значные зоны вокруг круга (Нижняя Саксония, Гессен, Рейнланд-Пфальц)
+BORDER_PLZ_PREFIXES = ["344", "345", "357", "545", "546", "552", "560", "562", "564", "565", "566", "567"]
+
 # Точечные 3-значные зоны Мюнстерланда и округа Косфельд (Дюльмен 48249, Косфельд 48653, Зенден 48308 и соседи)
 LOCAL_PLZ3_PREFIXES = ["482", "483", "486", "487"]
 
@@ -83,14 +86,19 @@ NL_SOURCES = [
     ("nl_market", "flohmarkt", "https://www.animo-vlooienmarkten.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.bb-evenementen.nl/agenda/", ""),
     ("nl_market", "flohmarkt", "https://www.mikado-markten.nl/", ""),
-    # Рождественские ярмарки и фестивали Нидерландов (включая Лимбург и Валкенбюрг)
+    # Рождественские ярмарки, пещерные рынки и фестивали Нидерландов (включая Валкенбюрг и весь Лимбург)
     ("nl_market", "christmas", "https://www.kerstmarkten.net/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/limburg/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/gelderland/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/overijssel/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/noord-brabant/", ""),
+    ("nl_market", "christmas", "https://www.kerstmarkten.net/limburg/", "Valkenburg"),
+    ("nl_market", "christmas", "https://www.kerstmarkten.net/gelderland/", "Arnhem"),
+    ("nl_market", "christmas", "https://www.kerstmarkten.net/overijssel/", "Enschede"),
+    ("nl_market", "christmas", "https://www.kerstmarkten.net/noord-brabant/", "Eindhoven"),
     ("nl_market", "christmas", "https://www.kerststadvalkenburg.nl/", "Valkenburg"),
+    ("nl_market", "christmas", "https://www.kerststadvalkenburg.nl/kerstmarkten/", "Valkenburg"),
+    ("nl_market", "christmas", "https://www.kerststadvalkenburg.nl/agenda/", "Valkenburg"),
+    ("nl_market", "christmas", "https://www.valkenburg.nl/evenementen", "Valkenburg"),
+    ("nl_market", "christmas", "https://www.visitmaastricht.com/evenementen", "Maastricht"),
     ("nl_market", "fair", "https://www.visitzuidlimburg.nl/te-doen-in-zuid-limburg/agenda/", "Valkenburg"),
+    ("nl_market", "christmas", "https://www.visitzuidlimburg.nl/te-doen-in-zuid-limburg/kerst/", "Valkenburg"),
     ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.vlooienmarkt.nl/", ""),
     ("nl_market", "fair", "https://www.evenementenkalender.nl/", ""),
@@ -528,6 +536,32 @@ CITY_COORDS = {
     "brakel": (51.7167, 9.1833),
     "steinheim": (51.8667, 9.0833),
     "osnabrück": (52.2799, 8.0472),
+    # Пограничные города вокруг круга (Нижняя Саксония, Гессен, Рейнланд-Пфальц)
+    "nordhorn": (52.4356, 7.0706),
+    "lingen": (52.5233, 7.3183),
+    "meppen": (52.6889, 7.2917),
+    "cloppenburg": (53.0000, 8.0417),
+    "vechta": (52.7289, 8.2869),
+    "diepholz": (52.6083, 8.3714),
+    "melle": (52.2036, 8.3364),
+    "bad essen": (52.1667, 8.3500),
+    "hameln": (52.1031, 9.3586),
+    "holzminden": (51.8294, 9.4508),
+    "korbach": (51.2733, 8.8733),
+    "willingen": (51.2942, 8.6083),
+    "frankfurt": (50.1109, 8.6821),
+    "wiesbaden": (50.0826, 8.2400),
+    "mainz": (49.9929, 8.2473),
+    "koblenz": (50.3569, 7.5890),
+    "limburg an der lahn": (50.3828, 8.0650),
+    "montabaur": (50.4375, 7.8264),
+    "neuwied": (50.4286, 7.4614),
+    "andernach": (50.4397, 7.4017),
+    "bad neuenahr-ahrweiler": (50.5436, 7.1158),
+    "mayen": (50.3281, 7.2236),
+    "daun": (50.1956, 6.8322),
+    "bitburg": (49.9742, 6.5269),
+    "prüm": (50.2075, 6.4244),
 }
 
 NL_CITY_COORDS = {
@@ -1167,6 +1201,8 @@ def is_nrw_plz(plz: str) -> bool:
         return True
     if p2 == "49":
         return plz[:3] in {"490", "491", "494", "495"}
+    if plz[:3] in BORDER_PLZ_PREFIXES:
+        return True
     return False
 
 
@@ -3191,12 +3227,41 @@ def main():
             if resp.status_code == 200:
                 st_nl["ok_urls"] += 1
                 domain = urlparse(nl_url).netloc.lower().removeprefix("www.")
+                nl_soup = BeautifulSoup(resp.text, "html.parser")
                 nl_items = parse_nl_markets(
-                    BeautifulSoup(resp.text, "html.parser"),
+                    nl_soup,
                     nl_cat,
                     domain,
                     fallback_city=nl_fallback_city,
                 )
+                # Для Валкенбурга, Лимбурга и каталогов рождественских рынков заходим на внутренние страницы событий
+                if any(k in domain for k in ("valkenburg", "kerstmarkten", "zuidlimburg")):
+                    sub_links = []
+                    for a_tag in nl_soup.find_all("a", href=True):
+                        href_s = a_tag["href"]
+                        low_s = href_s.lower()
+                        if any(sk in low_s for sk in ("kerst", "grot", "markt", "event", "agenda", "valkenburg", "maastricht", "heerlen", "roermond", "venlo")):
+                            full_s = urljoin(nl_url, href_s)
+                            if urlparse(full_s).netloc == resp.url and False:
+                                pass
+                            if urlparse(full_s).netloc.endswith(domain) and full_s != nl_url and full_s not in sub_links:
+                                sub_links.append(full_s)
+                    for sub_u in sub_links[:10]:
+                        try:
+                            r_sub = requests.get(sub_u, headers=HEADERS, timeout=12)
+                            if r_sub.status_code == 200:
+                                sub_city = nl_fallback_city or find_known_nl_city_in_text(sub_u)
+                                nl_items.extend(
+                                    parse_nl_markets(
+                                        BeautifulSoup(r_sub.text, "html.parser"),
+                                        nl_cat,
+                                        domain,
+                                        fallback_city=sub_city,
+                                    )
+                                )
+                            time.sleep(0.15)
+                        except Exception:
+                            pass
                 st_nl["raw_found"] += len(nl_items)
                 raw_items.extend(nl_items)
                 print(f"[ok]   nl_market ({nl_url}) -> найдено {len(nl_items)}")
@@ -3297,9 +3362,41 @@ def main():
             )
         )
 
+    # 4b. Добор по приграничным индексам вокруг круга (юг/юго-запад и восток/север)
+    for b_plz in BORDER_PLZ_PREFIXES:
+        if today.month in (10, 11, 12, 1):
+            raw_items.extend(
+                scrape_paginated_plz(
+                    "marktcom",
+                    "christmas",
+                    lambda p, z=b_plz: (
+                        f"https://www.marktcom.de/weihnachtsmaerkte/plz?q%5Bevent_plz_start%5D={z}"
+                        if p == 1
+                        else f"https://www.marktcom.de/weihnachtsmaerkte/plz?page={p}&q%5Bevent_plz_start%5D={z}"
+                    ),
+                    max_pages=2,
+                    max_date=max_date,
+                    source_stats=source_stats,
+                )
+            )
+        raw_items.extend(
+            scrape_paginated_plz(
+                "marktcom",
+                "flohmarkt",
+                lambda p, z=b_plz: (
+                    f"https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D={z}"
+                    if p == 1
+                    else f"https://www.marktcom.de/termine/plz?page={p}&q%5Bevent_plz_start%5D={z}"
+                ),
+                max_pages=2,
+                max_date=max_date,
+                source_stats=source_stats,
+            )
+        )
+
     discovered_info = discover_new_market_sites(today)
 
-    geocoder = Geocoder(max_city_calls=90, max_street_calls=25)
+    geocoder = Geocoder(max_city_calls=140, max_street_calls=40)
 
     ru_texts_to_translate = []
     for it in raw_items:
