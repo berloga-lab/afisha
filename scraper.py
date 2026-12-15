@@ -59,22 +59,31 @@ STATIC_SOURCES = [
 MUNICIPAL_SOURCES = [
     ("Coesfeld", "48653", [
         "https://www.coesfeld.de/freizeit-kultur/veranstaltungen/veranstaltungskalender",
+        "https://www.coesfeld.de/freizeit-kultur/veranstaltungskalender",
+        "https://www.coesfeld.de/veranstaltungskalender",
         "https://www.coesfeld.de/veranstaltungen",
     ]),
     ("Senden", "48308", [
         "https://www.senden-westfalen.de/freizeit-kultur/veranstaltungen/veranstaltungskalender",
+        "https://www.senden-westfalen.de/freizeit-kultur/veranstaltungskalender",
+        "https://www.senden-westfalen.de/veranstaltungskalender",
         "https://www.senden-westfalen.de/veranstaltungen",
     ]),
     ("Dülmen", "48249", [
         "https://www.duelmen.de/freizeit-tourismus/veranstaltungen/veranstaltungskalender",
+        "https://www.duelmen.de/freizeit-tourismus/veranstaltungskalender",
+        "https://www.duelmen.de/veranstaltungskalender",
         "https://www.duelmen.de/veranstaltungen",
     ]),
     ("Lüdinghausen", "59348", [
         "https://www.luedinghausen.de/freizeit-kultur/veranstaltungen/veranstaltungskalender",
+        "https://www.luedinghausen.de/freizeit-kultur/veranstaltungskalender",
+        "https://www.luedinghausen.de/veranstaltungskalender",
         "https://www.luedinghausen.de/veranstaltungen",
     ]),
     ("Nottuln", "48301", [
         "https://www.nottuln.de/freizeit-kultur/veranstaltungen/veranstaltungskalender",
+        "https://www.nottuln.de/veranstaltungskalender",
         "https://www.nottuln.de/veranstaltungen",
     ]),
     ("Billerbeck", "48727", [
@@ -94,6 +103,7 @@ MUNICIPAL_SOURCES = [
     ]),
     ("Warendorf", "48231", [
         "https://www.warendorf.de/freizeit-tourismus/veranstaltungen/veranstaltungskalender",
+        "https://www.warendorf.de/veranstaltungen",
     ]),
 ]
 
@@ -675,7 +685,6 @@ FLOHMARKT_KEYWORDS = (
     "filmbörse", "comic", "retro games", "kleiderwirbel", "mädchen klamotte",
 )
 
-# Строгие слова в заголовке, которые однозначно говорят, что это барахолка/базар (а не рождественский рынок)
 STRICT_FLOH_TITLE_WORDS = (
     "flohmarkt", "floh- und trödelmarkt", "trödelmarkt", "trödel",
     "kinderbasar", "kleidermarkt", "mädelsflohmarkt", "nachtflohmarkt",
@@ -710,6 +719,7 @@ DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.?\s*[–—-]\s*(\d{1
 TIME_RE = re.compile(r"\b(\d{1,2}[:.]\d{2})\s*(?:[-–—]|bis|до)\s*(\d{1,2}[:.]\d{2})\b", re.I)
 TIME_UHR_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*Uhr\s*(?:[-–—]|bis)\s*(\d{1,2})(?::(\d{2}))?\s*Uhr\b", re.I)
 SINGLE_TIME_UHR_RE = re.compile(r"\b(?:ab\s+)?(\d{1,2})[:.](\d{2})\s*Uhr\b|\b(?:ab\s+)(\d{1,2})\s*Uhr\b", re.I)
+BARE_TIME_LINE_RE = re.compile(r"^\s*(?:ab\s+|von\s+)?(\d{1,2})[:.](\d{2})(?:\s*(?:[-–—]|bis)\s*(\d{1,2})[:.](\d{2}))?(?:\s*Uhr)?[.,]?\s*$", re.I)
 PLZ_CITY_RE = re.compile(r"\b(\d{5})[\s,\-–]+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-/() ]{1,45})")
 
 STREET_RE = re.compile(
@@ -882,7 +892,6 @@ def clean_city_name(raw_city: str) -> str:
 
 
 def build_clean_venue(text: str, plz: str, city: str, street_hint: str = "") -> str:
-    """Формирует аккуратный, читаемый адрес площадки без дублей и мусора."""
     street = street_hint or extract_clean_street(text)
     landmark = extract_landmark(text)
     city_part = f"{plz} {city}".strip()
@@ -936,7 +945,6 @@ def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "", de
 
 
 def classify_category(text: str, default_cat: str, title: str = "") -> str:
-    """Классифицирует событие с приоритетом заголовка над общим описанием."""
     t_low = (title or "").lower()
     full_low = f"{t_low} {(text or '').lower()}"
 
@@ -1400,7 +1408,7 @@ class Geocoder:
                     resp = requests.get(
                         "https://nominatim.openstreetmap.org/search",
                         params={"format": "json", "limit": 1, "countrycodes": "de", "q": query_st},
-                        headers={"User-Agent": "MarktRadar-Bot/1.4 (berloga-lab)"},
+                        headers={"User-Agent": "MarktRadar-Bot/1.5 (berloga-lab)"},
                         timeout=10,
                     )
                     if resp.status_code == 200:
@@ -1448,7 +1456,7 @@ class Geocoder:
                 resp = requests.get(
                     "https://nominatim.openstreetmap.org/search",
                     params={"format": "json", "limit": 1, "countrycodes": "de", "q": query},
-                    headers={"User-Agent": "MarktRadar-Bot/1.4 (berloga-lab)"},
+                    headers={"User-Agent": "MarktRadar-Bot/1.5 (berloga-lab)"},
                     timeout=10,
                 )
                 if resp.status_code == 200:
@@ -1591,6 +1599,13 @@ def parse_time(text: str, default_time: str = "11:00 – 17:00") -> str:
             return f"с {int(m_single.group(1)):02d}:{m_single.group(2)}"
         if m_single.group(3):
             return f"с {int(m_single.group(3)):02d}:00"
+    for ln in (text or "").splitlines():
+        m_bare = BARE_TIME_LINE_RE.match(ln)
+        if m_bare:
+            h1, min1 = int(m_bare.group(1)), m_bare.group(2)
+            if m_bare.group(3):
+                return f"{h1:02d}:{min1} – {int(m_bare.group(3)):02d}:{m_bare.group(4)}"
+            return f"с {h1:02d}:{min1}"
     return default_time
 
 
@@ -1986,12 +2001,15 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str) -> list[dict
 
 
 def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_domain: str) -> list[dict]:
-    """Парсер официальных городских афиш (JSON-LD Event + HTML карточки мероприятий)."""
+    """Парсер официальных городских афиш:
+    1) JSON-LD Event (schema.org)
+    2) HTML-карточки как с датой внутри блока, так и с общим заголовком даты над списком дня (как на coesfeld.de)
+    """
     results = []
     seen_local = set()
     ref_year = datetime.now(TZ).year
 
-    # 1. Проверяем встроенную разметку JSON-LD (schema.org/Event)
+    # 1. Встроенная разметка JSON-LD (schema.org/Event)
     for script_tag in soup.find_all("script", type="application/ld+json"):
         try:
             raw_json = script_tag.string or script_tag.get_text()
@@ -2052,27 +2070,46 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
         except Exception:
             continue
 
-    # 2. Разбор HTML-карточек городского календаря (coesfeld.de, senden-westfalen.de, duelmen.de и др.)
-    for block in soup.find_all(["article", "li", "tr", "div"]):
-        text = re.sub(r"\s+", " ", block.get_text(" ", strip=True))
-        if len(text) < 25 or len(text) > 750:
+    # 2. Обход HTML в порядке следования элементов на странице с отслеживанием заголовков дат дня
+    current_date = None
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "h5", "time", "article", "li", "tr", "div"]):
+        raw_multiline = el.get_text("\n", strip=True)
+        text = re.sub(r"\s+", " ", raw_multiline).strip()
+        if not text:
+            continue
+
+        # Если это заголовок дня (например "Freitag, 18. Dezember 2026" или "24.12.2026")
+        if len(text) <= 75 and (el.name in ("h1", "h2", "h3", "h4", "h5", "time") or not el.find(["h2", "h3", "h4"])):
+            d_head, _ = parse_date_span(text, ref_year)
+            if d_head:
+                current_date = d_head
+                if el.name in ("h1", "h2", "h3", "h4", "h5", "time") and len(text) <= 45:
+                    continue
+
+        if el.name not in ("article", "li", "tr", "div"):
+            continue
+        if len(text) < 22 or len(text) > 750:
+            continue
+        # Пропускаем общие контейнеры списка, внутри которых сразу несколько карточек
+        if len(el.find_all(["h2", "h3", "h4"])) > 1 or len(el.find_all("hr")) > 1:
             continue
         if is_spam(text) or "abgesagt" in text.lower():
             continue
 
         start_d, end_d = parse_date_span(text, ref_year)
+        if not start_d and current_date:
+            start_d = end_d = current_date
         if not start_d:
             continue
 
-        # Ищем заголовок события
         raw_title = ""
-        for tag in block.find_all(["h2", "h3", "h4", "a", "strong"]):
+        for tag in el.find_all(["h2", "h3", "h4", "a", "strong"]):
             cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
-            if len(cand) < 5 or len(cand) > 120:
+            if len(cand) < 5 or len(cand) > 125:
                 continue
             if GERMAN_DATE_RE.fullmatch(cand) or TIME_RE.fullmatch(cand) or TIME_UHR_RE.fullmatch(cand):
                 continue
-            if BAD_TITLE_RE.fullmatch(cand):
+            if BARE_TIME_LINE_RE.match(cand) or BAD_TITLE_RE.fullmatch(cand):
                 continue
             raw_title = cand
             break
@@ -2104,7 +2141,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
             "venue": venue,
             "date": start_d,
             "end_date": end_d or start_d,
-            "time": parse_time(text, default_time=def_time),
+            "time": parse_time(raw_multiline, default_time=def_time),
             "indoor": detect_indoor(combined),
             "category": cat,
             "description": "",
@@ -2113,6 +2150,31 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
         })
 
     return results
+
+
+def discover_municipal_calendar_urls(base_url: str) -> list[str]:
+    """Если стандартные пути календаря на сайте города не сработали, ищем ссылку с главной страницы."""
+    parsed = urlparse(base_url)
+    root = f"{parsed.scheme}://{parsed.netloc}/"
+    found = []
+    try:
+        r = requests.get(root, headers=HEADERS, timeout=12)
+        if r.status_code != 200:
+            return []
+        soup = BeautifulSoup(r.text, "html.parser")
+        for a in soup.find_all("a", href=True):
+            href = a["href"]
+            txt = a.get_text(" ", strip=True).lower()
+            low_h = href.lower()
+            if any(bad in low_h for bad in ("impressum", "datenschutz", "kontakt", "melden", "login", "suche", ".pdf")):
+                continue
+            if "veranstaltung" in low_h or "veranstaltung" in txt or "kalender" in low_h:
+                full = urljoin(root, href)
+                if urlparse(full).netloc == parsed.netloc and full not in found:
+                    found.append(full)
+    except Exception:
+        pass
+    return found[:3]
 
 
 def parse_betep_date_line(ln: str, ref_year: int) -> tuple[date | None, date | None, int]:
@@ -2294,7 +2356,6 @@ def fetch_source(source_type: str, default_cat: str, url: str) -> tuple[list[dic
             items = parse_betep(soup, default_cat)
         elif source_type == "wmd":
             items = parse_weihnachtsmarkt_de(soup, default_cat)
-            # Дополнительно подтягиваем до 12 страниц городов НРВ с weihnachtsmarkt-deutschland.de
             sub_urls = []
             for a in soup.find_all("a", href=True):
                 href = a["href"]
@@ -2390,25 +2451,45 @@ def main():
         st["raw_found"] += len(fetched)
         time.sleep(0.2)
 
-    # 2. Официальные городские афиши (Coesfeld, Senden, Dülmen, Lüdinghausen, Münster и др.)
+    # 2. Официальные городские афиши (с автопоиском ссылки календаря на сайте города, если прямой путь изменился)
     st_mun = source_stats.setdefault("municipal", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
     for m_city, m_plz, m_urls in MUNICIPAL_SOURCES:
-        for m_url in m_urls:
+        city_found_any = False
+        tried_urls = set()
+
+        def try_municipal_url(target_url: str) -> int:
+            if target_url in tried_urls:
+                return 0
+            tried_urls.add(target_url)
             st_mun["total_urls"] += 1
             try:
-                resp = requests.get(m_url, headers=HEADERS, timeout=15)
+                resp = requests.get(target_url, headers=HEADERS, timeout=15)
                 if resp.status_code == 200:
                     st_mun["ok_urls"] += 1
-                    domain = urlparse(m_url).netloc.lower().removeprefix("www.")
+                    domain = urlparse(target_url).netloc.lower().removeprefix("www.")
                     m_items = parse_municipal_calendar(BeautifulSoup(resp.text, "html.parser"), m_city, m_plz, domain)
                     st_mun["raw_found"] += len(m_items)
                     raw_items.extend(m_items)
-                    print(f"[ok]   municipal ({m_city} - {domain}) -> найдено {len(m_items)}")
-                    if m_items:
-                        break
+                    print(f"[ok]   municipal ({m_city} - {target_url}) -> найдено {len(m_items)}")
+                    return len(m_items)
+                else:
+                    print(f"[skip] municipal ({m_city} - {target_url}) -> HTTP {resp.status_code}")
             except Exception as exc:
-                print(f"[err]  municipal ({m_url}) -> {exc}")
+                print(f"[err]  municipal ({target_url}) -> {exc}")
+            return 0
+
+        for m_url in m_urls:
+            if try_municipal_url(m_url) > 0:
+                city_found_any = True
+                break
             time.sleep(0.2)
+
+        if not city_found_any and m_urls:
+            auto_urls = discover_municipal_calendar_urls(m_urls[0])
+            for a_url in auto_urls:
+                if try_municipal_url(a_url) > 0:
+                    break
+                time.sleep(0.2)
 
     # 3. Все 18 PLZ-зон НРВ
     for plz2 in NRW_PLZ_PREFIXES:
