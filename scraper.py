@@ -58,106 +58,59 @@ LOCAL_PLZ3_PREFIXES = ["482", "483", "486", "487"]
 
 STATIC_SOURCES = [
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/termine"),
-    ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/"),
     ("betep", "christmas", "https://betep.de/rozhdestvenskie-yarmarki/"),
     ("wmd", "christmas", "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-nordrhein-westfalen.html"),
 ]
 
 # Источники по Нидерландам (Лимбург / Валкенбюрг, приграничные провинции и общенациональные каталоги)
 NL_SOURCES = [
-    # Общенациональные и провинциальные каталоги барахолок Нидерландов (meukisleuk.nl)
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/dit-weekend", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/volgend-weekend", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/limburg", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/overijssel", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/gelderland", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/noord-brabant", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/utrecht", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/noord-holland", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/zuid-holland", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/zeeland", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/flevoland", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/drenthe", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/friesland", ""),
-    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/groningen", ""),
-    # Календари блошиных рынков и крупные организаторы крытых барахолок NL
-    ("nl_market", "flohmarkt", "https://www.vlooienmarktenkalender.nl/", ""),
-    ("nl_market", "flohmarkt", "https://www.snuffelmarkt.nl/agenda", ""),
-    ("nl_market", "flohmarkt", "https://www.snuffelmarkt.nl/", ""),
-    ("nl_market", "flohmarkt", "https://www.donevents.nl/", ""),
-    ("nl_market", "flohmarkt", "https://www.org-buro-vitalis.nl/agenda/", ""),
-    ("nl_market", "flohmarkt", "https://www.org-buro-vitalis.nl/", ""),
-    ("nl_market", "flohmarkt", "https://www.animo-vlooienmarkten.nl/", ""),
-    ("nl_market", "flohmarkt", "https://www.bb-evenementen.nl/agenda/", ""),
-    ("nl_market", "flohmarkt", "https://www.mikado-markten.nl/", ""),
-    # Рождественские ярмарки, пещерные рынки и фестивали Нидерландов (включая Валкенбюрг и весь Лимбург)
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/limburg/", "Valkenburg"),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/gelderland/", "Arnhem"),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/overijssel/", "Enschede"),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/noord-brabant/", "Eindhoven"),
+    # Рабочие источники NL из лога #47 и каталоги барахолок
     ("nl_market", "christmas", "https://www.kerststadvalkenburg.nl/", "Valkenburg"),
-    ("nl_market", "christmas", "https://www.kerststadvalkenburg.nl/kerstmarkten/", "Valkenburg"),
-    ("nl_market", "christmas", "https://www.kerststadvalkenburg.nl/agenda/", "Valkenburg"),
-    ("nl_market", "christmas", "https://www.valkenburg.nl/evenementen", "Valkenburg"),
-    ("nl_market", "christmas", "https://www.visitmaastricht.com/evenementen", "Maastricht"),
-    ("nl_market", "fair", "https://www.visitzuidlimburg.nl/te-doen-in-zuid-limburg/agenda/", "Valkenburg"),
-    ("nl_market", "christmas", "https://www.visitzuidlimburg.nl/te-doen-in-zuid-limburg/kerst/", "Valkenburg"),
     ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/", ""),
-    ("nl_market", "flohmarkt", "https://www.vlooienmarkt.nl/", ""),
-    ("nl_market", "fair", "https://www.evenementenkalender.nl/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten-nederland.nl/", ""),
+    ("nl_market", "flohmarkt", "https://www.vlooienmarktenkalender.nl/", ""),
+    ("nl_market", "flohmarkt", "https://www.animo-vlooienmarkten.nl/", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten", ""),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/limburg", "Valkenburg"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/overijssel", "Enschede"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/gelderland", "Arnhem"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/noord-brabant", "Eindhoven"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/utrecht", "Utrecht"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/noord-holland", "Amsterdam"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/zuid-holland", "Den Haag"),
 ]
 
 # Официальные городские афиши (Veranstaltungskalender) вокруг Зендена, Косфельда, Дюльмена и Мюнстерланда
 MUNICIPAL_SOURCES = [
     ("Coesfeld", "48653", [
-        "https://www.coesfeld.de/freizeit-kultur/veranstaltungen/veranstaltungskalender",
-        "https://www.coesfeld.de/freizeit-kultur/veranstaltungskalender",
-        "https://www.coesfeld.de/veranstaltungskalender",
+        "https://www.coesfeld.de/veranstaltungen/wiederkehrend",
         "https://www.coesfeld.de/veranstaltungen",
     ]),
     ("Senden", "48308", [
-        "https://www.senden-westfalen.de/freizeit-kultur/veranstaltungen/veranstaltungskalender",
-        "https://www.senden-westfalen.de/freizeit-kultur/veranstaltungskalender",
         "https://www.senden-westfalen.de/veranstaltungskalender",
         "https://www.senden-westfalen.de/veranstaltungen",
     ]),
     ("Dülmen", "48249", [
-        "https://www.duelmen.de/freizeit-tourismus/veranstaltungen/veranstaltungskalender",
-        "https://www.duelmen.de/freizeit-tourismus/veranstaltungskalender",
-        "https://www.duelmen.de/veranstaltungskalender",
         "https://www.duelmen.de/veranstaltungen",
     ]),
     ("Lüdinghausen", "59348", [
-        "https://www.luedinghausen.de/freizeit-kultur/veranstaltungen/veranstaltungskalender",
-        "https://www.luedinghausen.de/freizeit-kultur/veranstaltungskalender",
-        "https://www.luedinghausen.de/veranstaltungskalender",
         "https://www.luedinghausen.de/veranstaltungen",
     ]),
     ("Nottuln", "48301", [
-        "https://www.nottuln.de/freizeit-kultur/veranstaltungen/veranstaltungskalender",
-        "https://www.nottuln.de/veranstaltungskalender",
-        "https://www.nottuln.de/veranstaltungen",
+        "https://www.nottuln.de/kultur-freizeit/veranstaltungskalender",
     ]),
     ("Billerbeck", "48727", [
-        "https://www.billerbeck.de/freizeit-kultur/veranstaltungen/veranstaltungskalender",
         "https://www.billerbeck.de/veranstaltungen",
     ]),
     ("Havixbeck", "48329", [
-        "https://www.havixbeck.de/freizeit-kultur/veranstaltungen/veranstaltungskalender",
         "https://www.havixbeck.de/veranstaltungen",
     ]),
     ("Haltern am See", "45721", [
-        "https://www.haltern-am-see.de/freizeit-tourismus/veranstaltungen/veranstaltungskalender",
         "https://www.haltern-am-see.de/veranstaltungen",
     ]),
     ("Münster", "48143", [
         "https://www.stadt-muenster.de/tourismus/veranstaltungen",
     ]),
     ("Warendorf", "48231", [
-        "https://www.warendorf.de/freizeit-tourismus/veranstaltungen/veranstaltungskalender",
         "https://www.warendorf.de/veranstaltungen",
     ]),
 ]
