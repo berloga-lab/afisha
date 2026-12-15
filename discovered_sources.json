@@ -1,5 +1,18 @@
 {
-  "updated_at": "2026-12-15 21:21 CET",
+  "updated_at": "2026-12-15 21:43 CET",
   "note": "Новые сайты с ярмарками и барахолками DE/NL, найденные автоматически",
-  "candidates": []
+  "candidates": [
+    {
+      "domain": "ludwigsburg.fruehstueckstreff.de",
+      "country": "DE",
+      "url": "https://ludwigsburg.fruehstueckstreff.de/erster-sonntag.html",
+      "page_title": "FrÃ¼hstÃ¼ckstreff Vaihingen an der Enz am 1. Sonntag des Monats",
+      "future_dates_found": 6,
+      "plz_addresses_found": 1,
+      "query": "seed:www.weihnachtsmarkt-deutschland.de",
+      "first_seen": "2026-12-15",
+      "last_checked": "2026-12-15",
+      "status": "ready_to_add"
+    }
+  ]
 }

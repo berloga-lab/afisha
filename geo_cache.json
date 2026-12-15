@@ -2999,5 +2999,141 @@
   "DE|35510|butzbach haas veranstaltungen die plat": null,
   "DE|35576|wetzlar weiss veranstaltungsservice fl": null,
   "DE|54293|trier s": null,
-  "DE|54338|schweich schweicher schatzkistchen geö": null
+  "DE|54338|schweich schweicher schatzkistchen geö": null,
+  "st|DE|wellem-straße 2|51065|köln": [
+    50.95988,
+    7.00502
+  ],
+  "st|DE|montanusstraße 2|51065|köln": [
+    50.95761,
+    7.01239
+  ],
+  "st|DE|wellemstraße 2|51065|köln": [
+    50.95988,
+    7.00502
+  ],
+  "st|DE|kalker hauptstraße 55|51103|köln": [
+    50.93868,
+    6.99833
+  ],
+  "st|DE|probsteistrasse 16|51491|overath": null,
+  "st|DE|hauptstrasse 81|51674|wiehl": [
+    50.94921,
+    7.5568
+  ],
+  "st|DE|stadionstraße 2|51702|bergneustadt": [
+    51.01835,
+    7.64338
+  ],
+  "st|DE|ebert-platz 2|51373|leverkusen": [
+    51.03263,
+    6.98841
+  ],
+  "st|DE|oberstr. 96|51149|koeln": [
+    50.90018,
+    7.02132
+  ],
+  "st|DE|schleyer-straße 1|51503|rösrath": [
+    50.88344,
+    7.18928
+  ],
+  "st|DE|jakobstraße 57|51465|bergisch": [
+    50.99213,
+    7.12006
+  ],
+  "st|DE|kreuzherrenstraße 1|52379|merode": [
+    50.79929,
+    6.38791
+  ],
+  "st|DE|wienen-straße 8|52070|aachen": [
+    50.79546,
+    6.10093
+  ],
+  "st|DE|bahnstraße 11|52355|düren": [
+    50.78858,
+    6.46754
+  ],
+  "st|DE|bahnhofstraße 37|52477|alsdorf": [
+    50.87164,
+    6.15798
+  ],
+  "st|DE|schumanstraße 6|52146|würselen": [
+    50.80829,
+    6.15487
+  ],
+  "st|DE|breslauerstraße 35|52068|aachen": [
+    50.78336,
+    6.12492
+  ],
+  "st|DE|aachen pontstraße 7|52062|aachen": null,
+  "st|DE|liebigstraße 19|52070|aachen": [
+    50.78978,
+    6.10915
+  ],
+  "st|DE|dammstraße 40|52068|aachen": [
+    50.76533,
+    6.09577
+  ],
+  "st|DE|große forststraße 176|52382|niederzier": [
+    50.90038,
+    6.44524
+  ],
+  "st|DE|schmanstraße 4|52146|würselen": null,
+  "st|DE|siemensstraße 25|53121|bonn": [
+    50.73554,
+    7.06611
+  ],
+  "st|DE|bonn siemensstraße 5312|53121|bonn": null,
+  "st|DE|bonn siemensstr. 25|53121|bonn": null,
+  "st|DE|schulstraße 20|53489|sinzig verein der briefmarken- und mün": null,
+  "st|DE|meiersheide meiersheide 20|53773|hennef (sieg) grote": null,
+  "st|DE|dietzgen-strasse 2|53773|hennef (sieg) grote": null,
+  "st|DE|ostwald-straße 1|53721|siegburg": [
+    50.79102,
+    7.22172
+  ],
+  "st|DE|einsteinstraße 28|53757|sankt augustin": [
+    50.79159,
+    7.18159
+  ],
+  "st|DE|röckumstraße 58a|53121|bonn-endenich": [
+    50.72304,
+    7.07351
+  ],
+  "st|DE|basketsring 1|53123|bonn": [
+    50.70514,
+    7.06037
+  ],
+  "st|DE|kölnerstraße 167|53840|troisdorf": [
+    50.81826,
+    7.14778
+  ],
+  "st|DE|wahnbachtalstraße 3|53804|much": [
+    50.90426,
+    7.41151
+  ],
+  "st|DE|krewelshof 1|53894|mechernich": [
+    50.64299,
+    6.69878
+  ],
+  "st|DE|breuer-strasse 17|53225|bonn": [
+    50.73846,
+    7.11505
+  ],
+  "st|DE|meiersheide 20|53773|hennef": [
+    50.76959,
+    7.30894
+  ],
+  "st|DE|ziegelweg 1|53347|alfter": [
+    50.71485,
+    7.02515
+  ],
+  "st|DE|dietzgen-straße 2|53773|hennef": [
+    50.78143,
+    7.25553
+  ],
+  "st|DE|hatschiergasse 12|53111|bonn": [
+    50.73914,
+    7.10494
+  ]
 }
