@@ -1406,7 +1406,11 @@
     "ru>de|Рынок на исторической Marktplatz и улице Scharn, с местом для костра на Obermarkt; 10.12 в соборе — адвентский концерт военного оркестра Ганновера.": "Markt auf dem historischen Marktplatz und der Scharnstraße, mit Feuerstelle auf dem Obermarkt; 10.12 Uhr im Dom - Adventskonzert der Militärkapelle Hannover.",
     "ru>de|Около 80 ларьков в историческом центре: рождественская пирамида высотой около 20 м на Marktplatz, подсвеченный собор, старинная карусель и колесо обозрения на Marienplatz, каток на": "Etwa 80 Stände im historischen Zentrum: eine etwa 20 m hohe Weihnachtspyramide auf dem Marktplatz, ein beleuchteter Dom, ein antikes Karussell und Riesenrad auf dem Marienplatz, eine Eislaufbahn auf",
     "ru>de|Рынок на исторической рыночной площади старого города. Кукольный театр (Kasperl) чт–вс в 16:00 и 17:00 бесплатно, по выходным живая музыка.": "Markt auf dem historischen Marktplatz der Altstadt. Puppentheater (Kasperl) Do–So um 16:00 und 17:00 Uhr kostenlos, am Wochenende Live-Musik.",
-    "ru>de|Семейная ферма на границе Бергишь-Ланда и Зауэрланда, где можно самим выбрать и срубить ёлку: нордмановские пихты, голубые ели и нобилисы. Пилы и тележки для транспортировки входят": "Familienbauernhof an der Grenze zwischen Bergischem Land und Sauerland, wo Sie Ihren Weihnachtsbaum selbst auswählen und fällen können: Nordmanntannen, Blaufichten und Nobilis. Sägen und Transportwagen inklusive"
+    "ru>de|Семейная ферма на границе Бергишь-Ланда и Зауэрланда, где можно самим выбрать и срубить ёлку: нордмановские пихты, голубые ели и нобилисы. Пилы и тележки для транспортировки входят": "Familienbauernhof an der Grenze zwischen Bergischem Land und Sauerland, wo Sie Ihren Weihnachtsbaum selbst auswählen und fällen können: Nordmanntannen, Blaufichten und Nobilis. Sägen und Transportwagen inklusive",
+    "ru>uk|Рождественский рынок в центре города": "Різдвяний ринок у центрі міста",
+    "ru>uk|Большой центральный рождественский рынок с более чем 100 деревянными домиками, катком, колесом обозрения и сценой с живыми выступлениями. Есть ремесленные изделия, региональные про": "Великий центральний різдвяний ринок із більш ніж 100 дерев'яними будиночками, ковзанкою, колесом огляду та сценою з живими виступами. Є ремісничі вироби, регіональні",
+    "ru>de|Рождественский рынок в центре города": "Weihnachtsmarkt in der Innenstadt",
+    "ru>de|Большой центральный рождественский рынок с более чем 100 деревянными домиками, катком, колесом обозрения и сценой с живыми выступлениями. Есть ремесленные изделия, региональные про": "Großer zentraler Weihnachtsmarkt mit über 100 Holzhütten, Eislaufbahn, Riesenrad und Live-Performance-Bühne. Es gibt Kunsthandwerk, regionale Produkte"
   },
   "st|bosch-straße 2|48153|münster": [
     51.93285,
@@ -1482,5 +1486,111 @@
   "st|wambeler hellweg 1|44143|dortmund": [
     51.51813,
     7.51238
-  ]
+  ],
+  "st|breider-weg 1|48149|münster": [
+    51.95005,
+    7.59914
+  ],
+  "st|kirmesplatz 59909|59909|bestwig": null,
+  "59909|bestwig a": null,
+  "59073|hamm mädchen klamotte": null,
+  "59075|hamm bockum-hövel brauns märkte gmbh": null,
+  "59510|lippetal stahlwerk lippetaler event cent": null,
+  "st|alte bahnhofstraße 166|44892|bochum langendreer hat": null,
+  "st|pohlmann-platz 1|44623|herne": [
+    51.53563,
+    7.22325
+  ],
+  "st|immermannstraße 29|44147|dortmund": [
+    51.53311,
+    7.45308
+  ],
+  "st|turnstraße 9|44805|bochum": [
+    51.51912,
+    7.27917
+  ],
+  "st|werksstraße 31|45527|hattingen": [
+    51.40725,
+    7.18867
+  ],
+  "st|oster-straße 2|45659|recklinghausen": [
+    51.59649,
+    7.20399
+  ],
+  "st|humboldtring 13|45472|mülheim an der ruhr": [
+    51.43823,
+    6.9537
+  ],
+  "st|norbertstraße 2|45131|essen": [
+    51.42569,
+    6.99341
+  ],
+  "46459|rees sven vogt veranstaltungs gmbh stand": null,
+  "st|niebuhrstraße 61|46049|oberhausen": [
+    51.47031,
+    6.81972
+  ],
+  "st|leopold-platz 1|46282|dorsten": [
+    51.67148,
+    6.98321
+  ],
+  "st|bahnhofstraße 80|46145|oberhausen": [
+    51.51535,
+    6.85354
+  ],
+  "st|grüttweg 42|46459|rees": [
+    51.76731,
+    6.38186
+  ],
+  "st|lewerentzstraße 104|47798|krefeld": [
+    51.32556,
+    6.55988
+  ],
+  "st|violstraße 5|47800|krefeld": [
+    51.33717,
+    6.60109
+  ],
+  "47574|goch fair-play marktveranstaltungen": null,
+  "47929|grefrath mädchen klamotte": null,
+  "st|rathenau-straße 1|47166|duisburg": [
+    51.49892,
+    6.76688
+  ],
+  "st|parkstraße 200|47829|krefeld": [
+    51.37475,
+    6.63746
+  ],
+  "st|kolb-straße 2|47198|duisburg": [
+    51.45234,
+    6.6827
+  ],
+  "st|mevissenstraße 45|47803|krefeld": [
+    51.34594,
+    6.53634
+  ],
+  "st|hafelsstraße 200|47809|krefeld": [
+    51.31834,
+    6.59896
+  ],
+  "st|peters-straße 20|47059|duisburg": [
+    51.38092,
+    6.73937
+  ],
+  "st|emscherstraße 71|47137|duisburg": [
+    51.48102,
+    6.78349
+  ],
+  "47929|grefrath": [
+    51.3407,
+    6.35032
+  ],
+  "42781|haan rieder-märkte regelmäßig stattfinde": null,
+  "42781|haan melan veranstaltungs gmbh buchen si": null,
+  "50670|köln mvp weihnachtsmarkt gmbh vom": null,
+  "50737|köln oliver dollmann einlass": null,
+  "50858|köln melan veranstaltungs gmbh buchen si": null,
+  "50997|köln melan veranstaltungs gmbh buchen si": null,
+  "50829|köln melan veranstaltungs gmbh buchen si": null,
+  "50829|köln melan veranstaltungs gmbh bitte res": null,
+  "50825|köln tante astrid e": null
 }
