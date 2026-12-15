@@ -494,9 +494,9 @@
       { name: 'Bösensell', aliases: ['bösensell', 'бёзензелль', 'безензелль'], plz: '48308', lat: 51.8842, lng: 7.4820 },
       { name: 'Lüdinghausen', aliases: ['lüdinghausen', 'людингхаузен', 'людінгхаузен'], plz: '59348', lat: 51.7711, lng: 7.4416 },
       { name: 'Münster', aliases: ['münster', 'muenster', 'мюнстер'], plz: '48143', lat: 51.9607, lng: 7.6261 },
-      { name: 'Dülmen', aliases: ['dülmen', 'дюльмен'], plz: '48249', lat: 51.8308, lng: 7.2793 },
+      { name: 'Dülmen', aliases: ['dülmen', 'duelmen', 'дюльмен'], plz: '48249', lat: 51.8308, lng: 7.2793 },
       { name: 'Haltern am See', aliases: ['haltern', 'haltern am see', 'хальтерн'], plz: '45721', lat: 51.7429, lng: 7.1892 },
-      { name: 'Coesfeld', aliases: ['coesfeld', 'косфельд'], plz: '48653', lat: 51.9453, lng: 7.1674 },
+      { name: 'Coesfeld', aliases: ['coesfeld', 'косфельд', 'косвельд'], plz: '48653', lat: 51.9453, lng: 7.1674 },
       { name: 'Hamm', aliases: ['hamm', 'хамм'], plz: '59065', lat: 51.6739, lng: 7.8160 },
       { name: 'Dortmund', aliases: ['dortmund', 'дортмунд'], plz: '44135', lat: 51.5136, lng: 7.4653 },
       { name: 'Essen', aliases: ['essen', 'эссен', 'ессен'], plz: '45127', lat: 51.4556, lng: 7.0116 },
@@ -597,14 +597,14 @@
 
     function formatLocationLine(ev) {
       const city = (ev.city || '').trim();
-      const venue = (ev.venue || '').trim();
+      let venue = (ev.venue || '').trim();
+      // Отрезаем случайный хвост описания из старых записей кэша
+      venue = venue.split(/\s+(?:ab\s+\d|Veranstalter\b|\d{2}\.\d{2}\.20\d{2})/i)[0].trim();
+
       if (!venue || venue.toLowerCase() === city.toLowerCase()) {
         return city;
       }
-      if (
-        venue.toLowerCase().startsWith(city.toLowerCase() + ',') ||
-        venue.toLowerCase().startsWith(city.toLowerCase() + ' ')
-      ) {
+      if (city && venue.toLowerCase().includes(city.toLowerCase())) {
         return venue;
       }
       return `${city} — ${venue}`;

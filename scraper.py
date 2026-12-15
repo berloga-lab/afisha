@@ -45,6 +45,9 @@ NRW_PLZ_PREFIXES = [
     "32", "33", "57", "49",
 ]
 
+# Точечные 3-значные зоны Мюнстерланда и округа Косфельд (Дюльмен 48249, Косфельд 48653, Зенден 48308 и соседи)
+LOCAL_PLZ3_PREFIXES = ["482", "483", "486", "487"]
+
 STATIC_SOURCES = [
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/termine"),
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/"),
@@ -60,9 +63,9 @@ KNOWN_DOMAINS = {
 
 DISCOVERY_QUERIES = [
     "Flohmarkt Trödelmarkt Termine 48308 Senden Münsterland",
+    "Trödelmarkt Termine Dülmen Coesfeld Lüdinghausen aktuell",
     "Trödelmarkt Termine NRW Ruhrgebiet Rheinland aktuell",
     "Flohmarkt Veranstalter NRW Termine",
-    "Trödelmarkt Ostwestfalen Niederrhein Termine",
 ]
 
 # База координат городов и районов НРВ (240+ населённых пунктов)
@@ -85,10 +88,17 @@ CITY_COORDS = {
     "gievenbeck": (51.9639, 7.5750),
     "wolbeck": (51.9175, 7.7214),
     "dülmen": (51.8308, 7.2793),
+    "duelmen": (51.8308, 7.2793),
     "buldern": (51.8594, 7.3756),
+    "rorup": (51.8847, 7.2264),
+    "merfeld": (51.8350, 7.1850),
+    "hiddingsel": (51.8117, 7.3550),
     "coesfeld": (51.9453, 7.1674),
+    "lette": (51.8944, 7.1750),
     "billerbeck": (51.9792, 7.2950),
     "rosendahl": (52.0117, 7.2025),
+    "osterwick": (52.0200, 7.2100),
+    "darfeld": (52.0167, 7.2667),
     "legden": (52.0322, 7.0978),
     "gescher": (51.9567, 7.0072),
     "stadtlohn": (51.9922, 6.9144),
@@ -202,7 +212,7 @@ CITY_COORDS = {
     "alpen": (51.5758, 6.5122),
     "sonsbeck": (51.6108, 6.3764),
 
-    # Niederrhein & Rheinland (Düsseldorf, Köln, Bonn, Aachen, Bergisches Land)
+    # Niederrhein & Rheinland
     "düsseldorf": (51.2277, 6.7735),
     "ratingen": (51.2964, 6.8494),
     "hilden": (51.1683, 6.9353),
@@ -306,7 +316,7 @@ CITY_COORDS = {
     "monschau": (50.5553, 6.2414),
     "simmerath": (50.6000, 6.3000),
 
-    # Sauerland, Siegerland & Märkischer Kreis (57, 58, 59-Süd)
+    # Sauerland, Siegerland & Märkischer Kreis
     "hagen": (51.3671, 7.4633),
     "schwerte": (51.4444, 7.5653),
     "wetter": (51.3883, 7.3961),
@@ -414,7 +424,6 @@ CITY_COORDS = {
     "osnabrück": (52.2799, 8.0472),
 }
 
-# Резервные координаты по 3-значному префиксу PLZ НРВ (если город/район не распознан по имени)
 NRW_PLZ3_COORDS = {
     "320": (52.11, 8.67), "321": (52.09, 8.75), "322": (52.20, 8.59),
     "323": (52.31, 8.62), "324": (52.29, 8.91), "325": (52.20, 8.80),
@@ -441,9 +450,9 @@ NRW_PLZ3_COORDS = {
     "470": (51.43, 6.76), "471": (51.49, 6.76), "472": (51.39, 6.75),
     "474": (51.46, 6.61), "475": (51.75, 6.25), "476": (51.55, 6.30),
     "477": (51.34, 6.59), "478": (51.34, 6.55), "479": (51.33, 6.38),
-    "481": (51.96, 7.63), "482": (52.00, 7.48), "483": (51.88, 7.55),
-    "484": (52.26, 7.44), "485": (52.18, 7.20), "486": (51.98, 7.05),
-    "487": (51.98, 7.15),
+    "481": (51.96, 7.63), "482": (51.83, 7.28), "483": (51.88, 7.55),
+    "484": (52.26, 7.44), "485": (52.18, 7.20), "486": (51.95, 7.17),
+    "487": (51.98, 7.25),
     "494": (52.27, 7.72), "495": (52.21, 7.83),
     "501": (50.92, 6.66), "502": (50.94, 6.81), "503": (50.83, 6.87),
     "506": (50.94, 6.96), "507": (50.98, 6.94), "508": (50.94, 6.91),
@@ -628,7 +637,7 @@ GERMAN_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
 DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\s*[–—-]\s*(\d{1,2})\.(\d{1,2})(?:\.(20\d{2}))?\b")
 TIME_RE = re.compile(r"\b(\d{1,2}[:.]\d{2})\s*(?:[-–—]|bis|до)\s*(\d{1,2}[:.]\d{2})\b", re.I)
 TIME_UHR_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*Uhr\s*(?:[-–—]|bis)\s*(\d{1,2})(?::(\d{2}))?\s*Uhr\b", re.I)
-PLZ_CITY_RE = re.compile(r"\b(\d{5})[\s,\-–]+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-/() ]{1,42})")
+PLZ_CITY_RE = re.compile(r"\b(\d{5})[\s,\-–]+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-/() ]{1,45})")
 
 STREET_RE = re.compile(
     r"\b((?:(?:[Aa]n\s+der|[Aa]m|[Aa]uf\s+der|[Aa]uf\s+dem|[Ii]m|[Ii]n\s+der|[Uu]nter\s+den|[Vv]or\s+dem|[Zz]u\s+den|[Zz]um|[Zz]ur)\s+)?"
@@ -637,12 +646,19 @@ STREET_RE = re.compile(
     r"(?:\s*\d+[a-zA-Z]?)?)"
 )
 
+STREET_WITH_NUM_RE = re.compile(
+    r"\b((?:(?:[Aa]n\s+der|[Aa]m|[Aa]uf\s+der|[Aa]uf\s+dem|[Ii]m|[Ii]n\s+der)\s+)?"
+    r"(?:[A-ZÄÖÜ][a-zäöüß\-]+\s+)?"
+    r"[A-ZÄÖÜ][a-zäöüß\-]{2,}(?:kamp|garten|feld|berg|heide|markt|tor|hof|park|pfad|steig|stiege|bogen|winkel|gürtel|promenade)"
+    r"\s+\d+[a-zA-Z]?)\b"
+)
+
 LANDMARK_RE = re.compile(
     r"\b(Aegidiimarkt|Prinzipalmarkt|Überwasserkirche|Lambertikirchplatz|Mühlenhof|Alter\s+Markt|"
     r"Domplatz|Roncalliplatz|Heumarkt|Neumarkt|Rudolfplatz|Hansaplatz|CentrO|Preußenstadion|"
     r"Stadthalle\s+[A-ZÄÖÜ][a-zäöüß\-]+|Westfalenhalle[n]?|Vestlandhalle|Zentralhallen|"
     r"Halle\s+Münsterland|Schloss\s+[A-ZÄÖÜ][a-zäöüß\-]+|Burg\s+[A-ZÄÖÜ][a-zäöüß\-]+|"
-    r"Möbel\s+Roller|POCO|IKEA|Edeka\s+Center|Kaufland|Marktkauf)\b",
+    r"Möbel\s+Roller|POCO|IKEA|Edeka\s+Center|Kaufland|Marktkauf|Globus|toom|OBI|Bauhaus|Hagebaumarkt|Real)\b",
     re.I,
 )
 
@@ -666,31 +682,52 @@ GERMAN_NAMED_NO_YEAR_RE = re.compile(
     re.I,
 )
 
+# Стоп-слова, которые часто приклеиваются к названию города в выдаче агрегаторов
+CITY_STOP_RE = re.compile(
+    r"\s+(?:Veranstalter|Verkaufsplatz|Parkplatz|Ausstellungsplatz|Floh|Trödel|Antik|Weihnacht|"
+    r"Freigelände|überdacht|teilweise|Brauns|Krencky|Benu|K-Events|Höfges|Melan|DHD|"
+    r"Agentur|Events?|Märkte|Maerkte|Markt|GmbH|UG|GbR|Inh\.|Team|Service|Promotion|Messe|"
+    r"ab|am|im|in|bei|von|bis|Uhr|Sa\.|So\.|Mo\.|Di\.|Mi\.|Do\.|Fr\.)\b",
+    re.I,
+)
+# Два и более слова ЗАГЛАВНЫМИ БУКВАМИ подряд (например "BD EVENTS AGENTUR") — это всегда организатор/заголовок, не город
+ALLCAPS_TAIL_RE = re.compile(r"\s+[A-ZÄÖÜ]{2,}(?:\s+[A-ZÄÖÜ]{2,})+.*$")
+
+KNOWN_CITIES_BY_LEN = sorted(CITY_COORDS.keys(), key=len, reverse=True)
+
+
+def normalize_de_ascii(s: str) -> str:
+    return (
+        s.lower()
+        .replace("ue", "ü")
+        .replace("oe", "ö")
+        .replace("ae", "ä")
+    )
+
 
 def is_nrw_plz(plz: str) -> bool:
-    """Проверяет, относится ли 5-значный индекс к НРВ (или ближайшей границе Osnabrück)."""
     if not plz or len(plz) != 5 or not plz.isdigit():
         return True
     p2 = plz[:2]
     if p2 in {"32", "33", "40", "41", "42", "44", "45", "46", "47", "48", "50", "51", "52", "53", "57", "58", "59"}:
         return True
     if p2 == "49":
-        # 494xx–495xx = Kreis Steinfurt (NRW), 490xx–491xx = Osnabrück рядом с границей НРВ
         return plz[:3] in {"490", "491", "494", "495"}
     return False
 
 
 def extract_clean_street(text: str) -> str:
-    for m in STREET_RE.finditer(text or ""):
-        cand = re.sub(r"\s+", " ", m.group(1)).strip(" ,.-")
-        if re.search(r"[а-яА-ЯёЁ]", cand):
-            continue
-        words_clean = [re.sub(r"\W+", "", w).lower() for w in cand.split()]
-        if any(w in NON_STREET_WORDS for w in words_clean):
-            continue
-        if len(cand) < 5:
-            continue
-        return cand[0].upper() + cand[1:]
+    for pattern in (STREET_RE, STREET_WITH_NUM_RE):
+        for m in pattern.finditer(text or ""):
+            cand = re.sub(r"\s+", " ", m.group(1)).strip(" ,.-")
+            if re.search(r"[а-яА-ЯёЁ]", cand):
+                continue
+            words_clean = [re.sub(r"\W+", "", w).lower() for w in cand.split()]
+            if any(w in NON_STREET_WORDS for w in words_clean):
+                continue
+            if len(cand) < 5:
+                continue
+            return cand[0].upper() + cand[1:]
     return ""
 
 
@@ -699,6 +736,61 @@ def extract_landmark(text: str) -> str:
     if m:
         return re.sub(r"\s+", " ", m.group(1)).strip(" ,.-")
     return ""
+
+
+def clean_city_name(raw_city: str) -> str:
+    city = (raw_city or "").strip(" ,.-|/:;*")
+    # Обрезаем по стоп-словам организаторов и времени
+    city = CITY_STOP_RE.split(city)[0].strip(" ,.-|/:;*")
+    # Обрезаем приклеенные ЗАГЛАВНЫЕ слова (типа "Münster BD EVENTS AGENTUR")
+    city = ALLCAPS_TAIL_RE.sub("", city).strip(" ,.-|/:;*")
+
+    parts = [p.strip() for p in city.split(",") if p.strip()]
+    if parts:
+        city = parts[0]
+
+    # Убираем уточнение округа в скобках, если после него идёт район: "Senden (Münster) - Bösensell" -> "Senden - Bösensell"
+    city = re.sub(r"\s*\([^)]*\)\s*(?=-)", " ", city)
+    city = re.sub(r"\s+", " ", city).strip(" ,.-")
+
+    # Проверяем по словарю известных городов НРВ, чтобы отрезать лишний хвост
+    low = city.lower()
+    low_uml = normalize_de_ascii(low)
+    for known in KNOWN_CITIES_BY_LEN:
+        if low == known or low_uml == known:
+            break
+        # Если строка начинается с известного города + пробел (без дефиса и скобок), например "Münster Halle..."
+        if (low.startswith(known + " ") or low_uml.startswith(known + " ")) and "-" not in low and "(" not in low:
+            city = city[:len(known)].strip()
+            break
+
+    # Если формат "Город - Район" (например "Senden - Bösensell"), оставляем город и одно слово района
+    if " - " in city:
+        main_p, sub_p = [x.strip() for x in city.split(" - ", 1)]
+        sub_first = sub_p.split()[0] if sub_p else ""
+        if sub_first:
+            city = f"{main_p} - {sub_first}"
+        else:
+            city = main_p
+
+    return city[:38]
+
+
+def build_clean_venue(text: str, plz: str, city: str, street_hint: str = "") -> str:
+    """Формирует аккуратный, читаемый адрес площадки без мусора из описания."""
+    street = street_hint or extract_clean_street(text)
+    landmark = extract_landmark(text)
+    city_part = f"{plz} {city}".strip()
+
+    parts = []
+    if landmark and landmark.lower() not in (street or "").lower() and landmark.lower() not in city.lower():
+        parts.append(landmark)
+    if street and street.lower() not in city.lower():
+        parts.append(street)
+    if city_part:
+        parts.append(city_part)
+
+    return ", ".join(parts)[:120]
 
 
 def short_city_label(city: str) -> str:
@@ -890,7 +982,7 @@ def discover_new_market_sites(today: date) -> dict:
                 if not netloc or any(netloc == kd or netloc.endswith("." + kd) for kd in KNOWN_DOMAINS):
                     continue
                 candidate_urls.append((netloc, real_url, q))
-            time.sleep(0.6)
+            time.sleep(0.5)
         except Exception as exc:
             print(f"[discover] Ошибка поиска '{q}': {exc}")
 
@@ -935,7 +1027,7 @@ def discover_new_market_sites(today: date) -> dict:
                     "status": "ready_to_add",
                 }
                 print(f"[discover] Найден новый живой сайт: {domain} (дат: {future_dates}, адресов: {plz_hits})")
-            time.sleep(0.4)
+            time.sleep(0.35)
         except Exception:
             continue
 
@@ -1147,7 +1239,6 @@ class Geocoder:
         city_clean = re.sub(r"\s+", " ", (city or "").strip())
         city_base = re.split(r"[,(/]| - ", city_clean)[0].strip()
 
-        # 1. Проверяем кэш или выделенную квоту на точный адрес с номером дома
         street_hint = extract_clean_street(f"{venue or ''} {city_clean}")
         if street_hint and not any(ch.isdigit() for ch in street_hint):
             street_hint = ""
@@ -1167,7 +1258,7 @@ class Geocoder:
                     resp = requests.get(
                         "https://nominatim.openstreetmap.org/search",
                         params={"format": "json", "limit": 1, "countrycodes": "de", "q": query_st},
-                        headers={"User-Agent": "MarktRadar-Bot/1.1 (berloga-lab)"},
+                        headers={"User-Agent": "MarktRadar-Bot/1.2 (berloga-lab)"},
                         timeout=10,
                     )
                     if resp.status_code == 200:
@@ -1185,21 +1276,21 @@ class Geocoder:
                 except Exception as exc:
                     print(f"[geo] Ошибка геокодинга улицы '{query_st}': {exc}")
 
-        # 2. Мгновенный поиск по базе 240+ городов и районов НРВ
-        candidates = [city_clean.lower()]
+        candidates = [city_clean.lower(), normalize_de_ascii(city_clean)]
         if "-" in city_clean:
-            candidates.append(city_clean.split("-", 1)[-1].strip().lower())
-            candidates.append(city_clean.split("-", 1)[0].strip().lower())
-        candidates.append(city_base.lower())
+            right_p = city_clean.split("-", 1)[-1].strip().lower()
+            left_p = city_clean.split("-", 1)[0].strip().lower()
+            candidates.extend([right_p, normalize_de_ascii(right_p), left_p, normalize_de_ascii(left_p)])
+        candidates.extend([city_base.lower(), normalize_de_ascii(city_base)])
+
         for candidate in candidates:
             if candidate in CITY_COORDS:
                 return CITY_COORDS[candidate]
-        low = city_clean.lower()
+        low = normalize_de_ascii(city_clean)
         for known, coords in CITY_COORDS.items():
             if len(known) >= 5 and known in low:
                 return coords
 
-        # 3. Поиск в geo_cache.json или Nominatim по городу и PLZ
         cache_key = f"{plz}|{city_base.lower()}" if plz else city_base.lower()
         if cache_key in self.cache:
             val = self.cache[cache_key]
@@ -1215,7 +1306,7 @@ class Geocoder:
                 resp = requests.get(
                     "https://nominatim.openstreetmap.org/search",
                     params={"format": "json", "limit": 1, "countrycodes": "de", "q": query},
-                    headers={"User-Agent": "MarktRadar-Bot/1.1 (berloga-lab)"},
+                    headers={"User-Agent": "MarktRadar-Bot/1.2 (berloga-lab)"},
                     timeout=10,
                 )
                 if resp.status_code == 200:
@@ -1232,7 +1323,6 @@ class Geocoder:
             except Exception as exc:
                 print(f"[geo] Ошибка геокодинга '{query}': {exc}")
 
-        # 4. Резервная привязка по 3-значному префиксу PLZ НРВ (чтобы ни одно событие не пропало)
         if plz and len(plz) == 5 and plz[:3] in NRW_PLZ3_COORDS:
             return NRW_PLZ3_COORDS[plz[:3]]
 
@@ -1325,23 +1415,6 @@ def parse_time(text: str) -> str:
     return "11:00 – 17:00"
 
 
-def clean_city_name(raw_city: str) -> str:
-    city = raw_city.strip(" ,.-|/:;*")
-    city = re.split(
-        r"\s+(?:Veranstalter|Verkaufsplatz|Parkplatz|Floh|Trödel|Antik|Weihnacht|Freigelände|überdacht|teilweise|"
-        r"ab|am|im|in|bei|von|bis|Uhr|Sa\.|So\.|Mo\.|Di\.|Mi\.|Do\.|Fr\.)\b",
-        city,
-    )[0].strip(" ,.-|/:;*")
-    parts = [p.strip() for p in city.split(",") if p.strip()]
-    if parts:
-        city = parts[0]
-    if "-" in city and "(" not in city:
-        head = city.split("-", 1)[0].strip()
-        if head.lower() in CITY_COORDS:
-            city = head
-    return city[:40]
-
-
 def ru_city_to_de(ru_name: str) -> str:
     clean = re.sub(r"\s+", " ", (ru_name or "").strip(" ·•:-"))
     low = clean.lower()
@@ -1380,7 +1453,7 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             continue
 
         text = re.sub(r"\s+", " ", el.get_text(" ", strip=True))
-        if len(text) < 25 or len(text) > 1400:
+        if len(text) < 25 or len(text) > 1500:
             continue
 
         ev_date = parse_german_date(text) or current_date
@@ -1412,20 +1485,14 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
         street_hint = extract_clean_street(text)
         title = sanitize_title(raw_title, city, street_hint)
-
-        venue_raw = re.split(
-            r"\s+(?:Brauns|Krencky|Benu|K-Events|Höfges|Melan|DHD|Veranstalter|\d{2}\.\d{2}\.20\d{2})\b",
-            text[m_plz.start():],
-            maxsplit=1,
-        )[0].strip(" ,.-")
-        venue = venue_raw if venue_raw else f"{plz} {city}"
+        venue = build_clean_venue(text, plz, city, street_hint)
 
         seen_hrefs.add(href)
         results.append({
             "title": title,
             "city": city,
             "plz": plz,
-            "venue": venue[:130],
+            "venue": venue,
             "date": ev_date,
             "end_date": ev_date,
             "time": parse_time(text),
@@ -1445,7 +1512,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
     for block in soup.find_all(["article", "li", "tr", "div"]):
         text = re.sub(r"\s+", " ", block.get_text(" ", strip=True))
-        if len(text) < 28 or len(text) > 850:
+        if len(text) < 28 or len(text) > 1100:
             continue
         dates = GERMAN_DATE_RE.findall(text)
         if not (1 <= len(dates) <= 4):
@@ -1492,7 +1559,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
         street_hint = extract_clean_street(text)
         title = sanitize_title(raw_title, city, street_hint)
-        venue = f"{plz} {after_plz}"[:130]
+        venue = build_clean_venue(text, plz, city, street_hint)
 
         local_key = (ev_date.isoformat(), plz, re.sub(r"\W+", "", title.lower())[:24])
         if local_key in seen_local:
@@ -1523,7 +1590,7 @@ def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
     for block in soup.find_all(["article", "li", "tr", "div"]):
         text = re.sub(r"\s+", " ", block.get_text(" ", strip=True))
-        if len(text) < 28 or len(text) > 850:
+        if len(text) < 28 or len(text) > 1000:
             continue
         if "abgesagt" in text.lower():
             continue
@@ -1568,7 +1635,7 @@ def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
         street_hint = extract_clean_street(text)
         title = sanitize_title(raw_title, city, street_hint)
-        venue = ", ".join([p for p in [street_hint, f"{plz} {city}".strip()] if p])[:130]
+        venue = build_clean_venue(text, plz, city, street_hint)
 
         local_key = (ev_date.isoformat(), plz, re.sub(r"\W+", "", title.lower())[:24])
         if local_key in seen_local:
@@ -1652,7 +1719,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                 street_part = before_plz[0].upper() + before_plz[1:]
 
         title = sanitize_title(raw_title, city, street_part)
-        venue = ", ".join([p for p in [street_part, f"{plz} {city}".strip()] if p])[:130]
+        venue = build_clean_venue(window_text, plz, city, street_part)
 
         local_key = (ev_date.isoformat(), city.lower(), re.sub(r"\W+", "", title.lower())[:24])
         if local_key in seen_local:
@@ -1789,7 +1856,7 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                 if not addr_clean:
                     addr_clean = extract_clean_street(full_text) or extract_landmark(full_text)
 
-                venue = f"{addr_clean}, {current_city_de}".strip(", ") if addr_clean else ""
+                venue = f"{addr_clean}, {current_city_de}".strip(", ") if addr_clean else current_city_de
                 desc_text = desc_parts[0][:180] if desc_parts else ""
 
                 local_key = (start_d.isoformat(), current_city_de.lower(), re.sub(r"\W+", "", title.lower())[:24])
@@ -1799,7 +1866,7 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                         "title": title,
                         "city": current_city_de,
                         "plz": "",
-                        "venue": venue[:130],
+                        "venue": venue[:120],
                         "date": start_d,
                         "end_date": end_d,
                         "time": time_str,
@@ -1861,11 +1928,10 @@ def scrape_paginated_plz(
             st["ok_urls"] += 1
         st["raw_found"] += len(fetched)
         collected.extend(fetched)
-        time.sleep(0.22)
+        time.sleep(0.2)
 
         if not ok or not fetched:
             break
-        # Если самая ранняя дата на странице уже за пределами 120 дней, дальше листать нет смысла
         earliest_on_page = min(it["date"] for it in fetched)
         if earliest_on_page > max_date:
             break
@@ -1895,7 +1961,7 @@ def main():
     now_dt = datetime.now(TZ)
     today = now_dt.date()
     max_date = today + timedelta(days=120)
-    print(f"=== Старт обновления MarktRadar (NRW Full): {now_dt.strftime('%Y-%m-%d %H:%M %Z')} ===")
+    print(f"=== Старт обновления MarktRadar (NRW Full + Clean Venues): {now_dt.strftime('%Y-%m-%d %H:%M %Z')} ===")
 
     raw_items = []
     source_stats = {}
@@ -1909,11 +1975,12 @@ def main():
         if ok:
             st["ok_urls"] += 1
         st["raw_found"] += len(fetched)
-        time.sleep(0.25)
+        time.sleep(0.2)
 
-    # 2. Все 18 PLZ-зон НРВ по каталогам krencky24, marktcom и meine-flohmarkt-termine
+    # 2. Все 18 PLZ-зон НРВ
     for plz2 in NRW_PLZ_PREFIXES:
-        # krencky24.de
+        pages_limit = 8 if plz2 in ("48", "59") else 4
+
         u_krencky = f"https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_{plz2}.html"
         fetched, ok = fetch_source("krencky", "flohmarkt", u_krencky)
         raw_items.extend(fetched)
@@ -1922,9 +1989,8 @@ def main():
         if ok:
             st_k["ok_urls"] += 1
         st_k["raw_found"] += len(fetched)
-        time.sleep(0.2)
+        time.sleep(0.18)
 
-        # marktcom.de (до 4 страниц на PLZ-зону)
         raw_items.extend(
             scrape_paginated_plz(
                 "marktcom",
@@ -1934,13 +2000,12 @@ def main():
                     if p == 1
                     else f"https://www.marktcom.de/termine/plz?page={p}&q%5Bevent_plz_start%5D={z}"
                 ),
-                max_pages=4,
+                max_pages=pages_limit,
                 max_date=max_date,
                 source_stats=source_stats,
             )
         )
 
-        # meine-flohmarkt-termine.de (общий каталог, до 4 страниц на PLZ-зону)
         raw_items.extend(
             scrape_paginated_plz(
                 "mft",
@@ -1950,13 +2015,12 @@ def main():
                     if p == 1
                     else f"https://meine-flohmarkt-termine.de/de/plz-gebiet/{z}?page={p}"
                 ),
-                max_pages=4,
+                max_pages=pages_limit,
                 max_date=max_date,
                 source_stats=source_stats,
             )
         )
 
-        # Рождественские ярмарки на meine-flohmarkt-termine.de (актуальны в окт–дек)
         if today.month in (10, 11, 12):
             raw_items.extend(
                 scrape_paginated_plz(
@@ -1972,6 +2036,23 @@ def main():
                     source_stats=source_stats,
                 )
             )
+
+    # 3. Прицельный добор по 3-значным зонам вокруг Зендена, Дюльмена (482) и Косфельда (486)
+    for plz3 in LOCAL_PLZ3_PREFIXES:
+        raw_items.extend(
+            scrape_paginated_plz(
+                "marktcom",
+                "flohmarkt",
+                lambda p, z=plz3: (
+                    f"https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D={z}"
+                    if p == 1
+                    else f"https://www.marktcom.de/termine/plz?page={p}&q%5Bevent_plz_start%5D={z}"
+                ),
+                max_pages=3,
+                max_date=max_date,
+                source_stats=source_stats,
+            )
+        )
 
     discovered_info = discover_new_market_sites(today)
 
