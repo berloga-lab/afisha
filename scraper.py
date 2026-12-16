@@ -1192,6 +1192,8 @@ NL_CITY_COORDS = {
     "roden": (53.1375, 6.4256),
     "lemmer": (52.8453, 5.7103),
     "den dungen": (51.6639, 5.3711),
+    "hilvarenbeek": (51.4856, 5.1375),
+    "beekse bergen": (51.5228, 5.1444),
 }
 
 # Резервные координаты по 2-значному префиксу нидерландского индекса (10xx–99xx)
@@ -1464,6 +1466,8 @@ SPAM_KEYWORDS = (
     "schaatsen", "nieuwjaarsduik", "anime gaming", "cosplay",
     "muizenjacht", "kerstvakantie in", "winterzirkus",
     "treintjes kijken", "swingend de kerst", "mehr erfahren",
+    "weihnachtscircus", "eisvergnügen", "grömitzer eiszeit",
+    "personen kijken momenteel", "ijsbanen en schaatsbanen",
 )
 
 INDOOR_KEYWORDS = (
@@ -1584,15 +1588,15 @@ PLZ_CITY_RE = re.compile(r"\b(\d{5})[\s,\-–]+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß
 STREET_RE = re.compile(
     r"\b((?:(?:[Aa]n\s+der|[Aa]m|[Aa]uf\s+der|[Aa]uf\s+dem|[Ii]m|[Ii]n\s+der|[Uu]nter\s+den|[Vv]or\s+dem|[Zz]u\s+den|[Zz]um|[Zz]ur)\s+)?"
     r"(?:[A-ZÄÖÜ][a-zäöüß\-]+\s+)?"
-    r"[A-ZÄÖÜ][a-zäöüß\-]*(?:[Ss]traße|[Ss]trasse|[Ss]tr\.|[Ww]eg|[Pp]latz|[Aa]llee|[Rr]ing|[Dd]amm|[Cc]haussee|[Gg]asse|[Uu]fer|[Bb]rücke|[Bb]ruecke|[Zz]iegelei)"
-    r"(?:\s*\d{1,4}[a-zA-Z]?)?)"
+    r"[A-ZÄÖÜ][a-zäöüß\-]*(?:[Ss]traße|[Ss]trasse|[Ss]tr\.|[Ww]eg|[Pp]latz|[Aa]llee|[Rr]ing|[Dd]amm|[Cc]haussee|[Gg]asse|(?<![äÄ])[Uu]fer|[Bb]rücke|[Bb]ruecke|[Zz]iegelei)"
+    r"(?:\s+[1-9]\d{0,3}(?!\d)[a-zA-Z]?(?!\w))?)"
 )
 
 STREET_WITH_NUM_RE = re.compile(
     r"\b((?:(?:[Aa]n\s+der|[Aa]m|[Aa]uf\s+der|[Aa]uf\s+dem|[Ii]m|[Ii]n\s+der)\s+)?"
     r"(?:[A-ZÄÖÜ][a-zäöüß\-]+\s+)?"
     r"[A-ZÄÖÜ][a-zäöüß\-]{2,}(?:kamp|garten|feld|berg|heide|tor|hof|park|pfad|steig|stiege|bogen|winkel|gürtel|promenade)"
-    r"\s+\d{1,4}[a-zA-Z]?)\b"
+    r"\s+[1-9]\d{0,3}(?!\d)[a-zA-Z]?(?!\w))"
 )
 
 LANDMARK_RE = re.compile(
@@ -1600,9 +1604,12 @@ LANDMARK_RE = re.compile(
     r"Überwasserkirche|Lambertikirchplatz|Mühlenhof|Alter\s+Markt|Roncalliplatz|Heumarkt|Neumarkt|"
     r"Rudolfplatz|Hansaplatz|CentrO|Preußenstadion|Franz-Rohls-Platz|Jakobikirche|St\.\s*Lamberti|"
     r"Anna\s+Katharina|Walkenbrückentor|Bürgerhalle|Stadthalle\s+[A-ZÄÖÜ][a-zäöüß\-]+|"
-    r"Westfalenhalle[n]?|Vestlandhalle|Zentralhallen|Halle\s+Münsterland|"
+    r"Westfalenhalle[n]?|Vestlandhalle|Zentralhallen|Halle\s+Münsterland|Jahrhunderthalle|"
+    r"Sauerlandhalle|Eissporthalle|Halle\s+Gartlage|Veltins\s+Arena|Grotenburg[-\s]Stadion|"
+    r"Trabrennbahn|Pferderennbahn|Rennbahn|Autokino|MediaPark|Kurpark|Schützenplatz|Schützenhalle|"
+    r"Festplatz|Kirmesplatz|Ruhr[-\s]Universität|Ruhr\s+Uni|Messehalle|Areal\s+Böhler|"
     r"Schloss\s+[A-ZÄÖÜ][a-zäöüß\-]+|Burg\s+[A-ZÄÖÜ][a-zäöüß\-]+|"
-    r"Möbel\s+Roller|POCO|IKEA|Edeka\s+Center|Kaufland|Marktkauf|Globus|toom|OBI|Bauhaus|Hagebaumarkt|Real)\b",
+    r"Möbel\s+Roller|Möbel\s+Ostermann|POCO|IKEA|Edeka\s+Center|Kaufland|Marktkauf|Globus|toom|OBI|Bauhaus|Hagebaumarkt|Hornbach|Real)\b",
     re.I,
 )
 
@@ -1699,6 +1706,8 @@ CITY_STOP_RE = re.compile(
     r"CTS-Märkte|Geide-Märkte|Rieder-Märkte|Adler-Märkte|Nori-Meier|Jomos|HECO|Zensen|"
     r"Werbe-|Verein|Hotel|Agentur|Events?|Märkte|Maerkte|Markt|GmbH|UG|GbR|Inh\.|Team|"
     r"Service|Promotion|Messe|Locatie|Binnen|Meer|"
+    r"Flohmartkt|Flohmarkthalle|Wöchentlicher|Serientermin|Marktorga|Fundgrube|"
+    r"Festspielhaus|Trödelteam|Schatzkistchen|Rosenheinrich|Jeder|Jeden|Geöffnet|NICHT|"
     r"ab|am|im|in|bei|von|bis|Uhr|Sa\.|So\.|Mo\.|Di\.|Mi\.|Do\.|Fr\.)\b",
     re.I,
 )
@@ -1785,7 +1794,7 @@ def extract_clean_street(text: str) -> str:
             if re.search(r"[а-яА-ЯёЁ]", cand):
                 continue
             low_c = cand.lower()
-            if any(ew in low_c for ew in EVENT_WORDS_NOT_STREET):
+            if any(ew in low_c for ew in EVENT_WORDS_NOT_STREET) or "käufer" in low_c:
                 continue
             words_clean = [re.sub(r"\W+", "", w).lower() for w in cand.split()]
             if any(w in NON_STREET_WORDS for w in words_clean):
@@ -1839,13 +1848,48 @@ def clean_city_name(raw_city: str) -> str:
         else:
             city = main_p
 
-    city = re.sub(r"\s+[A-Z]$", "", city).strip(" ,.-")
+    city = re.sub(r"\s+(?:[A-Za-z]|a\.?\s*d\.?|i\.?\s*d\.?)$", "", city).strip(" ,.-")
+    typos = {
+        "regebsurg": "Regensburg",
+        "bad kreuzanch": "Bad Kreuznach",
+        "hann": "Hann. Münden",
+    }
+    if city.lower() in typos:
+        city = typos[city.lower()]
+    if city.lower() in ("st", "bad", "am", "im", "an", "in"):
+        return ""
     return city[:38]
 
 
-def build_clean_venue(text: str, plz: str, city: str, street_hint: str = "") -> str:
+def find_district_in_text(text: str, city: str, country: str = "DE") -> str:
+    """Находит в заголовке/тексте уточняющий район/посёлок (Ortsteil), например Ottmarsbocholt внутри 48308 Senden."""
+    if not text or not city:
+        return ""
+    country = (country or "DE").upper()
+    coord_dict = NL_CITY_COORDS if country == "NL" else CITY_COORDS
+    patterns = NL_CITY_BOUNDARY_PATTERNS if country == "NL" else CITY_BOUNDARY_PATTERNS
+
+    city_low = normalize_de_ascii(city.strip().lower())
+    city_base = re.split(r"[,(/]| - ", city_low)[0].strip()
+    base_coords = coord_dict.get(city_low) or coord_dict.get(city_base)
+
+    for known, pat in patterns:
+        if known == city_low or known == city_base or known in city_low:
+            continue
+        m = pat.search(text)
+        if m:
+            cand_coords = coord_dict.get(known)
+            if base_coords and cand_coords:
+                if haversine_km(base_coords[0], base_coords[1], cand_coords[0], cand_coords[1]) <= 22.0:
+                    matched = m.group(0)
+                    return matched[0].upper() + matched[1:]
+    return ""
+
+
+def build_clean_venue(text: str, plz: str, city: str, street_hint: str = "", title: str = "") -> str:
     street = street_hint or extract_clean_street(text)
-    landmark = extract_landmark(text)
+    landmark = extract_landmark(f"{title} {text}")
+    district = find_district_in_text(f"{title} {text}", city, country="DE") if not street else ""
     city_part = f"{plz} {city}".strip()
 
     parts = []
@@ -1853,6 +1897,8 @@ def build_clean_venue(text: str, plz: str, city: str, street_hint: str = "") -> 
         parts.append(landmark)
     if street and street.lower() not in city.lower() and (not plz or plz not in street):
         parts.append(street)
+    if district and district.lower() not in (landmark or "").lower() and district.lower() not in (street or "").lower() and district.lower() not in city.lower():
+        parts.append(district)
     if city_part:
         parts.append(city_part)
 
@@ -1923,111 +1969,54 @@ def classify_category(text: str, default_cat: str, title: str = "") -> str:
     return default_cat
 
 
-def build_event_descriptions(category: str, indoor: bool, raw_text: str = "", title: str = "") -> tuple[str, str, str, str]:
+def build_event_desc_meta(category: str, indoor: bool, raw_text: str = "", title: str = "") -> tuple[str, bool, str]:
+    """Возвращает компактный ключ описания (dk), флаг бесплатного входа (free) и организатора (org)."""
     combined = f"{title} {raw_text}".lower()
 
     if category == "christmas":
         if any(k in combined for k in ("konzert", "singen", "lieder", "orchester", "chor", "concert", "koor")):
-            base_ru = "Рождественский музыкальный вечер, песни и глинтвейн"
-            base_ua = "Різдвяний музичний вечір, пісні та глінтвейн"
-            base_de = "Advents- & Weihnachtsmusik mit Glühwein & Plätzchen"
-            base_nl = "Kerstmuziek & optredens met glühwein en lekkernijen"
+            dk = "xmas_music"
         else:
-            base_ru = "Рождественская ярмарка, угощения и праздничные сувениры"
-            base_ua = "Різдвяний ярмарок, частування та святкові сувеніри"
-            base_de = "Weihnachtsmarkt mit Glühwein, Ständen & Geschenkideen"
-            base_nl = "Kerstmarkt met glühwein, kraampjes en cadeautips"
+            dk = "xmas"
     elif category == "fair":
         if any(k in combined for k in ("karneval", "fasching", "rosenmontag", "optocht", "umzug", "carnaval")):
-            base_ru = "Карнавальное шествие, костюмы и уличный праздник"
-            base_ua = "Карнавальна хода, костюми та вуличне свято"
-            base_de = "Karnevalsumzug & Straßenkarneval"
-            base_nl = "Carnavalsoptocht, kostuums en straatfeest"
+            dk = "carnival"
         else:
-            base_ru = "Городская ярмарка, аттракционы и праздничная торговля"
-            base_ua = "Міський ярмарок, атракціони та святкова торгівля"
-            base_de = "Stadt- & Jahrmarkt mit buntem Marktbetrieb"
-            base_nl = "Jaarmarkt, braderie en gezellige kramen"
+            dk = "fair"
     else:
         if any(k in combined for k in ("mädels", "mädchen klamotte", "frauenflohmarkt", "kleiderwirbel", "kleidermarkt", "modeflohmarkt", "kledingbeurs")):
-            base_ru = "Женский маркет одежды, обуви и аксессуаров"
-            base_ua = "Жіночий маркет одягу, взуття та аксесуарів"
-            base_de = "Mädels- & Modeflohmarkt für Kleidung & Accessoires"
-            base_nl = "Kleding- & modebeurs voor dames en accessoires"
+            dk = "women"
         elif any(k in combined for k in ("kinderbasar", "babybasar", "kindersachen", "kinderflohmarkt", "kinderkledingbeurs", "speelgoedbeurs")):
-            base_ru = "Детский базар одежды, игрушек и колясок"
-            base_ua = "Дитячий базар одягу, іграшок та візочків"
-            base_de = "Kinder- & Babybasar für Kleidung & Spielzeug"
-            base_nl = "Kinderkleding- & speelgoedbeurs"
+            dk = "kids"
         elif any(k in combined for k in ("modellbahn", "modellbau", "spielzeugbörse", "modelspoor")):
-            base_ru = "Ярмарка моделей железных дорог и коллекционных игрушек"
-            base_ua = "Ярмарок моделей залізниць та колекційних іграшок"
-            base_de = "Modellbahn- & Spielzeugbörse für Sammler"
-            base_nl = "Modelspoor- & verzamelaarsbeurs"
+            dk = "model"
         elif any(k in combined for k in ("schallplatten", "vinyl", "comic", "filmbörse", "retro games", "platenbeurs", "stripbeurs")):
-            base_ru = "Ярмарка виниловых пластинок, комиксов и медиа"
-            base_ua = "Ярмарок вінілових платівок, коміксів та медіа"
-            base_de = "Schallplatten-, Vinyl- & Medienbörse"
-            base_nl = "Platen-, vinyl- & mediabeurs"
+            dk = "vinyl"
         elif any(k in combined for k in ("bücher", "büchermarkt", "boekenmarkt")):
-            base_ru = "Книжная ярмарка и букинистический рынок"
-            base_ua = "Книжковий ярмарок та букіністичний ринок"
-            base_de = "Bücher- & Antiquariatsmarkt"
-            base_nl = "Boeken- & antiquariaatsmarkt"
+            dk = "books"
         elif any(k in combined for k in ("design", "handgemacht", "kunsthandwerk", "handgemaakt")):
-            base_ru = "Маркет дизайна, хендмейда и авторских изделий"
-            base_ua = "Маркет дизайну, хендмейду та авторських виробів"
-            base_de = "Design- & Kunsthandwerkermarkt"
-            base_nl = "Design- & kunstnijverheidsmarkt"
+            dk = "design"
         elif any(k in combined for k in ("nachtflohmarkt", "abendflohmarkt", "avondmarkt")):
-            base_ru = "Вечерний блошиный рынок с музыкой и стритфудом"
-            base_ua = "Вечірній блошиний ринок з музикою та стрітфудом"
-            base_de = "Nacht- & Abendflohmarkt mit Musik & Streetfood"
-            base_nl = "Avondrommelmarkt met muziek en streetfood"
+            dk = "night"
         elif "antik" in combined or "antiek" in combined or "brocante" in combined or "curiosa" in combined:
-            base_ru = "Ярмарка антиквариата, винтажа и редких вещей"
-            base_ua = "Ярмарок антикваріату, вінтажу та рідкісних речей"
-            base_de = "Antik- & Sammlermarkt"
-            base_nl = "Antiek-, brocante- & curiosamarkt"
+            dk = "antik"
         else:
-            base_ru = "Блошиный рынок, винтаж и товары с рук"
-            base_ua = "Блошиний ринок, вінтаж та речі з рук"
-            base_de = "Floh- & Trödelmarkt"
-            base_nl = "Rommel- & vlooienmarkt voor tweedehands & curiosa"
+            dk = "floh"
 
-    extra_ru, extra_ua, extra_de, extra_nl = [], [], [], []
-
-    if indoor:
-        extra_ru.append("в помещении")
-        extra_ua.append("у приміщенні")
-        extra_de.append("überdacht")
-        extra_nl.append("overdekt")
-
-    if any(w in combined for w in ("eintritt frei", "бесплатно", "gratis entree", "gratis toegang")):
-        extra_ru.append("вход свободный")
-        extra_ua.append("вхід вільний")
-        extra_de.append("Eintritt frei")
-        extra_nl.append("gratis entree")
-
+    is_free = any(w in combined for w in ("eintritt frei", "бесплатно", "gratis entree", "gratis toegang"))
+    org = ""
     m_org = re.search(r"Veranstalter\s*:\s*([A-Za-zÄÖÜäöüß0-9\-&., ]{3,45})", raw_text or "", re.I)
     if m_org:
-        org = re.split(
+        cand_org = re.split(
             r"\b(?:Alle\s+Termine|Weitere\s+Termine|Termine|Termin|Alle|Straße|Str\.|PLZ|Ort|Uhr|Details|Mehr|Zum)\b",
             m_org.group(1),
             flags=re.I,
         )[0].strip(" ,.-|:")
-        org = re.sub(r"\s+Alle$", "", org, flags=re.I).strip(" ,.-|:")
-        if len(org) >= 3:
-            extra_ru.append(f"орг.: {org}")
-            extra_ua.append(f"орг.: {org}")
-            extra_de.append(f"Veranstalter: {org}")
-            extra_nl.append(f"organisatie: {org}")
+        cand_org = re.sub(r"\s+Alle$", "", cand_org, flags=re.I).strip(" ,.-|:")
+        if len(cand_org) >= 3:
+            org = cand_org
 
-    desc_ru = " · ".join([base_ru] + extra_ru)
-    desc_ua = " · ".join([base_ua] + extra_ua)
-    desc_de = " · ".join([base_de] + extra_de)
-    desc_nl = " · ".join([base_nl] + extra_nl)
-    return desc_ru, desc_ua, desc_de, desc_nl
+    return dk, is_free, org
 
 
 def _core_title_norm(title: str) -> str:
@@ -2247,9 +2236,12 @@ def _merge_event_into(prev: dict, ev: dict) -> None:
     prev["date"] = new_start.isoformat()
     if new_end != new_start:
         prev["endDate"] = new_end.isoformat()
-    date_label, day_type = format_date_ru(new_start, new_end)
-    prev["dateLabel"] = date_label
-    prev["dayType"] = day_type
+    if ev.get("free") and not prev.get("free"):
+        prev["free"] = True
+    if ev.get("org") and not prev.get("org"):
+        prev["org"] = ev["org"]
+    if prev.get("dk") in ("floh", "fair", "xmas") and ev.get("dk") not in (None, "floh", "fair", "xmas"):
+        prev["dk"] = ev["dk"]
 
     # Выбираем более качественный заголовок (не обрезанный, не чисто общий, для NL приоритет не-немецкому)
     p_title = prev.get("title", "")
@@ -2511,7 +2503,18 @@ class Geocoder:
             return 50.7 <= lat <= 53.6 and 3.3 <= lng <= 7.3
         return 47.2 <= lat <= 55.1 and 5.8 <= lng <= 15.1
 
-    def _coords_consistent_with_plz(self, coords: tuple[float, float], plz: str, country: str) -> bool:
+    _UNIQUE_MAJOR_DE_CITIES = {
+        "berlin", "hamburg", "münchen", "muenchen", "köln", "koeln", "frankfurt am main",
+        "stuttgart", "düsseldorf", "leipzig", "dortmund", "essen", "bremen", "dresden",
+        "hannover", "nürnberg", "duisburg", "bochum", "wuppertal", "bielefeld", "bonn",
+        "mannheim", "karlsruhe", "wiesbaden", "augsburg", "aachen", "kiel", "lübeck",
+        "rostock", "magdeburg", "erfurt", "chemnitz", "potsdam", "heidelberg", "regensburg",
+        "würzburg", "kassel", "braunschweig", "göttingen", "saarbrücken", "trier", "koblenz",
+    }
+
+    def _coords_consistent_with_plz(self, coords: tuple[float, float], plz: str, country: str, city_hint: str = "") -> bool:
+        if city_hint and normalize_de_ascii(city_hint.strip().lower()) in self._UNIQUE_MAJOR_DE_CITIES:
+            return True
         if not plz or country != "DE" or len(plz) != 5 or not plz.isdigit():
             return True
         ref = NRW_PLZ3_COORDS.get(plz[:3]) or DE_PLZ2_COORDS.get(plz[:2])
@@ -2519,7 +2522,7 @@ class Geocoder:
             return True
         return haversine_km(coords[0], coords[1], ref[0], ref[1]) <= 115.0
 
-    def lookup(self, city: str, plz: str = "", venue: str = "", country: str = "DE"):
+    def lookup(self, city: str, plz: str = "", venue: str = "", country: str = "DE", title: str = ""):
         country = (country or "DE").upper()
         country_name = "Netherlands" if country == "NL" else "Germany"
         cc_param = country.lower()
@@ -2565,6 +2568,12 @@ class Geocoder:
                     print(f"[geo] Ошибка геокодинга улицы '{query_st}': {exc}")
 
         coord_dict = NL_CITY_COORDS if country == "NL" else CITY_COORDS
+        district_hint = find_district_in_text(f"{venue or ''} {title or ''}", city_clean, country=country)
+        if district_hint:
+            d_coords = coord_dict.get(district_hint.lower()) or coord_dict.get(normalize_de_ascii(district_hint))
+            if d_coords and self._coords_consistent_with_plz(d_coords, plz, country):
+                return d_coords
+
         candidates = [city_clean.lower(), normalize_de_ascii(city_clean)]
         if "-" in city_clean and country != "NL":
             right_p = city_clean.split("-", 1)[-1].strip().lower()
@@ -2575,7 +2584,7 @@ class Geocoder:
         for candidate in candidates:
             if candidate in coord_dict:
                 cand_coords = coord_dict[candidate]
-                if self._coords_consistent_with_plz(cand_coords, plz, country):
+                if self._coords_consistent_with_plz(cand_coords, plz, country, city_hint=candidate):
                     return cand_coords
         low_base = normalize_de_ascii(city_base)
         for known in sorted(coord_dict.keys(), key=len, reverse=True):
@@ -2943,7 +2952,9 @@ NL_JUNK_TITLE_RE = re.compile(
     r"een\s+magische\s+kerst\b.*|"
     r"het\s+cultureel\s+programma\b.*|je\s+reist\s+in\b.*|"
     r"tickets\s+zijn\s+boekbaar\b.*|grotbiken\b.*|ongelofelijk\s+zand|"
-    r"route\s+d['’]amuse|winterglow|"
+    r"route\s+d['’]amuse|winterglow|ijskunstenaars|ijsbanen\s+en\s+schaatsbanen|"
+    r"\d+\s+personen\s+kijken\b.*|"
+    r"(?:drenthe|overijssel|gelderland|limburg|utrecht|groningen|friesland|flevoland|zeeland|noord-holland|zuid-holland|noord-brabant)|"
     r"[a-z0-9\-]+\.(?:nl|de|com|eu))$",
     re.I,
 )
@@ -2951,7 +2962,7 @@ NL_JUNK_TITLE_RE = re.compile(
 NL_SENTENCE_TITLE_RE = re.compile(
     r"^(?:in\s+het\s+|op\s+de\s+|beleef\s+de\s+|maar\s+liefst\s+|van\s+catwalk\s+|"
     r"de\s+kerstmarkten\s+in\s+|de\s+nostalgische\s+.*brengt\s+|kom\s+gezellig\s+|"
-    r"ontdek\s+|geniet\s+van\s+)",
+    r"ontdek\s+|geniet\s+van\s+|rondom\s+de\s+)",
     re.I,
 )
 
@@ -3357,7 +3368,7 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         def_prefix = "Weihnachtsmarkt" if cat == "christmas" else "Trödelmarkt"
         title = sanitize_title(raw_title, city, street_hint, default_prefix=def_prefix)
         cat = classify_category(text, default_cat, title=title)
-        venue = build_clean_venue(text, plz, city, street_hint)
+        venue = build_clean_venue(text, plz, city, street_hint, title=title)
         def_time = "11:00 – 20:00" if cat == "christmas" else "11:00 – 17:00"
 
         seen_hrefs.add(href)
@@ -3425,7 +3436,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         def_prefix = "Weihnachtsmarkt" if cat == "christmas" else "Trödelmarkt"
         title = sanitize_title(raw_title, city, street_hint, default_prefix=def_prefix)
         cat = classify_category(text, default_cat, title=title)
-        venue = build_clean_venue(text, plz, city, street_hint)
+        venue = build_clean_venue(text, plz, city, street_hint, title=title)
         def_time = "11:00 – 20:00" if cat == "christmas" else "11:00 – 17:00"
 
         local_key = (start_d.isoformat(), plz, re.sub(r"\W+", "", title.lower())[:24])
@@ -3492,7 +3503,7 @@ def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         def_prefix = "Weihnachtsmarkt" if cat == "christmas" else "Trödelmarkt"
         title = sanitize_title(raw_title, city, street_hint, default_prefix=def_prefix)
         cat = classify_category(text, default_cat, title=title)
-        venue = build_clean_venue(text, plz, city, street_hint)
+        venue = build_clean_venue(text, plz, city, street_hint, title=title)
 
         local_key = (start_d.isoformat(), plz, re.sub(r"\W+", "", title.lower())[:24])
         if local_key in seen_local:
@@ -3591,7 +3602,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                 street_part = before_plz[0].upper() + before_plz[1:]
 
         title = sanitize_title(raw_title, city, street_part)
-        venue = build_clean_venue(window_text, plz, city, street_part)
+        venue = build_clean_venue(window_text, plz, city, street_part, title=title)
 
         local_key = (ev_date.isoformat(), city.lower(), re.sub(r"\W+", "", title.lower())[:24])
         if local_key in seen_local:
@@ -3658,7 +3669,7 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str) -> list[dict
 
         street_hint = extract_clean_street(text)
         title = sanitize_title(raw_title, city, street_hint, default_prefix="Weihnachtsmarkt")
-        venue = build_clean_venue(text, plz, city, street_hint)
+        venue = build_clean_venue(text, plz, city, street_hint, title=title)
 
         local_key = (city.lower(), start_d.isoformat(), (end_d or start_d).isoformat())
         if local_key in seen_local:
@@ -3730,7 +3741,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
 
                 cat = classify_category(combined, "fair", title=raw_title)
                 title = sanitize_title(raw_title, city, default_prefix="Stadtfest")
-                venue = build_clean_venue(venue_text, plz, city, extract_clean_street(venue_text))
+                venue = build_clean_venue(venue_text, plz, city, extract_clean_street(venue_text), title=title)
                 time_str = parse_time(f"{node.get('startDate', '')} {combined}", default_time="11:00 – 19:00")
 
                 local_key = (start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:28])
@@ -3813,7 +3824,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
         cat = classify_category(combined, "fair", title=raw_title)
         title = sanitize_title(raw_title, city, default_prefix="Stadtfest")
         street_hint = extract_clean_street(text)
-        venue = build_clean_venue(text, plz, city, street_hint)
+        venue = build_clean_venue(text, plz, city, street_hint, title=title)
         def_time = "17:00 – 21:00" if cat == "christmas" else "11:00 – 18:00"
 
         local_key = (start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:28])
@@ -4456,7 +4467,7 @@ def main():
         if not city:
             continue
 
-        coords = item.get("preset_coords") or geocoder.lookup(city, plz, item.get("venue", ""), country=country)
+        coords = item.get("preset_coords") or geocoder.lookup(city, plz, item.get("venue", ""), country=country, title=item.get("title", ""))
         if not coords:
             continue
         base_lat, base_lng = coords
@@ -4475,8 +4486,7 @@ def main():
             spot_counts[spot_key] = idx + 1
             lat, lng = apply_small_jitter(base_lat, base_lng, item["title"] + ev_date.isoformat(), idx)
 
-        date_label, day_type = format_date_ru(ev_date, ev_end)
-        fallback_ru, fallback_ua, fallback_de, fallback_nl = build_event_descriptions(
+        dk, is_free, org_name = build_event_desc_meta(
             item["category"], item["indoor"], item.get("raw_text", ""), item["title"]
         )
 
@@ -4488,20 +4498,19 @@ def main():
             "city": city,
             "venue": item["venue"],
             "date": ev_date.isoformat(),
-            "dateLabel": date_label,
             "time": item["time"],
             "indoor": item["indoor"],
             "lat": lat,
             "lng": lng,
-            "price": "",
-            "description": item["description"] or fallback_ru,
-            "description_ru": fallback_ru,
-            "description_ua": fallback_ua,
-            "description_de": fallback_de,
-            "description_nl": fallback_nl,
+            "dk": dk,
             "source": item.get("source", ""),
-            "dayType": day_type,
         }
+        if is_free:
+            ev_obj["free"] = True
+        if org_name:
+            ev_obj["org"] = org_name
+        if item.get("description"):
+            ev_obj["description"] = item["description"]
         if ev_end != ev_date:
             ev_obj["endDate"] = ev_end.isoformat()
 

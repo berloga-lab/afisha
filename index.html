@@ -847,27 +847,104 @@
       return raw.replace(/(?<!\bStr)(?<!\bNr)\.$/, '').trim();
     }
 
+    const DESC_TEMPLATES = {
+      floh: {
+        ru: 'Блошиный рынок, винтаж и товары с рук',
+        ua: 'Блошиний ринок, вінтаж та речі з рук',
+        de: 'Floh- & Trödelmarkt',
+        nl: 'Rommel- & vlooienmarkt voor tweedehands & curiosa'
+      },
+      xmas: {
+        ru: 'Рождественская ярмарка, угощения и праздничные сувениры',
+        ua: 'Різдвяний ярмарок, частування та святкові сувеніри',
+        de: 'Weihnachtsmarkt mit Glühwein, Ständen & Geschenkideen',
+        nl: 'Kerstmarkt met glühwein, kraampjes en cadeautips'
+      },
+      xmas_music: {
+        ru: 'Рождественский музыкальный вечер, песни и глинтвейн',
+        ua: 'Різдвяний музичний вечір, пісні та глінтвейн',
+        de: 'Advents- & Weihnachtsmusik mit Glühwein & Plätzchen',
+        nl: 'Kerstmuziek & optredens met glühwein en lekkernijen'
+      },
+      fair: {
+        ru: 'Городская ярмарка, аттракционы и праздничная торговля',
+        ua: 'Міський ярмарок, атракціони та святкова торгівля',
+        de: 'Stadt- & Jahrmarkt mit buntem Marktbetrieb',
+        nl: 'Jaarmarkt, braderie en gezellige kramen'
+      },
+      carnival: {
+        ru: 'Карнавальное шествие, костюмы и уличный праздник',
+        ua: 'Карнавальна хода, костюми та вуличне свято',
+        de: 'Karnevalsumzug & Straßenkarneval',
+        nl: 'Carnavalsoptocht, kostuums en straatfeest'
+      },
+      women: {
+        ru: 'Женский маркет одежды, обуви и аксессуаров',
+        ua: 'Жіночий маркет одягу, взуття та аксесуарів',
+        de: 'Mädels- & Modeflohmarkt für Kleidung & Accessoires',
+        nl: 'Kleding- & modebeurs voor dames en accessoires'
+      },
+      kids: {
+        ru: 'Детский базар одежды, игрушек и колясок',
+        ua: 'Дитячий базар одягу, іграшок та візочків',
+        de: 'Kinder- & Babybasar für Kleidung & Spielzeug',
+        nl: 'Kinderkleding- & speelgoedbeurs'
+      },
+      model: {
+        ru: 'Ярмарка моделей железных дорог и коллекционных игрушек',
+        ua: 'Ярмарок моделей залізниць та колекційних іграшок',
+        de: 'Modellbahn- & Spielzeugbörse für Sammler',
+        nl: 'Modelspoor- & verzamelaarsbeurs'
+      },
+      vinyl: {
+        ru: 'Ярмарка виниловых пластинок, комиксов и медиа',
+        ua: 'Ярмарок вінілових платівок, коміксів та медіа',
+        de: 'Schallplatten-, Vinyl- & Medienbörse',
+        nl: 'Platen-, vinyl- & mediabeurs'
+      },
+      books: {
+        ru: 'Книжная ярмарка и букинистический рынок',
+        ua: 'Книжковий ярмарок та букіністичний ринок',
+        de: 'Bücher- & Antiquariatsmarkt',
+        nl: 'Boeken- & antiquariaatsmarkt'
+      },
+      design: {
+        ru: 'Маркет дизайна, хендмейда и авторских изделий',
+        ua: 'Маркет дизайну, хендмейду та авторських виробів',
+        de: 'Design- & Kunsthandwerkermarkt',
+        nl: 'Design- & kunstnijverheidsmarkt'
+      },
+      night: {
+        ru: 'Вечерний блошиный рынок с музыкой и стритфудом',
+        ua: 'Вечірній блошиний ринок з музикою та стрітфудом',
+        de: 'Nacht- & Abendflohmarkt mit Musik & Streetfood',
+        nl: 'Avondrommelmarkt met muziek en streetfood'
+      },
+      antik: {
+        ru: 'Ярмарка антиквариата, винтажа и редких вещей',
+        ua: 'Ярмарок антикваріату, вінтажу та рідкісних речей',
+        de: 'Antik- & Sammlermarkt',
+        nl: 'Antiek-, brocante- & curiosamarkt'
+      }
+    };
+
+    const DESC_EXTRAS = {
+      ru: { indoor: 'в помещении', free: 'вход свободный', org: 'орг.: ' },
+      ua: { indoor: 'у приміщенні', free: 'вхід вільний', org: 'орг.: ' },
+      de: { indoor: 'überdacht', free: 'Eintritt frei', org: 'Veranstalter: ' },
+      nl: { indoor: 'overdekt', free: 'gratis entree', org: 'organisatie: ' }
+    };
+
     function getFallbackDescription(ev) {
-      const cat = ev.category || 'fair';
-      const indoor = Boolean(ev.indoor);
-      if (state.lang === 'ua') {
-        if (cat === 'christmas') return 'Різдвяний ярмарок, частування та святкові сувеніри';
-        if (cat === 'fair') return 'Міський ярмарок, атракціони та святкова торгівля';
-        return indoor ? 'Критий блошиний ринок, вінтаж та антикваріат' : 'Вуличний блошиний ринок, вінтаж та антикваріат';
-      }
-      if (state.lang === 'de') {
-        if (cat === 'christmas') return 'Weihnachtsmarkt mit Glühwein, Ständen & Geschenkideen';
-        if (cat === 'fair') return 'Stadt- & Jahrmarkt mit buntem Marktbetrieb';
-        return indoor ? 'Überdachter Floh- & Trödelmarkt' : 'Floh- & Trödelmarkt unter freiem Himmel';
-      }
-      if (state.lang === 'nl') {
-        if (cat === 'christmas') return 'Kerstmarkt met glühwein, kraampjes en cadeautips';
-        if (cat === 'fair') return 'Jaarmarkt, braderie en gezellige kramen';
-        return indoor ? 'Overdekte rommel- & vlooienmarkt' : 'Rommel- & vlooienmarkt in de openlucht';
-      }
-      if (cat === 'christmas') return 'Рождественская ярмарка, угощения и праздничные сувениры';
-      if (cat === 'fair') return 'Городская ярмарка, аттракционы и праздничная торговля';
-      return indoor ? 'Крытый блошиный рынок, винтаж и антиквариат' : 'Уличный блошиный рынок, винтаж и антиквариат';
+      const lang = DESC_EXTRAS[state.lang] ? state.lang : 'ru';
+      const defaultKey = ev.category === 'christmas' ? 'xmas' : (ev.category === 'fair' ? 'fair' : 'floh');
+      const tpl = DESC_TEMPLATES[ev.dk] || DESC_TEMPLATES[defaultKey];
+      const parts = [tpl[lang] || tpl.ru];
+      const ex = DESC_EXTRAS[lang];
+      if (ev.indoor) parts.push(ex.indoor);
+      if (ev.free) parts.push(ex.free);
+      if (ev.org) parts.push(ex.org + ev.org);
+      return parts.join(' · ');
     }
 
     function getEventDescription(ev) {
@@ -897,6 +974,10 @@
       return sourceName ? `${t('sourcePrefix')} ${sourceName}` : '';
     }
 
+    function escapeRegExp(str) {
+      return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
     function parseLocationParts(ev) {
       const flag = (ev.country || 'DE').toUpperCase() === 'NL' ? '🇳🇱' : '🇩🇪';
       const city = (ev.city || '').trim();
@@ -908,10 +989,11 @@
       }
 
       if (city) {
-        const escCity = city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const escCity = escapeRegExp(city);
         const cleanedDetail = venue
-          .replace(new RegExp(`(?:,\s*)?(?:\b\d{4,5}(?:\s?[A-Z]{2})?\s+)?${escCity}\b`, 'i'), '')
-          .replace(/^[\s,\-—]+|[\s,\-—]+$/g, '')
+          .replace(new RegExp(`(?:,\\s*)?(?:\\b\\d{4,5}(?:\\s?[A-Z]{2})?\\s+)?${escCity}\\b`, 'ig'), '')
+          .replace(/^\s*\d{4,5}(?:\s?[A-Z]{2})?\s*$/, '')
+          .replace(/^[\s,\-—·]+|[\s,\-—·]+$/g, '')
           .trim();
         if (cleanedDetail && cleanedDetail.toLowerCase() !== city.toLowerCase()) {
           return { flag, city, detail: cleanedDetail };
@@ -934,15 +1016,60 @@
       return `${cityHtml} <span class="text-xs text-slate-400">· ${escapeHtml(loc.detail)}</span>`;
     }
 
+    function extractTitlePlaceHint(rawTitle, city) {
+      let t = String(rawTitle || '').trim();
+      if (!t) return '';
+      t = t
+        .replace(/\b(?:großer|grosser|große|grosse|mega|xxl|kleiner|der|die|das|de|het|een)\b/gi, ' ')
+        .replace(/\b(?:antik[-\s]*(?:und|&)?\s*)?(?:floh-?\s*(?:und|&)?\s*)?(?:trödel|floh|hallentrödel|hallenfloh|nachtfloh|mädelsfloh|kinderfloh|rommel|vlooien|snuffel|kerst|weihnachts?|advents?|nikolaus|winter|jahr|jaar|kram|kunsthandwerker|design|vintage|brocante|antiek|boeken|platen|kleding)(?:markt|märkte|basar|börse|beurs|fair|fest|dorf|zauber|welt)?\b/gi, ' ')
+        .replace(/\b(?:202\d|samstag|sonntag|donnerstags?|mittwochs?|freitags?|überdachter?)\b/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/^(?:in\s+der|in\s+de|in\s+het|an\s+der|auf\s+dem|auf\s+der|im|in|am|bei|op|bij|te|van|aan)\s+/i, '')
+        .replace(/^[\s,\-—–|·:*•♥🎄]+|[\s,\-—–|·:*•♥🎄]+$/g, '')
+        .trim();
+
+      if (city) {
+        const escCity = escapeRegExp(city);
+        const withoutCity = t
+          .replace(new RegExp(`\\b${escCity}\\b`, 'ig'), ' ')
+          .replace(/^[\s,\-—–|·:]+|[\s,\-—–|·:]+$/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (withoutCity.length >= 3) {
+          t = withoutCity;
+        }
+      }
+      return t.length >= 3 ? t : '';
+    }
+
     function buildMapsUrl(ev) {
       const city = (ev.city || '').trim();
       const venue = (ev.venue || ev.address || '').trim();
+      const loc = parseLocationParts(ev);
+      const countrySuffix = (ev.country || 'DE').toUpperCase() === 'NL' ? 'Netherlands' : 'Germany';
       let destination = '';
-      if (venue && venue.toLowerCase() !== city.toLowerCase()) {
-        destination = venue;
+
+      if (loc.detail) {
+        // Есть конкретная улица, площадка или район (например, «Ottmarsbocholt, 48308 Senden»)
+        destination = venue.toLowerCase().includes(city.toLowerCase())
+          ? venue
+          : [venue, city].filter(Boolean).join(', ');
       } else {
-        const titleHint = (ev.title_de || ev.title || '').trim();
-        destination = [titleHint, city].filter(Boolean).join(', ');
+        // В venue только город или «индекс + город» — добавляем название площадки/района из заголовка
+        const rawTitle = (ev.title_de || ev.title || '').trim();
+        const placeHint = extractTitlePlaceHint(rawTitle, city);
+        const baseArea = venue || city;
+        if (placeHint) {
+          destination = [placeHint, baseArea].filter(Boolean).join(', ');
+        } else if (rawTitle && baseArea && !rawTitle.toLowerCase().includes(baseArea.toLowerCase())) {
+          destination = `${rawTitle}, ${baseArea}`;
+        } else {
+          destination = rawTitle || baseArea;
+        }
+      }
+
+      if (destination && !destination.toLowerCase().includes(countrySuffix.toLowerCase())) {
+        destination = `${destination}, ${countrySuffix}`;
       }
       if (!destination) {
         destination = `${ev.lat},${ev.lng}`;
