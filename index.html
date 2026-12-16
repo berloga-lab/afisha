@@ -390,6 +390,8 @@
         radiusSliderCaption: 'Готов проехать:',
         kmUnit: 'км',
         allRegion: 'Без лимита',
+        autoRadiusBadge: 'авто',
+        toastAutoRadius: 'Радиус расширен до «Без лимита» для выбранной страны',
         countryAll: '🌍 Все страны',
         countryDE: '🇩🇪 Германия',
         countryNL: '🇳🇱 Нидерланды',
@@ -452,6 +454,8 @@
         radiusSliderCaption: 'Готовий проїхати:',
         kmUnit: 'км',
         allRegion: 'Без ліміту',
+        autoRadiusBadge: 'авто',
+        toastAutoRadius: 'Радіус розширено до «Без ліміту» для вибраної країни',
         countryAll: '🌍 Всі країни',
         countryDE: '🇩🇪 Німеччина',
         countryNL: '🇳🇱 Нідерланди',
@@ -514,6 +518,8 @@
         radiusSliderCaption: 'Max. Fahrstrecke:',
         kmUnit: 'km',
         allRegion: 'Alle km',
+        autoRadiusBadge: 'Auto',
+        toastAutoRadius: 'Umkreis für das gewählte Land auf „Alle km“ erweitert',
         countryAll: '🌍 Alle Länder',
         countryDE: '🇩🇪 Deutschland',
         countryNL: '🇳🇱 Niederlande',
@@ -576,6 +582,8 @@
         radiusSliderCaption: 'Max. rijafstand:',
         kmUnit: 'km',
         allRegion: 'Geen limiet',
+        autoRadiusBadge: 'auto',
+        toastAutoRadius: 'Straal uitgebreid naar "Geen limiet" voor het gekozen land',
         countryAll: '🌍 Alle landen',
         countryDE: '🇩🇪 Duitsland',
         countryNL: '🇳🇱 Nederland',
@@ -690,6 +698,7 @@
       updatedAtRaw: '',
       center: { name: 'Senden', plz: '48308', lat: 51.8528, lng: 7.4847 },
       radiusKm: 35,
+      radiusAutoExpanded: false,
       category: 'all',
       countryFilter: 'all',
       periodFilter: 'all',
@@ -989,17 +998,41 @@
       } catch {}
     }
 
+    function getEffectiveDateIso(ev, todayIso) {
+      const startStr = String(ev.date || '9999-12-31').slice(0, 10);
+      const endStr = String(ev.endDate || ev.date || '9999-12-31').slice(0, 10);
+      if (startStr < todayIso && endStr >= todayIso) {
+        return todayIso;
+      }
+      return startStr;
+    }
+
     function getFilteredEvents() {
-      const withDistance = state.events.map((ev) => ({
-        ...ev,
-        distKm: haversineKm(state.center.lat, state.center.lng, Number(ev.lat), Number(ev.lng)) * ROAD_FACTOR
-      }));
+      const todayIso = toIsoLocal(new Date());
+      const centerCityLow = String(state.center.name || '').trim().toLowerCase();
+
+      const withMeta = state.events.map((ev) => {
+        const distKm = haversineKm(state.center.lat, state.center.lng, Number(ev.lat), Number(ev.lng)) * ROAD_FACTOR;
+        const evCityLow = String(ev.city || '').trim().toLowerCase();
+        const isCenterCity = Boolean(centerCityLow && evCityLow && evCityLow === centerCityLow && distKm < 10);
+        const distGroup = isCenterCity ? 0 : Math.max(1, Math.floor(distKm / 2) + 1);
+        const effectiveDate = getEffectiveDateIso(ev, todayIso);
+        const endIso = String(ev.endDate || ev.date || '9999-12-31').slice(0, 10);
+        return {
+          ...ev,
+          distKm,
+          distGroup,
+          effectiveDate,
+          endIso
+        };
+      });
 
       let filtered;
       if (state.category === 'saved') {
-        filtered = withDistance.filter((ev) => state.savedIds.includes(ev.id));
+        filtered = withMeta.filter((ev) => state.savedIds.includes(ev.id));
       } else {
-        filtered = withDistance.filter((ev) => {
+        filtered = withMeta.filter((ev) => {
+          if (ev.endIso < todayIso) return false;
           const evCountry = (ev.country || 'DE').toUpperCase();
           if (state.countryFilter !== 'all' && evCountry !== state.countryFilter) return false;
           if (state.radiusKm !== 999 && ev.distKm > state.radiusKm) return false;
@@ -1013,15 +1046,17 @@
 
       if (state.sortBy === 'date') {
         filtered.sort((a, b) => {
-          const da = String(a.date || '9999-12-31');
-          const db = String(b.date || '9999-12-31');
-          if (da !== db) return da.localeCompare(db);
-          return a.distKm - b.distKm;
+          if (a.effectiveDate !== b.effectiveDate) return a.effectiveDate.localeCompare(b.effectiveDate);
+          if (a.distGroup !== b.distGroup) return a.distGroup - b.distGroup;
+          if (a.distKm !== b.distKm) return a.distKm - b.distKm;
+          return getEventTitle(a).localeCompare(getEventTitle(b));
         });
       } else {
         filtered.sort((a, b) => {
-          if (Math.abs(a.distKm - b.distKm) > 0.05) return a.distKm - b.distKm;
-          return String(a.date || '9999-12-31').localeCompare(String(b.date || '9999-12-31'));
+          if (a.distGroup !== b.distGroup) return a.distGroup - b.distGroup;
+          if (a.effectiveDate !== b.effectiveDate) return a.effectiveDate.localeCompare(b.effectiveDate);
+          if (a.distKm !== b.distKm) return a.distKm - b.distKm;
+          return getEventTitle(a).localeCompare(getEventTitle(b));
         });
       }
 
@@ -1055,12 +1090,15 @@
       document.getElementById('cityStatusMsg').innerHTML = `${t('centerLabel')} <b class="text-slate-200">${escapeHtml(state.center.name)}${escapeHtml(plzPart)}</b>`;
 
       const radText = state.radiusKm === 999 ? t('allRegion') : `${state.radiusKm} ${t('kmUnit')}`;
-      document.getElementById('radiusStatusWrap').innerHTML = `${t('radiusLabel')} <b id="radiusLabel" class="text-slate-200">${radText}</b>`;
+      const autoBadgeHtml = (state.radiusAutoExpanded && state.radiusKm === 999)
+        ? ` <span class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-500/20 text-orange-300 border border-orange-500/50">${escapeHtml(t('autoRadiusBadge'))}</span>`
+        : '';
+      document.getElementById('radiusStatusWrap').innerHTML = `${t('radiusLabel')} <b id="radiusLabel" class="text-slate-200">${radText}</b>${autoBadgeHtml}`;
       const capEl = document.getElementById('radiusSliderCaption');
       const valEl = document.getElementById('radiusSliderValue');
       const rngEl = document.getElementById('radiusRange');
       if (capEl) capEl.textContent = t('radiusSliderCaption');
-      if (valEl) valEl.textContent = radText;
+      if (valEl) valEl.innerHTML = `${escapeHtml(radText)}${autoBadgeHtml}`;
       if (rngEl && state.radiusKm !== 999) {
         const clamped = Math.max(5, Math.min(150, Number(state.radiusKm)));
         rngEl.value = String(clamped);
@@ -1317,6 +1355,13 @@
 
         if (radiusCircle) {
           map.fitBounds(radiusCircle.getBounds(), { padding: [20, 20] });
+        } else if (events.length > 0) {
+          const pts = events
+            .map((ev) => [Number(ev.lat), Number(ev.lng)])
+            .filter(([la, ln]) => Number.isFinite(la) && Number.isFinite(ln));
+          if (pts.length > 0) {
+            map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 12 });
+          }
         }
       }, 80);
     }
@@ -1332,6 +1377,7 @@
       );
       if (localMatch) {
         state.center = { name: localMatch.name, plz: localMatch.plz, lat: localMatch.lat, lng: localMatch.lng };
+        state.radiusAutoExpanded = false;
         input.value = localMatch.name;
         renderAll();
         return;
@@ -1385,6 +1431,7 @@
 
       document.getElementById('radiusRange').addEventListener('input', (e) => {
         state.radiusKm = Number(e.target.value);
+        state.radiusAutoExpanded = false;
         renderAll();
       });
 
@@ -1401,6 +1448,7 @@
         const btn = e.target.closest('.radius-btn');
         if (!btn) return;
         state.radiusKm = Number(btn.dataset.radius);
+        state.radiusAutoExpanded = false;
         renderAll();
       });
 
@@ -1409,7 +1457,9 @@
         if (!btn) return;
         const nextCountry = btn.dataset.country;
         state.countryFilter = nextCountry;
-        if (nextCountry !== 'all' && state.radiusKm !== 999) {
+        if (nextCountry === 'all') {
+          state.radiusAutoExpanded = false;
+        } else if (state.radiusKm !== 999) {
           const hasInRadius = state.events.some((ev) => {
             if ((ev.country || 'DE').toUpperCase() !== nextCountry) return false;
             const d = haversineKm(state.center.lat, state.center.lng, Number(ev.lat), Number(ev.lng)) * ROAD_FACTOR;
@@ -1417,6 +1467,8 @@
           });
           if (!hasInRadius) {
             state.radiusKm = 999;
+            state.radiusAutoExpanded = true;
+            showToast(t('toastAutoRadius'));
           }
         }
         renderAll();

@@ -822,6 +822,23 @@ NL_CITY_COORDS = {
     "drachten": (53.1125, 6.0989),
     "stadskanaal": (52.9883, 6.9500),
     "winschoten": (53.1442, 7.0347),
+    "nijkerk": (52.2225, 5.4856),
+    "den hoorn": (53.0281, 4.7506),
+    "tolkamer": (51.8528, 6.0989),
+    "musselkanaal": (52.9317, 7.0156),
+    "geldrop": (51.4222, 5.5583),
+    "heinenoord": (51.8256, 4.4706),
+    "deurningen": (52.3008, 6.8350),
+    "schiphol": (52.3105, 4.7683),
+    "rijnsburg": (52.1900, 4.4422),
+    "voorschoten": (52.1264, 4.4489),
+    "zaltbommel": (51.8108, 5.2492),
+    "leusden": (52.1325, 5.4306),
+    "driebergen": (52.0531, 5.2797),
+    "doorn": (52.0350, 5.3464),
+    "bunschoten": (52.2442, 5.3742),
+    "staphorst": (52.6442, 6.2114),
+    "dalfsen": (52.5078, 6.2583),
 }
 
 # Резервные координаты по 2-значному префиксу нидерландского индекса (10xx–99xx)
@@ -1037,7 +1054,7 @@ RU_TO_DE_CITY = {
 SPAM_KEYWORDS = (
     "abgesagt", "winterpause", "fällt aus", "ausverkauft", "verschoben",
     "geannuleerd", "afgelast", "vervalt",
-    "wochenmarkt", "ü60", "seniorentreff", "frühstück", "schrottwichteln",
+    "wochenmarkt", "frischemarkt", "eisbahn", "ü60", "seniorentreff", "frühstück", "schrottwichteln",
     "lesung", "nachtwächter", "musikschule", "instagram-algorithmus",
     "weihnachtsfeier im drk", "kulturnacht", "stadt-dialog",
     "für singles", "singleparty", "singletreff", "silvesterparty",
@@ -1046,6 +1063,23 @@ SPAM_KEYWORDS = (
     "ratssitzung", "ausschuss", "sitzung des", "sprechstunde", "blutspende",
     "müllabfuhr", "schadstoffmobil", "impftermin", "gottesdienst", "heilige messe",
     "eucharistiefeier", "rosenkranzgebet", "beichtgelegenheit",
+    # Нерелевантные события с общих афиш Нидерландов (катки, кино, концерты, мастер-классы, шопинг-воскресенья)
+    "koopzondag", "best of idfa", "filmfestival", "cabaret", "comedy",
+    "state of trance", "nieuwjaarsconcert", "workshop", "lampion maken",
+    "versiering maken", "maak je eigen", "crea kidz", "schaatsclinic",
+    "discoschaatsen", "kleuterschaatsen", "peuterschaatsen", "schaatsen in",
+    "schaatsen bij", "ijsbaan", "schaatsbaan", " on ice", "ijsparadijs",
+    "banenmarkt", "banenexpo", "banenbeurs", "geboorte event", "burnout poli",
+    "buurtavond", "puzzelruil", "legpuzzelruil", "postzegelveiling",
+    "paint tea", "carnavalsdisco", "carnavalsontbijt", "kikkerdag", "dag van de techniek",
+    "midwinterhoorn", "borduurwerk", "privacy en cookies", "lijkt deze rommelmarkt",
+    "paraview", "camperbeurs", "vakantiebeurs", "trouwbeurs", "woonbeurs",
+    "motorbeurs", "huishoudbeurs", "fiets en wandelbeurs", "spirit beurs",
+    "belly & baby", "master pullz", "pokedorkz", "cardmania", "cardview", "carddayz",
+    "cardfanz", "bricktopia", "maakdagen", "rolschaatsen", "christmas carols",
+    "tussen kunst en kerst", "verkoopexpositie", "winterlicht", "lichtkunstfestival",
+    "kerstlunch", "knutseltafel", "kinderkledingruil", "kledingruil", "boekenruil",
+    "clothing swap", "community swap", "winterglow vissen",
 )
 
 INDOOR_KEYWORDS = (
@@ -1062,18 +1096,27 @@ INDOOR_KEYWORDS = (
 CHRISTMAS_KEYWORDS = (
     "weihnacht", "advent", "nikolaus", "christkind", "glühwein", "winterdorf",
     "winterzauber", "hüttenzauber", "lichtermarkt", "sternenmarkt", "krippenmarkt",
-    "kerstmarkt", "kerststad", "winterfair", "kerstfair", "kerstdorp", "winterwonderland",
-    "x-mas", "xmas", "рождествен", "новогодн",
+    "wintermarkt", "kerstmarkt", "kerststad", "kerstbraderie", "kerstsfeer",
+    "kerstwereld", "kersteditie", "kerstfabriek", "veldkerst", "kerstparade",
+    "kerstfair", "kerstdorp", "kerst in ", "kerst op ", "kerst bij ",
+    "winterfair", "winterwonderland", "winter wonderland",
+    "winterpaleis", "winterparadijs", "winterplein", "winterspektakel", "winterfest",
+    "christmas", "x-mas", "xmas", "рождествен", "новогодн",
 )
 
 FAIR_KEYWORDS = (
     "jahrmarkt", "volksfest", "kirmes", "stadtfest", "frühjahrsmarkt",
     "herbstmarkt", "neujahrsmarkt", "ostermarkt", "pfingstmarkt",
     "verkaufsoffen", "schützenfest", "weinfest", "streetfood",
-    "krammarkt", "wintermarkt", "rummel",
+    "krammarkt", "rummel",
     "karneval", "fasching", "rosenmontag", "optocht", "umzug", "osterfeuer",
     "frühlingsfest", "herbstfest", "sommerfest", "open air", "open-air",
     "jaarmarkt", "braderie", "stadsfeest", "kermis", "carnaval", "vrijmarkt", "koningsdag",
+    "boerenmarkt", "lentemarkt", "lentefair", "lente fair", "voorjaarsfair",
+    "gezinsmarkt", "sunday market", "avondmarkt", "streekmarkt",
+    "fantasymarkt", "zadenmarkt", "cadeaumarkt", "museum market",
+    "foodfestival", "bierfestival", "whiskyfest", "tea festival",
+    "chocolade festival", "festival markt", "japanse markt",
 )
 
 FLOHMARKT_KEYWORDS = (
@@ -1082,15 +1125,27 @@ FLOHMARKT_KEYWORDS = (
     "nachtflohmarkt", "hallenflohmarkt", "hoftrödel", "garagenflohmarkt",
     "schallplatten", "spielzeug", "modellbahn",
     "filmbörse", "comic", "retro games", "kleiderwirbel", "mädchen klamotte",
-    "rommelmarkt", "vlooienmarkt", "kofferbakmarkt", "curiosa", "brocante",
-    "verzamelbeurs", "tweedehands", "boekenmarkt", "platenbeurs", "snuffelmarkt",
+    "rommelmarkt", "vlooienmarkt", "vooienmarkt", "kofferbakmarkt", "kofferbak",
+    "curiosa", "brocante", "verzamelbeurs", "tweedehands",
+    "boekenmarkt", "boekenbeurs", "boekverkoop", "platenbeurs", "platenmarkt",
+    "vinyl", "snuffelmarkt", "vintage", "bazaar", "kledingbeurs",
+    "neuzelbeurs", "carbootsale", "car boot", "bric à brac", "bric-a-brac",
+    "collectors", "mineralenbeurs", "ansichtkaartenbeurs", "makersmarkt", "maker market",
+    "creamarkt", "creabeurs", "ruilclub", "ruilbeurs", "stadjersmarkt", "antiek",
+    "ij-hallen", "zwartemarkt", "zwarte markt",
+    "modelspoor", "modelauto", "treinenbeurs", "muntenbeurs", "coin fair",
+    "militariabeurs", "kaartenbeurs", "kristalbeurs", "handwerkbeurs",
+    "miniaturenbeurs", "spellenbeurs", "lucifersbeurs",
 )
 
 STRICT_FLOH_TITLE_WORDS = (
     "flohmarkt", "floh- und trödelmarkt", "trödelmarkt", "trödel",
     "kinderbasar", "kleidermarkt", "mädelsflohmarkt", "nachtflohmarkt",
     "hallenflohmarkt", "modellbahn", "schallplatten", "filmbörse",
-    "rommelmarkt", "vlooienmarkt", "kofferbakmarkt", "brocante", "snuffelmarkt",
+    "rommelmarkt", "kerstrommelmarkt", "vlooienmarkt", "vooienmarkt",
+    "kofferbakmarkt", "brocante", "snuffelmarkt", "antiekmarkt", "vintage",
+    "neuzelbeurs", "boekenbeurs", "platenmarkt", "platenbeurs", "vinylmarkt",
+    "kledingbeurs", "carbootsale", "bazaar", "ij-hallen",
 )
 
 MUNICIPAL_RELEVANT_WORDS = (
@@ -1106,7 +1161,8 @@ MUNICIPAL_RELEVANT_WORDS = (
 
 BAD_MUNICIPAL_TITLE_RE = re.compile(
     r"^(?:startseite|veranstaltungskalender|aktuelles|märkte|marktplatz|wochenmarkt|"
-    r"stadt\s+\S+|rathaus\s+\S+|kulturbahnhof.*|musikschule.*|religio.*|"
+    r"ehrenamt|tourismus\s*&\s*freizeit|kunst\s+im\s+rathaus|"
+    r"stadt\s+\S+|rathaus\s+\S+|kulturbahnhof\b.*|musikschule\b.*|religio\b.*|"
     r"weitere\s+adventssamstage|[\d\s\-/+()]{6,}|"
     r"\d{1,2}\.?\s+(?:januar|februar|märz|maerz|april|mai|juni|juli|august|september|oktober|november|dezember)(?:\s+\w{3,4})?)$",
     re.I,
@@ -1259,11 +1315,18 @@ CITY_BOUNDARY_PATTERNS = [
     if len(known) >= 4
 ]
 NL_CITIES_BY_LEN = sorted(NL_CITY_COORDS.keys(), key=len, reverse=True)
-NL_CITY_BOUNDARY_PATTERNS = [
-    (known, re.compile(r"\b" + re.escape(known) + r"\b", re.I))
-    for known in NL_CITIES_BY_LEN
-    if len(known) >= 4
-]
+AMBIGUOUS_NL_CITIES = {"best", "echt", "heel", "goes", "born", "stein", "bergen", "hoorn"}
+NL_CITY_BOUNDARY_PATTERNS = []
+for _known in NL_CITIES_BY_LEN:
+    if len(_known) < 4:
+        continue
+    if _known == "best":
+        _pat = re.compile(r"(?<!\bDen\s)\bBest\b(?!\s+of\b)")
+    elif _known in AMBIGUOUS_NL_CITIES:
+        _pat = re.compile(r"\b" + re.escape(_known.capitalize()) + r"\b")
+    else:
+        _pat = re.compile(r"\b" + re.escape(_known) + r"\b", re.I)
+    NL_CITY_BOUNDARY_PATTERNS.append((_known, _pat))
 
 
 def find_known_nl_city_in_text(text: str) -> str:
@@ -1371,6 +1434,7 @@ def clean_city_name(raw_city: str) -> str:
         else:
             city = main_p
 
+    city = re.sub(r"\s+[A-Z]$", "", city).strip(" ,.-")
     return city[:38]
 
 
@@ -1398,7 +1462,8 @@ def short_city_label(city: str) -> str:
 
 def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "", default_prefix: str = "Trödelmarkt") -> str:
     city_short = short_city_label(fallback_city)
-    t = re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", raw_title or "", flags=re.I)
+    t = (raw_title or "").replace("\u00ad", "")
+    t = re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", t, flags=re.I)
     t = JUNK_BETEP_RE.sub("", t)
     t = re.sub(
         r"([a-zäöüß])(Weihnachtsmarkt|Flohmarkt|Trödelmarkt|Jahrmarkt|Stadtfest|Wintermarkt|Nikolausmarkt)",
@@ -1435,7 +1500,7 @@ def classify_category(text: str, default_cat: str, title: str = "") -> str:
         has_xmas_in_title = any(k in t_low for k in CHRISTMAS_KEYWORDS)
         has_strict_floh_in_title = any(k in t_low for k in STRICT_FLOH_TITLE_WORDS)
 
-        if has_strict_floh_in_title and not has_xmas_in_title:
+        if has_strict_floh_in_title and (not has_xmas_in_title or "kerstrommel" in t_low):
             return "flohmarkt"
         if has_xmas_in_title:
             return "christmas"
@@ -1560,10 +1625,24 @@ def build_event_descriptions(category: str, indoor: bool, raw_text: str = "", ti
     return desc_ru, desc_ua, desc_de, desc_nl
 
 
+def _core_title_norm(title: str) -> str:
+    t = (title or "").replace("\u00ad", "").lower()
+    t = re.sub(
+        r"\b(?:großer|grosser|mega|vlooienmarkt|rommelmarkt|snuffelmarkt|flohmarkt|trödelmarkt|"
+        r"floh-\s*und\s*trödelmarkt|weihnachtsmarkt|kerstmarkt|melan\s+trödelmarkt|melan\s+markt)\b",
+        " ",
+        t,
+    )
+    core = re.sub(r"\W+", "", t)
+    if len(core) >= 5:
+        return core[:24]
+    return re.sub(r"\W+", "", (title or "").lower())[:24]
+
+
 def event_location_fingerprint(ev: dict) -> str:
     combined = f"{ev.get('title', '')} {ev.get('venue', '')} {ev.get('description', '')}"
     st = extract_clean_street(combined)
-    title_clean = re.sub(r"\W+", "", ev.get("title", "").lower())[:24]
+    title_clean = _core_title_norm(ev.get("title", ""))
     if st:
         st_norm = st.lower().replace("straße", "str").replace("strasse", "str")
         st_norm = re.sub(r"\W+", "", st_norm)
@@ -2262,27 +2341,44 @@ NL_BOILERPLATE_TAIL_RE = re.compile(
 
 NL_JUNK_TITLE_RE = re.compile(
     r"^(?:waar\??|opmerking|datum\s+en\s+locatie|aankomende\s+markten|"
+    r"tickets?|lees\s+verder|privacy\s+en\s+cookies|bereikbaarheidspagina|"
+    r"lijkt\s+deze\s+rommelmarkt\b.*|naast\s+de\s+bekende\b.*|"
     r"meer\s+rommelmarkten\b.*|meld\s+je\s+rommelmarkt\b.*|"
     r"rommelmarkten|vlooienmarkten|kerstmarkten|"
     r"parkeer\w*\b.*|park\s*&\s*train|alleen\s+maandag\b.*|"
     r"arriva\s+tickets\b.*|bereikbaarheid\b.*|boek\s+je\s+verblijf\b.*|"
-    r"cultuur[\u00ad\-]?programma|een\s+magische\s+kerst\b.*|"
+    r"cultuur[\u00ad\-]?programma|kribkes[\u00ad\-]?wandelingen|"
+    r"een\s+magische\s+kerst\b.*|"
     r"het\s+cultureel\s+programma\b.*|je\s+reist\s+in\b.*|"
     r"tickets\s+zijn\s+boekbaar\b.*|grotbiken\b.*|ongelofelijk\s+zand|"
     r"route\s+d['’]amuse|winterglow)$",
     re.I,
 )
 
+NL_NON_TITLE_CANDIDATE_RE = re.compile(
+    r"^(?:kraam\s*€.*|€\s*\d.*|org\.?\s*buro\b.*|.*\b\d{4}\s?[A-Z]{2}\b.*)$",
+    re.I,
+)
+
 
 def is_bad_nl_title(title: str) -> bool:
-    t = re.sub(r"[\u00ad\s]+", " ", (title or "")).strip(" *|/:;-·")
+    t = (title or "").replace("\u00ad", "")
+    t = re.sub(r"\s+", " ", t).strip(" *|/:;-·")
     if len(t) < 4:
         return True
     if NL_JUNK_TITLE_RE.fullmatch(t):
         return True
     if t.lower() in NL_CITY_COORDS:
         return True
-    if re.search(r"\b(?:parkeerticket|parkeer\s+je\s+auto|arriva|boek\s+je\s+verblijf|meld\s+je\s+rommelmarkt|meer\s+rommelmarkten)\b", t, re.I):
+    if "?" in t or (len(t) > 85 and ". " in t):
+        return True
+    if re.search(
+        r"\b(?:parkeerticket|parkeer\s+je\s+auto|arriva|boek\s+je\s+verblijf|"
+        r"meld\s+je\s+rommelmarkt|meer\s+rommelmarkten|privacy\s+en\s+cookies|"
+        r"lijkt\s+deze\s+rommelmarkt)\b",
+        t,
+        re.I,
+    ):
         return True
     return False
 
@@ -2295,8 +2391,9 @@ def clean_nl_city(raw_city: str) -> str:
 
 
 def clean_nl_title(raw_title: str, city: str) -> str:
-    """Очищает заголовок нидерландской карточки от приклеенных дат, описаний местности, ', Nederland' и дубля города."""
-    t = re.sub(r"\s+", " ", raw_title or "").strip(" *|/:;-·")
+    """Очищает заголовок нидерландской карточки от мягких переносов, приклеенных дат, описаний местности, ', Nederland' и дубля города."""
+    t = (raw_title or "").replace("\u00ad", "")
+    t = re.sub(r"\s+", " ", t).strip(" *|/:;-·")
     if re.fullmatch(r"meer\s+(?:informatie|info)|bekijk(?:\s+meer)?|details|info", t, flags=re.I):
         return ""
     t = NL_BOILERPLATE_TAIL_RE.sub("", t).strip(" ,.-|")
@@ -2311,13 +2408,12 @@ def clean_nl_title(raw_title: str, city: str) -> str:
         esc_c = re.escape(city)
         t = re.sub(rf"\b({esc_c})\s+\1\b", r"\1", t, flags=re.I)
         t = re.sub(rf"\s+{esc_c}$", "", t, flags=re.I).strip(" ,.-|")
-    # Если после обрезки осталась только заглушка "Tolkamer (Lobith)", оставляем короткое имя локации
     if re.fullmatch(r"Tolkamer\s*\(Lobith\)", t, flags=re.I):
         return "Rommelmarkt Tolkamer (Lobith)"
     return t[:110]
 
 
-def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, fallback_city: str = "") -> list[dict]:
+def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, fallback_city: str = "", strict_market_filter: bool = False) -> list[dict]:
     """Универсальный парсер нидерландских барахолок, ярмарок и рождественских рынков."""
     results = []
     seen_local = set()
@@ -2370,7 +2466,9 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
                 cleaned_j = clean_nl_title(raw_title, city)
                 if is_bad_nl_title(cleaned_j):
                     continue
-                cat = classify_category(combined, default_cat, title=cleaned_j)
+                cat = classify_category(combined, "" if strict_market_filter else default_cat, title=cleaned_j)
+                if not cat:
+                    continue
                 def_prefix = "Kerstmarkt" if cat == "christmas" else "Rommelmarkt"
                 title = sanitize_title(cleaned_j, city, default_prefix=def_prefix)
                 venue_parts = [p for p in [loc_name, street_str, f"{plz_cand} {city}".strip()] if p]
@@ -2453,38 +2551,48 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
                 continue
             if BAD_TITLE_RE.fullmatch(cand) or re.search(r"\bmeer\s+informatie\b", cand, re.I) or cand.lower() == city.lower():
                 continue
+            if NL_NON_TITLE_CANDIDATE_RE.fullmatch(cand):
+                continue
             cand_cleaned = clean_nl_title(cand, city)
-            if len(cand_cleaned) >= 4 and not is_bad_nl_title(cand_cleaned):
+            if len(cand_cleaned) >= 4 and not is_bad_nl_title(cand_cleaned) and not NL_NON_TITLE_CANDIDATE_RE.fullmatch(cand_cleaned):
                 raw_title = cand_cleaned
                 break
 
         if not raw_title:
             for ln_item in [x.strip() for x in raw_multiline.splitlines() if x.strip()]:
                 if len(ln_item) >= 4 and len(ln_item) <= 160:
-                    if BAD_TITLE_RE.fullmatch(ln_item) or re.search(r"\bmeer\s+informatie\b", ln_item, re.I) or ln_item.lower() == city.lower():
+                    if BAD_TITLE_RE.fullmatch(ln_item) or NL_NON_TITLE_CANDIDATE_RE.fullmatch(ln_item) or re.search(r"\bmeer\s+informatie\b", ln_item, re.I) or ln_item.lower() == city.lower():
                         continue
                     if parse_date_span(ln_item, ref_year)[0] and len(ln_item) < 32:
                         continue
                     c_ln = clean_nl_title(ln_item, city)
-                    if len(c_ln) >= 4:
+                    if len(c_ln) >= 4 and not is_bad_nl_title(c_ln) and not NL_NON_TITLE_CANDIDATE_RE.fullmatch(c_ln):
                         raw_title = c_ln
                         break
 
         if not raw_title and block.name == "a":
             lines_a = [ln.strip() for ln in raw_multiline.splitlines() if ln.strip()]
             for ln_a in lines_a:
-                if len(ln_a) >= 4 and not parse_date_span(ln_a, ref_year)[0] and ln_a.lower() != city.lower():
+                if len(ln_a) >= 4 and not NL_NON_TITLE_CANDIDATE_RE.fullmatch(ln_a) and not parse_date_span(ln_a, ref_year)[0] and ln_a.lower() != city.lower():
                     raw_title = ln_a
                     break
 
         if not raw_title:
-            continue
+            if not strict_market_filter and default_cat == "flohmarkt":
+                raw_title = f"Rommelmarkt {city}"
+            else:
+                continue
 
         cleaned_t = clean_nl_title(raw_title, city)
-        if is_bad_nl_title(cleaned_t):
-            continue
+        if is_bad_nl_title(cleaned_t) or NL_NON_TITLE_CANDIDATE_RE.fullmatch(cleaned_t):
+            if not strict_market_filter and default_cat == "flohmarkt":
+                cleaned_t = f"Rommelmarkt {city}"
+            else:
+                continue
         combined = f"{cleaned_t} {text}"
-        cat = classify_category(combined, default_cat, title=cleaned_t)
+        cat = classify_category(combined, "" if strict_market_filter else default_cat, title=cleaned_t)
+        if not cat:
+            continue
         def_prefix = "Kerstmarkt" if cat == "christmas" else "Rommelmarkt"
         title = sanitize_title(cleaned_t, city, default_prefix=def_prefix)
 
@@ -3643,9 +3751,9 @@ def main():
                 c_dom = urlparse(c_url).netloc.lower().removeprefix("www.")
                 c_soup = BeautifulSoup(r_c.text, "html.parser")
                 if c_country == "NL":
-                    c_items = parse_nl_markets(c_soup, "fair", c_dom, fallback_city="")
+                    c_items = parse_nl_markets(c_soup, "flohmarkt", c_dom, fallback_city="", strict_market_filter=True)
                 else:
-                    c_items = parse_mft(c_soup, "fair") or parse_weihnachtsmarkt_de(c_soup, "christmas")
+                    c_items = parse_mft(c_soup, "flohmarkt") or parse_weihnachtsmarkt_de(c_soup, "christmas")
                 st_disc["raw_found"] += len(c_items)
                 raw_items.extend(c_items)
                 print(f"[ok]   discovered ({c_dom}) -> найдено {len(c_items)}")
