@@ -4397,5 +4397,527 @@
   "DE|26655|westerstede": [
     53.2471,
     7.92495
-  ]
+  ],
+  "DE|29549|bad bevensen": [
+    53.07323,
+    10.58923
+  ],
+  "st|DE|becker-str. 4|21244|buchholz": [
+    53.36621,
+    9.86974
+  ],
+  "DE|49074|osnabr": null,
+  "DE|28844|weyhe": [
+    52.98873,
+    8.85089
+  ],
+  "DE|34346|hann. münden": [
+    51.43085,
+    9.67858
+  ],
+  "DE|31061|alfeld": [
+    51.98562,
+    9.82534
+  ],
+  "DE|38300|wolfenb": null,
+  "DE|21789|wingst": [
+    53.733,
+    9.05097
+  ],
+  "st|DE|vordorf eickenhof 4|38533|vordorf-eickhorst": null,
+  "DE|38533|vordorf-eickhorst": null,
+  "DE|31157|sarstedt": [
+    52.2403,
+    9.85523
+  ],
+  "DE|38707|altenau eintritt frei": null,
+  "DE|79874|breitnau": [
+    47.9398,
+    8.08699
+  ],
+  "st|DE|kaiserallee 1|76530|baden-baden": [
+    48.76035,
+    8.2363
+  ],
+  "DE|69469|weinheim": [
+    49.54182,
+    8.67464
+  ],
+  "DE|68723|schwetzingen": null,
+  "DE|72488|sigmaringen": [
+    48.09314,
+    9.18917
+  ],
+  "DE|79761|waldshut-tiengen": [
+    47.65188,
+    8.24292
+  ],
+  "DE|73614|schorndorf": [
+    48.79899,
+    9.52974
+  ],
+  "DE|79859|schluchsee": [
+    47.81376,
+    8.16188
+  ],
+  "DE|77855|achern": [
+    48.63401,
+    8.03732
+  ],
+  "DE|97980|bad mergentheim eintritt frei": null,
+  "DE|97877|wertheim": [
+    49.74316,
+    9.52229
+  ],
+  "DE|75015|bretten": [
+    49.04386,
+    8.70288
+  ],
+  "DE|70771|leinfelden-echterdingen": [
+    48.68583,
+    9.14501
+  ],
+  "DE|72379|burg hohenzollern": null,
+  "DE|79206|breisach": [
+    48.01673,
+    7.62159
+  ],
+  "DE|76275|ettlingen": [
+    48.92732,
+    8.40613
+  ],
+  "DE|73525|schw": [
+    48.17266,
+    10.47531
+  ],
+  "DE|74321|bietigheim-bissingen": [
+    48.95517,
+    9.11871
+  ],
+  "DE|74523|schw": null,
+  "DE|77723|gengenbach": [
+    48.40596,
+    8.0327
+  ],
+  "DE|74564|crailsheim": [
+    49.13145,
+    10.05551
+  ],
+  "DE|68526|ladenburg": [
+    49.47713,
+    8.61541
+  ],
+  "DE|74821|mosbach": [
+    49.38122,
+    9.13396
+  ],
+  "DE|69168|wiesloch": [
+    49.2991,
+    8.7148
+  ],
+  "DE|70734|fellbach": [
+    48.80021,
+    9.28428
+  ],
+  "DE|88239|wangen": [
+    47.6925,
+    9.80617
+  ],
+  "DE|74389|cleebronn": [
+    49.04183,
+    9.02796
+  ],
+  "DE|77977|rust": [
+    48.27042,
+    7.71724
+  ],
+  "DE|72250|freudenstadt": [
+    48.47978,
+    8.41445
+  ],
+  "DE|73230|kirchheim unter teck": [
+    48.64273,
+    9.45649
+  ],
+  "DE|79848|bonndorf": [
+    47.81271,
+    8.32488
+  ],
+  "DE|79725|laufenburg": [
+    47.58557,
+    8.06733
+  ],
+  "st|DE|im haberfeld 95|78166|donaueschingen": [
+    47.94859,
+    8.51997
+  ],
+  "DE|79682|todtmoos": [
+    47.73779,
+    7.9977
+  ],
+  "DE|74906|bad rappenau eintritt frei": null,
+  "st|DE|oberhausen centroallee 1000|46047|oberhausen": null,
+  "DE|50321|br": [
+    51.22581,
+    6.65499
+  ],
+  "DE|33378|rheda-wiedenbr": null,
+  "DE|52379|langerwehe": [
+    50.79877,
+    6.36436
+  ],
+  "DE|33165|lichtenau": [
+    51.60912,
+    8.89428
+  ],
+  "DE|41379|br": [
+    51.22581,
+    6.65499
+  ],
+  "DE|64720|michelstadt": [
+    49.69274,
+    9.04285
+  ],
+  "DE|35781|weilburg": [
+    50.48472,
+    8.27062
+  ],
+  "DE|64807|dieburg": [
+    49.90598,
+    8.82113
+  ],
+  "DE|63500|seligenstadt": [
+    50.03298,
+    8.95972
+  ],
+  "DE|34212|melsungen eintritt frei": null,
+  "st|DE|bensheim marktplatz 2|64625|bensheim": null,
+  "DE|64625|bensheim": [
+    49.69292,
+    8.62338
+  ],
+  "DE|35390|gie": null,
+  "DE|35745|herborn": [
+    50.67906,
+    8.28581
+  ],
+  "DE|64711|erbach": [
+    49.63663,
+    9.0095
+  ],
+  "DE|36110|schlitz": [
+    50.68454,
+    9.55601
+  ],
+  "st|DE|marktplatz 3|36199|rotenburg an der fulda": [
+    50.99457,
+    9.72712
+  ],
+  "st|DE|zum kurgarten 8|34508|willingen": [
+    51.29437,
+    8.60889
+  ],
+  "st|DE|schlossplatz 1|63450|hanau": [
+    50.13814,
+    8.91897
+  ],
+  "DE|34454|bad arolsen-landau": null,
+  "DE|94379|sankt englmar": [
+    49.00418,
+    12.82076
+  ],
+  "st|DE|spitalhof 1|91550|dinkelsb": null,
+  "DE|91550|dinkelsb": null,
+  "DE|84307|eggenfelden eintritt frei": null,
+  "DE|83209|prien": [
+    47.86898,
+    12.39775
+  ],
+  "DE|91438|bad windsheim": [
+    49.5186,
+    10.42403
+  ],
+  "DE|95615|marktredwitz eintritt frei": null,
+  "DE|93326|abensberg eintritt frei": null,
+  "DE|95100|selb": [
+    50.16776,
+    12.11453
+  ],
+  "DE|86609|donauw": null,
+  "DE|94535|eging": [
+    48.70937,
+    13.256
+  ],
+  "DE|83471|berchtesgaden eintritt frei": null,
+  "DE|83435|bad reichenhall": [
+    47.73016,
+    12.86119
+  ],
+  "DE|83278|traunstein": [
+    47.87964,
+    12.64398
+  ],
+  "st|DE|emmeramsplatz 5|93047|regensburg": [
+    49.01463,
+    12.09382
+  ],
+  "DE|91541|rothenburg ob der tauber": [
+    49.36964,
+    10.15827
+  ],
+  "DE|86368|gersthofen": [
+    48.43005,
+    10.82217
+  ],
+  "st|DE|kirchenplatz 10|91054|erlangen": [
+    49.60172,
+    11.00773
+  ],
+  "DE|94051|hauzenberg": [
+    48.64899,
+    13.62892
+  ],
+  "DE|92637|weiden": [
+    49.67471,
+    12.17107
+  ],
+  "DE|91207|lauf": [
+    49.52582,
+    11.26605
+  ],
+  "DE|92318|neumarkt eintritt frei": null,
+  "DE|85276|pfaffenhofen": [
+    48.54927,
+    11.494
+  ],
+  "DE|83301|traunreut eintritt frei": null,
+  "DE|86633|neuburg an der donau": [
+    48.73637,
+    11.19488
+  ],
+  "DE|86660|tapfheim": [
+    48.68453,
+    10.68953
+  ],
+  "DE|93413|cham": [
+    49.20997,
+    12.6657
+  ],
+  "DE|86551|aichach": [
+    48.44536,
+    11.12359
+  ],
+  "DE|83043|bad aibling": [
+    47.8629,
+    12.00307
+  ],
+  "st|DE|rathausplatz 1|85716|unterschlei": null,
+  "DE|85716|unterschlei": null,
+  "DE|90537|feucht": [
+    49.37481,
+    11.2123
+  ],
+  "st|DE|schloss frankenberg 1|97215|weigenheim eintritt frei": null,
+  "DE|97215|weigenheim eintritt frei": null,
+  "DE|83707|bad wiessee": [
+    47.70057,
+    11.69497
+  ],
+  "DE|83512|wasserburg": [
+    48.0542,
+    12.20046
+  ],
+  "DE|90513|zirndorf": [
+    49.4351,
+    10.92525
+  ],
+  "DE|85386|eching": [
+    48.29706,
+    11.62557
+  ],
+  "DE|96317|kronach": [
+    50.24444,
+    11.33489
+  ],
+  "DE|83700|rottach-egern eintritt frei": null,
+  "DE|97286|sommerhausen": null,
+  "st|DE|tegernsee schlossplatz 1|83684|tegernsee eintritt frei": null,
+  "DE|83684|tegernsee eintritt frei": null,
+  "DE|63897|miltenberg": [
+    49.68937,
+    9.24489
+  ],
+  "DE|83329|waging": [
+    47.93726,
+    12.73048
+  ],
+  "DE|86653|monheim": [
+    48.83316,
+    10.87153
+  ],
+  "DE|82216|maisach": [
+    48.21234,
+    11.28915
+  ],
+  "DE|83339|chieming": [
+    47.91409,
+    12.53941
+  ],
+  "DE|63906|erlenbach": [
+    49.80693,
+    9.17663
+  ],
+  "DE|94227|lindberg": [
+    49.04915,
+    13.28109
+  ],
+  "DE|86441|zusmarshausen-w": null,
+  "st|DE|rosenberg 19|92237|sulzbach-rosenberg": [
+    49.54178,
+    11.71792
+  ],
+  "DE|97340|segnitz": null,
+  "st|DE|am kurpark 3|82491|grainau": [
+    47.47258,
+    11.02723
+  ],
+  "DE|09496|marienberg": [
+    50.62034,
+    13.20667
+  ],
+  "DE|01662|mei": null,
+  "DE|09456|annaberg-buchholz eintritt frei": null,
+  "DE|01558|gro": null,
+  "DE|09484|kurort oberwiesenthal": [
+    50.44066,
+    12.94749
+  ],
+  "DE|02929|rothenburg": [
+    51.35615,
+    14.94475
+  ],
+  "DE|02730|ebersbach-neugersdorf": [
+    51.00719,
+    14.59937
+  ],
+  "DE|09328|lunzenau": [
+    50.9646,
+    12.75257
+  ],
+  "st|DE|knohllweg 37|01445|radebeul": [
+    51.11151,
+    13.66218
+  ],
+  "st|DE|liebenberg parkweg 1a|16775|liebenberg": null,
+  "DE|16775|liebenberg": [
+    52.89497,
+    13.25739
+  ],
+  "DE|19348|perleberg eintritt frei": null,
+  "DE|17268|boitzenburger land ot boitzenburg": null,
+  "st|DE|bach-str. 2|16866|kyritz": [
+    52.94518,
+    12.39601
+  ],
+  "st|DE|schwedendamm 1|14712|rathenow": [
+    52.608,
+    12.32765
+  ],
+  "st|DE|kurpromenade 56|23743|gr": null,
+  "DE|23743|gr": null,
+  "DE|24534|neum": null,
+  "st|DE|norderstedt rathausallee 33|22846|norderstedt": [
+    53.70671,
+    9.99187
+  ],
+  "DE|24340|eckernf": null,
+  "DE|23769|fehmarn": [
+    54.46441,
+    11.14913
+  ],
+  "st|DE|schaapkamp 1|22927|gro": null,
+  "DE|22927|gro": null,
+  "DE|55218|ingelheim": [
+    49.97078,
+    8.05876
+  ],
+  "DE|67146|deidesheim": [
+    49.41561,
+    8.17921
+  ],
+  "DE|53518|adenau": [
+    50.37955,
+    6.94388
+  ],
+  "st|DE|schlossstr. 10|56856|zell (mosel)": [
+    50.02809,
+    7.18188
+  ],
+  "DE|53424|remagen ot kripp": null,
+  "DE|56812|cochem": [
+    50.14358,
+    7.16635
+  ],
+  "DE|76870|kandel": [
+    49.0879,
+    8.19782
+  ],
+  "st|DE|severinsberg 1|53547|kasbach-ohlenberg": [
+    50.59242,
+    7.25816
+  ],
+  "DE|55413|trechtingshausen": null,
+  "DE|67433|neustadt an der weinstra": null,
+  "DE|67251|freinsheim": [
+    49.50915,
+    8.21324
+  ],
+  "DE|54516|wittlich": [
+    49.99311,
+    6.91275
+  ],
+  "DE|56588|waldbreitbach eintritt frei": null,
+  "DE|67454|ha": [
+    50.01074,
+    8.24409
+  ],
+  "DE|07318|saalfeld": [
+    50.61287,
+    11.30121
+  ],
+  "DE|37308|heilbad heiligenstadt eintritt frei": null,
+  "DE|36433|bad salzungen": [
+    50.83131,
+    10.25053
+  ],
+  "DE|98617|meiningen": [
+    50.55156,
+    10.37255
+  ],
+  "DE|98574|schmalkalden": [
+    50.71345,
+    10.42858
+  ],
+  "st|DE|adventsmarkt rathausplatz 1|06502|thale eintritt frei": null,
+  "DE|06502|thale eintritt frei": null,
+  "DE|06449|aschersleben eintritt frei": null,
+  "DE|39418|sta": null,
+  "DE|18374|ostseeheilbad zingst": [
+    54.4296,
+    12.77629
+  ],
+  "DE|18586|ostseebad sellin eintritt frei": null,
+  "st|DE|piratenplatz 1|23936|grevesm": null,
+  "DE|23936|grevesm": null,
+  "DE|18356|barth eintritt frei": null,
+  "DE|17153|grammentin": [
+    53.75841,
+    12.90152
+  ],
+  "st|DE|harburger rathausplatz 1|21073|hamburg - harburg": [
+    53.45868,
+    9.97892
+  ],
+  "DE|66111|saarbr": null,
+  "DE|10827|sch": null
 }
