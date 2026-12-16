@@ -4919,5 +4919,356 @@
     9.97892
   ],
   "DE|66111|saarbr": null,
-  "DE|10827|sch": null
+  "DE|10827|sch": null,
+  "st|DE|hauptstraße 1|48529|nordhorn": [
+    52.43452,
+    7.07018
+  ],
+  "st|DE|strandstraße 80|27476|cuxhaven": [
+    53.89066,
+    8.68064
+  ],
+  "st|DE|wolfenbüttel kommißstraße 5|38300|wolfenbüttel": [
+    52.16165,
+    10.53433
+  ],
+  "st|DE|höllsteig 76|79874|breitnau": [
+    47.9166,
+    8.07351
+  ],
+  "DE|73635|rudersberg": [
+    48.87971,
+    9.53957
+  ],
+  "DE|97980|bad mergentheim": [
+    49.45461,
+    9.7738
+  ],
+  "st|DE|pfinztalstraße 9|76227|karlsruhe": [
+    48.99848,
+    8.47382
+  ],
+  "DE|77815|bühl": [
+    48.70166,
+    8.13504
+  ],
+  "st|DE|karlsruhe pfinztalstraße 33|76227|karlsruhe": null,
+  "DE|74613|öhringen": [
+    49.20927,
+    9.50268
+  ],
+  "st|DE|mühlenstraße 24|97877|wertheim": [
+    49.75813,
+    9.51757
+  ],
+  "st|DE|tripsdrill-straße 2|74389|cleebronn": [
+    49.02705,
+    9.04488
+  ],
+  "st|DE|park-straße 2|77977|rust": [
+    48.26363,
+    7.72411
+  ],
+  "DE|72525|münsingen": [
+    48.40437,
+    9.52416
+  ],
+  "DE|88662|überlingen": [
+    47.79696,
+    9.16138
+  ],
+  "DE|76470|ötigheim": [
+    48.88651,
+    8.23921
+  ],
+  "DE|74906|bad rappenau": [
+    49.23899,
+    9.06558
+  ],
+  "st|DE|köln steinmetzstraße 57||köln": null,
+  "st|DE|breider-weg 1|48149|münster": [
+    51.95005,
+    7.59914
+  ],
+  "st|DE|sümmermannplatz 18||ahaus": [
+    52.07499,
+    7.00841
+  ],
+  "st|DE|phantasialand berggeiststraße 31|50321|brühl": [
+    50.80051,
+    6.87926
+  ],
+  "st|DE|markt schadowstraße 75|40212|düsseldorf": null,
+  "st|DE|münster überwasserkirchplatz 4|48143|münster": null,
+  "DE|41379|brüggen": [
+    51.26315,
+    6.16442
+  ],
+  "st|DE|dinkelsbühl spitalhof 1|91550|dinkelsbühl": null,
+  "DE|91550|dinkelsbühl": [
+    49.07525,
+    10.31041
+  ],
+  "DE|84307|eggenfelden": [
+    48.40617,
+    12.75073
+  ],
+  "DE|86720|nördlingen": [
+    48.85745,
+    10.51115
+  ],
+  "st|DE|bauerstraße 3|95615|marktredwitz": [
+    50.00367,
+    12.08566
+  ],
+  "DE|82256|fürstenfeldbruck": [
+    48.18042,
+    11.23281
+  ],
+  "st|DE|römerstraße 5|93326|abensberg": [
+    48.8169,
+    11.84197
+  ],
+  "DE|86609|donauwörth": [
+    48.72391,
+    10.77222
+  ],
+  "st|DE|münchen residenzstraße 1|80333|münchen": [
+    48.14081,
+    11.57755
+  ],
+  "st|DE|münchen pelkovenstr. 67|80993|münchen": null,
+  "st|DE|utting lagerhausstraße 15|81371|münchen": [
+    48.11998,
+    11.55626
+  ],
+  "st|DE|regensburg hoppestraße 3a|93049|regensburg": null,
+  "DE|83471|berchtesgaden": [
+    47.63302,
+    13.00201
+  ],
+  "st|DE|altstädter kirchenplatz 10|91054|erlangen": [
+    49.60145,
+    11.0041
+  ],
+  "DE|93444|bad kötzting": [
+    49.17034,
+    12.87902
+  ],
+  "st|DE|louis-ring 100|80809|münchen": [
+    48.16706,
+    11.54879
+  ],
+  "DE|92318|neumarkt": [
+    49.28225,
+    11.47332
+  ],
+  "DE|83301|traunreut": [
+    47.95562,
+    12.58292
+  ],
+  "st|DE|unterschleißheim rathausplatz 1|85716|unterschleißheim": [
+    48.27285,
+    11.57071
+  ],
+  "st|DE|schloss frankenberg 1|97215|weigenheim": null,
+  "DE|97215|weigenheim": null,
+  "DE|86899|landsberg": [
+    48.03485,
+    10.86104
+  ],
+  "DE|83700|rottach-egern": [
+    47.65259,
+    11.82385
+  ],
+  "st|DE|tegernsee schlossplatz 1|83684|tegernsee": [
+    47.7075,
+    11.75733
+  ],
+  "st|DE|brandstätterstraße 2|90513|zirndorf": [
+    49.43067,
+    10.94343
+  ],
+  "DE|86825|bad wörishofen": [
+    48.00075,
+    10.59979
+  ],
+  "st|DE|hauptstraße 32|83339|chieming": [
+    47.89001,
+    12.53367
+  ],
+  "st|DE|bahnstraße 26|63906|erlenbach": [
+    49.80305,
+    9.15659
+  ],
+  "DE|86441|zusmarshausen-wörleschwang": null,
+  "DE|92237|sulzbach-rosenberg": [
+    49.5062,
+    11.73665
+  ],
+  "DE|63927|bürgstadt": [
+    49.72249,
+    9.29881
+  ],
+  "DE|83324|ruhpolding": [
+    47.73018,
+    12.62734
+  ],
+  "DE|34212|melsungen": [
+    51.14172,
+    9.58447
+  ],
+  "DE|37308|heilbad heiligenstadt": [
+    51.33353,
+    10.1536
+  ],
+  "DE|67098|bad dürkheim": [
+    49.45508,
+    8.08644
+  ],
+  "DE|56588|waldbreitbach": [
+    50.55165,
+    7.42114
+  ],
+  "DE|67454|haßloch": [
+    49.35049,
+    8.26629
+  ],
+  "DE|23743|grömitz": [
+    54.17662,
+    10.96749
+  ],
+  "DE|22927|großhansdorf": [
+    53.6653,
+    10.28262
+  ],
+  "DE|09456|annaberg-buchholz": [
+    50.58137,
+    13.01976
+  ],
+  "DE|01824|königstein": [
+    50.87918,
+    14.08172
+  ],
+  "DE|01445|radebeul": [
+    51.11331,
+    13.64102
+  ],
+  "DE|06502|thale": [
+    51.737,
+    11.01565
+  ],
+  "DE|39418|staßfurt": [
+    51.83859,
+    11.58367
+  ],
+  "DE|18586|ostseebad sellin": [
+    54.37706,
+    13.69428
+  ],
+  "DE|23936|grevesmühlen": [
+    53.84814,
+    11.17068
+  ],
+  "DE|10827|schöneberg": [
+    52.48383,
+    13.35432
+  ],
+  "DE|26935|stadland": [
+    53.40876,
+    8.453
+  ],
+  "DE|26197|großenkneten euro-trödelmärkte großer": null,
+  "DE|26937|stadland": [
+    53.45788,
+    8.34826
+  ],
+  "DE|26316|dangast": [
+    53.446,
+    8.11942
+  ],
+  "DE|27711|osterholz-scharmbeck": [
+    53.25571,
+    8.79244
+  ],
+  "DE|27721|ritterhude": [
+    53.19244,
+    8.72922
+  ],
+  "DE|27383|scheeßel sv jeersdorf": null,
+  "DE|27239|twistringen": [
+    52.79354,
+    8.58757
+  ],
+  "DE|27383|scheeßel": [
+    53.16356,
+    9.49071
+  ],
+  "DE|27798|hude": [
+    53.10688,
+    8.3917
+  ],
+  "DE|29471|gartow": [
+    53.01134,
+    11.43621
+  ],
+  "DE|29336|nienhagen": [
+    52.54277,
+    10.09982
+  ],
+  "DE|29410|hansestadt salzwedel": [
+    52.84161,
+    11.14204
+  ],
+  "DE|29683|bad fallingboistel": null,
+  "DE|29410|salzwedel": [
+    52.84161,
+    11.14204
+  ],
+  "DE|29683|bad fallingbostel": [
+    52.86545,
+    9.69302
+  ],
+  "DE|29336|nienhagen blue diamonds": null,
+  "DE|29683|bad fallingbostel tobis": null,
+  "DE|29683|bad fallingbostel heikesmärkte": null,
+  "DE|29342|bockelskamp": [
+    52.57921,
+    10.1508
+  ],
+  "DE|30916|isernhagen mädchen klamotte": null,
+  "DE|30916|isernhagen": [
+    52.45666,
+    9.85032
+  ],
+  "DE|31535|neustadt": [
+    52.56286,
+    9.49681
+  ],
+  "DE|31515|steinhude": [
+    52.43723,
+    9.39293
+  ],
+  "DE|31174|schellerten": [
+    52.17,
+    10.09534
+  ],
+  "DE|31535|mardorf pierre gantier der trödelmarkt": null,
+  "DE|31547|rehburg-loccum pierre gantier trödelma": null,
+  "DE|31600|uchte": [
+    52.51842,
+    8.8784
+  ],
+  "DE|31535|mardorf": [
+    52.48773,
+    9.28744
+  ],
+  "DE|31547|rehburg": [
+    52.46634,
+    9.19299
+  ],
+  "DE|34613|schwalmstadt": [
+    50.92235,
+    9.19876
+  ]
 }
