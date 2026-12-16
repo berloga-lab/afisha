@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 16:40 CET",
+  "updated_at": "2026-12-16 17:15 CET",
   "note": "Новые сайты с ярмарками и барахолками DE/NL, найденные автоматически",
   "candidates": [
     {
@@ -15,25 +15,13 @@
       "status": "ready_to_add"
     },
     {
-      "domain": "kraam-huren.nl",
+      "domain": "apps.apple.com",
       "country": "NL",
-      "url": "https://kraam-huren.nl/",
-      "page_title": "Vind een plek voor je marktkraam | Kraam huren",
-      "future_dates_found": 0,
-      "plz_addresses_found": 3,
-      "query": "seed:www.rommelmarkten.nl",
-      "first_seen": "2026-12-16",
-      "last_checked": "2026-12-16",
-      "status": "ready_to_add"
-    },
-    {
-      "domain": "zwartemarkten.nl",
-      "country": "NL",
-      "url": "https://zwartemarkten.nl/",
-      "page_title": "Bazaars en overdekte markten | Zwarte markten",
+      "url": "https://apps.apple.com/nl/app/kerstmarkten-net/id6469326875?itsct=apps_box_link&itscg=30200",
+      "page_title": "âKerstmarkten.net-app - AppÂ Store",
       "future_dates_found": 0,
       "plz_addresses_found": 1,
-      "query": "seed:www.rommelmarkten.nl",
+      "query": "seed:www.kerstmarkten.net",
       "first_seen": "2026-12-16",
       "last_checked": "2026-12-16",
       "status": "ready_to_add"

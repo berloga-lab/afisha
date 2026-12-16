@@ -3531,5 +3531,337 @@
   "st|NL|strandgaperweg 20||biddinghuizen": [
     52.4227,
     5.69254
+  ],
+  "st|DE|kjellberg-straße 9|03238|finsterwalde": [
+    51.62776,
+    13.70643
+  ],
+  "st|DE|lindenstraße 18|03205|calau": [
+    51.74306,
+    13.95019
+  ],
+  "DE|03222|lübbenau": [
+    51.84891,
+    13.9515
+  ],
+  "st|DE|vorparkstraße 3|03042|cottbus": [
+    51.75021,
+    14.3484
+  ],
+  "DE|03253|doberlug": [
+    51.62941,
+    13.49377
+  ],
+  "DE|03130|spremberg": [
+    51.58856,
+    14.43824
+  ],
+  "DE|03238|finsterwalde schwarzmaerkte": null,
+  "st|DE|spremberg 28|03130|spremberg motorsportclub spremberg ort": null,
+  "DE|03130|spremberg motorsportclub spremberg ort": null,
+  "DE|03253|doberlug schwarzmaerkte flohmarkt dobe": null,
+  "st|DE|heine-straße 32|04229|leipzig": [
+    51.33282,
+    12.33852
+  ],
+  "st|DE|kochstraße 132|04277|leipzig": [
+    51.31005,
+    12.37137
+  ],
+  "DE|04552|borna": [
+    51.11513,
+    12.50216
+  ],
+  "DE|04860|torgau": [
+    51.55793,
+    12.94828
+  ],
+  "st|DE|liebknecht-straße 36|04107|leipzig": [
+    51.32638,
+    12.37292
+  ],
+  "DE|04687|trebsen": [
+    51.28619,
+    12.72893
+  ],
+  "st|DE|kolonnadenstraße 9|04109|leipzig": [
+    51.33793,
+    12.36701
+  ],
+  "st|DE|heine-straße 93|04229|leipzig": [
+    51.33028,
+    12.33051
+  ],
+  "DE|04720|döbeln lampert projekt": null,
+  "st|DE|elsterstraße 22|04109|leipzig": [
+    51.34054,
+    12.36481
+  ],
+  "st|DE|puschstraße 10|04103|leipzig": [
+    51.31599,
+    12.40003
+  ],
+  "st|DE|windscheidstrasse 51|04277|leipzig": [
+    51.30972,
+    12.36996
+  ],
+  "st|DE|messe-allee 1|04356|leipzig": [
+    51.39647,
+    12.40124
+  ],
+  "st|DE|schulstraße 10|04435|leipzig": null,
+  "DE|04720|döbeln": [
+    51.13846,
+    13.11873
+  ],
+  "DE|04880|elsnig": null,
+  "DE|02742|neusalza spremberg ot friedersdorf": null,
+  "st|DE|jahnstraße 6|02739|kottmar": [
+    50.98508,
+    14.66207
+  ],
+  "DE|02708|löbau": [
+    51.08762,
+    14.66446
+  ],
+  "st|DE|johannes wüstenstraße 21|02826|görlitz": [
+    51.15386,
+    14.9945
+  ],
+  "st|DE|am schützenplatz 3|02625|bautzen": [
+    51.18503,
+    14.42438
+  ],
+  "DE|02739|kottmar schwarzmaerkte erstmalig kann": null,
+  "DE|02708|löbau sachsenmärkte löbauer tagesflohm": null,
+  "DE|02681|wilthen firma antikhandel das lange wa": null,
+  "DE|02999|lohsa schwarzmaerkte der sommer": null,
+  "DE|02999|lohsa": [
+    51.38398,
+    14.39803
+  ],
+  "DE|01558|großenhain": [
+    51.29012,
+    13.53958
+  ],
+  "st|DE|rathausplatz 1|01589|riesa": [
+    51.30322,
+    13.31419
+  ],
+  "st|DE|wittenbergplatz 0178|01789|berlin": null,
+  "DE|01789|berlin": null,
+  "DE|01844|neustadt schwarzmaerkte die stadt neus": null,
+  "DE|01558|großenhain schwarzmaerkte": null,
+  "st|DE|senftenberg 30|01968|senftenberg schwarzmaerkte nachtflohma": null,
+  "DE|01968|senftenberg schwarzmaerkte nachtflohma": null,
+  "DE|01705|freital schwarzmaerkte": null,
+  "st|DE|senftenberg 20|01968|senftenberg schwarzmaerkte nachtflohma": null,
+  "DE|01705|freital projektzentrum": null,
+  "DE|01877|demitz-thumitz schwarzmaerkte erstmali": null,
+  "st|DE|holbeinstraße 68|01307|dresden": [
+    51.04885,
+    13.77139
+  ],
+  "st|DE|schreberstraße 37|01632|meißen": [
+    51.16044,
+    13.46822
+  ],
+  "st|DE|gorki-straße 10|01844|neustadt": [
+    51.02396,
+    14.20507
+  ],
+  "st|DE|husarenstraße 1|01558|großenhain": [
+    51.29941,
+    13.53577
+  ],
+  "st|DE|schillerstraße 34|01968|senftenberg": [
+    51.52375,
+    13.98536
+  ],
+  "st|DE|messering 6|01067|dresden": [
+    51.06661,
+    13.71865
+  ],
+  "st|DE|renner-straße 41c|01796|pirna": [
+    50.97341,
+    13.92983
+  ],
+  "st|DE|am sportplatz 5|01594|riesa": [
+    51.27217,
+    13.28581
+  ],
+  "DE|01705|freital": [
+    50.99787,
+    13.63558
+  ],
+  "DE|01683|nossen": [
+    51.10073,
+    13.30716
+  ],
+  "st|DE|kiefernbuschweg 4|01877|demitz": [
+    51.1454,
+    14.24377
+  ],
+  "DE|06108|halle": [
+    51.48725,
+    11.96159
+  ],
+  "DE|06295|lutherstadt eisleben": [
+    51.5171,
+    11.56276
+  ],
+  "DE|06406|bernburg": [
+    51.77426,
+    11.76693
+  ],
+  "DE|06449|aschersleben": [
+    51.77195,
+    11.47979
+  ],
+  "DE|06712|zeitz": null,
+  "DE|06268|querfurt": null,
+  "DE|06333|hettstedt": [
+    51.65934,
+    11.47063
+  ],
+  "DE|06449|aschersleben american imbiss jeden ers": null,
+  "DE|06712|zeitz veranstaltungsagentur mb": null,
+  "DE|06193|petersberg hansen": null,
+  "DE|06237|leuna lampert projekt": null,
+  "DE|06116|halle": [
+    51.4789,
+    12.03838
+  ],
+  "DE|06179|teutschenthal": [
+    51.44128,
+    11.81647
+  ],
+  "DE|06667|leißling": null,
+  "DE|06193|petersberg": null,
+  "DE|06905|bad schmiedeberg": [
+    51.70321,
+    12.72516
+  ],
+  "DE|06142|hollfeld": null,
+  "DE|06774|muldestausee": [
+    51.64504,
+    12.45151
+  ],
+  "DE|06237|leuna": [
+    51.32832,
+    12.08989
+  ],
+  "DE|07407|rudolstadt": [
+    50.75198,
+    11.34576
+  ],
+  "DE|07768|seitenroda": null,
+  "DE|07980|berga": [
+    50.7675,
+    12.13645
+  ],
+  "DE|07607|eisenberg lampert projekt": null,
+  "DE|07422|bad blankenburg petra wagner kurze inf": null,
+  "DE|07629|hermsdorf lampert projekt": null,
+  "DE|07973|greiz marktagentur mörstedt": null,
+  "DE|07607|eisenberg": [
+    50.96357,
+    11.88315
+  ],
+  "DE|07381|pößneck": [
+    50.70058,
+    11.62043
+  ],
+  "DE|07973|greiz": [
+    50.64647,
+    12.17491
+  ],
+  "DE|07629|hermsdorf": [
+    50.87332,
+    11.85679
+  ],
+  "DE|07570|weida": [
+    51.31635,
+    13.26795
+  ],
+  "DE|07929|saalburg-ebersdorf": [
+    50.49469,
+    11.70419
+  ],
+  "DE|08289|schneeberg": [
+    50.59268,
+    12.62027
+  ],
+  "DE|08468|reichenbach": [
+    50.62122,
+    12.33258
+  ],
+  "DE|08209|auerbach": [
+    50.48883,
+    12.41997
+  ],
+  "DE|08236|ellefeld": [
+    50.48137,
+    12.3892
+  ],
+  "DE|08451|crimmitschau": [
+    50.81178,
+    12.35793
+  ],
+  "DE|08468|heinsdorfergrund": [
+    50.62122,
+    12.33258
+  ],
+  "DE|08606|oelsnitz": [
+    50.41515,
+    12.17232
+  ],
+  "DE|08371|glauchau js veranstaltungszentrum krea": null,
+  "DE|08626|adorf": [
+    50.34322,
+    12.2255
+  ],
+  "DE|08317|glauchau": null,
+  "DE|09456|annaberg": [
+    50.58137,
+    13.01976
+  ],
+  "DE|09484|oberwiesenthal": [
+    50.44066,
+    12.94749
+  ],
+  "DE|09548|kurort seiffen": [
+    50.63436,
+    13.46082
+  ],
+  "DE|09468|geyer": [
+    50.62451,
+    12.91539
+  ],
+  "DE|09405|zschopau": [
+    50.74736,
+    13.05682
+  ],
+  "DE|12529|schönefeld hansen": null,
+  "DE|14542|werder": [
+    52.38325,
+    12.88465
+  ],
+  "DE|14669|ketzin": [
+    52.50167,
+    12.83883
+  ],
+  "DE|14624|dallgow-döberitz marktveranstaltungen": null,
+  "DE|14624|dallgow": [
+    52.51228,
+    13.07122
+  ],
+  "DE|14806|bad belzig": [
+    52.1362,
+    12.59503
+  ],
+  "DE|16775|löwenberger land": [
+    52.82112,
+    13.25181
   ]
 }
