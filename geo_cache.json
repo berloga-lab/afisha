@@ -3394,5 +3394,85 @@
   "DE|49179|ostercappeln": [
     52.37618,
     8.20373
+  ],
+  "st|DE|sperberstraße 21a|45894|gelsenkirchen": [
+    51.58603,
+    7.0345
+  ],
+  "st|NL|barentszweg 69|5665VA|geldrop": [
+    51.41782,
+    5.57299
+  ],
+  "st|DE|edeka großparkplatz 14|47574|goch": null,
+  "st|DE|schulstraße 20|53489|sinzig": [
+    50.55712,
+    7.22192
+  ],
+  "st|DE|meiersheide meiersheide 20|53773|hennef": [
+    50.76855,
+    7.30868
+  ],
+  "st|DE|dietzgen-strasse 2|53773|hennef": [
+    50.78143,
+    7.25553
+  ],
+  "st|DE|viktoriastr. 3242|32423|minden": [
+    52.28916,
+    8.93064
+  ],
+  "st|DE|auf dem venghauss-platz 3382|33824|werther": null,
+  "DE|56276|großmaischeid flohmarkt großmaischeid": null,
+  "DE|56593|obersteinebach": [
+    50.59033,
+    7.49953
+  ],
+  "st|NL|liesselseweg 29||deurne": [
+    51.45899,
+    5.79611
+  ],
+  "st|NL|waalweg 9a||ridderkerk": [
+    51.84902,
+    4.5948
+  ],
+  "st|NL|uilenweg 2c||lelystad": [
+    52.48388,
+    5.42321
+  ],
+  "st|NL|kerkhof 1||groningen": [
+    53.22318,
+    6.56149
+  ],
+  "st|NL|enschedeweg 600||uithoorn": [
+    52.24334,
+    4.83906
+  ],
+  "st|NL|bennebroekerweg 800||hoofddorp": [
+    52.30138,
+    4.63075
+  ],
+  "st|NL|schouwweg 10||leiden": [
+    52.16426,
+    4.45864
+  ],
+  "st|NL|balkenweg 1||assen": [
+    52.99275,
+    6.52327
+  ],
+  "st|NL|schaapweg 4||rijswijk": [
+    52.03857,
+    4.29881
+  ],
+  "st|NL|franklinweg 2||gorinchem": [
+    51.84009,
+    5.00905
+  ],
+  "st|NL|planetenweg 301||ijmuiden": [
+    52.45188,
+    4.59971
+  ],
+  "NL|2027 IJ|hallen": null,
+  "st|NL|zuiderweg 2a||schagen": [
+    52.78156,
+    4.80327
   ]
 }

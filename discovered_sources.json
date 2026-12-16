@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 06:50 CET",
+  "updated_at": "2026-12-16 07:15 CET",
   "note": "Новые сайты с ярмарками и барахолками DE/NL, найденные автоматически",
   "candidates": [
     {
@@ -11,6 +11,30 @@
       "plz_addresses_found": 1,
       "query": "seed:www.weihnachtsmarkt-deutschland.de",
       "first_seen": "2026-12-15",
+      "last_checked": "2026-12-16",
+      "status": "ready_to_add"
+    },
+    {
+      "domain": "kraam-huren.nl",
+      "country": "NL",
+      "url": "https://kraam-huren.nl/",
+      "page_title": "Vind een plek voor je marktkraam | Kraam huren",
+      "future_dates_found": 0,
+      "plz_addresses_found": 3,
+      "query": "seed:www.rommelmarkten.nl",
+      "first_seen": "2026-12-16",
+      "last_checked": "2026-12-16",
+      "status": "ready_to_add"
+    },
+    {
+      "domain": "zwartemarkten.nl",
+      "country": "NL",
+      "url": "https://zwartemarkten.nl/",
+      "page_title": "Bazaars en overdekte markten | Zwarte markten",
+      "future_dates_found": 0,
+      "plz_addresses_found": 1,
+      "query": "seed:www.rommelmarkten.nl",
+      "first_seen": "2026-12-16",
       "last_checked": "2026-12-16",
       "status": "ready_to_add"
     }
