@@ -93,6 +93,26 @@ STATIC_SOURCES = [
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/termine"),
 ]
 
+# Всегерманский сезонный каталог рождественских ярмарок (все 16 федеральных земель, окт–янв)
+DE_XMAS_SOURCES = [
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-niedersachsen.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-nordrhein-westfalen.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-bayern.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-baden-wuerttemberg.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-hessen.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-rheinland-pfalz.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-schleswig-holstein.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-sachsen.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-thueringen.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-brandenburg.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-sachsen-anhalt.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-mecklenburg-vorpommern.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-saarland.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-berlin.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-hamburg.html",
+    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-bremen.html",
+]
+
 # Источники по Нидерландам (проверенные рабочие каталоги барахолок, ярмарок и рождественских рынков по всем 12 провинциям)
 NL_SOURCES = [
     # Рождественские ярмарки NL (все 12 провинций на uitzinnig.nl + kerstmarkten.net + Восточные Нидерланды + Валкенбюрг)
@@ -1434,19 +1454,19 @@ RU_TO_DE_CITY = {
     "гаага": "Den Haag",
 }
 
-SPAM_KEYWORDS = (
+HARD_SPAM_KEYWORDS = (
     "abgesagt", "winterpause", "fällt aus", "ausverkauft", "verschoben",
     "geannuleerd", "afgelast", "vervalt",
-    "wochenmarkt", "frischemarkt", "eisbahn", "ü60", "seniorentreff", "frühstück", "schrottwichteln",
-    "lesung", "nachtwächter", "musikschule", "instagram-algorithmus",
+    "urlaub", "weihnachtsurlaub", "betriebsferien", "geschlossen", "ruhetag",
+    "kein flohmarkt", "kein trödel",
+    "wochenmarkt", "frischemarkt", "ü60", "seniorentreff", "schrottwichteln",
+    "nachtwächter", "musikschule", "instagram-algorithmus",
     "weihnachtsfeier im drk", "kulturnacht", "stadt-dialog",
-    "für singles", "singleparty", "singletreff", "silvesterparty",
+    "für singles", "singleparty", "singletreff", "single-dinner", "silvesterparty",
     "frühstückstreffen", "dating", "speeddating", "ü30 party", "ü40 party",
-    "vorverkauf", "kartenvorverkauf", "ticketverkauf", "restkarten",
     "ratssitzung", "ausschuss", "sitzung des", "sprechstunde", "blutspende",
-    "müllabfuhr", "schadstoffmobil", "impftermin", "gottesdienst", "heilige messe",
-    "eucharistiefeier", "rosenkranzgebet", "beichtgelegenheit",
-    # Нерелевантные события с общих афиш Нидерландов (катки, кино, концерты, мастер-классы, шопинг-воскресенья)
+    "müllabfuhr", "schadstoffmobil", "impftermin",
+    # Нерелевантные события DE/NL (катки, цирки, забеги, кино, концерты, мастер-классы, виджеты)
     "koopzondag", "best of idfa", "filmfestival", "cabaret", "comedy",
     "state of trance", "nieuwjaarsconcert", "workshop", "lampion maken",
     "versiering maken", "maak je eigen", "crea kidz", "schaatsclinic",
@@ -1463,11 +1483,34 @@ SPAM_KEYWORDS = (
     "tussen kunst en kerst", "verkoopexpositie", "winterlicht", "lichtkunstfestival",
     "kerstlunch", "knutseltafel", "kinderkledingruil", "kledingruil", "boekenruil",
     "clothing swap", "community swap", "winterglow vissen",
-    "schaatsen", "nieuwjaarsduik", "anime gaming", "cosplay",
+    "nieuwjaarsduik", "anime gaming", "cosplay",
     "muizenjacht", "kerstvakantie in", "winterzirkus",
     "treintjes kijken", "swingend de kerst", "mehr erfahren",
     "weihnachtscircus", "eisvergnügen", "grömitzer eiszeit",
-    "personen kijken momenteel", "ijsbanen en schaatsbanen",
+    "personen kijken momenteel", "persoon kijkt momenteel", "ijsbanen en schaatsbanen",
+    "plaats dan hier", "zin om een markt", "gratis uitjes", "kerststallenroutes",
+    "borgen in groningen", "santa run", "kerstwandeling", "kerstsamenzang",
+    "heel veel aanbod", "mode bewonderen", "markeer zondag",
+)
+
+# Слова, которые считаются спамом ТОЛЬКО если в заголовке нет явного названия ярмарки/рынка
+# (чтобы реальные ярмарки вроде «Auricher Weihnachtszauber» с катком Eisbahn или службой Gottesdienst не отбрасывались)
+CONTEXT_SPAM_KEYWORDS = (
+    "eisbahn", "frühstück", "lesung",
+    "vorverkauf", "kartenvorverkauf", "ticketverkauf", "restkarten",
+    "gottesdienst", "heilige messe", "eucharistiefeier", "rosenkranzgebet", "beichtgelegenheit",
+    "schaatsen",
+)
+
+SPAM_KEYWORDS = HARD_SPAM_KEYWORDS + CONTEXT_SPAM_KEYWORDS
+
+EXPLICIT_MARKET_TITLE_RE = re.compile(
+    r"\b(?:weihnachtsmarkt|weihnachtszauber|weihnachtsdorf|weihnachtswelt|christkindl?e?s?markt|"
+    r"adventsmarkt|adventszauber|wintermarkt|winterdorf|winterzauber|nikolausmarkt|"
+    r"lichtermarkt|krippenmarkt|sternlesmarkt|sternenmarkt|flohmarkt|trödelmarkt|trödel|"
+    r"hallenflohmarkt|nachtflohmarkt|antikmarkt|kinderbasar|kerstmarkt|kerstfair|"
+    r"rommelmarkt|vlooienmarkt|snuffelmarkt|jaarmarkt|jahrmarkt|krammarkt|stadtfest|braderie)\b",
+    re.I,
 )
 
 INDOOR_KEYWORDS = (
@@ -1578,8 +1621,8 @@ MARKET_TITLE_WORDS = (
 )
 
 GERMAN_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
-DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.?\s*[–—-]\s*(\d{1,2})\.(\d{1,2})\.?(?:\s*(20\d{2}))?\b")
-TIME_RE = re.compile(r"\b(\d{1,2}[:.]\d{2})\s*(?:[-–—]|bis|до)\s*(\d{1,2}[:.]\d{2})\b", re.I)
+DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.?\s*(?:[–—-]|\bbis\b)\s*(\d{1,2})\.(\d{1,2})\.?(?:\s*(20\d{2}))?\b", re.I)
+TIME_RE = re.compile(r"(?<!\d\.)\b([0-2]?\d[:.][0-5]\d)(?!\.\d)\s*(?:[-–—]|bis|до)\s*([0-2]?\d[:.][0-5]\d)(?!\.\d)\b", re.I)
 TIME_UHR_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*Uhr\s*(?:[-–—]|bis)\s*(\d{1,2})(?::(\d{2}))?\s*Uhr\b", re.I)
 SINGLE_TIME_UHR_RE = re.compile(r"\b(?:ab\s+)?(\d{1,2})[:.](\d{2})\s*Uhr\b|\b(?:ab\s+)(\d{1,2})\s*Uhr\b", re.I)
 BARE_TIME_LINE_RE = re.compile(r"^\s*(?:ab\s+|von\s+)?(\d{1,2})[:.](\d{2})(?:\s*(?:[-–—]|bis)\s*(\d{1,2})[:.](\d{2}))?(?:\s*Uhr)?[.,]?\s*$", re.I)
@@ -1603,12 +1646,15 @@ LANDMARK_RE = re.compile(
     r"\b(Marktplatz|Kirchplatz|Rathausplatz|Schlossplatz|Domplatz|Prinzipalmarkt|Aegidiimarkt|"
     r"Überwasserkirche|Lambertikirchplatz|Mühlenhof|Alter\s+Markt|Roncalliplatz|Heumarkt|Neumarkt|"
     r"Rudolfplatz|Hansaplatz|CentrO|Preußenstadion|Franz-Rohls-Platz|Jakobikirche|St\.\s*Lamberti|"
-    r"Anna\s+Katharina|Walkenbrückentor|Bürgerhalle|Stadthalle\s+[A-ZÄÖÜ][a-zäöüß\-]+|"
+    r"Anna\s+Katharina|Walkenbrückentor|Bürgerhalle|"
+    r"Stadthalle\s+(?!Samstag\b|Sonntag\b|Montag\b|Dienstag\b|Mittwoch\b|Donnerstag\b|Freitag\b|die\b|der\b|das\b|und\b|mit\b|in\b|im\b|am\b|an\b|auf\b|Wand\b|alle\b)[A-ZÄÖÜ][a-zäöüß\-]+|"
     r"Westfalenhalle[n]?|Vestlandhalle|Zentralhallen|Halle\s+Münsterland|Jahrhunderthalle|"
     r"Sauerlandhalle|Eissporthalle|Halle\s+Gartlage|Veltins\s+Arena|Grotenburg[-\s]Stadion|"
     r"Trabrennbahn|Pferderennbahn|Rennbahn|Autokino|MediaPark|Kurpark|Schützenplatz|Schützenhalle|"
     r"Festplatz|Kirmesplatz|Ruhr[-\s]Universität|Ruhr\s+Uni|Messehalle|Areal\s+Böhler|"
-    r"Schloss\s+[A-ZÄÖÜ][a-zäöüß\-]+|Burg\s+[A-ZÄÖÜ][a-zäöüß\-]+|"
+    r"Schloss\s+Bad\s+[A-ZÄÖÜ][a-zäöüß\-]+|"
+    r"Schloss\s+(?!alle\b|Bad\b|und\b|mit\b|in\b|im\b|am\b|an\b|auf\b|die\b|der\b|das\b)[A-ZÄÖÜ][a-zäöüß\-]+|"
+    r"Burg\s+(?!alle\b|und\b|mit\b|in\b|im\b|am\b|an\b|auf\b|die\b|der\b|das\b)[A-ZÄÖÜ][a-zäöüß\-]+|"
     r"Möbel\s+Roller|Möbel\s+Ostermann|POCO|IKEA|Edeka\s+Center|Kaufland|Marktkauf|Globus|toom|OBI|Bauhaus|Hagebaumarkt|Hornbach|Real)\b",
     re.I,
 )
@@ -1706,8 +1752,11 @@ CITY_STOP_RE = re.compile(
     r"CTS-Märkte|Geide-Märkte|Rieder-Märkte|Adler-Märkte|Nori-Meier|Jomos|HECO|Zensen|"
     r"Werbe-|Verein|Hotel|Agentur|Events?|Märkte|Maerkte|Markt|GmbH|UG|GbR|Inh\.|Team|"
     r"Service|Promotion|Messe|Locatie|Binnen|Meer|"
-    r"Flohmartkt|Flohmarkthalle|Wöchentlicher|Serientermin|Marktorga|Fundgrube|"
+    r"Flohmartkt|Flohmarkthalle|Flohmärkte|Wöchentlicher|Serientermin|Marktorga|Fundgrube|"
     r"Festspielhaus|Trödelteam|Schatzkistchen|Rosenheinrich|Jeder|Jeden|Geöffnet|NICHT|"
+    r"HANSEN|Gero|Friedt|Enkler|Rietz|Sehrt|Timke|Herzog|Showtechnik|Lübker|person|Udo|"
+    r"Schäfer|Singh|Hofmann|Schweicher|Eventmanagement|Marktveranstaltung|Didis|"
+    r"Frauenklamotte|Durus|Weiss|American|Bassi|Beauty|Veranstaltungsagentur|Keine|Firma|Marktagentur|Live|Fa\.|"
     r"ab|am|im|in|bei|von|bis|Uhr|Sa\.|So\.|Mo\.|Di\.|Mi\.|Do\.|Fr\.)\b",
     re.I,
 )
@@ -1787,7 +1836,8 @@ def is_valid_de_plz(plz: str) -> bool:
 is_nrw_plz = is_valid_de_plz
 
 
-def extract_clean_street(text: str) -> str:
+def extract_clean_street(text: str, city: str = "") -> str:
+    city_stem = re.split(r"[,(/\s\-]", (city or "").strip().lower())[0]
     for pattern in (STREET_RE, STREET_WITH_NUM_RE):
         for m in pattern.finditer(text or ""):
             cand = re.sub(r"\s+", " ", m.group(1)).strip(" ,.-")
@@ -1799,6 +1849,15 @@ def extract_clean_street(text: str) -> str:
             words_clean = [re.sub(r"\W+", "", w).lower() for w in cand.split()]
             if any(w in NON_STREET_WORDS for w in words_clean):
                 continue
+            # Отсекаем ложные «улицы» вида «Alsfeld 19» / «Krefeld 27» / «Nürnberg 16» (город + число даты)
+            if pattern is STREET_WITH_NUM_RE:
+                stem_no_num = re.sub(r"\s+\d+[a-zA-Z]?$", "", low_c).strip()
+                if (
+                    (city_stem and (stem_no_num == city_stem or stem_no_num.endswith(" " + city_stem)))
+                    or stem_no_num in CITY_COORDS
+                    or normalize_de_ascii(stem_no_num) in CITY_COORDS
+                ):
+                    continue
             if len(cand) < 5:
                 continue
             return cand[0].upper() + cand[1:]
@@ -1853,43 +1912,54 @@ def clean_city_name(raw_city: str) -> str:
         "regebsurg": "Regensburg",
         "bad kreuzanch": "Bad Kreuznach",
         "hann": "Hann. Münden",
+        "osanbrück": "Osnabrück",
+        "hamburg-st": "Hamburg",
+        "berlin-prenzlauer": "Berlin",
     }
     if city.lower() in typos:
         city = typos[city.lower()]
-    if city.lower() in ("st", "bad", "am", "im", "an", "in"):
+    if city.lower() in ("st", "bad", "am", "im", "an", "in", "wöchentlicher", "monatlicher", "jährlicher"):
         return ""
     return city[:38]
 
 
-def find_district_in_text(text: str, city: str, country: str = "DE") -> str:
-    """Находит в заголовке/тексте уточняющий район/посёлок (Ortsteil), например Ottmarsbocholt внутри 48308 Senden."""
-    if not text or not city:
-        return ""
-    country = (country or "DE").upper()
-    coord_dict = NL_CITY_COORDS if country == "NL" else CITY_COORDS
-    patterns = NL_CITY_BOUNDARY_PATTERNS if country == "NL" else CITY_BOUNDARY_PATTERNS
+# Районы/посёлки (Ortsteile), которые допустимо подставлять внутрь крупного/базового города
+_SUB_DISTRICTS_DE = {
+    "ottmarsbocholt", "bösensell", "venne", "seppenrade", "appelhülsen", "hiltrup",
+    "rooxel", "gievenbeck", "wolbeck", "buldern", "rorup", "merfeld", "hiddingsel",
+    "goxel", "lette", "osterwick", "darfeld", "herbern", "burgsteinfurt", "borghorst",
+    "wanne-eickel", "wattenscheid", "buer", "kirchhellen", "neheim",
+}
 
+
+def find_district_in_text(text: str, city: str, country: str = "DE") -> str:
+    """Находит в заголовке уточняющий район/посёлок (Ortsteil), например Ottmarsbocholt внутри 48308 Senden."""
+    if not text or not city or (country or "DE").upper() != "DE":
+        return ""
     city_low = normalize_de_ascii(city.strip().lower())
     city_base = re.split(r"[,(/]| - ", city_low)[0].strip()
-    base_coords = coord_dict.get(city_low) or coord_dict.get(city_base)
+    base_coords = CITY_COORDS.get(city_low) or CITY_COORDS.get(city_base)
+    if not base_coords:
+        return ""
 
-    for known, pat in patterns:
+    for known, pat in CITY_BOUNDARY_PATTERNS:
+        if known not in _SUB_DISTRICTS_DE:
+            continue
         if known == city_low or known == city_base or known in city_low:
             continue
         m = pat.search(text)
         if m:
-            cand_coords = coord_dict.get(known)
-            if base_coords and cand_coords:
-                if haversine_km(base_coords[0], base_coords[1], cand_coords[0], cand_coords[1]) <= 22.0:
-                    matched = m.group(0)
-                    return matched[0].upper() + matched[1:]
+            cand_coords = CITY_COORDS.get(known)
+            if cand_coords and haversine_km(base_coords[0], base_coords[1], cand_coords[0], cand_coords[1]) <= 12.0:
+                matched = m.group(0)
+                return matched[0].upper() + matched[1:]
     return ""
 
 
 def build_clean_venue(text: str, plz: str, city: str, street_hint: str = "", title: str = "") -> str:
-    street = street_hint or extract_clean_street(text)
+    street = street_hint or extract_clean_street(text, city=city)
     landmark = extract_landmark(f"{title} {text}")
-    district = find_district_in_text(f"{title} {text}", city, country="DE") if not street else ""
+    district = find_district_in_text(title, city, country="DE") if not street else ""
     city_part = f"{plz} {city}".strip()
 
     parts = []
@@ -2530,7 +2600,7 @@ class Geocoder:
         city_clean = re.sub(r"\s+", " ", (city or "").strip())
         city_base = re.split(r"[,(/]| - ", city_clean)[0].strip()
 
-        street_hint = extract_clean_street(f"{venue or ''} {city_clean}")
+        street_hint = extract_clean_street(f"{venue or ''} {city_clean}", city=city_clean)
         if street_hint and not any(ch.isdigit() for ch in street_hint):
             street_hint = ""
 
@@ -2643,9 +2713,15 @@ def detect_indoor(text: str) -> bool:
     return any(k in low for k in INDOOR_KEYWORDS)
 
 
-def is_spam(text: str) -> bool:
-    low = text.lower()
-    return any(k in low for k in SPAM_KEYWORDS)
+def is_spam(text: str, title: str = "") -> bool:
+    low = (text or "").lower()
+    if any(k in low for k in HARD_SPAM_KEYWORDS):
+        return True
+    if any(k in low for k in CONTEXT_SPAM_KEYWORDS):
+        if title and EXPLICIT_MARKET_TITLE_RE.search(title):
+            return False
+        return True
+    return False
 
 
 def format_date_ru(d: date, end_d: date = None) -> tuple[str, str]:
@@ -2891,9 +2967,16 @@ def parse_any_german_date(text: str, ref_year: int = 2026):
 
 
 def parse_time(text: str, default_time: str = "11:00 – 17:00") -> str:
-    m = TIME_RE.search(text)
-    if m:
-        return f"{m.group(1).replace('.', ':')} – {m.group(2).replace('.', ':')}"
+    for m in TIME_RE.finditer(text or ""):
+        t1 = m.group(1).replace(".", ":")
+        t2 = m.group(2).replace(".", ":")
+        try:
+            h1, m1 = map(int, t1.split(":"))
+            h2, m2 = map(int, t2.split(":"))
+            if 5 <= h1 <= 23 and 0 <= m1 <= 59 and 6 <= h2 <= 23 and 0 <= m2 <= 59 and (h2 > h1 or (h2 == h1 and m2 > m1)):
+                return f"{h1:02d}:{m1:02d} – {h2:02d}:{m2:02d}"
+        except ValueError:
+            pass
     m_uhr = TIME_UHR_RE.search(text)
     if m_uhr:
         h1, min1 = int(m_uhr.group(1)), m_uhr.group(2) or "00"
@@ -2953,7 +3036,11 @@ NL_JUNK_TITLE_RE = re.compile(
     r"het\s+cultureel\s+programma\b.*|je\s+reist\s+in\b.*|"
     r"tickets\s+zijn\s+boekbaar\b.*|grotbiken\b.*|ongelofelijk\s+zand|"
     r"route\s+d['’]amuse|winterglow|ijskunstenaars|ijsbanen\s+en\s+schaatsbanen|"
-    r"\d+\s+personen\s+kijken\b.*|"
+    r"(?:\d+\s+)?persoon\s+kijkt\b.*|\d+\s+personen\s+kijken\b.*|"
+    r"op\s+een\s+rij|plaats\s+dan\s+hier\b.*|gratis\s+uitjes\b.*|zin\s+om\s+een\s+markt\b.*|"
+    r"kerststallenroutes\b.*|heel\s+veel\s+aanbod\b.*|mode\s+bewonderen\b.*|markeer\s+zondag\b.*|"
+    r"borgen\s+in\s+groningen\b.*|vreeswijk\s*-\s*nieuwegein|\(achter\s+hotel\b.*|"
+    r"modelspoorclub\s+de|.*\bhoudt\s+op\s+\d+.*|"
     r"(?:drenthe|overijssel|gelderland|limburg|utrecht|groningen|friesland|flevoland|zeeland|noord-holland|zuid-holland|noord-brabant)|"
     r"[a-z0-9\-]+\.(?:nl|de|com|eu))$",
     re.I,
@@ -3364,7 +3451,7 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         if not city:
             continue
 
-        street_hint = extract_clean_street(text)
+        street_hint = extract_clean_street(text, city=city)
         def_prefix = "Weihnachtsmarkt" if cat == "christmas" else "Trödelmarkt"
         title = sanitize_title(raw_title, city, street_hint, default_prefix=def_prefix)
         cat = classify_category(text, default_cat, title=title)
@@ -3431,7 +3518,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             if d_match:
                 raw_title = text[d_match.end(): m_plz.start()].strip(" .,-|")
 
-        street_hint = extract_clean_street(text)
+        street_hint = extract_clean_street(text, city=city)
         cat = classify_category(text, default_cat, title=raw_title)
         def_prefix = "Weihnachtsmarkt" if cat == "christmas" else "Trödelmarkt"
         title = sanitize_title(raw_title, city, street_hint, default_prefix=def_prefix)
@@ -3498,7 +3585,7 @@ def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
                     raw_title = cand
                     break
 
-        street_hint = extract_clean_street(text)
+        street_hint = extract_clean_street(text, city=city)
         cat = classify_category(text, default_cat, title=raw_title)
         def_prefix = "Weihnachtsmarkt" if cat == "christmas" else "Trödelmarkt"
         title = sanitize_title(raw_title, city, street_hint, default_prefix=def_prefix)
@@ -3632,9 +3719,9 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str) -> list[dict
     seen_local = set()
     ref_year = datetime.now(TZ).year
 
-    for block in soup.find_all(["tr", "article", "li", "div"]):
+    for block in soup.find_all(["tr", "article", "li", "div", "p", "section"]):
         text = re.sub(r"\s+", " ", block.get_text(" ", strip=True))
-        if len(text) < 16 or len(text) > 450:
+        if len(text) < 16 or len(text) > 850:
             continue
         if "abgesagt" in text.lower():
             continue
@@ -3667,7 +3754,7 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str) -> list[dict
         if not raw_title:
             raw_title = f"Weihnachtsmarkt {city}"
 
-        street_hint = extract_clean_street(text)
+        street_hint = extract_clean_street(text, city=city)
         title = sanitize_title(raw_title, city, street_hint, default_prefix="Weihnachtsmarkt")
         venue = build_clean_venue(text, plz, city, street_hint, title=title)
 
@@ -3823,7 +3910,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
 
         cat = classify_category(combined, "fair", title=raw_title)
         title = sanitize_title(raw_title, city, default_prefix="Stadtfest")
-        street_hint = extract_clean_street(text)
+        street_hint = extract_clean_street(text, city=city)
         venue = build_clean_venue(text, plz, city, street_hint, title=title)
         def_time = "17:00 – 21:00" if cat == "christmas" else "11:00 – 18:00"
 
@@ -4054,21 +4141,30 @@ def fetch_source(source_type: str, default_cat: str, url: str) -> tuple[list[dic
             items = parse_betep(soup, default_cat)
         elif source_type == "wmd":
             items = parse_weihnachtsmarkt_de(soup, default_cat)
+            state_slugs = {
+                "nordrhein-westfalen", "niedersachsen", "bayern", "baden-wuerttemberg",
+                "hessen", "rheinland-pfalz", "schleswig-holstein", "sachsen",
+                "thueringen", "brandenburg", "sachsen-anhalt", "mecklenburg-vorpommern",
+                "saarland", "deutschland",
+            }
             sub_urls = []
             for a in soup.find_all("a", href=True):
                 href = a["href"]
                 txt = a.get_text(" ", strip=True)
-                if "weihnachtsmarkt-" in href and href.endswith(".html") and "nordrhein-westfalen" not in href:
+                low_h = href.lower()
+                if "weihnachtsmarkt-" in low_h and low_h.endswith(".html"):
+                    if any(f"weihnachtsmarkt-{sl}.html" in low_h for sl in state_slugs):
+                        continue
                     if find_known_city_in_text(txt) or find_known_city_in_text(href):
                         full_u = urljoin(url, href)
-                        if full_u not in sub_urls:
+                        if full_u != url and full_u not in sub_urls:
                             sub_urls.append(full_u)
-            for sub_u in sub_urls[:12]:
+            for sub_u in sub_urls[:28]:
                 try:
                     r_sub = http_get(sub_u, timeout=12)
                     if r_sub.status_code == 200:
                         items.extend(parse_weihnachtsmarkt_de(BeautifulSoup(r_sub.text, "html.parser"), default_cat))
-                    time.sleep(0.18)
+                    time.sleep(0.12)
                 except Exception:
                     pass
         elif source_type == "krencky":
@@ -4148,6 +4244,22 @@ def main():
             st["ok_urls"] += 1
         st["raw_found"] += len(fetched)
         time.sleep(0.2)
+
+    # 1b. Всегерманский сезонный каталог рождественских ярмарок (все 16 земель, окт–янв)
+    if today.month in (10, 11, 12, 1):
+        st_wmd = source_stats.setdefault("wmd", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+        with ThreadPoolExecutor(max_workers=4) as xpool:
+            xfuts = [xpool.submit(fetch_source, "wmd", "christmas", xu) for xu in DE_XMAS_SOURCES]
+            for xfut in as_completed(xfuts):
+                st_wmd["total_urls"] += 1
+                try:
+                    xfetched, xok = xfut.result()
+                    if xok:
+                        st_wmd["ok_urls"] += 1
+                    st_wmd["raw_found"] += len(xfetched)
+                    raw_items.extend(xfetched)
+                except Exception as exc:
+                    print(f"[err]  wmd worker -> {exc}")
 
     # 2. Официальные городские афиши (с автопоиском ссылки календаря на сайте города, если прямой путь изменился)
     st_mun = source_stats.setdefault("municipal", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
@@ -4460,7 +4572,7 @@ def main():
             continue
 
         full_text = f"{item['title']} {item['venue']} {item.get('raw_text', '')}"
-        if is_spam(full_text):
+        if is_spam(full_text, title=item["title"]):
             continue
 
         city = item["city"].strip()
