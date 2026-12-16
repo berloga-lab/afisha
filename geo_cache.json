@@ -3475,5 +3475,53 @@
     52.78156,
     4.80327
   ],
-  "DE|54293|trier gero": null
+  "DE|54293|trier gero": null,
+  "st|NL|barentszweg 69||geldrop": [
+    51.41782,
+    5.57299
+  ],
+  "st|NL|witteweg 3b||den hoorn": [
+    53.02567,
+    4.74056
+  ],
+  "st|NL|boonsweg 63||heinenoord": [
+    51.81472,
+    4.52109
+  ],
+  "st|NL|witteweg 3b|1797RR|den hoorn": [
+    53.02567,
+    4.74056
+  ],
+  "st|NL|berencamperweg 12|3861MC|nijkerk": [
+    52.23371,
+    5.48471
+  ],
+  "st|DE|künkelstraße 88|41063|mönchengladbach": [
+    51.20875,
+    6.45673
+  ],
+  "st|DE|heerweg 5235|52353|düren": [
+    50.81942,
+    6.49152
+  ],
+  "st|DE|humboldtstraße 26|52525|heinsberg": [
+    51.06938,
+    6.10996
+  ],
+  "st|DE|detmold kronenplatz 3275|32756|detmold": null,
+  "st|DE|rabenhof 74|33609|bielefeld": [
+    52.05041,
+    8.59591
+  ],
+  "st|DE|eiserfeld 24|57080|siegen-eiserfeld": null,
+  "st|DE|eiserfeld 29|57080|siegen-eiserfeld": null,
+  "DE|54293|trier": null,
+  "st|NL|amersfoortseweg 98||doorn": [
+    52.04951,
+    5.35381
+  ],
+  "st|NL|langbroekerweg 10||doorn": [
+    52.03143,
+    5.33857
+  ]
 }
