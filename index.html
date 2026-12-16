@@ -320,6 +320,7 @@
         <!-- Фильтр по периоду дат -->
         <div id="periodFilterButtons" class="flex flex-wrap items-center gap-1.5">
           <button type="button" data-period="all" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Все даты</button>
+          <button type="button" data-period="today" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Сегодня</button>
           <button type="button" data-period="weekend" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Эти выходные</button>
           <button type="button" data-period="7d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">7 дней</button>
           <button type="button" data-period="30d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">30 дней</button>
@@ -463,6 +464,7 @@
         countryDE: '🇩🇪 Германия',
         countryNL: '🇳🇱 Нидерланды',
         periodAll: 'Все даты',
+        periodToday: 'Сегодня',
         periodWeekend: 'Эти выходные',
         period7d: '7 дней',
         period30d: '30 дней',
@@ -529,6 +531,7 @@
         countryDE: '🇩🇪 Німеччина',
         countryNL: '🇳🇱 Нідерланди',
         periodAll: 'Всі дати',
+        periodToday: 'Сьогодні',
         periodWeekend: 'Ці вихідні',
         period7d: '7 днів',
         period30d: '30 днів',
@@ -595,6 +598,7 @@
         countryDE: '🇩🇪 Deutschland',
         countryNL: '🇳🇱 Niederlande',
         periodAll: 'Alle Termine',
+        periodToday: 'Heute',
         periodWeekend: 'Dieses WE',
         period7d: '7 Tage',
         period30d: '30 Tage',
@@ -661,6 +665,7 @@
         countryDE: '🇩🇪 Duitsland',
         countryNL: '🇳🇱 Nederland',
         periodAll: 'Alle data',
+        periodToday: 'Vandaag',
         periodWeekend: 'Dit weekend',
         period7d: '7 dagen',
         period30d: '30 dagen',
@@ -787,6 +792,18 @@
       { name: 'Braunschweig', aliases: ['braunschweig', 'брауншвейг'], plz: '38100', lat: 52.2689, lng: 10.5268 },
       { name: 'Oldenburg', aliases: ['oldenburg', 'ольденбург'], plz: '26122', lat: 53.1435, lng: 8.2146 },
       { name: 'Göttingen', aliases: ['göttingen', 'goettingen', 'гёттинген'], plz: '37073', lat: 51.5413, lng: 9.9158 },
+      { name: 'Aurich', aliases: ['aurich', 'аурих'], plz: '26603', lat: 53.4711, lng: 7.4836 },
+      { name: 'Emden', aliases: ['emden', 'эмден'], plz: '26721', lat: 53.3675, lng: 7.2061 },
+      { name: 'Leer', aliases: ['leer', 'леер'], plz: '26789', lat: 53.2308, lng: 7.4533 },
+      { name: 'Norden', aliases: ['norden', 'норден'], plz: '26506', lat: 53.5964, lng: 7.2056 },
+      { name: 'Jever', aliases: ['jever', 'евер', 'йевер'], plz: '26441', lat: 53.5736, lng: 7.9014 },
+      { name: 'Wilhelmshaven', aliases: ['wilhelmshaven', 'вильгельмсхафен'], plz: '26382', lat: 53.5299, lng: 8.1125 },
+      { name: 'Bremerhaven', aliases: ['bremerhaven', 'бремерхафен'], plz: '27568', lat: 53.5396, lng: 8.5809 },
+      { name: 'Cuxhaven', aliases: ['cuxhaven', 'куксхафен'], plz: '27472', lat: 53.8593, lng: 8.6879 },
+      { name: 'Lüneburg', aliases: ['lüneburg', 'lueneburg', 'люнебург'], plz: '21335', lat: 53.2464, lng: 10.4115 },
+      { name: 'Goslar', aliases: ['goslar', 'гослар'], plz: '38640', lat: 51.9060, lng: 10.4292 },
+      { name: 'Lingen', aliases: ['lingen', 'линген'], plz: '49808', lat: 52.5233, lng: 7.3183 },
+      { name: 'Meppen', aliases: ['meppen', 'меппен'], plz: '49716', lat: 52.6889, lng: 7.2917 },
       { name: 'Saarbrücken', aliases: ['saarbrücken', 'saarbruecken', 'саарбрюккен'], plz: '66111', lat: 49.2402, lng: 6.9969 },
       { name: 'Trier', aliases: ['trier', 'трир'], plz: '54290', lat: 49.7499, lng: 6.6371 },
       { name: 'Koblenz', aliases: ['koblenz', 'кобленц'], plz: '56068', lat: 50.3569, lng: 7.5890 },
@@ -1162,6 +1179,10 @@
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const todayStr = toIsoLocal(today);
 
+      if (state.periodFilter === 'today') {
+        return startStr <= todayStr && endStr >= todayStr;
+      }
+
       if (state.periodFilter === 'weekend') {
         const dow = today.getDay();
         let sat = new Date(today);
@@ -1387,7 +1408,7 @@
         btn.textContent = t(countryMap[btn.dataset.country]);
       });
 
-      const periodMap = { all: 'periodAll', weekend: 'periodWeekend', '7d': 'period7d', '30d': 'period30d' };
+      const periodMap = { all: 'periodAll', today: 'periodToday', weekend: 'periodWeekend', '7d': 'period7d', '30d': 'period30d' };
       document.querySelectorAll('.period-btn').forEach((btn) => {
         btn.textContent = t(periodMap[btn.dataset.period]);
       });
@@ -1733,12 +1754,15 @@
       }
 
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de,nl&q=${encodeURIComponent(query)}`);
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=de,nl&q=${encodeURIComponent(query)}`);
         const data = await res.json();
         if (data && data.length > 0) {
-          const shortName = data[0].display_name.split(',')[0];
-          state.center = { name: shortName, plz: '', lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+          const settlementTypes = new Set(['city', 'town', 'village', 'municipality', 'borough', 'suburb', 'hamlet']);
+          const best = data.find((d) => settlementTypes.has(d.addresstype) || settlementTypes.has(d.type)) || data[0];
+          const shortName = (best.name || best.display_name.split(',')[0]).trim();
+          state.center = { name: shortName, plz: '', lat: parseFloat(best.lat), lng: parseFloat(best.lon) };
           state.radiusAutoExpanded = false;
+          state.visibleLimit = 60;
           input.value = shortName;
           renderAll();
           return;
@@ -1855,6 +1879,9 @@
         const btn = e.target.closest('.period-btn');
         if (!btn) return;
         state.periodFilter = btn.dataset.period;
+        if (state.periodFilter === 'today') {
+          state.dayFilter = 'all';
+        }
         state.visibleLimit = 60;
         renderAll();
       });
@@ -1871,7 +1898,10 @@
         const dayBtn = e.target.closest('.day-btn');
         if (dayBtn) {
           state.dayFilter = dayBtn.dataset.day;
-        state.visibleLimit = 60;
+          if (state.dayFilter !== 'all' && state.periodFilter === 'today') {
+            state.periodFilter = 'all';
+          }
+          state.visibleLimit = 60;
           renderAll();
           return;
         }

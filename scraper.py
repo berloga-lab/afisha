@@ -53,7 +53,21 @@ def get_http_session() -> requests.Session:
 
 def http_get(url: str, timeout: int = 18, headers: dict = None, params: dict = None):
     sess = get_http_session()
-    return sess.get(url, headers=headers, params=params, timeout=timeout)
+    resp = sess.get(url, headers=headers, params=params, timeout=timeout)
+    ctype = (resp.headers.get("Content-Type") or "").lower()
+    if (
+        ("text/" in ctype or "html" in ctype or "xml" in ctype or not ctype)
+        and "charset=" not in ctype
+        and (resp.encoding or "").lower() in ("iso-8859-1", "latin-1", "")
+        and resp.content
+    ):
+        try:
+            resp.content.decode("utf-8")
+            resp.encoding = "utf-8"
+        except UnicodeDecodeError:
+            if resp.apparent_encoding:
+                resp.encoding = resp.apparent_encoding
+    return resp
 
 
 def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
@@ -1518,7 +1532,7 @@ HARD_SPAM_KEYWORDS = (
     "personen kijken momenteel", "persoon kijkt momenteel", "ijsbanen en schaatsbanen",
     "plaats dan hier", "zin om een markt", "gratis uitjes", "kerststallenroutes",
     "borgen in groningen", "santa run", "kerstwandeling", "kerstsamenzang",
-    "heel veel aanbod", "mode bewonderen", "markeer zondag",
+    "heel veel aanbod", "mode bewonderen", "markeer zondag", "uw banner hier", "bewerbung für einen standplatz",
 )
 
 # Слова, которые считаются спамом ТОЛЬКО если в заголовке нет явного названия ярмарки/рынка
@@ -1779,7 +1793,7 @@ CITY_STOP_RE = re.compile(
     r"Freigelände|überdacht|teilweise|Brauns|Krencky|Benu|K-Events|Höfges|Melan|DHD|"
     r"CTS-Märkte|Geide-Märkte|Rieder-Märkte|Adler-Märkte|Nori-Meier|Jomos|HECO|Zensen|"
     r"Werbe-|Verein|Hotel|Agentur|Events?|Märkte|Maerkte|Markt|GmbH|UG|GbR|Inh\.|Team|"
-    r"Service|Promotion|Messe|Locatie|Binnen|Meer|"
+    r"Service|Promotion|Messe|Locatie|Binnen|Meer|Eintritt|Kostenlos|Kostenfrei|"
     r"Flohmartkt|Flohmarkthalle|Flohmärkte|Wöchentlicher|Serientermin|Marktorga|Fundgrube|"
     r"Festspielhaus|Trödelteam|Schatzkistchen|Rosenheinrich|Jeder|Jeden|Geöffnet|NICHT|"
     r"HANSEN|Gero|Friedt|Enkler|Rietz|Sehrt|Timke|Herzog|Showtechnik|Lübker|person|Udo|"
@@ -2319,8 +2333,21 @@ def _is_generic_title_for_city(title: str, city: str) -> bool:
 
 def _distinctive_tokens(title: str, city: str) -> set[str]:
     c_words = set(re.findall(r"[a-zäöüßà-ÿ]{4,}", (city or "").lower()))
+    c_stems = set()
+    for cw in c_words:
+        c_stems.add(cw)
+        if len(cw) >= 5:
+            c_stems.add(cw[:5])
+            c_stems.add(cw.rstrip("en") or cw[:4])
     tokens = set(re.findall(r"[a-zäöüßà-ÿ0-9]{5,}", (title or "").lower()))
-    return {tok for tok in tokens if tok not in _DISTINCTIVE_STOPWORDS and tok not in c_words}
+    out = set()
+    for tok in tokens:
+        if tok in _DISTINCTIVE_STOPWORDS or tok in c_words:
+            continue
+        if any(len(st) >= 4 and tok.startswith(st) for st in c_stems):
+            continue
+        out.add(tok)
+    return out
 
 
 def _merge_event_into(prev: dict, ev: dict) -> None:
@@ -2446,10 +2473,11 @@ def deduplicate_and_merge_events(events: list[dict]) -> list[dict]:
             p_gen = _is_generic_title_for_city(p_title, prev.get("city", ""))
             p_toks = _distinctive_tokens(p_title, prev.get("city", ""))
 
+            same_source = (prev.get("source") or "") == (ev.get("source") or "")
             should_merge = False
-            if (p_gen or c_gen) and (c_start == p_start or (c_start >= p_start and c_end <= p_end) or (p_start >= c_start and p_end <= c_end)):
+            if not same_source and (p_gen or c_gen) and (c_start == p_start or (c_start >= p_start and c_end <= p_end) or (p_start >= c_start and p_end <= c_end)):
                 should_merge = True
-            elif p_toks and c_toks and (p_toks & c_toks):
+            elif not same_source and p_toks and c_toks and (p_toks & c_toks):
                 should_merge = True
             elif (
                 ev.get("country") == "NL"
@@ -3067,7 +3095,7 @@ NL_JUNK_TITLE_RE = re.compile(
     r"(?:\d+\s+)?persoon\s+kijkt\b.*|\d+\s+personen\s+kijken\b.*|"
     r"op\s+een\s+rij|plaats\s+dan\s+hier\b.*|gratis\s+uitjes\b.*|zin\s+om\s+een\s+markt\b.*|"
     r"kerststallenroutes\b.*|heel\s+veel\s+aanbod\b.*|mode\s+bewonderen\b.*|markeer\s+zondag\b.*|"
-    r"borgen\s+in\s+groningen\b.*|vreeswijk\s*-\s*nieuwegein|\(achter\s+hotel\b.*|"
+    r"borgen\s+in\s+groningen\b.*|vreeswijk\s*-\s*nieuwegein|\(?achter\s+hotel\b.*|"
     r"modelspoorclub\s+de|.*\bhoudt\s+op\s+\d+.*|"
     r"bekijk\s+de\b.*|gratis\s+parkeren|de\s+oude|ontdek\s+de\s+mooiste\b.*|"
     r"(?:drenthe|overijssel|gelderland|limburg|utrecht|groningen|friesland|flevoland|zeeland|noord-holland|zuid-holland|noord-brabant)|"
@@ -3814,7 +3842,7 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str) -> list[dict
 CKM_BAD_TITLE_RE = re.compile(
     r"^(?:mehr|mehr\s+infos?|details|info|zum\s+markt|zur\s+website|website|"
     r"routenplaner|route|karte|auf\s+der\s+karte|anzeigen|weiterlesen|"
-    r"weihnachtsmärkte\s+in\s+\S+|christkindlmärkte\s+in\s+\S+|"
+    r"(?:alle\s+)?weihnachtsmärkte\s+in\s+.*|(?:alle\s+)?christkindlmärkte\s+in\s+.*|"
     r"eintritt\s+frei|kostenlos|termine|öffnungszeiten)$",
     re.I,
 )
