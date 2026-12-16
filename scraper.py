@@ -2426,6 +2426,8 @@ def _merge_event_into(prev: dict, ev: dict) -> None:
         prev["free"] = True
     if ev.get("org") and not prev.get("org"):
         prev["org"] = ev["org"]
+    if ev.get("u") and not prev.get("u"):
+        prev["u"] = ev["u"]
     if prev.get("dk") in ("floh", "fair", "xmas") and ev.get("dk") not in (None, "floh", "fair", "xmas"):
         prev["dk"] = ev["dk"]
 
@@ -3510,6 +3512,30 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
     return results
 
 
+_LINK_SKIP_RE = re.compile(r"^(?:mailto:|tel:|javascript:|#)|impressum|datenschutz|kontakt|login|facebook\.com|instagram\.com|google\.[a-z]+/maps|goo\.gl|\.pdf$", re.I)
+
+
+def event_link(block, base_url: str) -> str:
+    """Ссылка на страницу события внутри блока. Берём только однозначную ссылку:
+    если в блоке несколько разных адресов — предпочитаем один адрес с того же сайта, иначе возвращаем ""
+    (лучше вообще без ссылки, чем со ссылкой на чужое событие)."""
+    base_host = urlparse(base_url).netloc.replace("www.", "")
+    found = []
+    for a in block.find_all("a", href=True):
+        raw = (a.get("href") or "").strip()
+        if not raw or _LINK_SKIP_RE.search(raw):
+            continue
+        full = urljoin(base_url, raw).split("#")[0]
+        if not full.startswith("http"):
+            continue
+        if full not in found:
+            found.append(full)
+    if len(found) == 1:
+        return found[0]
+    same = [u for u in found if urlparse(u).netloc.replace("www.", "") == base_host]
+    return same[0] if len(same) == 1 else ""
+
+
 def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     results = []
     current_date = None
@@ -3592,6 +3618,7 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "category": cat,
             "description": "",
             "source": "marktcom.de",
+            "url": urljoin("https://www.marktcom.de", href),
             "raw_text": text,
         })
 
@@ -3664,6 +3691,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "category": cat,
             "description": "",
             "source": "meine-flohmarkt-termine.de",
+            "url": event_link(block, "https://www.meine-flohmarkt-termine.de"),
             "raw_text": text,
         })
 
@@ -3730,6 +3758,7 @@ def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "category": cat,
             "description": "",
             "source": "krencky24.de",
+            "url": event_link(block, "https://www.krencky24.de"),
             "raw_text": text,
         })
 
@@ -5111,6 +5140,9 @@ def main():
             ev_obj["free"] = True
         if org_name:
             ev_obj["org"] = org_name
+        if item.get("url"):
+            # без схемы: экономит размер events.json; клиент добавляет https://
+            ev_obj["u"] = re.sub(r"^https?://", "", item["url"])[:200]
         if item.get("description"):
             ev_obj["description"] = item["description"]
         if ev_end != ev_date:

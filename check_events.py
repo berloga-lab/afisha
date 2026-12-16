@@ -35,6 +35,11 @@ top_t, top_n = times.most_common(1)[0]
 if top_t and top_n / len(ev) > 0.3: warn(f"подозрительно частое время {top_t!r}: {top_n/len(ev):.0%} (дефолт вместо данных?)")
 if any(str(e.get("time", "")).startswith("с ") for e in ev): err("русское «с» в поле time")
 
+urls = collections.Counter(e["u"] for e in ev if e.get("u"))
+shared = [(u, n) for u, n in urls.items() if n > 3]
+if shared: warn(f"одна ссылка у многих событий (возможна неверная привязка): {shared[0][0]} x{shared[0][1]}")
+if any(e.get("u") and not re.match(r"^[\w.-]+\.[a-z]{2,}", e["u"]) for e in ev): err("некорректная ссылка в поле u")
+
 by_src = collections.Counter(e["source"] for e in ev)
 if prev_path:
     prev = collections.Counter(e["source"] for e in json.load(open(prev_path, encoding="utf-8"))["events"])
