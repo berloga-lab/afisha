@@ -477,6 +477,7 @@
         viewMap: 'На карте',
         mapCount: 'На карте: {n}',
         emptyState: 'По выбранным фильтрам событий не найдено',
+        showMoreBtn: 'Показать ещё ({shown} из {total})',
         badgeFlohmarkt: 'Барахолка',
         badgeChristmas: 'Рождество',
         badgeFair: 'Ярмарка',
@@ -542,6 +543,7 @@
         viewMap: 'На карті',
         mapCount: 'На карті: {n}',
         emptyState: 'За вибраними фільтрами подій не знайдено',
+        showMoreBtn: 'Показати ще ({shown} з {total})',
         badgeFlohmarkt: 'Барахолка',
         badgeChristmas: 'Різдво',
         badgeFair: 'Ярмарок',
@@ -607,6 +609,7 @@
         viewMap: 'Karte',
         mapCount: 'Auf der Karte: {n}',
         emptyState: 'Keine Veranstaltungen gefunden',
+        showMoreBtn: 'Mehr anzeigen ({shown} von {total})',
         badgeFlohmarkt: 'Flohmarkt',
         badgeChristmas: 'Weihnachtsmarkt',
         badgeFair: 'Jahrmarkt',
@@ -672,6 +675,7 @@
         viewMap: 'Kaart',
         mapCount: 'Op de kaart: {n}',
         emptyState: 'Geen evenementen gevonden',
+        showMoreBtn: 'Meer tonen ({shown} van {total})',
         badgeFlohmarkt: 'Rommelmarkt',
         badgeChristmas: 'Kerstmarkt',
         badgeFair: 'Jaarmarkt',
@@ -743,7 +747,51 @@
       { name: 'Haarlem', aliases: ['haarlem', 'харлем'], plz: '2011', lat: 52.3874, lng: 4.6462 },
       { name: 'Leiden', aliases: ['leiden', 'лейден'], plz: '2311', lat: 52.1601, lng: 4.4970 },
       { name: 'Delft', aliases: ['delft', 'делфт'], plz: '2611', lat: 52.0116, lng: 4.3571 },
-      { name: 'Groningen', aliases: ['groningen', 'гронинген'], plz: '9711', lat: 53.2194, lng: 6.5665 }
+      { name: 'Groningen', aliases: ['groningen', 'гронинген'], plz: '9711', lat: 53.2194, lng: 6.5665 },
+      { name: 'Berlin', aliases: ['berlin', 'берлин', 'берлін'], plz: '10115', lat: 52.5200, lng: 13.4050 },
+      { name: 'Hamburg', aliases: ['hamburg', 'гамбург'], plz: '20095', lat: 53.5511, lng: 9.9937 },
+      { name: 'München', aliases: ['münchen', 'muenchen', 'munich', 'мюнхен'], plz: '80331', lat: 48.1351, lng: 11.5820 },
+      { name: 'Frankfurt am Main', aliases: ['frankfurt', 'frankfurt am main', 'франкфурт', 'франкфурт-на-майне'], plz: '60311', lat: 50.1109, lng: 8.6821 },
+      { name: 'Stuttgart', aliases: ['stuttgart', 'штутгарт'], plz: '70173', lat: 48.7758, lng: 9.1829 },
+      { name: 'Leipzig', aliases: ['leipzig', 'лейпциг'], plz: '04109', lat: 51.3397, lng: 12.3731 },
+      { name: 'Dresden', aliases: ['dresden', 'дрезден'], plz: '01067', lat: 51.0504, lng: 13.7373 },
+      { name: 'Hannover', aliases: ['hannover', 'ганновер'], plz: '30159', lat: 52.3759, lng: 9.7320 },
+      { name: 'Bremen', aliases: ['bremen', 'бремен'], plz: '28195', lat: 53.0793, lng: 8.8017 },
+      { name: 'Nürnberg', aliases: ['nürnberg', 'nuernberg', 'нюрнберг'], plz: '90402', lat: 49.4521, lng: 11.0767 },
+      { name: 'Bochum', aliases: ['bochum', 'бохум'], plz: '44787', lat: 51.4818, lng: 7.2162 },
+      { name: 'Duisburg', aliases: ['duisburg', 'дуйсбург'], plz: '47051', lat: 51.4344, lng: 6.7623 },
+      { name: 'Wuppertal', aliases: ['wuppertal', 'вупперталь'], plz: '42103', lat: 51.2562, lng: 7.1508 },
+      { name: 'Bielefeld', aliases: ['bielefeld', 'билефельд'], plz: '33602', lat: 52.0302, lng: 8.5325 },
+      { name: 'Bonn', aliases: ['bonn', 'бонн'], plz: '53111', lat: 50.7374, lng: 7.0982 },
+      { name: 'Aachen', aliases: ['aachen', 'ахен', 'аахен'], plz: '52062', lat: 50.7753, lng: 6.0839 },
+      { name: 'Osnabrück', aliases: ['osnabrück', 'osnabrueck', 'оснабрюк'], plz: '49074', lat: 52.2799, lng: 8.0472 },
+      { name: 'Mannheim', aliases: ['mannheim', 'мангейм', 'маннхайм'], plz: '68159', lat: 49.4875, lng: 8.4660 },
+      { name: 'Karlsruhe', aliases: ['karlsruhe', 'карлсруэ'], plz: '76133', lat: 49.0069, lng: 8.4037 },
+      { name: 'Augsburg', aliases: ['augsburg', 'аугсбург'], plz: '86150', lat: 48.3705, lng: 10.8978 },
+      { name: 'Wiesbaden', aliases: ['wiesbaden', 'висбаден'], plz: '65183', lat: 50.0826, lng: 8.2400 },
+      { name: 'Mainz', aliases: ['mainz', 'майнц'], plz: '55116', lat: 49.9929, lng: 8.2473 },
+      { name: 'Kiel', aliases: ['kiel', 'киль'], plz: '24103', lat: 54.3233, lng: 10.1228 },
+      { name: 'Lübeck', aliases: ['lübeck', 'luebeck', 'любек'], plz: '23552', lat: 53.8655, lng: 10.6866 },
+      { name: 'Rostock', aliases: ['rostock', 'росток'], plz: '18055', lat: 54.0924, lng: 12.0991 },
+      { name: 'Magdeburg', aliases: ['magdeburg', 'магдебург'], plz: '39104', lat: 52.1205, lng: 11.6276 },
+      { name: 'Halle (Saale)', aliases: ['halle (saale)', 'halle saale', 'галле'], plz: '06108', lat: 51.4828, lng: 11.9697 },
+      { name: 'Erfurt', aliases: ['erfurt', 'эрфурт'], plz: '99084', lat: 50.9848, lng: 11.0299 },
+      { name: 'Chemnitz', aliases: ['chemnitz', 'хемниц'], plz: '09111', lat: 50.8278, lng: 12.9214 },
+      { name: 'Potsdam', aliases: ['potsdam', 'потсдам'], plz: '14467', lat: 52.3906, lng: 13.0645 },
+      { name: 'Freiburg', aliases: ['freiburg', 'freiburg im breisgau', 'фрайбург'], plz: '79098', lat: 47.9990, lng: 7.8421 },
+      { name: 'Heidelberg', aliases: ['heidelberg', 'гейдельберг', 'хайдельберг'], plz: '69117', lat: 49.3988, lng: 8.6724 },
+      { name: 'Ulm', aliases: ['ulm', 'ульм'], plz: '89073', lat: 48.4011, lng: 9.9876 },
+      { name: 'Regensburg', aliases: ['regensburg', 'регенсбург'], plz: '93047', lat: 49.0134, lng: 12.1016 },
+      { name: 'Würzburg', aliases: ['würzburg', 'wuerzburg', 'вюрцбург'], plz: '97070', lat: 49.7913, lng: 9.9534 },
+      { name: 'Kassel', aliases: ['kassel', 'кассель'], plz: '34117', lat: 51.3127, lng: 9.4797 },
+      { name: 'Braunschweig', aliases: ['braunschweig', 'брауншвейг'], plz: '38100', lat: 52.2689, lng: 10.5268 },
+      { name: 'Oldenburg', aliases: ['oldenburg', 'ольденбург'], plz: '26122', lat: 53.1435, lng: 8.2146 },
+      { name: 'Göttingen', aliases: ['göttingen', 'goettingen', 'гёттинген'], plz: '37073', lat: 51.5413, lng: 9.9158 },
+      { name: 'Saarbrücken', aliases: ['saarbrücken', 'saarbruecken', 'саарбрюккен'], plz: '66111', lat: 49.2402, lng: 6.9969 },
+      { name: 'Trier', aliases: ['trier', 'трир'], plz: '54290', lat: 49.7499, lng: 6.6371 },
+      { name: 'Koblenz', aliases: ['koblenz', 'кобленц'], plz: '56068', lat: 50.3569, lng: 7.5890 },
+      { name: 'Darmstadt', aliases: ['darmstadt', 'дармштадт'], plz: '64283', lat: 49.8728, lng: 8.6512 },
+      { name: 'Paderborn', aliases: ['paderborn', 'падерборн'], plz: '33098', lat: 51.7189, lng: 8.7575 }
     ];
 
     const STORAGE_KEY_SAVED = 'afisha_nrw_saved_v4';
@@ -776,7 +824,8 @@
       dayFilter: 'all',
       indoorOnly: false,
       sortBy: 'distance',
-      viewMode: 'list'
+      viewMode: 'list',
+      visibleLimit: 60
     };
 
     let map = null;
@@ -1335,7 +1384,8 @@
       if (events.length === 0) {
         listEl.innerHTML = `<div class="bg-slate-900 rounded-2xl border border-slate-800 p-8 text-center text-sm text-slate-400">${escapeHtml(t('emptyState'))}</div>`;
       } else {
-        listEl.innerHTML = events.map((ev) => {
+        const visibleEvents = events.slice(0, state.visibleLimit);
+        const cardsHtml = visibleEvents.map((ev) => {
           const meta = getCategoryMeta(ev.category);
           const isSaved = state.savedIds.includes(ev.id);
           const distText = `${ev.distKm.toFixed(1)} ${t('kmUnit')}`;
@@ -1407,6 +1457,16 @@
             </article>
           `;
         }).join('');
+
+        const hasMore = events.length > visibleEvents.length;
+        const showMoreHtml = hasMore
+          ? `<button id="btnShowMoreEvents" type="button" class="w-full py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-orange-300 border border-slate-700 hover:border-orange-500/70 text-sm font-extrabold transition">${escapeHtml(
+              t('showMoreBtn')
+                .replace('{shown}', String(visibleEvents.length))
+                .replace('{total}', String(events.length))
+            )}</button>`
+          : '';
+        listEl.innerHTML = cardsHtml + showMoreHtml;
       }
 
       if (state.viewMode === 'map') {
@@ -1424,6 +1484,7 @@
 
       if (typeof L.markerClusterGroup === 'function') {
         eventMarkersLayer = L.markerClusterGroup({
+          chunkedLoading: true,
           showCoverageOnHover: false,
           spiderfyOnMaxZoom: true,
           zoomToBoundsOnClick: true,
@@ -1538,6 +1599,7 @@
       if (localMatch) {
         state.center = { name: localMatch.name, plz: localMatch.plz, lat: localMatch.lat, lng: localMatch.lng };
         state.radiusAutoExpanded = false;
+        state.visibleLimit = 60;
         input.value = localMatch.name;
         renderAll();
         return;
@@ -1593,6 +1655,7 @@
 
       document.getElementById('radiusRange').addEventListener('input', (e) => {
         state.radiusKm = Number(e.target.value);
+        state.visibleLimit = 60;
         state.radiusAutoExpanded = false;
         renderAll();
       });
@@ -1616,6 +1679,7 @@
 
       document.getElementById('btnSortToggle').addEventListener('click', () => {
         state.sortBy = state.sortBy === 'distance' ? 'date' : 'distance';
+        state.visibleLimit = 60;
         renderAll();
       });
 
@@ -1632,6 +1696,7 @@
         const btn = e.target.closest('.radius-btn');
         if (!btn) return;
         state.radiusKm = Number(btn.dataset.radius);
+        state.visibleLimit = 60;
         state.radiusAutoExpanded = false;
         renderAll();
       });
@@ -1641,6 +1706,7 @@
         if (!btn) return;
         const nextCountry = btn.dataset.country;
         state.countryFilter = nextCountry;
+        state.visibleLimit = 60;
         if (nextCountry === 'all') {
           state.radiusAutoExpanded = false;
         } else if (state.radiusKm !== 999) {
@@ -1662,6 +1728,7 @@
         const btn = e.target.closest('.period-btn');
         if (!btn) return;
         state.periodFilter = btn.dataset.period;
+        state.visibleLimit = 60;
         renderAll();
       });
 
@@ -1669,6 +1736,7 @@
         const btn = e.target.closest('.cat-tab');
         if (!btn) return;
         state.category = btn.dataset.cat;
+        state.visibleLimit = 60;
         renderAll();
       });
 
@@ -1676,11 +1744,13 @@
         const dayBtn = e.target.closest('.day-btn');
         if (dayBtn) {
           state.dayFilter = dayBtn.dataset.day;
+        state.visibleLimit = 60;
           renderAll();
           return;
         }
         if (e.target.closest('#btnIndoorToggle')) {
           state.indoorOnly = !state.indoorOnly;
+        state.visibleLimit = 60;
           renderAll();
         }
       });
@@ -1696,6 +1766,11 @@
       });
 
       document.getElementById('listView').addEventListener('click', (e) => {
+        if (e.target.closest('#btnShowMoreEvents')) {
+          state.visibleLimit += 60;
+          renderAll();
+          return;
+        }
         const btn = e.target.closest('.btn-toggle-save');
         if (!btn) return;
         const id = btn.dataset.saveId;
