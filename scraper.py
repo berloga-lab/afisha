@@ -93,24 +93,24 @@ STATIC_SOURCES = [
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/termine"),
 ]
 
-# Всегерманский сезонный каталог рождественских ярмарок (все 16 федеральных земель, окт–янв)
-DE_XMAS_SOURCES = [
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-niedersachsen.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-nordrhein-westfalen.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-bayern.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-baden-wuerttemberg.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-hessen.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-rheinland-pfalz.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-schleswig-holstein.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-sachsen.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-thueringen.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-brandenburg.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-sachsen-anhalt.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-mecklenburg-vorpommern.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-saarland.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-berlin.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-hamburg.html",
-    "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-bremen.html",
+# Всегерманский сезонный каталог рождественских ярмарок (christkindlmaerkte.com, все 16 федеральных земель, окт–янв)
+DE_XMAS_STATE_SLUGS = [
+    "niedersachsen",
+    "nordrhein-westfalen",
+    "bayern",
+    "baden-wuerttemberg",
+    "hessen",
+    "rheinland-pfalz",
+    "schleswig-holstein",
+    "sachsen",
+    "thueringen",
+    "brandenburg",
+    "sachsen-anhalt",
+    "mecklenburg-vorpommern",
+    "saarland",
+    "berlin",
+    "hamburg",
+    "bremen",
 ]
 
 # Источники по Нидерландам (проверенные рабочие каталоги барахолок, ярмарок и рождественских рынков по всем 12 провинциям)
@@ -287,7 +287,7 @@ MUNICIPAL_SOURCES = [
 
 KNOWN_DOMAINS = {
     "braunsmaerkte.de", "betep.de", "krencky24.de", "marktcom.de",
-    "meine-flohmarkt-termine.de", "weihnachtsmarkt-deutschland.de",
+    "meine-flohmarkt-termine.de", "weihnachtsmarkt-deutschland.de", "christkindlmaerkte.com",
     "coesfeld.de", "senden-westfalen.de", "duelmen.de", "luedinghausen.de",
     "nottuln.de", "billerbeck.de", "havixbeck.de", "haltern-am-see.de",
     "stadt-muenster.de", "warendorf.de",
@@ -789,6 +789,34 @@ CITY_COORDS = {
     "wolfenbüttel": (52.1622, 10.5369),
     "goslar": (51.9060, 10.4292),
     "nienburg": (52.6406, 9.2072),
+    "jever": (53.5736, 7.9014),
+    "norden": (53.5964, 7.2056),
+    "norddeich": (53.6194, 7.1594),
+    "wittmund": (53.5781, 7.7819),
+    "esens": (53.6472, 7.6119),
+    "papenburg": (53.0772, 7.3922),
+    "westerstede": (53.2558, 7.9261),
+    "bad zwischenahn": (53.1844, 8.0067),
+    "carolinensiel": (53.6914, 7.8014),
+    "greetsiel": (53.5017, 7.0956),
+    "verden": (52.9231, 9.2356),
+    "uelzen": (52.9647, 10.5656),
+    "soltau": (52.9875, 9.8406),
+    "northeim": (51.7067, 10.0014),
+    "einbeck": (51.8167, 9.8667),
+    "osterode": (51.7286, 10.2519),
+    "helmstedt": (52.2281, 11.0106),
+    "bad pyrmont": (51.9861, 9.2614),
+    "rinteln": (52.1869, 9.0794),
+    "stadthagen": (52.3247, 9.2069),
+    "bückeburg": (52.2608, 9.0489),
+    "wunstorf": (52.4264, 9.4258),
+    "worpswede": (53.2211, 8.9286),
+    "wildeshausen": (52.8981, 8.4317),
+    "sulingen": (52.6819, 8.8031),
+    "lohne": (52.6656, 8.2389),
+    "duderstadt": (51.5125, 10.2597),
+    "uslar": (51.6594, 9.6353),
 
     # Гессен, Рейнланд-Пфальц, Саар (34–36, 54–56, 60–67)
     "frankfurt am main": (50.1109, 8.6821),
@@ -1461,7 +1489,7 @@ HARD_SPAM_KEYWORDS = (
     "kein flohmarkt", "kein trödel",
     "wochenmarkt", "frischemarkt", "ü60", "seniorentreff", "schrottwichteln",
     "nachtwächter", "musikschule", "instagram-algorithmus",
-    "weihnachtsfeier im drk", "kulturnacht", "stadt-dialog",
+    "weihnachtsfeier im drk", "kulturnacht", "stadt-dialog", "ehrenamtsbörse", "kunst im rahaus", "kunst im rathaus",
     "für singles", "singleparty", "singletreff", "single-dinner", "silvesterparty",
     "frühstückstreffen", "dating", "speeddating", "ü30 party", "ü40 party",
     "ratssitzung", "ausschuss", "sitzung des", "sprechstunde", "blutspende",
@@ -1684,7 +1712,7 @@ GERMAN_MONTHS = {
     "sep": 9, "sept": 9,
     "oktober": 10, "okt": 10,
     "nov": 11,
-    "december": 12, "dec": 12,
+    "december": 12, "dec": 12, "dez": 12, "mär": 3, "mrz": 3,
 }
 
 NL_WEEKDAY_RE = re.compile(
@@ -3041,6 +3069,7 @@ NL_JUNK_TITLE_RE = re.compile(
     r"kerststallenroutes\b.*|heel\s+veel\s+aanbod\b.*|mode\s+bewonderen\b.*|markeer\s+zondag\b.*|"
     r"borgen\s+in\s+groningen\b.*|vreeswijk\s*-\s*nieuwegein|\(achter\s+hotel\b.*|"
     r"modelspoorclub\s+de|.*\bhoudt\s+op\s+\d+.*|"
+    r"bekijk\s+de\b.*|gratis\s+parkeren|de\s+oude|ontdek\s+de\s+mooiste\b.*|"
     r"(?:drenthe|overijssel|gelderland|limburg|utrecht|groningen|friesland|flevoland|zeeland|noord-holland|zuid-holland|noord-brabant)|"
     r"[a-z0-9\-]+\.(?:nl|de|com|eu))$",
     re.I,
@@ -3086,7 +3115,7 @@ NL_CANONICAL_CITY_CASE = {
 
 def is_bad_nl_title(title: str) -> bool:
     t = (title or "").replace("\u00ad", "")
-    t = re.sub(r"\s+", " ", t).strip(" *|/:;-·")
+    t = re.sub(r"^[\W_]+|[\W_]+$", "", re.sub(r"\s+", " ", t)).strip()
     if len(t) < 4:
         return True
     if NL_JUNK_TITLE_RE.fullmatch(t):
@@ -3781,6 +3810,372 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str) -> list[dict
     return results
 
 
+
+CKM_BAD_TITLE_RE = re.compile(
+    r"^(?:mehr|mehr\s+infos?|details|info|zum\s+markt|zur\s+website|website|"
+    r"routenplaner|route|karte|auf\s+der\s+karte|anzeigen|weiterlesen|"
+    r"weihnachtsmärkte\s+in\s+\S+|christkindlmärkte\s+in\s+\S+|"
+    r"eintritt\s+frei|kostenlos|termine|öffnungszeiten)$",
+    re.I,
+)
+
+
+def parse_christkindlmaerkte(soup: BeautifulSoup, page_url: str = "") -> list[dict]:
+    """Парсер каталога christkindlmaerkte.com (JSON-LD + HTML-карточки/таблицы + построчный резерв)."""
+    results = []
+    seen_local = set()
+    ref_year = datetime.now(TZ).year
+
+    # 1. JSON-LD Event (если есть на странице)
+    for script_tag in soup.find_all("script", type="application/ld+json"):
+        try:
+            raw_json = script_tag.string or script_tag.get_text()
+            if not raw_json:
+                continue
+            data = json.loads(raw_json)
+            nodes = data if isinstance(data, list) else (data.get("@graph", [data]) if isinstance(data, dict) else [])
+            for node in nodes:
+                if not isinstance(node, dict) or "Event" not in str(node.get("@type", "")):
+                    continue
+                raw_title = re.sub(r"\s+", " ", str(node.get("name", ""))).strip()
+                desc = re.sub(r"\s+", " ", str(node.get("description", ""))).strip()
+                combined = f"{raw_title} {desc}"
+                if len(raw_title) < 4 or is_spam(combined, title=raw_title):
+                    continue
+                start_raw = str(node.get("startDate", ""))[:10]
+                end_raw = str(node.get("endDate", ""))[:10] or start_raw
+                try:
+                    start_d = date.fromisoformat(start_raw)
+                    end_d = date.fromisoformat(end_raw)
+                except ValueError:
+                    continue
+
+                loc_obj = node.get("location") or {}
+                loc_name = loc_obj.get("name", "") if isinstance(loc_obj, dict) else ""
+                addr_obj = loc_obj.get("address", {}) if isinstance(loc_obj, dict) else {}
+                city_cand = ""
+                plz_cand = ""
+                street_str = ""
+                if isinstance(addr_obj, dict):
+                    city_cand = str(addr_obj.get("addressLocality", "")).strip()
+                    plz_cand = str(addr_obj.get("postalCode", "")).strip()
+                    street_str = str(addr_obj.get("streetAddress", "")).strip()
+                else:
+                    street_str = str(addr_obj)
+
+                if plz_cand and not is_valid_de_plz(plz_cand):
+                    continue
+                city = clean_city_name(city_cand) or find_known_city_in_text(f"{loc_name} {combined}")
+                if not city:
+                    continue
+
+                title = sanitize_title(raw_title, city, default_prefix="Weihnachtsmarkt")
+                venue_text = f"{loc_name} {street_str}".strip()
+                venue = build_clean_venue(venue_text, plz_cand, city, extract_clean_street(venue_text, city=city), title=title)
+                local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
+                if local_key not in seen_local:
+                    seen_local.add(local_key)
+                    results.append({
+                        "title": title,
+                        "city": city,
+                        "plz": plz_cand,
+                        "venue": venue,
+                        "date": start_d,
+                        "end_date": end_d if end_d >= start_d else start_d,
+                        "time": parse_time(f"{node.get('startDate', '')} {combined}", default_time="11:00 – 20:00"),
+                        "indoor": detect_indoor(combined),
+                        "category": "christmas",
+                        "description": "",
+                        "source": "christkindlmaerkte.com",
+                        "raw_text": combined[:450],
+                    })
+        except Exception:
+            continue
+
+    # 2. HTML-карточки, строки таблиц и списки
+    for block in soup.find_all(["article", "tr", "li", "div", "section"]):
+        # Пропускаем крупные контейнеры, объединяющие несколько карточек
+        if len(block.find_all("article")) > 1 or len(block.find_all("tr")) > 2:
+            continue
+        if len(block.find_all(["h2", "h3", "h4"])) > 2:
+            continue
+
+        raw_multiline = block.get_text("\n", strip=True)
+        text = re.sub(r"\s+", " ", raw_multiline).strip()
+        if len(text) < 20 or len(text) > 1200:
+            continue
+
+        start_d, end_d = parse_date_span(text, ref_year, max_span_days=90)
+        if not start_d:
+            continue
+
+        plz = ""
+        city = ""
+        m_plz = PLZ_CITY_RE.search(text)
+        if m_plz:
+            plz = m_plz.group(1)
+            if not is_valid_de_plz(plz):
+                continue
+            city = clean_city_name(m_plz.group(2))
+        if not city:
+            city = find_known_city_in_text(text)
+        if not city:
+            continue
+
+        raw_title = ""
+        for tag in block.find_all(["h2", "h3", "h4", "strong", "a"]):
+            cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
+            if len(cand) < 4 or len(cand) > 125:
+                continue
+            if GERMAN_DATE_RE.fullmatch(cand) or DATE_RANGE_SHORT_RE.fullmatch(cand) or TIME_RE.fullmatch(cand):
+                continue
+            if BAD_TITLE_RE.fullmatch(cand) or CKM_BAD_TITLE_RE.fullmatch(cand):
+                continue
+            if plz and cand.startswith(plz):
+                continue
+            if cand.lower() == city.lower():
+                continue
+            raw_title = cand
+            break
+
+        if not raw_title:
+            raw_title = f"Weihnachtsmarkt {city}"
+
+        if is_spam(text, title=raw_title):
+            continue
+
+        street_hint = extract_clean_street(text, city=city)
+        title = sanitize_title(raw_title, city, street_hint, default_prefix="Weihnachtsmarkt")
+        venue = build_clean_venue(text, plz, city, street_hint, title=title)
+
+        local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
+        if local_key in seen_local:
+            continue
+        seen_local.add(local_key)
+
+        results.append({
+            "title": title,
+            "city": city,
+            "plz": plz,
+            "venue": venue,
+            "date": start_d,
+            "end_date": end_d or start_d,
+            "time": parse_time(raw_multiline, default_time="11:00 – 20:00"),
+            "indoor": detect_indoor(f"{title} {text}"),
+            "category": "christmas",
+            "description": "",
+            "source": "christkindlmaerkte.com",
+            "raw_text": text[:450],
+        })
+
+    # 3. Построчный резервный разбор (если страница свёрстана плоским текстом без карточек)
+    if not results:
+        lines = [re.sub(r"\s+", " ", ln).strip() for ln in soup.get_text("\n").splitlines()]
+        lines = [ln for ln in lines if ln]
+        for idx, ln in enumerate(lines):
+            m_plz = PLZ_CITY_RE.search(ln)
+            if not m_plz:
+                continue
+            plz = m_plz.group(1)
+            if not is_valid_de_plz(plz):
+                continue
+            city = clean_city_name(m_plz.group(2))
+            if not city:
+                continue
+
+            w_start = max(0, idx - 3)
+            w_end = min(len(lines), idx + 5)
+            win_lines = lines[w_start:w_end]
+            win_text = " ".join(win_lines)
+            start_d, end_d = parse_date_span(win_text, ref_year, max_span_days=90)
+            if not start_d:
+                continue
+
+            raw_title = ""
+            for cand in win_lines:
+                if PLZ_CITY_RE.search(cand) or GERMAN_DATE_RE.search(cand) or DATE_RANGE_SHORT_RE.search(cand):
+                    continue
+                if 4 <= len(cand) <= 115 and not BAD_TITLE_RE.fullmatch(cand) and not CKM_BAD_TITLE_RE.fullmatch(cand):
+                    raw_title = cand
+                    break
+            if not raw_title:
+                raw_title = f"Weihnachtsmarkt {city}"
+            if is_spam(win_text, title=raw_title):
+                continue
+
+            street_hint = extract_clean_street(win_text, city=city)
+            title = sanitize_title(raw_title, city, street_hint, default_prefix="Weihnachtsmarkt")
+            venue = build_clean_venue(win_text, plz, city, street_hint, title=title)
+            local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
+            if local_key in seen_local:
+                continue
+            seen_local.add(local_key)
+            results.append({
+                "title": title,
+                "city": city,
+                "plz": plz,
+                "venue": venue,
+                "date": start_d,
+                "end_date": end_d or start_d,
+                "time": parse_time(win_text, default_time="11:00 – 20:00"),
+                "indoor": detect_indoor(f"{title} {win_text}"),
+                "category": "christmas",
+                "description": "",
+                "source": "christkindlmaerkte.com",
+                "raw_text": win_text[:450],
+            })
+
+    return results
+
+
+def discover_christkindlmaerkte_state_urls() -> list[tuple[str, str]]:
+    """Находит точные живые URL страниц 16 земель на christkindlmaerkte.com с резервным шаблоном."""
+    found_by_slug: dict[str, str] = {}
+    for seed_url in ("https://www.christkindlmaerkte.com/", "https://www.christkindlmaerkte.com/deutschland/"):
+        try:
+            r = http_get(seed_url, timeout=15)
+            if r.status_code != 200:
+                continue
+            soup = BeautifulSoup(r.text, "html.parser")
+            for a in soup.find_all("a", href=True):
+                full_u = urljoin(seed_url, a["href"].strip()).split("#")[0]
+                parsed = urlparse(full_u)
+                if "christkindlmaerkte.com" not in parsed.netloc.lower():
+                    continue
+                low_path = parsed.path.lower().strip("/")
+                parts = [p for p in low_path.split("/") if p]
+                if not parts or len(parts) > 3:
+                    continue
+                last_seg = parts[-1].removesuffix(".html")
+                for slug in DE_XMAS_STATE_SLUGS:
+                    if last_seg == slug or last_seg == f"weihnachtsmaerkte-{slug}" or last_seg == f"weihnachtsmarkt-{slug}":
+                        if slug not in found_by_slug or "/deutschland/" in full_u.lower():
+                            found_by_slug[slug] = full_u
+        except Exception as exc:
+            print(f"[ckm] Ошибка индекса {seed_url}: {exc}")
+
+    ordered: list[tuple[str, str]] = []
+    for slug in DE_XMAS_STATE_SLUGS:
+        ordered.append((slug, found_by_slug.get(slug, f"https://www.christkindlmaerkte.com/deutschland/{slug}/")))
+    return ordered
+
+
+def _find_ckm_next_page(soup: BeautifulSoup, current_url: str, base_path: str, visited: set[str]) -> str:
+    link_next = soup.find("link", rel="next")
+    if link_next and link_next.get("href"):
+        cand = urljoin(current_url, link_next["href"]).split("#")[0]
+        if cand not in visited:
+            return cand
+
+    for a in soup.find_all("a", href=True):
+        rel = a.get("rel") or []
+        txt = a.get_text(" ", strip=True).lower()
+        href = a["href"].strip()
+        if not href or href.startswith(("#", "javascript:", "mailto:")):
+            continue
+        full_u = urljoin(current_url, href).split("#")[0]
+        if full_u in visited:
+            continue
+        parsed = urlparse(full_u)
+        if "christkindlmaerkte.com" not in parsed.netloc.lower():
+            continue
+        if "next" in [r.lower() for r in rel] or txt in ("weiter", "nächste", "nächste seite", "›", "»", "→", ">"):
+            if base_path in parsed.path.lower() or "page" in parsed.query.lower() or "seite" in parsed.query.lower():
+                return full_u
+
+    # Пробуем следующую числовую страницу (2, 3, ...) внутри того же пути
+    curr_m = re.search(r"(?:[?&](?:page|seite)=|/page/|/seite/)(\d+)", current_url, re.I)
+    next_num = (int(curr_m.group(1)) + 1) if curr_m else 2
+    for a in soup.find_all("a", href=True):
+        full_u = urljoin(current_url, a["href"].strip()).split("#")[0]
+        if full_u in visited:
+            continue
+        parsed = urlparse(full_u)
+        if "christkindlmaerkte.com" not in parsed.netloc.lower():
+            continue
+        if base_path in parsed.path.lower() and re.search(rf"(?:[?&](?:page|seite)=|/page/|/seite/){next_num}(?:\D|$)", full_u, re.I):
+            return full_u
+    return ""
+
+
+def scrape_christkindlmaerkte_state(slug: str, start_url: str, max_pages: int = 8) -> tuple[list[dict], int, int]:
+    """Обходит все страницы одной федеральной земли на christkindlmaerkte.com."""
+    items: list[dict] = []
+    ok_urls = 0
+    total_urls = 0
+    visited: set[str] = set()
+
+    # Если основной URL дал 404, пробуем альтернативный путь
+    candidate_starts = [start_url]
+    alt_root = f"https://www.christkindlmaerkte.com/{slug}/"
+    alt_de = f"https://www.christkindlmaerkte.com/deutschland/{slug}/"
+    for alt in (alt_de, alt_root):
+        if alt not in candidate_starts:
+            candidate_starts.append(alt)
+
+    curr_url = ""
+    first_soup = None
+    for cand_u in candidate_starts:
+        total_urls += 1
+        try:
+            r = http_get(cand_u, timeout=20)
+            if r.status_code == 200:
+                ok_urls += 1
+                curr_url = cand_u
+                visited.add(cand_u)
+                first_soup = BeautifulSoup(r.text, "html.parser")
+                break
+            else:
+                print(f"[skip] ckm ({cand_u}) -> HTTP {r.status_code}")
+        except Exception as exc:
+            print(f"[err]  ckm ({cand_u}) -> {exc}")
+
+    if not first_soup or not curr_url:
+        return items, ok_urls, total_urls
+
+    base_path = urlparse(curr_url).path.lower().rstrip("/")
+    page_items = parse_christkindlmaerkte(first_soup, curr_url)
+    items.extend(page_items)
+    print(f"[ok]   ckm ({curr_url}) -> найдено {len(page_items)}")
+
+    if not page_items:
+        t_tag = first_soup.find("title")
+        t_txt = t_tag.get_text(" ", strip=True)[:80] if t_tag else ""
+        sample_links = [
+            a["href"] for a in first_soup.find_all("a", href=True)
+            if slug in a["href"].lower() or "weihnacht" in a["href"].lower() or "christkindl" in a["href"].lower()
+        ][:6]
+        print(f"[diag] ckm ({curr_url}) 0 items | title={t_txt!r} | text_len={len(first_soup.get_text())} | links={sample_links}")
+        return items, ok_urls, total_urls
+
+    soup = first_soup
+    for _ in range(max_pages - 1):
+        next_url = _find_ckm_next_page(soup, curr_url, base_path, visited)
+        if not next_url:
+            break
+        visited.add(next_url)
+        total_urls += 1
+        time.sleep(0.2)
+        try:
+            r_next = http_get(next_url, timeout=20)
+            if r_next.status_code != 200:
+                print(f"[skip] ckm ({next_url}) -> HTTP {r_next.status_code}")
+                break
+            ok_urls += 1
+            soup = BeautifulSoup(r_next.text, "html.parser")
+            next_items = parse_christkindlmaerkte(soup, next_url)
+            print(f"[ok]   ckm ({next_url}) -> найдено {len(next_items)}")
+            if not next_items:
+                break
+            items.extend(next_items)
+            curr_url = next_url
+        except Exception as exc:
+            print(f"[err]  ckm ({next_url}) -> {exc}")
+            break
+
+    return items, ok_urls, total_urls
+
+
 def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_domain: str) -> list[dict]:
     """Парсер официальных городских афиш:
     1) JSON-LD Event (schema.org)
@@ -4245,21 +4640,24 @@ def main():
         st["raw_found"] += len(fetched)
         time.sleep(0.2)
 
-    # 1b. Всегерманский сезонный каталог рождественских ярмарок (все 16 земель, окт–янв)
+    # 1b. Всегерманский сезонный каталог рождественских ярмарок (christkindlmaerkte.com, все 16 земель, окт–янв)
     if today.month in (10, 11, 12, 1):
-        st_wmd = source_stats.setdefault("wmd", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+        st_ckm = source_stats.setdefault("christkindlmaerkte", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+        ckm_state_urls = discover_christkindlmaerkte_state_urls()
         with ThreadPoolExecutor(max_workers=4) as xpool:
-            xfuts = [xpool.submit(fetch_source, "wmd", "christmas", xu) for xu in DE_XMAS_SOURCES]
+            xfuts = [
+                xpool.submit(scrape_christkindlmaerkte_state, slug, su, 8)
+                for slug, su in ckm_state_urls
+            ]
             for xfut in as_completed(xfuts):
-                st_wmd["total_urls"] += 1
                 try:
-                    xfetched, xok = xfut.result()
-                    if xok:
-                        st_wmd["ok_urls"] += 1
-                    st_wmd["raw_found"] += len(xfetched)
+                    xfetched, xok, xtot = xfut.result()
+                    st_ckm["ok_urls"] += xok
+                    st_ckm["total_urls"] += xtot
+                    st_ckm["raw_found"] += len(xfetched)
                     raw_items.extend(xfetched)
                 except Exception as exc:
-                    print(f"[err]  wmd worker -> {exc}")
+                    print(f"[err]  ckm worker -> {exc}")
 
     # 2. Официальные городские афиши (с автопоиском ссылки календаря на сайте города, если прямой путь изменился)
     st_mun = source_stats.setdefault("municipal", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
@@ -4536,7 +4934,7 @@ def main():
         except Exception:
             pass
 
-    geocoder = Geocoder(max_city_calls=120, max_street_calls=30)
+    geocoder = Geocoder(max_city_calls=180, max_street_calls=30)
 
     ru_texts_to_translate = []
     for it in raw_items:
