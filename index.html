@@ -436,6 +436,8 @@
 
     const I18N = {
       ru: {
+        timeUnknown: 'время уточняйте',
+        timeFrom: 'с',
         subtitle: 'Барахолки и ярмарки',
         addBtn: '+ Своё',
         shareBtn: 'Поделиться',
@@ -503,6 +505,8 @@
         weekdays: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
       },
       ua: {
+        timeUnknown: 'час уточнюйте',
+        timeFrom: 'з',
         subtitle: 'Барахолки та ярмарки',
         addBtn: '+ Своє',
         shareBtn: 'Поділитися',
@@ -570,6 +574,8 @@
         weekdays: ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
       },
       de: {
+        timeUnknown: 'Zeit bitte prüfen',
+        timeFrom: 'ab',
         subtitle: 'Floh- & Jahrmärkte',
         addBtn: '+ Neu',
         shareBtn: 'Teilen',
@@ -637,6 +643,8 @@
         weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa']
       },
       nl: {
+        timeUnknown: 'tijd onbekend',
+        timeFrom: 'vanaf',
         subtitle: 'Rommel- & jaarmarkten',
         addBtn: '+ Nieuw',
         shareBtn: 'Delen',
@@ -849,6 +857,14 @@
     let radiusCircle = null;
     let centerMarker = null;
     let eventMarkersLayer = null;
+
+    // Время приходит из events.json как "HH:MM – HH:MM", "HH:MM+" (только начало) или "" (неизвестно).
+    function formatEventTime(raw) {
+      const v = String(raw || '').trim();
+      if (!v) return t('timeUnknown');
+      const m = v.match(/^(\d{1,2}:\d{2})\+$/) || v.match(/^с\s+(\d{1,2}:\d{2})$/);
+      return m ? `${t('timeFrom')} ${m[1]}` : v;
+    }
 
     function t(key) {
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ru[key] || key;
@@ -1566,7 +1582,7 @@
                 <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <span class="text-sm font-extrabold text-white">📅 ${escapeHtml(formattedDate)}</span>
                   <span class="text-slate-600">·</span>
-                  <span class="text-xs font-semibold text-slate-300">🕒 ${escapeHtml(ev.time || '11:00 – 17:00')}</span>
+                  <span class="text-xs font-semibold text-slate-300">🕒 ${escapeHtml(formatEventTime(ev.time))}</span>
                 </div>
                 <div class="flex flex-wrap items-baseline gap-x-1 leading-snug">
                   <span class="text-xs">📍</span>
@@ -1707,7 +1723,7 @@
                 <span class="px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-700">${escapeHtml(distText)}</span>
               </div>
               <div class="text-sm font-extrabold leading-snug">${escapeHtml(titleText)}</div>
-              <div class="text-xs font-semibold text-slate-700">📅 ${escapeHtml(formattedDate)} · ${escapeHtml(ev.time || '11:00 – 17:00')}</div>
+              <div class="text-xs font-semibold text-slate-700">📅 ${escapeHtml(formattedDate)} · ${escapeHtml(formatEventTime(ev.time))}</div>
               <div class="text-xs text-slate-600">📍 ${escapeHtml(locationLine)}</div>
               <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="block text-center py-2 px-2.5 rounded-lg bg-slate-900 text-white text-xs font-bold no-underline">${escapeHtml(t('btnRoute'))}</a>
             </div>

@@ -1802,6 +1802,62 @@ CITY_STOP_RE = re.compile(
     r"ab|am|im|in|bei|von|bis|Uhr|Sa\.|So\.|Mo\.|Di\.|Mi\.|Do\.|Fr\.)\b",
     re.I,
 )
+# Хвосты, начинающиеся с основы слова (Flohmarkt, Frauenflohmarkt, Nord-Flohmarkt, Trödelmärkte, Schwarzmaerkte, Veranstaltungs-...).
+# В CITY_STOP_RE такие слова не ловились: после альтернативы стоит \\b, а «Floh» внутри «Flohmarkt» границы слова не даёт.
+CITY_STEM_RE = re.compile(
+    r"\s+\S*(?:floh|trödel|troedel|schwarzm|veranstalt|antikm|weihnachtsm|plakatier)\S*.*$",
+    re.I,
+)
+_CITY_PREFIX_WORDS = {
+    "bad", "sankt", "st.", "neu", "groß", "gross", "klein", "hann.", "lutherstadt",
+    "bergisch", "schwäbisch", "königs", "hohen", "ober", "unter", "nieder", "alt",
+    "hansestadt", "heilbad", "ostseebad", "nordseebad", "seebad", "kloster", "markt",
+    "kurort", "luftkurort", "flecken", "universitätsstadt",
+}
+_CITY_CONNECTORS = {
+    "am", "an", "im", "in", "ob", "bei", "vor", "vorm", "vom", "zum", "zur", "der", "die", "den", "dem",
+    "auf", "unter", "über", "ot", "(", "-", "/",
+}
+# безобидные вторые слова (части названия/района), которые не режем
+_CITY_KEEP_SECOND = {"land", "tiengen", "nahe", "süd", "nord", "ost", "west", "mitte", "altstadt", "stadt"}
+
+
+def _is_city_connector(tok: str) -> bool:
+    low = tok.lower()
+    return low in _CITY_CONNECTORS or len(low) == 1 or bool(re.match(r"^[a-zäöü]{1,2}\.", low))
+
+
+def collapse_city_tail(city: str, aggressive: bool = False) -> str:
+    """Отсекает хвост-организатора после названия города («Bad Dürkheim Andreas Hövelmeyer Neu» -> «Bad Dürkheim»).
+    Допустимые хвосты: «am Main», «an der Weinstraße», «a.d. Isar», «(Bergstraße)», «OT ...» —
+    связки плюс одно слово-название. aggressive=True режет и двухсловные остатки; нужен для источников,
+    где за городом сразу идёт текст организатора (marktcom, meine-flohmarkt-termine, krencky, brauns)."""
+    tokens = (city or "").replace(";", " ").split()
+    if len(tokens) < 2:
+        return " ".join(tokens)
+    if normalize_de_ascii(" ".join(tokens).lower()) in CITY_COORDS:
+        return " ".join(tokens)
+    n_pref = 2 if tokens[0].lower() in _CITY_PREFIX_WORDS else 1
+    if len(tokens) <= n_pref:
+        return " ".join(tokens)
+    head = tokens[:n_pref]
+    rest = tokens[n_pref:]
+    if rest[0].startswith("(") or _is_city_connector(rest[0]):
+        keep, k = [], 0
+        while k < len(rest) and (_is_city_connector(rest[k]) or rest[k].startswith("(")) and not re.search(r"\d", rest[k]):
+            keep.append(rest[k]); k += 1
+        if k < len(rest) and not re.search(r"\d", rest[k]) and not (keep and keep[-1].startswith("(")):
+            keep.append(rest[k])
+        return " ".join(head + keep)
+    if any(re.search(r"\d", t) for t in rest):
+        return " ".join(head)
+    if len(rest) == 1 and rest[0].lower() in _CITY_KEEP_SECOND:
+        return " ".join(tokens)
+    if aggressive or len(rest) >= 2:
+        return " ".join(head)
+    return " ".join(tokens)
+
+
 ALLCAPS_TAIL_RE = re.compile(r"\s+[A-ZÄÖÜ]{2,}(?:\s+[A-ZÄÖÜ]{2,})+.*$")
 
 KNOWN_CITIES_BY_LEN = sorted(CITY_COORDS.keys(), key=len, reverse=True)
@@ -1913,7 +1969,7 @@ def extract_landmark(text: str) -> str:
     return ""
 
 
-def clean_city_name(raw_city: str) -> str:
+def clean_city_name(raw_city: str, strict: bool = False) -> str:
     city = (raw_city or "").strip(" ,.-|/:;*")
     low_init = city.lower()
     low_init_uml = normalize_de_ascii(low_init)
@@ -1921,7 +1977,10 @@ def clean_city_name(raw_city: str) -> str:
         if " " in known and (low_init == known or low_init.startswith(known + " ") or low_init_uml == known or low_init_uml.startswith(known + " ")):
             return city[:len(known)].strip()
     city = CITY_STOP_RE.split(city)[0].strip(" ,.-|/:;*")
+    city = CITY_STEM_RE.sub("", city).strip(" ,.-|/:;*")
     city = ALLCAPS_TAIL_RE.sub("", city).strip(" ,.-|/:;*")
+    if strict:
+        city = collapse_city_tail(city, aggressive=True)
 
     parts = [p.strip() for p in city.split(",") if p.strip()]
     if parts:
@@ -1955,6 +2014,8 @@ def clean_city_name(raw_city: str) -> str:
         "bad kreuzanch": "Bad Kreuznach",
         "hann": "Hann. Münden",
         "osanbrück": "Osnabrück",
+        "rothenburg o": "Rothenburg ob der Tauber",
+        "rothenburg o. d": "Rothenburg ob der Tauber",
         "hamburg-st": "Hamburg",
         "berlin-prenzlauer": "Berlin",
     }
@@ -3022,7 +3083,10 @@ def parse_any_german_date(text: str, ref_year: int = 2026):
     return None
 
 
-def parse_time(text: str, default_time: str = "11:00 – 17:00") -> str:
+def parse_time(text: str, default_time: str = "") -> str:
+    """Возвращает интервал "HH:MM – HH:MM", "HH:MM+" (только начало) или "" (время неизвестно).
+    default_time оставлен для совместимости и намеренно игнорируется: придуманное время
+    выглядит в карточке как факт, поэтому клиент показывает «время уточняйте»."""
     for m in TIME_RE.finditer(text or ""):
         t1 = m.group(1).replace(".", ":")
         t2 = m.group(2).replace(".", ":")
@@ -3041,17 +3105,17 @@ def parse_time(text: str, default_time: str = "11:00 – 17:00") -> str:
     m_single = SINGLE_TIME_UHR_RE.search(text)
     if m_single:
         if m_single.group(1):
-            return f"с {int(m_single.group(1)):02d}:{m_single.group(2)}"
+            return f"{int(m_single.group(1)):02d}:{m_single.group(2)}+"
         if m_single.group(3):
-            return f"с {int(m_single.group(3)):02d}:00"
+            return f"{int(m_single.group(3)):02d}:00+"
     for ln in (text or "").splitlines():
         m_bare = BARE_TIME_LINE_RE.match(ln)
         if m_bare:
             h1, min1 = int(m_bare.group(1)), m_bare.group(2)
             if m_bare.group(3):
                 return f"{h1:02d}:{min1} – {int(m_bare.group(3)):02d}:{m_bare.group(4)}"
-            return f"с {h1:02d}:{min1}"
-    return default_time
+            return f"{h1:02d}:{min1}+"
+    return ""
 
 
 def ru_city_to_de(ru_name: str) -> str:
@@ -3501,7 +3565,7 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             plz = m_plz.group(1)
             if not is_nrw_plz(plz):
                 continue
-            city = clean_city_name(m_plz.group(2))
+            city = clean_city_name(m_plz.group(2), strict=True)
         elif cat == "christmas":
             city = find_known_city_in_text(text)
 
@@ -3558,7 +3622,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
         after_plz = text[m_plz.end() - len(m_plz.group(2)):]
         after_plz = re.split(r"\bVeranstalter\s*:", after_plz)[0].strip(" .,-")
-        city = clean_city_name(after_plz)
+        city = clean_city_name(after_plz, strict=True)
         if not city:
             continue
 
@@ -3630,7 +3694,7 @@ def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
         if not is_nrw_plz(plz):
             continue
 
-        city = clean_city_name(m_plz.group(2))
+        city = clean_city_name(m_plz.group(2), strict=True)
         if not city:
             continue
 
@@ -3685,7 +3749,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             continue
 
         plz = m_plz.group(1)
-        city = clean_city_name(m_plz.group(2))
+        city = clean_city_name(m_plz.group(2), strict=True)
         if not city or len(city) < 2:
             continue
 
