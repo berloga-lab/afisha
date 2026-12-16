@@ -1533,6 +1533,9 @@ HARD_SPAM_KEYWORDS = (
     "plaats dan hier", "zin om een markt", "gratis uitjes", "kerststallenroutes",
     "borgen in groningen", "santa run", "kerstwandeling", "kerstsamenzang",
     "heel veel aanbod", "mode bewonderen", "markeer zondag", "uw banner hier", "bewerbung für einen standplatz",
+    "tentoonstelling", "new voices", "mondriaaan", "militaire muziek", "zet alvast in je agenda",
+    "intratuin", "tuincentrum", "amsterdam light festival",
+    "flohmarktladen", "regalvermietung", "shop-verkauf", "weihnachtsausstellung",
 )
 
 # Слова, которые считаются спамом ТОЛЬКО если в заголовке нет явного названия ярмарки/рынка
@@ -1652,7 +1655,7 @@ NON_STREET_WORDS = {
 }
 
 EVENT_WORDS_NOT_STREET = (
-    "flohmarkt", "trödel", "weihnacht", "jahrmarkt", "basar", "börse", "kirmes", "stadtfest",
+    "flohmarkt", "trödel", "weihnacht", "christkindl", "adventskalender", "jahrmarkt", "basar", "börse", "kirmes", "stadtfest",
 )
 
 MARKET_TITLE_WORDS = (
@@ -1673,7 +1676,7 @@ PLZ_CITY_RE = re.compile(r"\b(\d{5})[\s,\-–]+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß
 STREET_RE = re.compile(
     r"\b((?:(?:[Aa]n\s+der|[Aa]m|[Aa]uf\s+der|[Aa]uf\s+dem|[Ii]m|[Ii]n\s+der|[Uu]nter\s+den|[Vv]or\s+dem|[Zz]u\s+den|[Zz]um|[Zz]ur)\s+)?"
     r"(?:[A-ZÄÖÜ][a-zäöüß\-]+\s+)?"
-    r"[A-ZÄÖÜ][a-zäöüß\-]*(?:[Ss]traße|[Ss]trasse|[Ss]tr\.|[Ww]eg|[Pp]latz|[Aa]llee|[Rr]ing|[Dd]amm|[Cc]haussee|[Gg]asse|(?<![äÄ])[Uu]fer|[Bb]rücke|[Bb]ruecke|[Zz]iegelei)"
+    r"[A-ZÄÖÜ][a-zäöüß\-]*(?:[Ss]traße|[Ss]trasse|[Ss]tr\.|[Ww]eg|[Pp]latz|[Aa]llee|[Rr]ing|[Dd]amm|[Cc]haussee|[Gg]asse|(?<![äÄ])[Uu]fer|[Bb]rücke|[Bb]ruecke|[Zz]iegelei)\b"
     r"(?:\s+[1-9]\d{0,3}(?!\d)[a-zA-Z]?(?!\w))?)"
 )
 
@@ -1695,7 +1698,7 @@ LANDMARK_RE = re.compile(
     r"Trabrennbahn|Pferderennbahn|Rennbahn|Autokino|MediaPark|Kurpark|Schützenplatz|Schützenhalle|"
     r"Festplatz|Kirmesplatz|Ruhr[-\s]Universität|Ruhr\s+Uni|Messehalle|Areal\s+Böhler|"
     r"Schloss\s+Bad\s+[A-ZÄÖÜ][a-zäöüß\-]+|"
-    r"Schloss\s+(?!alle\b|Bad\b|und\b|mit\b|in\b|im\b|am\b|an\b|auf\b|die\b|der\b|das\b)[A-ZÄÖÜ][a-zäöüß\-]+|"
+    r"Schloss\s+(?!alle\b|Bad\b|und\b|mit\b|in\b|im\b|am\b|an\b|auf\b|die\b|der\b|das\b|Weihnachtsmarkt\b|Weihnachts\w*\b|Romantischer\b)[A-ZÄÖÜ][a-zäöüß\-]+|"
     r"Burg\s+(?!alle\b|und\b|mit\b|in\b|im\b|am\b|an\b|auf\b|die\b|der\b|das\b)[A-ZÄÖÜ][a-zäöüß\-]+|"
     r"Möbel\s+Roller|Möbel\s+Ostermann|POCO|IKEA|Edeka\s+Center|Kaufland|Marktkauf|Globus|toom|OBI|Bauhaus|Hagebaumarkt|Hornbach|Real)\b",
     re.I,
@@ -2178,15 +2181,17 @@ def build_event_desc_meta(category: str, indoor: bool, raw_text: str = "", title
 
     is_free = any(w in combined for w in ("eintritt frei", "бесплатно", "gratis entree", "gratis toegang"))
     org = ""
-    m_org = re.search(r"Veranstalter\s*:\s*([A-Za-zÄÖÜäöüß0-9\-&., ]{3,45})", raw_text or "", re.I)
+    m_org = re.search(r"Veranstalter\s*:\s*([A-Za-zÄÖÜäöüß0-9\-&., ]{3,95})", raw_text or "", re.I)
     if m_org:
         cand_org = re.split(
-            r"\b(?:Alle\s+Termine|Weitere\s+Termine|Termine|Termin|Alle|Straße|Str\.|PLZ|Ort|Uhr|Details|Mehr|Zum)\b",
+            r"\b(?:Alle\s+Termine|Weitere\s+Termine|Termine|Termin|Alle|Straße|Str\.|PLZ|Ort|Uhr|Details|Mehr|Zum|https?)\b",
             m_org.group(1),
             flags=re.I,
         )[0].strip(" ,.-|:")
-        cand_org = re.sub(r"\s+Alle$", "", cand_org, flags=re.I).strip(" ,.-|:")
-        if len(cand_org) >= 3:
+        cand_org = re.sub(r"\s+(?:alle?|a\.)$", "", cand_org, flags=re.I).strip(" ,.-|:")
+        if len(cand_org) > 52:
+            cand_org = cand_org[:52].rsplit(" ", 1)[0].strip(" ,.-|:")
+        if len(cand_org) >= 3 and cand_org.lower() not in ("https", "http", "www", "gmbh", "ug", "gbr", "e.v", "e. v", "verein", "markt"):
             org = cand_org
 
     return dk, is_free, org
@@ -2366,28 +2371,48 @@ def discover_new_market_sites(today: date) -> dict:
 
 _GENERIC_EVENT_TITLES = {
     "vlooienmarkt", "rommelmarkt", "snuffelmarkt", "kerstmarkt", "weihnachtsmarkt",
+    "weihnacht", "weihnachtsstadt", "christkindlmarkt", "christkindlesmarkt", "christkindelmarkt",
+    "christkindl-markt", "adventsmarkt", "weihnachtszauber", "weihnachtstreff", "wintertreff",
     "flohmarkt", "trödelmarkt", "jaarmarkt", "braderie", "mega vlooienmarkt",
     "xxl vlooienmarkt", "binnenrommelmarkt", "wintermarkt", "winterliches", "winterwochen",
 }
 _DISTINCTIVE_STOPWORDS = {
     "markt", "flohmarkt", "trödelmarkt", "weihnachtsmarkt", "kerstmarkt", "rommelmarkt",
     "vlooienmarkt", "snuffelmarkt", "jaarmarkt", "wintermarkt", "winter", "winters",
-    "winterliches", "weihnachten", "kerst", "grote", "kleine", "gezellige", "grosser",
-    "großer", "centrum", "binnen", "overdekte", "overdekt", "super", "events", "event",
-    "festival", "feest", "dagen", "weekend", "beurs", "marktplatz", "plein", "straat",
+    "winterliches", "weihnachten", "weihnacht", "weihnachtsstadt", "christkindlmarkt",
+    "christkindlesmarkt", "christkindelmarkt", "adventsmarkt", "innenstadt", "city",
+    "kerst", "grote", "kleine", "gezellige", "grosser", "großer", "centrum", "binnen",
+    "overdekte", "overdekt", "super", "events", "event", "festival", "feest", "dagen",
+    "weekend", "beurs", "marktplatz", "plein", "straat", "traditionelle", "traditioneller",
 }
 
 
 def _is_generic_title_for_city(title: str, city: str) -> bool:
     t = re.sub(r"[^\w\s-]", "", (title or "").lower()).strip()
-    t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"\b202\d\b", "", t)
+    t = re.sub(r"\s+", " ", t).strip()
     if t in _GENERIC_EVENT_TITLES:
         return True
     c = (city or "").lower().strip()
     if c:
-        t_no_c = re.sub(r"\b" + re.escape(c) + r"\b", "", t).strip(" -–:,")
-        t_no_c = re.sub(r"^(?:in|am|an|im|bij|op|van|oud)\s+|\s+(?:in|am|an|im|bij|op|van|oud)$", "", t_no_c).strip()
-        if t_no_c in _GENERIC_EVENT_TITLES or len(t_no_c) <= 3:
+        c_words = [w for w in re.findall(r"[a-zäöüßà-ÿ]{4,}", c)]
+        c_stems = set()
+        for cw in c_words:
+            c_stems.add(cw)
+            if len(cw) >= 5:
+                c_stems.add(cw[:5])
+                c_stems.add(cw.rstrip("en") or cw[:4])
+        t_no_c = re.sub(r"\b" + re.escape(c) + r"\b", "", t)
+        rem_words = []
+        for w in t_no_c.split():
+            w_clean = w.strip("-–:,")
+            if not w_clean or w_clean in ("der", "die", "das", "in", "am", "an", "im", "bij", "op", "van", "oud", "innenstadt", "city", "traditionelle", "traditioneller"):
+                continue
+            if any(len(st) >= 4 and w_clean.startswith(st) for st in c_stems):
+                continue
+            rem_words.append(w_clean)
+        t_rem = " ".join(rem_words).strip()
+        if not t_rem or t_rem in _GENERIC_EVENT_TITLES or len(t_rem) <= 3:
             return True
     return False
 
@@ -2426,8 +2451,16 @@ def _merge_event_into(prev: dict, ev: dict) -> None:
         prev["free"] = True
     if ev.get("org") and not prev.get("org"):
         prev["org"] = ev["org"]
-    if ev.get("u") and not prev.get("u"):
-        prev["u"] = ev["u"]
+    if ev.get("u"):
+        if not prev.get("u"):
+            prev["u"] = ev["u"]
+        else:
+            p_path = urlparse("https://" + prev["u"].removeprefix("https://").removeprefix("http://")).path.strip("/")
+            c_path = urlparse("https://" + ev["u"].removeprefix("https://").removeprefix("http://")).path.strip("/")
+            p_generic = (not p_path) or p_path.startswith("deutschland/") or p_path.endswith(".aspx")
+            c_generic = (not c_path) or c_path.startswith("deutschland/") or c_path.endswith(".aspx")
+            if p_generic and not c_generic:
+                prev["u"] = ev["u"]
     if prev.get("dk") in ("floh", "fair", "xmas") and ev.get("dk") not in (None, "floh", "fair", "xmas"):
         prev["dk"] = ev["dk"]
 
@@ -2537,8 +2570,9 @@ def deduplicate_and_merge_events(events: list[dict]) -> list[dict]:
             p_toks = _distinctive_tokens(p_title, prev.get("city", ""))
 
             same_source = (prev.get("source") or "") == (ev.get("source") or "")
+            date_nested = c_start == p_start or (c_start >= p_start and c_end <= p_end) or (p_start >= c_start and p_end <= c_end)
             should_merge = False
-            if not same_source and (p_gen or c_gen) and (c_start == p_start or (c_start >= p_start and c_end <= p_end) or (p_start >= c_start and p_end <= c_end)):
+            if not same_source and p_gen and c_gen and date_nested:
                 should_merge = True
             elif not same_source and p_toks and c_toks and (p_toks & c_toks):
                 should_merge = True
@@ -3103,20 +3137,28 @@ def parse_time(text: str, default_time: str = "") -> str:
     if m_uhr:
         h1, min1 = int(m_uhr.group(1)), m_uhr.group(2) or "00"
         h2, min2 = int(m_uhr.group(3)), m_uhr.group(4) or "00"
-        return f"{h1:02d}:{min1} – {h2:02d}:{min2}"
+        if 5 <= h1 <= 23 and 6 <= h2 <= 23 and (h2 > h1 or (h2 == h1 and int(min2) > int(min1))):
+            return f"{h1:02d}:{min1} – {h2:02d}:{min2}"
     m_single = SINGLE_TIME_UHR_RE.search(text)
     if m_single:
         if m_single.group(1):
-            return f"{int(m_single.group(1)):02d}:{m_single.group(2)}+"
+            h1, m1 = int(m_single.group(1)), int(m_single.group(2))
+            if 5 <= h1 <= 23 and 0 <= m1 <= 59:
+                return f"{h1:02d}:{m1:02d}+"
         if m_single.group(3):
-            return f"{int(m_single.group(3)):02d}:00+"
+            h1 = int(m_single.group(3))
+            if 5 <= h1 <= 23:
+                return f"{h1:02d}:00+"
     for ln in (text or "").splitlines():
         m_bare = BARE_TIME_LINE_RE.match(ln)
         if m_bare:
             h1, min1 = int(m_bare.group(1)), m_bare.group(2)
-            if m_bare.group(3):
-                return f"{h1:02d}:{min1} – {int(m_bare.group(3)):02d}:{m_bare.group(4)}"
-            return f"{h1:02d}:{min1}+"
+            if 5 <= h1 <= 23 and 0 <= int(min1) <= 59:
+                if m_bare.group(3):
+                    h2, min2 = int(m_bare.group(3)), m_bare.group(4)
+                    if 6 <= h2 <= 23 and (h2 > h1 or (h2 == h1 and int(min2) > int(min1))):
+                        return f"{h1:02d}:{min1} – {h2:02d}:{min2}"
+                return f"{h1:02d}:{min1}+"
     return ""
 
 
@@ -3144,7 +3186,7 @@ NL_JUNK_TITLE_RE = re.compile(
     r"tickets?|lees\s+verder|toon\s+info|bekijk\s+evenement|favorite_border|uitgelicht|"
     r"mehr\s+erfahren|privacy\s+en\s+cookies|bereikbaarheidspagina|"
     r"van\s+(?:zaterdag|zondag|vrijdag|maandag|dinsdag|woensdag|donderdag)|"
-    r"alle\s+evenementen\b.*|de\s+\d+\s+leukste\b.*|overzicht\s+van\s+uitjes\b.*|"
+    r"alle\s+evenementen\b.*|evenement\s+in\s+.*|tentoonstelling\b.*|de\s+\d+\s+leukste\b.*|overzicht\s+van\s+uitjes\b.*|"
     r"verrassend\s+er\s+op\s+uit\b.*|"
     r"(?:kerstmarkten|markten|rommelmarkten|vlooienmarkten)(?:\s*(?:en|&)\s*(?:kerstfairs|fairs))?\s+in\s+"
     r"(?:utrecht|groningen|flevoland|noord-holland|zuid-holland|gelderland|overijssel|limburg|noord-brabant|drenthe|friesland|zeeland|nederland)\b.*|"
@@ -3277,11 +3319,12 @@ def clean_nl_title(raw_title: str, city: str) -> str:
     return t[:110]
 
 
-def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, fallback_city: str = "", strict_market_filter: bool = False) -> list[dict]:
+def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, fallback_city: str = "", strict_market_filter: bool = False, page_url: str = "") -> list[dict]:
     """Универсальный парсер нидерландских барахолок, ярмарок и рождественских рынков."""
     results = []
     seen_local = set()
     ref_year = datetime.now(TZ).year
+    base_u = page_url or f"https://{source_domain}/"
 
     # 1. Проверяем JSON-LD Event (visitzuidlimburg.nl, kerststadvalkenburg.nl и др.)
     for script_tag in soup.find_all("script", type="application/ld+json"):
@@ -3355,6 +3398,7 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
                         "category": cat,
                         "description": "",
                         "source": source_domain,
+                        "url": jsonld_event_url(node, base_u),
                         "raw_text": combined[:400],
                     })
         except Exception:
@@ -3506,6 +3550,7 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
             "category": cat,
             "description": "",
             "source": source_domain,
+            "url": event_link(block, base_u) or base_u,
             "raw_text": text[:400],
         })
 
@@ -3516,17 +3561,21 @@ _LINK_SKIP_RE = re.compile(r"^(?:mailto:|tel:|javascript:|#)|impressum|datenschu
 
 
 def event_link(block, base_url: str) -> str:
-    """Ссылка на страницу события внутри блока. Берём только однозначную ссылку:
+    """Ссылка на страницу события внутри блока (или сам блок, если это <a>). Берём только однозначную ссылку:
     если в блоке несколько разных адресов — предпочитаем один адрес с того же сайта, иначе возвращаем ""
     (лучше вообще без ссылки, чем со ссылкой на чужое событие)."""
+    base_clean = (base_url or "").split("#")[0].rstrip("/")
     base_host = urlparse(base_url).netloc.replace("www.", "")
+    anchors = ([block] if getattr(block, "name", None) == "a" and block.get("href") else []) + list(block.find_all("a", href=True))
     found = []
-    for a in block.find_all("a", href=True):
+    for a in anchors:
         raw = (a.get("href") or "").strip()
         if not raw or _LINK_SKIP_RE.search(raw):
             continue
         full = urljoin(base_url, raw).split("#")[0]
         if not full.startswith("http"):
+            continue
+        if full.rstrip("/") == base_clean:
             continue
         if full not in found:
             found.append(full)
@@ -3534,6 +3583,15 @@ def event_link(block, base_url: str) -> str:
         return found[0]
     same = [u for u in found if urlparse(u).netloc.replace("www.", "") == base_host]
     return same[0] if len(same) == 1 else ""
+
+
+def jsonld_event_url(node: dict, base_url: str) -> str:
+    raw = node.get("url")
+    if isinstance(raw, str) and raw.strip():
+        full = urljoin(base_url, raw.strip()).split("#")[0]
+        if full.startswith("http") and not _LINK_SKIP_RE.search(full):
+            return full
+    return (base_url or "").split("#")[0]
 
 
 def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
@@ -3765,7 +3823,7 @@ def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     return results
 
 
-def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
+def parse_brauns(soup: BeautifulSoup, default_cat: str, page_url: str = "https://www.braunsmaerkte.de/termine") -> list[dict]:
     results = []
     seen_local = set()
 
@@ -3858,13 +3916,14 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "category": classify_category(window_text, default_cat, title=title),
             "description": "",
             "source": "braunsmaerkte.de",
+            "url": page_url,
             "raw_text": window_text,
         })
 
     return results
 
 
-def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str) -> list[dict]:
+def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str, page_url: str = "") -> list[dict]:
     results = []
     seen_local = set()
     ref_year = datetime.now(TZ).year
@@ -3925,6 +3984,7 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str) -> list[dict
             "category": "christmas",
             "description": "",
             "source": "weihnachtsmarkt-deutschland.de",
+            "url": event_link(block, page_url or "https://www.weihnachtsmarkt-deutschland.de/") or page_url,
             "raw_text": text,
         })
 
@@ -3946,6 +4006,7 @@ def parse_christkindlmaerkte(soup: BeautifulSoup, page_url: str = "") -> list[di
     results = []
     seen_local = set()
     ref_year = datetime.now(TZ).year
+    base_u = page_url or "https://www.christkindlmaerkte.com/"
 
     # 1. JSON-LD Event (если есть на странице)
     for script_tag in soup.find_all("script", type="application/ld+json"):
@@ -4008,6 +4069,7 @@ def parse_christkindlmaerkte(soup: BeautifulSoup, page_url: str = "") -> list[di
                         "category": "christmas",
                         "description": "",
                         "source": "christkindlmaerkte.com",
+                        "url": jsonld_event_url(node, base_u),
                         "raw_text": combined[:450],
                     })
         except Exception:
@@ -4086,6 +4148,7 @@ def parse_christkindlmaerkte(soup: BeautifulSoup, page_url: str = "") -> list[di
             "category": "christmas",
             "description": "",
             "source": "christkindlmaerkte.com",
+            "url": event_link(block, base_u) or page_url or base_u,
             "raw_text": text[:450],
         })
 
@@ -4143,6 +4206,7 @@ def parse_christkindlmaerkte(soup: BeautifulSoup, page_url: str = "") -> list[di
                 "category": "christmas",
                 "description": "",
                 "source": "christkindlmaerkte.com",
+                "url": page_url or base_u,
                 "raw_text": win_text[:450],
             })
 
@@ -4297,7 +4361,7 @@ def scrape_christkindlmaerkte_state(slug: str, start_url: str, max_pages: int = 
     return items, ok_urls, total_urls
 
 
-def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_domain: str) -> list[dict]:
+def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_domain: str, page_url: str = "") -> list[dict]:
     """Парсер официальных городских афиш:
     1) JSON-LD Event (schema.org)
     2) HTML-карточки как с датой внутри блока, так и с общим заголовком даты над списком дня (как на coesfeld.de)
@@ -4305,6 +4369,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
     results = []
     seen_local = set()
     ref_year = datetime.now(TZ).year
+    base_u = page_url or f"https://{source_domain}/"
 
     # 1. Встроенная разметка JSON-LD (schema.org/Event)
     for script_tag in soup.find_all("script", type="application/ld+json"):
@@ -4362,6 +4427,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
                         "category": cat,
                         "description": "",
                         "source": source_domain,
+                        "url": jsonld_event_url(node, base_u),
                         "raw_text": combined[:400],
                     })
         except Exception:
@@ -4447,6 +4513,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
             "category": cat,
             "description": "",
             "source": source_domain,
+            "url": event_link(el, base_u) or base_u,
             "raw_text": text[:400],
         })
 
@@ -4652,11 +4719,11 @@ def fetch_source(source_type: str, default_cat: str, url: str) -> tuple[list[dic
         if source_type == "marktcom":
             items = parse_marktcom(soup, default_cat)
         elif source_type == "brauns":
-            items = parse_brauns(soup, default_cat)
+            items = parse_brauns(soup, default_cat, page_url=url)
         elif source_type == "betep":
             items = parse_betep(soup, default_cat)
         elif source_type == "wmd":
-            items = parse_weihnachtsmarkt_de(soup, default_cat)
+            items = parse_weihnachtsmarkt_de(soup, default_cat, page_url=url)
             state_slugs = {
                 "nordrhein-westfalen", "niedersachsen", "bayern", "baden-wuerttemberg",
                 "hessen", "rheinland-pfalz", "schleswig-holstein", "sachsen",
@@ -4679,7 +4746,7 @@ def fetch_source(source_type: str, default_cat: str, url: str) -> tuple[list[dic
                 try:
                     r_sub = http_get(sub_u, timeout=12)
                     if r_sub.status_code == 200:
-                        items.extend(parse_weihnachtsmarkt_de(BeautifulSoup(r_sub.text, "html.parser"), default_cat))
+                        items.extend(parse_weihnachtsmarkt_de(BeautifulSoup(r_sub.text, "html.parser"), default_cat, page_url=sub_u))
                     time.sleep(0.12)
                 except Exception:
                     pass
@@ -4796,7 +4863,7 @@ def main():
                 if resp.status_code == 200:
                     st_mun["ok_urls"] += 1
                     domain = urlparse(target_url).netloc.lower().removeprefix("www.")
-                    m_items = parse_municipal_calendar(BeautifulSoup(resp.text, "html.parser"), m_city, m_plz, domain)
+                    m_items = parse_municipal_calendar(BeautifulSoup(resp.text, "html.parser"), m_city, m_plz, domain, page_url=target_url)
                     st_mun["raw_found"] += len(m_items)
                     raw_items.extend(m_items)
                     print(f"[ok]   municipal ({m_city} - {target_url}) -> найдено {len(m_items)}")
@@ -4838,6 +4905,7 @@ def main():
                     domain,
                     fallback_city=nl_fallback_city,
                     strict_market_filter=use_strict,
+                    page_url=nl_url,
                 )
                 # Заходим на внутренние страницы событий только для сайтов, где список требует добора подстраниц
                 if any(k in domain for k in ("valkenburg", "rommelmarkten", "vlooienmarkten", "animo", "snuffelmarkt", "mikado", "vitalis", "bb-evenementen")):
@@ -4861,6 +4929,7 @@ def main():
                                         nl_cat,
                                         domain,
                                         fallback_city=sub_city,
+                                        page_url=sub_u,
                                     )
                                 )
                             time.sleep(0.15)
@@ -4876,6 +4945,18 @@ def main():
         time.sleep(0.25)
 
     # 2c. Вручную проверенные события по Нидерландам
+    manual_nl_urls = {
+        "das-andere-holland.de": "https://www.das-andere-holland.de/weihnachten/weihnachtsmarkte-in-holland",
+        "kerstmarkten.net": "https://www.kerstmarkten.net/nederland/",
+        "uitzinnig.nl": "https://www.uitzinnig.nl/kerstmarkten.aspx",
+        "iamsterdam.com": "https://www.iamsterdam.com/uit/agenda",
+        "visitoost.nl": "https://www.visitoost.nl/",
+        "anwb.nl": "https://www.anwb.nl/",
+        "rodi.nl": "https://www.rodi.nl/",
+        "bartsboekje.com": "https://www.bartsboekje.com/",
+        "yourlittleblackbook.me": "https://www.yourlittleblackbook.me/",
+        "reischeck.nl": "https://www.reischeck.nl/",
+    }
     for m_city, m_title, m_venue, m_cat, m_indoor, m_time, m_start, m_end, m_src in MANUAL_NL_EVENTS:
         raw_items.append({
             "title": m_title,
@@ -4890,6 +4971,7 @@ def main():
             "category": m_cat,
             "description": "",
             "source": m_src,
+            "url": manual_nl_urls.get(m_src, f"https://{m_src}/"),
             "raw_text": m_title,
         })
 
@@ -5045,9 +5127,9 @@ def main():
                 st_disc["ok_urls"] += 1
                 c_soup = BeautifulSoup(r_c.text, "html.parser")
                 if c_country == "NL":
-                    c_items = parse_nl_markets(c_soup, "flohmarkt", c_dom, fallback_city="", strict_market_filter=True)
+                    c_items = parse_nl_markets(c_soup, "flohmarkt", c_dom, fallback_city="", strict_market_filter=True, page_url=c_url)
                 else:
-                    c_items = parse_mft(c_soup, "flohmarkt") or parse_weihnachtsmarkt_de(c_soup, "christmas")
+                    c_items = parse_mft(c_soup, "flohmarkt") or parse_weihnachtsmarkt_de(c_soup, "christmas", page_url=c_url)
                 st_disc["raw_found"] += len(c_items)
                 raw_items.extend(c_items)
                 print(f"[ok]   discovered ({c_dom}) -> найдено {len(c_items)}")

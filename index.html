@@ -25,10 +25,6 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Ccircle cx='64' cy='64' r='44' fill='none' stroke='%23f97316' stroke-width='8'/%3E%3Ccircle cx='64' cy='64' r='22' fill='none' stroke='%23f97316' stroke-width='5' stroke-opacity='0.65'/%3E%3Ccircle cx='64' cy='64' r='10' fill='%23f97316'/%3E%3C/svg%3E"
   />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
   <script src="https://cdn.tailwindcss.com"></script>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
@@ -42,7 +38,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
           },
         },
       },
@@ -69,7 +65,7 @@
     .leaflet-popup-content-wrapper {
       border-radius: 16px;
       padding: 4px;
-      font-family: 'Inter', sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
     .custom-div-icon {
       background: transparent;
@@ -95,7 +91,7 @@
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      font-family: 'Inter', sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       font-weight: 800;
       border: 2.5px solid #ffffff;
       box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.28), 0 6px 14px rgba(0, 0, 0, 0.5);
@@ -829,6 +825,8 @@
     ];
 
     const STORAGE_KEY_SAVED = 'afisha_nrw_saved_v4';
+    const STORAGE_KEY_SAVED_ITEMS = 'marktradar_saved_items_v1';
+    const STORAGE_KEY_CUSTOM = 'marktradar_custom_events_v1';
     const STORAGE_KEY_LANG = 'marktradar_lang_v1';
 
     function detectDefaultLang() {
@@ -846,7 +844,9 @@
     const state = {
       lang: detectDefaultLang(),
       events: [],
+      customEvents: [],
       savedIds: [],
+      savedItems: {},
       updatedAtRaw: '',
       center: { name: 'Senden', plz: '48308', lat: 51.8528, lng: 7.4847 },
       radiusKm: 35,
@@ -1014,9 +1014,22 @@
 
     function getEventSourceUrl(ev) {
       let u = String(ev.u || '').trim();
-      if (!u) return '';
-      if (!/^https?:\/\//i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
-      return /^https?:\/\/[\w.-]+\.[a-z]{2,}(?:[\/?#]|$)/i.test(u) ? u : '';
+      if (u) {
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
+        if (/^https?:\/\/[\w.-]+\.[a-z]{2,}(?:[\/?#]|$)/i.test(u)) return u;
+      }
+      let srcName = String(ev.source || '').trim();
+      if (!srcName && ev.description) {
+        const m = String(ev.description).match(/Источник:\s*([^\s·]+)/i);
+        if (m) srcName = m[1];
+      }
+      if (srcName) {
+        let fb = srcName.replace(/^https?:\/\//i, '').replace(/^\/+/, '');
+        if (/^[\w.-]+\.[a-z]{2,}(?:[\/?#]|$)/i.test(fb)) {
+          return 'https://' + fb;
+        }
+      }
+      return '';
     }
 
     function getEventSourceHtml(ev) {
@@ -1309,6 +1322,157 @@
       }, 2800);
     }
 
+    function serializeEventSnapshot(ev) {
+      if (!ev || !ev.id) return null;
+      const fields = [
+        'id', 'country', 'title', 'title_ru', 'title_ua', 'title_de', 'title_nl',
+        'category', 'city', 'venue', 'date', 'endDate', 'time', 'indoor',
+        'lat', 'lng', 'dk', 'source', 'u', 'org', 'free', 'description',
+        'description_ru', 'description_ua', 'description_de', 'description_nl'
+      ];
+      const snap = {};
+      for (const k of fields) {
+        if (ev[k] !== undefined && ev[k] !== null && ev[k] !== '') {
+          snap[k] = ev[k];
+        }
+      }
+      snap.id = ev.id;
+      snap.indoor = Boolean(ev.indoor);
+      snap.lat = Number(ev.lat);
+      snap.lng = Number(ev.lng);
+      return snap;
+    }
+
+    function normalizeMatchTitle(str) {
+      return String(str || '').toLowerCase().replace(/[^a-z0-9äöüßà-ÿа-яёіїє]+/gi, '').slice(0, 26);
+    }
+
+    function saveSavedIds() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(state.savedIds));
+        localStorage.setItem(STORAGE_KEY_SAVED_ITEMS, JSON.stringify(state.savedItems));
+      } catch {}
+    }
+
+    function saveCustomEvents() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(state.customEvents));
+      } catch {}
+    }
+
+    function reconcileSavedAndCustom() {
+      const todayIso = toIsoLocal(new Date());
+
+      // 1. Загружаем сохранённые пользовательские события («+ Своё») и убираем прошедшие
+      let loadedCustom = [];
+      try {
+        const rawCustom = localStorage.getItem(STORAGE_KEY_CUSTOM);
+        const parsed = rawCustom ? JSON.parse(rawCustom) : [];
+        if (Array.isArray(parsed)) {
+          loadedCustom = parsed.filter((ev) => {
+            if (!ev || !ev.id) return false;
+            const endIso = String(ev.endDate || ev.date || '9999-12-31').slice(0, 10);
+            return endIso >= todayIso;
+          });
+        }
+      } catch {}
+      state.customEvents = loadedCustom;
+      saveCustomEvents();
+
+      if (state.customEvents.length > 0) {
+        const existingIds = new Set(state.events.map((e) => e.id));
+        const toPrepend = state.customEvents.filter((c) => !existingIds.has(c.id));
+        if (toPrepend.length > 0) {
+          state.events = [...toPrepend, ...state.events];
+        }
+      }
+
+      // 2. Загружаем список «Поедем» (ID + сохранённые карточки-снимки)
+      let rawIds = [];
+      let rawItems = {};
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_SAVED);
+        const parsedIds = saved ? JSON.parse(saved) : [];
+        if (Array.isArray(parsedIds)) rawIds = parsedIds;
+      } catch {}
+      try {
+        const savedMap = localStorage.getItem(STORAGE_KEY_SAVED_ITEMS);
+        const parsedMap = savedMap ? JSON.parse(savedMap) : {};
+        if (parsedMap && typeof parsedMap === 'object' && !Array.isArray(parsedMap)) {
+          rawItems = parsedMap;
+        }
+      } catch {}
+
+      const byId = new Map();
+      const byFuzzy = new Map();
+      for (const ev of state.events) {
+        byId.set(ev.id, ev);
+        const fKey = `${(ev.country || 'DE').toUpperCase()}|${String(ev.city || '').toLowerCase()}|${String(ev.date || '').slice(0, 10)}|${normalizeMatchTitle(ev.title)}`;
+        if (!byFuzzy.has(fKey)) byFuzzy.set(fKey, ev);
+      }
+
+      const candidateIds = Array.from(new Set([...rawIds, ...Object.keys(rawItems)]));
+      const nextIds = [];
+      const nextItems = {};
+      const seenNext = new Set();
+
+      for (const id of candidateIds) {
+        const fresh = byId.get(id);
+        if (fresh) {
+          const endIso = String(fresh.endDate || fresh.date || '9999-12-31').slice(0, 10);
+          if (endIso >= todayIso && !seenNext.has(fresh.id)) {
+            seenNext.add(fresh.id);
+            nextIds.push(fresh.id);
+            nextItems[fresh.id] = serializeEventSnapshot(fresh);
+          }
+          continue;
+        }
+
+        const snap = rawItems[id];
+        if (!snap || typeof snap !== 'object') {
+          // Устаревший ID без снимка и уже удалённый из базы — очищаем, чтобы счётчик не врал
+          continue;
+        }
+
+        const fKey = `${(snap.country || 'DE').toUpperCase()}|${String(snap.city || '').toLowerCase()}|${String(snap.date || '').slice(0, 10)}|${normalizeMatchTitle(snap.title)}`;
+        const matched = byFuzzy.get(fKey);
+        if (matched) {
+          const endIso = String(matched.endDate || matched.date || '9999-12-31').slice(0, 10);
+          if (endIso >= todayIso && !seenNext.has(matched.id)) {
+            seenNext.add(matched.id);
+            nextIds.push(matched.id);
+            nextItems[matched.id] = serializeEventSnapshot(matched);
+          }
+          continue;
+        }
+
+        const snapEndIso = String(snap.endDate || snap.date || '9999-12-31').slice(0, 10);
+        if (snapEndIso >= todayIso && !seenNext.has(id)) {
+          seenNext.add(id);
+          nextIds.push(id);
+          nextItems[id] = serializeEventSnapshot(snap);
+        }
+      }
+
+      state.savedIds = nextIds;
+      state.savedItems = nextItems;
+      saveSavedIds();
+    }
+
+    function getSavedEventsList() {
+      const todayIso = toIsoLocal(new Date());
+      const byId = new Map(state.events.map((ev) => [ev.id, ev]));
+      const out = [];
+      for (const id of state.savedIds) {
+        const ev = byId.get(id) || state.savedItems[id];
+        if (!ev) continue;
+        const endIso = String(ev.endDate || ev.date || '9999-12-31').slice(0, 10);
+        if (endIso < todayIso) continue;
+        out.push(ev);
+      }
+      return out;
+    }
+
     async function loadEventsData() {
       try {
         const res = await fetch(`./events.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -1325,19 +1489,8 @@
         console.error('Ошибка загрузки events.json:', err);
       }
 
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY_SAVED);
-        state.savedIds = saved ? JSON.parse(saved) : [];
-      } catch {
-        state.savedIds = [];
-      }
+      reconcileSavedAndCustom();
       renderAll();
-    }
-
-    function saveSavedIds() {
-      try {
-        localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(state.savedIds));
-      } catch {}
     }
 
     function getEffectiveDateIso(ev, todayIso) {
@@ -1353,7 +1506,8 @@
       const todayIso = toIsoLocal(new Date());
       const centerCityLow = String(state.center.name || '').trim().toLowerCase();
 
-      const withMeta = state.events.map((ev) => {
+      const sourceEvents = state.category === 'saved' ? getSavedEventsList() : state.events;
+      const withMeta = sourceEvents.map((ev) => {
         const distKm = haversineKm(state.center.lat, state.center.lng, Number(ev.lat), Number(ev.lng)) * ROAD_FACTOR;
         const evCityLow = String(ev.city || '').trim().toLowerCase();
         const isCenterCity = Boolean(centerCityLow && evCityLow && evCityLow === centerCityLow && distKm < 10);
@@ -1371,7 +1525,7 @@
 
       let filtered;
       if (state.category === 'saved') {
-        filtered = withMeta.filter((ev) => state.savedIds.includes(ev.id));
+        filtered = withMeta;
       } else {
         filtered = withMeta.filter((ev) => {
           if (ev.endIso < todayIso) return false;
@@ -1505,7 +1659,7 @@
     function updateControlsUI(filteredCount) {
       applyStaticTranslations();
 
-      document.getElementById('savedCountBadge').textContent = state.savedIds.length;
+      document.getElementById('savedCountBadge').textContent = getSavedEventsList().length;
       document.getElementById('countListBtn').textContent = filteredCount;
       document.getElementById('countMapBtn').textContent = filteredCount;
 
@@ -2015,8 +2169,16 @@
         if (!btn) return;
         const id = btn.dataset.saveId;
         const idx = state.savedIds.indexOf(id);
-        if (idx === -1) state.savedIds.push(id);
-        else state.savedIds.splice(idx, 1);
+        if (idx === -1) {
+          state.savedIds.push(id);
+          const evObj = state.events.find((item) => item.id === id) || state.savedItems[id];
+          if (evObj) {
+            state.savedItems[id] = serializeEventSnapshot(evObj);
+          }
+        } else {
+          state.savedIds.splice(idx, 1);
+          delete state.savedItems[id];
+        }
         saveSavedIds();
         renderAll();
       });
@@ -2031,8 +2193,9 @@
         const cityRaw = document.getElementById('newCity').value.trim();
         await applyCitySearch(cityRaw);
         const todayIso = toIsoLocal(new Date());
-        state.events.unshift({
+        const customEv = {
           id: 'ev-custom-' + Date.now(),
+          country: state.center.lng < 6.0 && state.center.lat > 50.7 ? 'NL' : 'DE',
           title: document.getElementById('newTitle').value.trim(),
           category: document.getElementById('newCategory').value,
           city: state.center.name,
@@ -2044,7 +2207,13 @@
           indoor: false,
           description: '',
           source: ''
-        });
+        };
+        state.events.unshift(customEv);
+        state.customEvents.unshift(serializeEventSnapshot(customEv));
+        saveCustomEvents();
+        state.savedIds.unshift(customEv.id);
+        state.savedItems[customEv.id] = serializeEventSnapshot(customEv);
+        saveSavedIds();
         e.target.reset();
         addModal.classList.add('hidden');
         renderAll();
