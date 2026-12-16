@@ -35,6 +35,9 @@
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
 
   <script>
     tailwind.config = {
@@ -52,9 +55,16 @@
     input[type="range"] {
       accent-color: #f97316;
     }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
     #map {
       width: 100%;
-      height: 62vh;
+      height: 64vh;
       min-height: 460px;
       z-index: 10;
     }
@@ -81,6 +91,36 @@
     .marker-saved {
       border: 3px solid #facc15;
     }
+    .cluster-pin {
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.28), 0 6px 14px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease;
+    }
+    .cluster-sm {
+      width: 38px;
+      height: 38px;
+      font-size: 13px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+    }
+    .cluster-md {
+      width: 44px;
+      height: 44px;
+      font-size: 14px;
+      background: linear-gradient(135deg, #ea580c, #c2410c);
+    }
+    .cluster-lg {
+      width: 50px;
+      height: 50px;
+      font-size: 15px;
+      background: linear-gradient(135deg, #dc2626, #9a3412);
+    }
     .center-pin {
       display: inline-flex;
       align-items: center;
@@ -93,6 +133,7 @@
       font-weight: 800;
       white-space: nowrap;
       border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
       transform: translate(-50%, -50%);
     }
   </style>
@@ -101,7 +142,7 @@
 
   <!-- ШАПКА -->
   <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur border-b border-slate-800">
-    <div class="max-w-3xl mx-auto px-3.5 py-3 flex items-center justify-between gap-2">
+    <div class="max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="w-9 h-9 rounded-xl bg-orange-500/15 border border-orange-500/40 flex items-center justify-center text-lg shrink-0">📡</span>
         <div class="truncate">
@@ -148,35 +189,36 @@
     </div>
   </header>
 
-  <main class="max-w-3xl w-full mx-auto px-3.5 py-3.5 flex-1 space-y-3.5">
+  <main class="max-w-3xl w-full mx-auto px-3.5 py-3 flex-1 space-y-3">
 
-    <!-- 5 ВКЛАДОК КАТЕГОРИЙ -->
-    <nav id="categoryTabs" class="grid grid-cols-5 gap-1.5">
-      <button type="button" data-cat="all" class="cat-tab py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition">
-        <span class="text-base">📌</span>
+    <!-- ГОРИЗОНТАЛЬНОЕ МЕНЮ КАТЕГОРИЙ -->
+    <nav id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
+      <button type="button" data-cat="all" class="cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
+        <span class="text-sm">📌</span>
         <span data-i18n="catAll">Все</span>
       </button>
-      <button type="button" data-cat="flohmarkt" class="cat-tab py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition">
-        <span class="text-base">🛍️</span>
+      <button type="button" data-cat="flohmarkt" class="cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
+        <span class="text-sm">🛍️</span>
         <span data-i18n="catFlohmarkt">Барахолки</span>
       </button>
-      <button type="button" data-cat="christmas" class="cat-tab py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition">
-        <span class="text-base">🎄</span>
+      <button type="button" data-cat="christmas" class="cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
+        <span class="text-sm">🎄</span>
         <span data-i18n="catChristmas">Рождество</span>
       </button>
-      <button type="button" data-cat="fair" class="cat-tab py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition">
-        <span class="text-base">🎪</span>
+      <button type="button" data-cat="fair" class="cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
+        <span class="text-sm">🎪</span>
         <span data-i18n="catFair">Ярмарки</span>
       </button>
-      <button type="button" data-cat="saved" class="cat-tab relative py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition">
-        <span class="text-base">⭐</span>
+      <button type="button" data-cat="saved" class="cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
+        <span class="text-sm">⭐</span>
         <span data-i18n="catSaved">Поедем</span>
-        <span id="savedCountBadge" class="absolute -top-1.5 -right-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-400 text-slate-950 font-extrabold">0</span>
+        <span id="savedCountBadge" class="ml-0.5 px-1.5 py-0.5 text-[10px] leading-none rounded-full bg-amber-400 text-slate-950 font-extrabold">0</span>
       </button>
     </nav>
 
-    <!-- БЛОК ПОИСКА И ФИЛЬТРОВ -->
-    <section class="bg-slate-900/90 rounded-2xl border border-slate-800 p-3.5 space-y-3">
+    <!-- КОМПАКТНЫЙ БЛОК ПОИСКА, РАДИУСА И СВОРАЧИВАЕМЫХ ФИЛЬТРОВ -->
+    <section class="bg-slate-900/90 rounded-2xl border border-slate-800 p-3 space-y-2.5">
+      <!-- Строка 1: Город -->
       <div class="flex items-center gap-1.5 w-full">
         <input
           id="cityInput"
@@ -184,12 +226,12 @@
           value="Senden"
           autocomplete="off"
           placeholder="Город или индекс PLZ..."
-          class="min-w-0 flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-orange-500 outline-none text-sm font-semibold text-white"
+          class="min-w-0 flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-orange-500 outline-none text-sm font-semibold text-white"
         />
         <button
           id="btnApplyCity"
           type="button"
-          class="px-3.5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-extrabold transition shrink-0"
+          class="px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-sm font-extrabold transition shrink-0"
         >
           Найти
         </button>
@@ -197,24 +239,19 @@
           id="btnLocateMe"
           type="button"
           title="Моё местоположение"
-          class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm transition shrink-0"
+          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm transition shrink-0"
         >
           🎯
         </button>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-1 text-xs text-slate-400">
-        <span id="cityStatusMsg">Центр: <b class="text-slate-200">Senden (48308)</b></span>
-        <span id="radiusStatusWrap">Радиус: <b id="radiusLabel" class="text-slate-200">35 км</b></span>
-      </div>
-
-      <!-- Шкала (ползунок) километража: готов проехать до N км -->
-      <div id="radiusSliderBox" class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2.5 space-y-1.5">
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span id="radiusSliderCaption" class="text-slate-400 font-semibold">Готов проехать:</span>
-          <span id="radiusSliderValue" class="font-extrabold text-orange-400">35 км</span>
+      <!-- Строка 2: Компактный радиус (всегда под рукой) -->
+      <div id="radiusSliderBox" class="bg-slate-950/85 border border-slate-800/90 rounded-xl px-3 py-2 space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+          <span id="cityStatusMsg" class="text-slate-400 truncate">Центр: <b class="text-slate-200">Senden (48308)</b></span>
+          <span id="radiusSliderValue" class="font-extrabold text-orange-400 shrink-0">35 км</span>
         </div>
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2">
           <span class="text-[11px] font-bold text-slate-500 shrink-0">5</span>
           <input
             id="radiusRange"
@@ -223,58 +260,87 @@
             max="150"
             step="5"
             value="35"
-            class="w-full h-2 bg-slate-800 rounded-lg cursor-pointer"
+            class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer"
           />
           <span class="text-[11px] font-bold text-slate-500 shrink-0">150</span>
         </div>
       </div>
 
-      <!-- Быстрые пресеты радиуса -->
-      <div id="quickRadiusButtons" class="flex flex-wrap gap-1.5">
-        <button type="button" data-radius="15" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">15 км</button>
-        <button type="button" data-radius="35" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">35 км</button>
-        <button type="button" data-radius="60" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">60 км</button>
-        <button type="button" data-radius="100" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">100 км</button>
-        <button type="button" data-radius="999" id="btnRadiusAll" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Без лимита</button>
-      </div>
-
-      <!-- Фильтр по странам и периоду дат -->
-      <div id="countryFilterButtons" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/80">
-        <button type="button" data-country="all" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🌍 Все страны</button>
-        <button type="button" data-country="DE" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🇩🇪 Германия</button>
-        <button type="button" data-country="NL" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🇳🇱 Нидерланды</button>
-      </div>
-
-      <div id="periodFilterButtons" class="flex flex-wrap items-center gap-1.5 pt-1">
-        <button type="button" data-period="all" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Все даты</button>
-        <button type="button" data-period="weekend" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Эти выходные</button>
-        <button type="button" data-period="7d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">7 дней</button>
-        <button type="button" data-period="30d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">30 дней</button>
-      </div>
-
-      <!-- Фильтры дней недели + Крытые + Сортировка -->
-      <div id="regularFilters" class="flex flex-wrap items-center gap-1.5 pt-1">
-        <button type="button" data-day="all" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Все дни</button>
-        <button type="button" data-day="sat" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Сб</button>
-        <button type="button" data-day="sun" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Вс</button>
-        <button type="button" data-day="weekday" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Будни</button>
-
+      <!-- Строка 3: Кнопка «Фильтры» + быстрая сортировка -->
+      <div class="flex items-center justify-between gap-2">
         <button
-          id="btnIndoorToggle"
+          id="btnToggleFilters"
           type="button"
-          class="px-3 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1"
+          aria-expanded="false"
+          aria-controls="advancedFiltersPanel"
+          class="px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-slate-950 text-slate-200 border-slate-700 hover:border-slate-500"
         >
-          <span>🏠</span>
-          <span id="indoorBtnText">Крытые</span>
+          <span>⚙️</span>
+          <span id="filtersBtnText">Фильтры</span>
+          <span id="activeFiltersBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] leading-none font-extrabold bg-orange-500 text-white">0</span>
+          <span id="filtersChevron" class="text-[10px] text-slate-400 ml-0.5">▾</span>
         </button>
 
-        <button
-          id="btnSortToggle"
-          type="button"
-          class="px-3 py-1.5 rounded-full text-xs font-bold border border-slate-700 bg-slate-950 text-slate-200 hover:border-slate-500 transition"
-        >
-          ↕ По расстоянию
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button
+            id="btnResetFilters"
+            type="button"
+            class="hidden px-2.5 py-2 rounded-xl text-[11px] font-bold text-slate-400 hover:text-white transition"
+          >
+            Сбросить
+          </button>
+          <button
+            id="btnSortToggle"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-950 text-slate-200 hover:border-slate-500 transition"
+          >
+            ↕ По расстоянию
+          </button>
+        </div>
+      </div>
+
+      <!-- СВОРАЧИВАЕМАЯ ПАНЕЛЬ ДОПОЛНИТЕЛЬНЫХ ФИЛЬТРОВ -->
+      <div id="advancedFiltersPanel" class="hidden pt-2.5 border-t border-slate-800 space-y-2.5">
+        <!-- Быстрые пресеты радиуса -->
+        <div id="quickRadiusButtons" class="flex flex-wrap gap-1.5">
+          <button type="button" data-radius="15" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">15 км</button>
+          <button type="button" data-radius="35" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">35 км</button>
+          <button type="button" data-radius="60" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">60 км</button>
+          <button type="button" data-radius="100" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">100 км</button>
+          <button type="button" data-radius="999" id="btnRadiusAll" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Без лимита</button>
+        </div>
+
+        <!-- Фильтр по странам -->
+        <div id="countryFilterButtons" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/70">
+          <button type="button" data-country="all" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🌍 Все страны</button>
+          <button type="button" data-country="DE" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🇩🇪 Германия</button>
+          <button type="button" data-country="NL" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🇳🇱 Нидерланды</button>
+        </div>
+
+        <!-- Фильтр по периоду дат -->
+        <div id="periodFilterButtons" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-period="all" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Все даты</button>
+          <button type="button" data-period="weekend" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Эти выходные</button>
+          <button type="button" data-period="7d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">7 дней</button>
+          <button type="button" data-period="30d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">30 дней</button>
+        </div>
+
+        <!-- Фильтры дней недели + Крытые -->
+        <div id="regularFilters" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-day="all" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Все дни</button>
+          <button type="button" data-day="sat" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Сб</button>
+          <button type="button" data-day="sun" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Вс</button>
+          <button type="button" data-day="weekday" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Будни</button>
+
+          <button
+            id="btnIndoorToggle"
+            type="button"
+            class="px-3 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1"
+          >
+            <span>🏠</span>
+            <span id="indoorBtnText">Крытые</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -283,7 +349,7 @@
       <button
         id="btnViewList"
         type="button"
-        class="py-3 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap"
+        class="py-2.5 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap"
       >
         <span>📋</span>
         <span><span id="viewListLabel">Список</span> (<span id="countListBtn">0</span>)</span>
@@ -291,7 +357,7 @@
       <button
         id="btnViewMap"
         type="button"
-        class="py-3 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap"
+        class="py-2.5 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap"
       >
         <span>🗺️</span>
         <span><span id="viewMapLabel">На карте</span> (<span id="countMapBtn">0</span>)</span>
@@ -386,12 +452,13 @@
         findBtn: 'Найти',
         locateTitle: 'Моё местоположение',
         centerLabel: 'Центр:',
-        radiusLabel: 'Радиус (дорога):',
-        radiusSliderCaption: 'Готов проехать:',
+        radiusLabel: 'Радиус:',
         kmUnit: 'км',
         allRegion: 'Без лимита',
         autoRadiusBadge: 'авто',
         toastAutoRadius: 'Радиус расширен до «Без лимита» для выбранной страны',
+        filtersBtn: 'Фильтры',
+        resetFiltersBtn: 'Сбросить',
         countryAll: '🌍 Все страны',
         countryDE: '🇩🇪 Германия',
         countryNL: '🇳🇱 Нидерланды',
@@ -450,12 +517,13 @@
         findBtn: 'Знайти',
         locateTitle: 'Моє місцезнаходження',
         centerLabel: 'Центр:',
-        radiusLabel: 'Радіус (дорога):',
-        radiusSliderCaption: 'Готовий проїхати:',
+        radiusLabel: 'Радіус:',
         kmUnit: 'км',
         allRegion: 'Без ліміту',
         autoRadiusBadge: 'авто',
         toastAutoRadius: 'Радіус розширено до «Без ліміту» для вибраної країни',
+        filtersBtn: 'Фільтри',
+        resetFiltersBtn: 'Скинути',
         countryAll: '🌍 Всі країни',
         countryDE: '🇩🇪 Німеччина',
         countryNL: '🇳🇱 Нідерланди',
@@ -514,12 +582,13 @@
         findBtn: 'Suchen',
         locateTitle: 'Mein Standort',
         centerLabel: 'Zentrum:',
-        radiusLabel: 'Umkreis (Straße):',
-        radiusSliderCaption: 'Max. Fahrstrecke:',
+        radiusLabel: 'Umkreis:',
         kmUnit: 'km',
         allRegion: 'Alle km',
         autoRadiusBadge: 'Auto',
         toastAutoRadius: 'Umkreis für das gewählte Land auf „Alle km“ erweitert',
+        filtersBtn: 'Filter',
+        resetFiltersBtn: 'Zurücksetzen',
         countryAll: '🌍 Alle Länder',
         countryDE: '🇩🇪 Deutschland',
         countryNL: '🇳🇱 Niederlande',
@@ -578,12 +647,13 @@
         findBtn: 'Zoek',
         locateTitle: 'Mijn locatie',
         centerLabel: 'Centrum:',
-        radiusLabel: 'Straal (route):',
-        radiusSliderCaption: 'Max. rijafstand:',
+        radiusLabel: 'Straal:',
         kmUnit: 'km',
         allRegion: 'Geen limiet',
         autoRadiusBadge: 'auto',
         toastAutoRadius: 'Straal uitgebreid naar "Geen limiet" voor het gekozen land',
+        filtersBtn: 'Filters',
+        resetFiltersBtn: 'Resetten',
         countryAll: '🌍 Alle landen',
         countryDE: '🇩🇪 Duitsland',
         countryNL: '🇳🇱 Nederland',
@@ -699,6 +769,7 @@
       center: { name: 'Senden', plz: '48308', lat: 51.8528, lng: 7.4847 },
       radiusKm: 35,
       radiusAutoExpanded: false,
+      filtersOpen: false,
       category: 'all',
       countryFilter: 'all',
       periodFilter: 'all',
@@ -777,20 +848,41 @@
       return sourceName ? `${t('sourcePrefix')} ${sourceName}` : '';
     }
 
-    function formatLocationLine(ev) {
-      const flag = (ev.country || 'DE').toUpperCase() === 'NL' ? '🇳🇱 ' : '🇩🇪 ';
+    function parseLocationParts(ev) {
+      const flag = (ev.country || 'DE').toUpperCase() === 'NL' ? '🇳🇱' : '🇩🇪';
       const city = (ev.city || '').trim();
       let venue = (ev.venue || '').trim();
-      // Отрезаем случайный хвост описания из старых записей кэша
       venue = venue.split(/\s+(?:ab\s+\d|Veranstalter\b|\d{2}\.\d{2}\.20\d{2})/i)[0].trim();
 
       if (!venue || venue.toLowerCase() === city.toLowerCase()) {
-        return flag + city;
+        return { flag, city, detail: '' };
       }
-      if (city && venue.toLowerCase().includes(city.toLowerCase())) {
-        return flag + venue;
+
+      if (city) {
+        const escCity = city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const cleanedDetail = venue
+          .replace(new RegExp(`(?:,\s*)?(?:\b\d{4,5}(?:\s?[A-Z]{2})?\s+)?${escCity}\b`, 'i'), '')
+          .replace(/^[\s,\-—]+|[\s,\-—]+$/g, '')
+          .trim();
+        if (cleanedDetail && cleanedDetail.toLowerCase() !== city.toLowerCase()) {
+          return { flag, city, detail: cleanedDetail };
+        }
+        return { flag, city, detail: '' };
       }
-      return `${flag}${city} — ${venue}`;
+
+      return { flag, city: venue, detail: '' };
+    }
+
+    function formatLocationLine(ev) {
+      const loc = parseLocationParts(ev);
+      return loc.detail ? `${loc.flag} ${loc.city} — ${loc.detail}` : `${loc.flag} ${loc.city}`;
+    }
+
+    function formatLocationHtml(ev) {
+      const loc = parseLocationParts(ev);
+      const cityHtml = `<span class="text-sm font-bold text-slate-100">${escapeHtml(loc.flag)} ${escapeHtml(loc.city)}</span>`;
+      if (!loc.detail) return cityHtml;
+      return `${cityHtml} <span class="text-xs text-slate-400">· ${escapeHtml(loc.detail)}</span>`;
     }
 
     function buildMapsUrl(ev) {
@@ -860,9 +952,6 @@
       const wd = dict.weekdays[dt.getDay()] || '';
       if (state.lang === 'de') {
         return `${day}. ${mon} (${wd})`;
-      }
-      if (state.lang === 'nl') {
-        return `${day} ${mon} (${wd})`;
       }
       return `${day} ${mon} (${wd})`;
     }
@@ -952,6 +1041,15 @@
       if (state.dayFilter === 'sat') return label.includes('Сб') || ev.dayType === 'sat';
       if (state.dayFilter === 'sun') return label.includes('Вс') || ev.dayType === 'sun';
       return !(label.includes('Сб') || label.includes('Вс') || ev.dayType === 'sat' || ev.dayType === 'sun');
+    }
+
+    function getActiveExtraFilterCount() {
+      let count = 0;
+      if (state.countryFilter !== 'all') count++;
+      if (state.periodFilter !== 'all') count++;
+      if (state.dayFilter !== 'all') count++;
+      if (state.indoorOnly) count++;
+      return count;
     }
 
     let toastTimer = null;
@@ -1074,6 +1172,8 @@
       document.getElementById('cityInput').placeholder = t('cityPlaceholder');
       document.getElementById('btnApplyCity').textContent = t('findBtn');
       document.getElementById('btnLocateMe').title = t('locateTitle');
+      document.getElementById('filtersBtnText').textContent = t('filtersBtn');
+      document.getElementById('btnResetFilters').textContent = t('resetFiltersBtn');
       document.getElementById('indoorBtnText').textContent = t('indoorBtn');
       document.getElementById('viewListLabel').textContent = t('viewList');
       document.getElementById('viewMapLabel').textContent = t('viewMap');
@@ -1093,12 +1193,9 @@
       const autoBadgeHtml = (state.radiusAutoExpanded && state.radiusKm === 999)
         ? ` <span class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-500/20 text-orange-300 border border-orange-500/50">${escapeHtml(t('autoRadiusBadge'))}</span>`
         : '';
-      document.getElementById('radiusStatusWrap').innerHTML = `${t('radiusLabel')} <b id="radiusLabel" class="text-slate-200">${radText}</b>${autoBadgeHtml}`;
-      const capEl = document.getElementById('radiusSliderCaption');
       const valEl = document.getElementById('radiusSliderValue');
       const rngEl = document.getElementById('radiusRange');
-      if (capEl) capEl.textContent = t('radiusSliderCaption');
-      if (valEl) valEl.innerHTML = `${escapeHtml(radText)}${autoBadgeHtml}`;
+      if (valEl) valEl.innerHTML = `<span class="text-slate-400 font-semibold mr-1">${escapeHtml(t('radiusLabel'))}</span>${escapeHtml(radText)}${autoBadgeHtml}`;
       if (rngEl && state.radiusKm !== 999) {
         const clamped = Math.max(5, Math.min(150, Number(state.radiusKm)));
         rngEl.value = String(clamped);
@@ -1148,9 +1245,33 @@
       document.querySelectorAll('.cat-tab').forEach((btn) => {
         const active = btn.dataset.cat === state.category;
         btn.className = active
-          ? 'cat-tab relative py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition bg-orange-500 text-white border-orange-400 shadow-sm'
-          : 'cat-tab relative py-2.5 px-1 rounded-2xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 border transition bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700';
+          ? 'cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition bg-orange-500 text-white border-orange-400 shadow-sm'
+          : 'cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700';
       });
+
+      const activeExtraCount = getActiveExtraFilterCount();
+      const filtersPanel = document.getElementById('advancedFiltersPanel');
+      const toggleFiltersBtn = document.getElementById('btnToggleFilters');
+      const activeBadge = document.getElementById('activeFiltersBadge');
+      const chevron = document.getElementById('filtersChevron');
+      const resetBtn = document.getElementById('btnResetFilters');
+
+      filtersPanel.classList.toggle('hidden', !state.filtersOpen);
+      toggleFiltersBtn.setAttribute('aria-expanded', String(state.filtersOpen));
+      chevron.textContent = state.filtersOpen ? '▴' : '▾';
+
+      if (activeExtraCount > 0) {
+        activeBadge.textContent = String(activeExtraCount);
+        activeBadge.classList.remove('hidden');
+        resetBtn.classList.remove('hidden');
+      } else {
+        activeBadge.classList.add('hidden');
+        resetBtn.classList.add('hidden');
+      }
+
+      toggleFiltersBtn.className = (state.filtersOpen || activeExtraCount > 0)
+        ? 'px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-orange-500/15 text-orange-300 border-orange-500/70'
+        : 'px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-slate-950 text-slate-200 border-slate-700 hover:border-slate-500';
 
       document.querySelectorAll('.radius-btn').forEach((btn) => {
         const active = Number(btn.dataset.radius) === state.radiusKm;
@@ -1188,19 +1309,19 @@
       const sortBtn = document.getElementById('btnSortToggle');
       sortBtn.textContent = state.sortBy === 'date' ? t('sortDate') : t('sortDist');
       sortBtn.className = state.sortBy === 'date'
-        ? 'px-3 py-1.5 rounded-full text-xs font-bold border border-orange-500 bg-orange-500/20 text-orange-300 transition'
-        : 'px-3 py-1.5 rounded-full text-xs font-bold border border-slate-700 bg-slate-950 text-slate-200 hover:border-slate-500 transition';
+        ? 'px-3 py-2 rounded-xl text-xs font-bold border border-orange-500 bg-orange-500/20 text-orange-300 transition'
+        : 'px-3 py-2 rounded-xl text-xs font-bold border border-slate-700 bg-slate-950 text-slate-200 hover:border-slate-500 transition';
 
       const btnList = document.getElementById('btnViewList');
       const btnMap = document.getElementById('btnViewMap');
       if (state.viewMode === 'list') {
-        btnList.className = 'py-3 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-blue-500 text-white border-blue-400';
-        btnMap.className = 'py-3 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-slate-900 text-slate-300 border-slate-800';
+        btnList.className = 'py-2.5 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-blue-500 text-white border-blue-400';
+        btnMap.className = 'py-2.5 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-slate-900 text-slate-300 border-slate-800';
         document.getElementById('listSection').classList.remove('hidden');
         document.getElementById('mapView').classList.add('hidden');
       } else {
-        btnMap.className = 'py-3 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-blue-500 text-white border-blue-400';
-        btnList.className = 'py-3 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-slate-900 text-slate-300 border-slate-800';
+        btnMap.className = 'py-2.5 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-blue-500 text-white border-blue-400';
+        btnList.className = 'py-2.5 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-slate-900 text-slate-300 border-slate-800';
         document.getElementById('listSection').classList.add('hidden');
         document.getElementById('mapView').classList.remove('hidden');
       }
@@ -1223,7 +1344,7 @@
           const titleText = getEventTitle(ev);
           const descText = getEventDescription(ev);
           const sourceLine = getEventSourceLine(ev);
-          const locationLine = formatLocationLine(ev);
+          const locationHtml = formatLocationHtml(ev);
 
           return `
             <article class="bg-slate-900 rounded-2xl border ${isSaved ? 'border-amber-400/80' : 'border-slate-800'} p-4 space-y-3">
@@ -1234,37 +1355,42 @@
                   </span>
                   ${ev.indoor ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-700/60">${escapeHtml(t('badgeIndoor'))}</span>` : ''}
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-950/90 text-blue-300 border border-blue-800/70">
+                <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-orange-500/15 text-orange-300 border border-orange-500/40 shrink-0">
                   ~${escapeHtml(distText)}
                 </span>
               </div>
 
-              <div class="space-y-1">
-                <h3 class="text-base font-extrabold text-white leading-snug">
-                  ${escapeHtml(titleText)}
-                </h3>
-                <div class="text-xs text-slate-300 flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span>📅 <b class="text-white">${escapeHtml(formattedDate)}</b></span>
-                  <span>·</span>
-                  <span>🕒 ${escapeHtml(ev.time || '11:00 – 17:00')}</span>
+              <h3 class="text-[17px] sm:text-lg font-extrabold text-white leading-snug tracking-tight">
+                ${escapeHtml(titleText)}
+              </h3>
+
+              <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl px-3 py-2.5 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span class="text-sm font-extrabold text-white">📅 ${escapeHtml(formattedDate)}</span>
+                  <span class="text-slate-600">·</span>
+                  <span class="text-xs font-semibold text-slate-300">🕒 ${escapeHtml(ev.time || '11:00 – 17:00')}</span>
                 </div>
-                <div class="text-xs text-slate-400">
-                  📍 ${escapeHtml(locationLine)}
+                <div class="flex flex-wrap items-baseline gap-x-1 leading-snug">
+                  <span class="text-xs">📍</span>
+                  ${locationHtml}
                 </div>
-                <p class="text-xs text-slate-300/90 leading-relaxed pt-1">
-                  ${escapeHtml(descText)}
-                </p>
-                ${sourceLine ? `<div class="text-[11px] text-slate-500 pt-0.5">${escapeHtml(sourceLine)}</div>` : ''}
               </div>
 
-              <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="space-y-1">
+                <p class="text-xs text-slate-300/85 leading-relaxed">
+                  ${escapeHtml(descText)}
+                </p>
+                ${sourceLine ? `<div class="text-[10px] text-slate-500/70">${escapeHtml(sourceLine)}</div>` : ''}
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-0.5">
                 <button
                   type="button"
                   data-save-id="${escapeHtml(ev.id)}"
-                  class="btn-toggle-save py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                  class="btn-toggle-save min-h-[44px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold border transition flex items-center justify-center ${
                     isSaved
                       ? 'bg-amber-400 text-slate-950 border-amber-300'
-                      : 'bg-slate-800/90 text-slate-200 border-slate-700 hover:bg-slate-800'
+                      : 'bg-slate-800/90 text-slate-100 border-slate-700 hover:bg-slate-800'
                   }"
                 >
                   ${escapeHtml(isSaved ? t('btnSaved') : t('btnSave'))}
@@ -1273,7 +1399,7 @@
                   href="${mapsUrl}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="py-2.5 px-3 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 border border-blue-800/70 text-xs sm:text-sm font-bold text-center transition"
+                  class="min-h-[44px] py-2.5 px-3 rounded-xl bg-blue-950/80 hover:bg-blue-900/80 text-blue-100 border border-blue-700/70 text-xs sm:text-sm font-extrabold flex items-center justify-center transition"
                 >
                   ${escapeHtml(t('btnRoute'))}
                 </a>
@@ -1295,7 +1421,28 @@
         maxZoom: 18,
         attribution: '&copy; OpenStreetMap'
       }).addTo(map);
-      eventMarkersLayer = L.layerGroup().addTo(map);
+
+      if (typeof L.markerClusterGroup === 'function') {
+        eventMarkersLayer = L.markerClusterGroup({
+          showCoverageOnHover: false,
+          spiderfyOnMaxZoom: true,
+          zoomToBoundsOnClick: true,
+          maxClusterRadius: 48,
+          disableClusteringAtZoom: 15,
+          iconCreateFunction: (cluster) => {
+            const count = cluster.getChildCount();
+            const size = count >= 50 ? 50 : (count >= 10 ? 44 : 38);
+            const tier = count >= 50 ? 'cluster-lg' : (count >= 10 ? 'cluster-md' : 'cluster-sm');
+            return L.divIcon({
+              html: `<div class="cluster-pin ${tier}">${count}</div>`,
+              className: 'custom-div-icon',
+              iconSize: [size, size]
+            });
+          }
+        }).addTo(map);
+      } else {
+        eventMarkersLayer = L.layerGroup().addTo(map);
+      }
     }
 
     function updateMap(events) {
@@ -1324,8 +1471,9 @@
           iconSize: [0, 0],
           iconAnchor: [0, 0]
         });
-        centerMarker = L.marker([state.center.lat, state.center.lng], { icon: centerIcon }).addTo(map);
+        centerMarker = L.marker([state.center.lat, state.center.lng], { icon: centerIcon, zIndexOffset: 1000 }).addTo(map);
 
+        const markersBatch = [];
         events.forEach((ev) => {
           const meta = getCategoryMeta(ev.category);
           const isSaved = state.savedIds.includes(ev.id);
@@ -1333,6 +1481,7 @@
           const formattedDate = formatEventDate(ev);
           const titleText = getEventTitle(ev);
           const locationLine = formatLocationLine(ev);
+          const distText = `~${ev.distKm.toFixed(1)} ${t('kmUnit')}`;
 
           const markerIcon = L.divIcon({
             className: 'custom-div-icon',
@@ -1343,15 +1492,26 @@
           });
 
           const popupHtml = `
-            <div class="space-y-1.5 text-slate-900">
-              <div class="text-sm font-extrabold">${escapeHtml(titleText)}</div>
-              <div class="text-xs text-slate-600">${escapeHtml(formattedDate)} • ${escapeHtml(locationLine)}</div>
-              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="block text-center py-1.5 px-2 rounded-lg bg-slate-900 text-white text-xs font-bold no-underline">${escapeHtml(t('btnRoute'))}</a>
+            <div class="space-y-1.5 text-slate-900 min-w-[200px]">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
+                <span style="color:${meta.color};">${meta.icon} ${escapeHtml(meta.label)}</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-700">${escapeHtml(distText)}</span>
+              </div>
+              <div class="text-sm font-extrabold leading-snug">${escapeHtml(titleText)}</div>
+              <div class="text-xs font-semibold text-slate-700">📅 ${escapeHtml(formattedDate)} · ${escapeHtml(ev.time || '11:00 – 17:00')}</div>
+              <div class="text-xs text-slate-600">📍 ${escapeHtml(locationLine)}</div>
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="block text-center py-2 px-2.5 rounded-lg bg-slate-900 text-white text-xs font-bold no-underline">${escapeHtml(t('btnRoute'))}</a>
             </div>
           `;
 
-          L.marker([ev.lat, ev.lng], { icon: markerIcon }).bindPopup(popupHtml).addTo(eventMarkersLayer);
+          markersBatch.push(L.marker([ev.lat, ev.lng], { icon: markerIcon }).bindPopup(popupHtml));
         });
+
+        if (typeof eventMarkersLayer.addLayers === 'function') {
+          eventMarkersLayer.addLayers(markersBatch);
+        } else {
+          markersBatch.forEach((m) => m.addTo(eventMarkersLayer));
+        }
 
         if (radiusCircle) {
           map.fitBounds(radiusCircle.getBounds(), { padding: [20, 20] });
@@ -1389,6 +1549,7 @@
         if (data && data.length > 0) {
           const shortName = data[0].display_name.split(',')[0];
           state.center = { name: shortName, plz: '', lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+          state.radiusAutoExpanded = false;
           input.value = shortName;
           renderAll();
           return;
@@ -1410,6 +1571,7 @@
             lat: pos.coords.latitude,
             lng: pos.coords.longitude
           };
+          state.radiusAutoExpanded = false;
           document.getElementById('cityInput').value = t('myLocationName');
           renderAll();
         },
@@ -1432,6 +1594,28 @@
       document.getElementById('radiusRange').addEventListener('input', (e) => {
         state.radiusKm = Number(e.target.value);
         state.radiusAutoExpanded = false;
+        renderAll();
+      });
+
+      document.getElementById('btnToggleFilters').addEventListener('click', () => {
+        state.filtersOpen = !state.filtersOpen;
+        updateControlsUI(getFilteredEvents().length);
+      });
+
+      document.getElementById('btnResetFilters').addEventListener('click', () => {
+        state.countryFilter = 'all';
+        state.periodFilter = 'all';
+        state.dayFilter = 'all';
+        state.indoorOnly = false;
+        if (state.radiusAutoExpanded) {
+          state.radiusKm = 35;
+          state.radiusAutoExpanded = false;
+        }
+        renderAll();
+      });
+
+      document.getElementById('btnSortToggle').addEventListener('click', () => {
+        state.sortBy = state.sortBy === 'distance' ? 'date' : 'distance';
         renderAll();
       });
 
@@ -1498,12 +1682,6 @@
         if (e.target.closest('#btnIndoorToggle')) {
           state.indoorOnly = !state.indoorOnly;
           renderAll();
-          return;
-        }
-        if (e.target.closest('#btnSortToggle')) {
-          state.sortBy = state.sortBy === 'distance' ? 'date' : 'distance';
-          renderAll();
-          return;
         }
       });
 
