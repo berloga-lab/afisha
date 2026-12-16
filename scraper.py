@@ -61,17 +61,40 @@ STATIC_SOURCES = [
     ("wmd", "christmas", "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-nordrhein-westfalen.html"),
 ]
 
-# Источники по Нидерландам (проверенные рабочие каталоги барахолок, организаторы и рождественские рынки по провинциям)
+# Источники по Нидерландам (проверенные рабочие каталоги барахолок, ярмарок и рождественских рынков по всем 12 провинциям)
 NL_SOURCES = [
+    # Рождественские ярмарки NL (все 12 провинций на uitzinnig.nl + kerstmarkten.net + Восточные Нидерланды + Валкенбюрг)
     ("nl_market", "christmas", "https://www.kerststadvalkenburg.nl/", "Valkenburg"),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/overijssel/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/gelderland/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/limburg/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/noord-brabant/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/utrecht/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/noord-holland/", ""),
-    ("nl_market", "christmas", "https://www.kerstmarkten.net/zuid-holland/", ""),
+    ("nl_market", "christmas", "https://www.kerstmarkten.net/nederland/", ""),
+    ("nl_market", "christmas", "https://www.kerstmarkten.net/kerstmarkten/", ""),
+    ("nl_market", "christmas", "https://www.das-andere-holland.de/weihnachten/weihnachtsmarkte-in-holland", ""),
+    ("nl_market", "christmas", "https://www.uitzinnig.nl/overijssel/kerstmarkten.aspx", ""),
+    ("nl_market", "christmas", "https://www.uitzinnig.nl/gelderland/kerstmarkten.aspx", ""),
+    ("nl_market", "christmas", "https://www.uitzinnig.nl/limburg/kerstmarkten.aspx", ""),
+    ("nl_market", "christmas", "https://www.uitzinnig.nl/noord-brabant/kerstmarkten.aspx", ""),
+    ("nl_market", "christmas", "https://www.uitzinnig.nl/utrecht/kerstmarkten.aspx", ""),
+    ("nl_market", "christmas", "https://www.uitzinnig.nl/noord-holland/kerstmarkten.aspx", ""),
+    ("nl_market", "christmas", "https://www.uitzinnig.nl/zuid-holland/kerstmarkten.aspx", ""),
+    ("nl_market", "christmas", "https://www.uitzinnig.nl/drenthe/kerstmarkten.aspx", ""),
+    ("nl_market", "christmas", "https://www.uitzinnig.nl/groningen/kerstmarkten.aspx", ""),
+    ("nl_market", "christmas", "https://www.uitzinnig.nl/friesland/kerstmarkten.aspx", ""),
+    ("nl_market", "christmas", "https://www.uitzinnig.nl/flevoland/kerstmarkten.aspx", ""),
+    ("nl_market", "christmas", "https://www.uitzinnig.nl/zeeland/kerstmarkten.aspx", ""),
+    # Ярмарки, брадерии и круглогодичные маркеты по всем провинциям NL (uitzinnig.nl)
+    ("nl_market", "fair", "https://www.uitzinnig.nl/markten-en-fairs.aspx", ""),
+    ("nl_market", "fair", "https://www.uitzinnig.nl/overijssel/markten-en-fairs.aspx", ""),
+    ("nl_market", "fair", "https://www.uitzinnig.nl/gelderland/markten-en-fairs.aspx", ""),
+    ("nl_market", "fair", "https://www.uitzinnig.nl/limburg/markten-en-fairs.aspx", ""),
+    ("nl_market", "fair", "https://www.uitzinnig.nl/noord-brabant/markten-en-fairs.aspx", ""),
+    ("nl_market", "fair", "https://www.uitzinnig.nl/utrecht/markten-en-fairs.aspx", ""),
+    ("nl_market", "fair", "https://www.uitzinnig.nl/noord-holland/markten-en-fairs.aspx", ""),
+    ("nl_market", "fair", "https://www.uitzinnig.nl/zuid-holland/markten-en-fairs.aspx", ""),
+    ("nl_market", "fair", "https://www.uitzinnig.nl/drenthe/markten-en-fairs.aspx", ""),
+    ("nl_market", "fair", "https://www.uitzinnig.nl/groningen/markten-en-fairs.aspx", ""),
+    ("nl_market", "fair", "https://www.uitzinnig.nl/friesland/markten-en-fairs.aspx", ""),
+    ("nl_market", "fair", "https://www.uitzinnig.nl/flevoland/markten-en-fairs.aspx", ""),
+    ("nl_market", "fair", "https://www.uitzinnig.nl/zeeland/markten-en-fairs.aspx", ""),
+    # Барахолки и организаторы NL
     ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/provincie/overijssel/", ""),
     ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/provincie/gelderland/", ""),
@@ -82,17 +105,61 @@ NL_SOURCES = [
     ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/provincie/noord-holland/", ""),
     ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/provincie/zuid-holland/", ""),
     ("nl_market", "flohmarkt", "https://www.vlooienmarktenkalender.nl/", ""),
+    ("nl_market", "flohmarkt", "https://donevents.nl/marktkalender/", ""),
     ("nl_market", "flohmarkt", "https://www.animo-vlooienmarkten.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.snuffelmarkt.nl/", ""),
-    ("nl_market", "flohmarkt", "https://www.donevents.nl/agenda/", ""),
     ("nl_market", "flohmarkt", "https://www.mikado-markten.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.org-buro-vitalis.nl/agenda/", ""),
     ("nl_market", "flohmarkt", "https://www.bb-evenementen.nl/", ""),
+    # Общие агрегаторы NL (обрабатываются со строгим тематическим фильтром)
+    ("nl_market_strict", "flohmarkt", "https://kraam-huren.nl/standplaats.html", ""),
+    ("nl_market_strict", "flohmarkt", "https://zwartemarkten.nl/zwartemarkt.html", ""),
 ]
 
 # Проверенные вручную события по Нидерландам (источники: iamsterdam.com, rodi.nl, bartsboekje.com, yourlittleblackbook.me).
 # Прошедшие даты скрапер отбрасывает сам. Формат: (город, название, площадка, категория, крытое, время, начало, конец, источник)
 MANUAL_NL_EVENTS = [
+    # Overijssel & Twente (рядом с Enschede / Senden)
+    ("Enschede", "Winters Enschede", "Oude Markt, Enschede", "christmas", False, "11:00 – 21:00", "2026-11-26", "2027-01-04", "das-andere-holland.de"),
+    ("Zwolle", "Festival WinterWarmte Zwolle", "Grote Kerkplein, Zwolle", "christmas", False, "12:00 – 21:00", "2026-12-16", "2026-12-24", "visitoost.nl"),
+    ("Tubbergen", "Kerstmarkt Tubbergen", "Centrum, Tubbergen", "christmas", False, "14:00 – 19:00", "2026-12-19", "2026-12-19", "das-andere-holland.de"),
+    ("Kloosterhaar", "Kerstmarkt Kloosterhaar", "Kloosterhaar", "christmas", False, "13:00 – 18:00", "2026-12-19", "2026-12-19", "uitzinnig.nl"),
+    ("Almelo", "Winters Almelo", "Centrum, Almelo", "christmas", False, "13:00 – 16:00", "2026-12-19", "2026-12-20", "das-andere-holland.de"),
+    ("Kampen", "Kerst in Oud Kampen", "Oud Kampen", "christmas", False, "16:00 – 21:00", "2026-12-19", "2026-12-20", "das-andere-holland.de"),
+    ("Denekamp", "Kerst- & Knobelmarkt Denekamp", "Nicolaasplein, Denekamp", "christmas", False, "15:00 – 17:00", "2026-12-20", "2026-12-20", "das-andere-holland.de"),
+    ("Weerselo", "Weerselose Kerstmarkt Tweede Kerstdag", "Weerselo", "christmas", True, "09:00 – 16:00", "2026-12-26", "2026-12-26", "uitzinnig.nl"),
+    ("Slagharen", "Winter Slagharen", "Zwarte Dijk 37, Slagharen", "christmas", False, "10:00 – 18:00", "2026-12-12", "2027-01-03", "das-andere-holland.de"),
+    # Gelderland
+    ("Zutphen", "Kerstmarkt in de Laarstraat", "Laarstraat, Zutphen", "christmas", False, "11:00 – 17:00", "2026-12-20", "2026-12-20", "uitzinnig.nl"),
+    ("Ermelo", "Kerstmarkt Ermelo", "Centrum, Ermelo", "christmas", False, "10:00 – 17:00", "2026-12-19", "2026-12-19", "das-andere-holland.de"),
+    ("Rozendaal", "Wintermarkt Kasteel Rosendael", "Kasteel Rosendael, Rozendaal", "christmas", False, "11:00 – 17:00", "2026-12-19", "2026-12-20", "das-andere-holland.de"),
+    ("Nijmegen", "Winterweken & Winterburg Nijmegen", "Centrum, Nijmegen", "christmas", False, "11:00 – 20:00", "2026-12-12", "2027-01-03", "das-andere-holland.de"),
+    ("Heilig Landstichting", "Feest van Licht Museumpark Orientalis", "Profetenlaan 2, Heilig Landstichting", "christmas", False, "12:00 – 20:00", "2026-12-15", "2027-01-03", "das-andere-holland.de"),
+    ("Zoelmond", "Winterfair Zoelmond by Light", "Zoelmond", "christmas", False, "16:00 – 21:00", "2026-12-19", "2026-12-19", "uitzinnig.nl"),
+    ("Laren", "Kerstopenstelling Huis Verwolde", "Huis Verwolde, Laren", "christmas", True, "11:00 – 17:00", "2026-12-24", "2026-12-24", "uitzinnig.nl"),
+    ("Arnhem", "Winter in het Nederlands Openluchtmuseum", "Hoeferlaan 4, Arnhem", "christmas", False, "10:00 – 18:00", "2026-12-05", "2027-01-10", "das-andere-holland.de"),
+    # Drenthe, Groningen, Flevoland
+    ("Havelte", "Dickens Brinkfestijn Havelte", "Brink, Havelte", "christmas", False, "13:30 – 18:30", "2026-12-19", "2026-12-19", "reischeck.nl"),
+    ("Eext", "Kerstmarkt Eext", "Brink, Eext", "christmas", False, "11:00 – 18:00", "2026-12-19", "2026-12-20", "reischeck.nl"),
+    ("Bourtange", "Kerstmarkt Vesting Bourtange", "Vesting Bourtange", "christmas", False, "11:00 – 21:00", "2026-12-19", "2026-12-20", "uitzinnig.nl"),
+    ("Sappemeer", "Kerstmarkt Kunstruimte De Smederij", "Sappemeer", "christmas", True, "11:00 – 17:00", "2026-12-17", "2026-12-20", "uitzinnig.nl"),
+    ("Luttelgeest", "WinterDroom in Pantropica", "Oosterringweg 34, Luttelgeest", "christmas", True, "09:30 – 21:30", "2026-12-01", "2027-01-03", "kerstmarkten.net"),
+    ("Biddinghuizen", "Nederlands IJsbeelden Festival", "Strandgaperweg 20, Biddinghuizen", "christmas", True, "10:00 – 17:00", "2026-12-12", "2027-03-07", "kerstmarkten.net"),
+    # Limburg & Noord-Brabant
+    ("Maastricht", "Magisch Maastricht", "Vrijthof, Maastricht", "christmas", False, "10:00 – 22:00", "2026-11-27", "2026-12-27", "anwb.nl"),
+    ("Geleen", "Out of the Bloom Kerstmarkt", "Geleen", "christmas", True, "12:00 – 18:00", "2026-12-19", "2026-12-19", "uitzinnig.nl"),
+    ("Den Bosch", "De Brabantse Winter", "Brabanthallen, Den Bosch", "christmas", True, "11:00 – 21:00", "2026-12-18", "2027-01-03", "kerstmarkten.net"),
+    ("Drunen", "Dickensfestijn Drunen", "Centrum, Drunen", "christmas", False, "11:00 – 18:00", "2026-12-19", "2026-12-20", "uitzinnig.nl"),
+    ("Vught", "Kerstmarkt IJzeren Man Vught", "IJzeren Man, Vught", "christmas", False, "11:00 – 19:00", "2026-12-19", "2026-12-20", "uitzinnig.nl"),
+    ("Den Hout", "Houtse Kerstmarkt", "Houtse Heuvel, Den Hout", "christmas", False, "13:00 – 18:00", "2026-12-20", "2026-12-20", "uitzinnig.nl"),
+    ("Etten-Leur", "Het Grote Kerstweekend van Etten-Leur", "Centrum, Etten-Leur", "christmas", False, "11:00 – 20:00", "2026-12-18", "2026-12-20", "kerstmarkten.net"),
+    ("Eindhoven", "Kerstmarkt & Kerstactiviteiten WoensXL", "Winkelcentrum Woensel, Eindhoven", "christmas", False, "11:00 – 18:00", "2026-12-19", "2026-12-24", "uitzinnig.nl"),
+    ("Rosmalen", "Kerstmarkt & Verlichte Tractorrit Rosmalen", "Kruisstraat, Rosmalen", "christmas", False, "14:00 – 21:00", "2026-12-19", "2026-12-19", "kerstmarkten.net"),
+    # Utrecht, Noord- & Zuid-Holland
+    ("Zeist", "Kerstmarkt & Winter Wonderland Zeist", "Centrum, Zeist", "christmas", False, "11:00 – 18:00", "2026-12-20", "2026-12-20", "reischeck.nl"),
+    ("Nieuwegein", "Kaarslicht in Vreeswijk", "Vreeswijk, Nieuwegein", "christmas", False, "16:00 – 21:00", "2026-12-16", "2026-12-16", "uitzinnig.nl"),
+    ("Den Haag", "Royal Christmas Fair Den Haag", "Lange Voorhout, Den Haag", "christmas", False, "12:00 – 21:00", "2026-12-03", "2026-12-23", "anwb.nl"),
+    ("Dordrecht", "Dordtse Decemberdagen", "Centrum, Dordrecht", "christmas", False, "11:00 – 21:00", "2026-12-16", "2027-01-03", "uitzinnig.nl"),
     ("Amsterdam", "Christmas Village Museumplein", "Museumplein", "christmas", False, "11:00 – 22:00", "2026-12-03", "2026-12-27", "iamsterdam.com"),
     ("Amsterdam", "Duurzame Kerstmarkt De Ceuvel", "De Ceuvel, Amsterdam-Noord", "christmas", False, "11:00 – 18:00", "2026-12-19", "2026-12-20", "bartsboekje.com"),
     ("Amsterdam", "Pure Markt Wintermarkt", "Park Frankendael, Amsterdam-Oost", "flohmarkt", False, "11:00 – 17:00", "2026-12-20", "2026-12-20", "iamsterdam.com"),
@@ -179,6 +246,7 @@ KNOWN_DOMAINS = {
     "kerststadvalkenburg.nl", "visitzuidlimburg.nl", "snuffelmarkt.nl",
     "donevents.nl", "org-buro-vitalis.nl", "animo-vlooienmarkten.nl",
     "bb-evenementen.nl", "mikado-markten.nl",
+    "uitzinnig.nl", "kraam-huren.nl", "zwartemarkten.nl", "das-andere-holland.de",
     "facebook.com", "instagram.com", "youtube.com", "wikipedia.org",
     "amazon.de", "ebay.de", "kleinanzeigen.de", "google.com", "google.de",
     "bing.com", "duckduckgo.com", "pinterest.de",
@@ -839,6 +907,54 @@ NL_CITY_COORDS = {
     "bunschoten": (52.2442, 5.3742),
     "staphorst": (52.6442, 6.2114),
     "dalfsen": (52.5078, 6.2583),
+    "weerselo": (52.3522, 6.8542),
+    "kloosterhaar": (52.4958, 6.6714),
+    "havelte": (52.7717, 6.2383),
+    "eext": (53.0211, 6.7336),
+    "bourtange": (53.0067, 7.1917),
+    "luttelgeest": (52.7478, 5.8472),
+    "biddinghuizen": (52.4556, 5.6939),
+    "slagharen": (52.6258, 6.5578),
+    "rozendaal": (52.0056, 5.9631),
+    "heilig landstichting": (51.8128, 5.8944),
+    "zoelmond": (51.9467, 5.3028),
+    "sappemeer": (53.1642, 6.7875),
+    "drunen": (51.6881, 5.1342),
+    "vught": (51.6561, 5.2869),
+    "den hout": (51.6625, 4.8128),
+    "etten-leur": (51.5706, 4.6361),
+    "vreeswijk": (52.0044, 5.0933),
+    "renkum": (51.9767, 5.7306),
+    "rhenen": (51.9589, 5.5681),
+    "vlodrop": (51.1325, 6.0825),
+    "nunhem": (51.2422, 5.9481),
+    "ouddorp": (51.8117, 3.9347),
+    "leiderdorp": (52.1603, 4.5289),
+    "eemnes": (52.2533, 5.2633),
+    "franeker": (53.1872, 5.5439),
+    "pijnacker": (52.0189, 4.4325),
+    "steenwijk": (52.7875, 6.1206),
+    "veere": (51.5481, 3.6664),
+    "hulst": (51.2803, 4.0531),
+    "zierikzee": (51.6497, 3.9164),
+    "nieuwleusen": (52.5839, 6.2836),
+    "harmelen": (52.0914, 4.9617),
+    "de lutte": (52.3133, 6.9861),
+    "enter": (52.2939, 6.5789),
+    "hellendoorn": (52.3886, 6.4494),
+    "diepenheim": (52.2006, 6.5553),
+    "geesteren": (52.4214, 6.7375),
+    "hattem": (52.4744, 6.0697),
+    "vaassen": (52.2886, 5.9694),
+    "doesburg": (52.0156, 6.1333),
+    "bemmel": (51.8919, 5.8964),
+    "huissen": (51.9369, 5.9403),
+    "voorthuizen": (52.1869, 5.6050),
+    "otterlo": (52.1003, 5.7744),
+    "eersel": (51.3569, 5.3139),
+    "roden": (53.1375, 6.4256),
+    "lemmer": (52.8453, 5.7103),
+    "den dungen": (51.6639, 5.3711),
 }
 
 # Резервные координаты по 2-значному префиксу нидерландского индекса (10xx–99xx)
@@ -1098,9 +1214,13 @@ CHRISTMAS_KEYWORDS = (
     "winterzauber", "hüttenzauber", "lichtermarkt", "sternenmarkt", "krippenmarkt",
     "wintermarkt", "kerstmarkt", "kerststad", "kerstbraderie", "kerstsfeer",
     "kerstwereld", "kersteditie", "kerstfabriek", "veldkerst", "kerstparade",
-    "kerstfair", "kerstdorp", "kerst in ", "kerst op ", "kerst bij ",
-    "winterfair", "winterwonderland", "winter wonderland",
+    "kerstfair", "kerstdorp", "kerstweekend", "kerstopenstelling", "kerstshoppen",
+    "kerst in ", "kerst op ", "kerst bij ",
+    "winterfair", "winterwonderland", "winter wonderland", "winterdroom", "wintertraum",
     "winterpaleis", "winterparadijs", "winterplein", "winterspektakel", "winterfest",
+    "winterwarmte", "winterwärme", "winterliches", "winters ", "winterburg",
+    "winterweken", "winterwochen", "brabantse winter", "decemberdagen",
+    "magisch maastricht", "dickens", "kaarslicht", "ijsbeelden",
     "christmas", "x-mas", "xmas", "рождествен", "новогодн",
 )
 
@@ -1219,7 +1339,7 @@ LANDMARK_RE = re.compile(
 )
 
 BAD_TITLE_RE = re.compile(
-    r"^\[?\s*(alle\s+)?(mehr(\s+(informatie|info))?|details|info|karte|weiterlesen|bekijk(\s+meer)?|meer|подробности)\s*\]?$",
+    r"^\[?\s*(alle\s+)?(mehr(\s+(informatie|info))?|details|info|karte|weiterlesen|bekijk(\s+(meer|evenement))?|toon\s+info|meer(\s+info)?|favorite_border|подробности)\s*\]?$",
     re.I,
 )
 JUNK_BETEP_RE = re.compile(
@@ -1263,8 +1383,16 @@ GERMAN_NAMED_NO_YEAR_RE = re.compile(
 )
 NL_DASH_DATE_RE = re.compile(r"\b(\d{1,2})-(\d{1,2})-(20\d{2})\b")
 NL_SHORT_DASH_DATE_RE = re.compile(r"\b(\d{1,2})-(\d{1,2})(?!-\d)\b")
+NL_VANDAAG_UNTIL_RE = re.compile(
+    r"\bvandaag\s*(?:t/m|tot\s+en\s+met|tot)\s*(\d{1,2})\.?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*['’]?(20\d{2}))?\b",
+    re.I,
+)
+NL_CROSS_MONTH_RANGE_RE = re.compile(
+    r"\b(\d{1,2})\.?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*(20\d{2}))?\s*(?:t/m|tot\s+en\s+met|tot|bis|[–—-])\s*(\d{1,2})\.?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*(20\d{2}))?\b",
+    re.I,
+)
 NL_SAME_MONTH_RANGE_RE = re.compile(
-    r"\b(\d{1,2})\.?\s*(?:t/m|tot\s+en\s+met|tot|bis|[–—-])\s*(\d{1,2})\.?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*['’]?(20\d{2}|\d{2}))?\b",
+    r"\b(\d{1,2})\.?\s*(?:t/m|tot\s+en\s+met|tot|bis|en|und|\+|[–—-])\s*(\d{1,2})\.?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*['’]?(20\d{2}|\d{2}))?\b",
     re.I,
 )
 NL_PLZ_CITY_RE = re.compile(r"\b(\d{4}\s?[A-Z]{2})[\s,\-–]+([A-Z][A-Za-zÀ-ÿ\-/() ']{1,42})")
@@ -2126,6 +2254,52 @@ def parse_german_date(text: str):
 
 
 def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date | None]:
+    m_vandaag = NL_VANDAAG_UNTIL_RE.search(text or "")
+    if m_vandaag:
+        try:
+            d2 = int(m_vandaag.group(1))
+            mon2 = GERMAN_MONTHS.get(m_vandaag.group(2).lower(), 0)
+            yr2_raw = m_vandaag.group(3)
+            if mon2 and 1 <= d2 <= 31:
+                today_d = datetime.now(TZ).date()
+                if yr2_raw:
+                    yr2 = int(yr2_raw)
+                else:
+                    yr2 = today_d.year + 1 if (today_d.month >= 10 and mon2 <= 3) else today_d.year
+                e_vd = date(yr2, mon2, d2)
+                if e_vd >= today_d and (e_vd - today_d).days <= 120:
+                    return today_d, e_vd
+        except ValueError:
+            pass
+
+    m_cross_mon = NL_CROSS_MONTH_RANGE_RE.search(text or "")
+    if m_cross_mon:
+        try:
+            d1 = int(m_cross_mon.group(1))
+            m1 = GERMAN_MONTHS.get(m_cross_mon.group(2).lower(), 0)
+            y1_raw = m_cross_mon.group(3)
+            d2 = int(m_cross_mon.group(4))
+            m2 = GERMAN_MONTHS.get(m_cross_mon.group(5).lower(), 0)
+            y2_raw = m_cross_mon.group(6)
+            if m1 and m2 and 1 <= d1 <= 31 and 1 <= d2 <= 31:
+                if y1_raw and y2_raw:
+                    y1, y2 = int(y1_raw), int(y2_raw)
+                elif y2_raw:
+                    y2 = int(y2_raw)
+                    y1 = y2 - 1 if (m1 >= 10 and m2 <= 3) else y2
+                elif y1_raw:
+                    y1 = int(y1_raw)
+                    y2 = y1 + 1 if (m1 >= 10 and m2 <= 3) else y1
+                else:
+                    y1 = ref_year + 1 if (ref_year == 2026 and m1 <= 3) else ref_year
+                    y2 = y1 + 1 if (m1 >= 10 and m2 <= 3) else y1
+                s_cm = date(y1, m1, d1)
+                e_cm = date(y2, m2, d2)
+                if e_cm >= s_cm and (e_cm - s_cm).days <= 120:
+                    return s_cm, e_cm
+        except ValueError:
+            pass
+
     m_same_mon = NL_SAME_MONTH_RANGE_RE.search(text or "")
     if m_same_mon:
         try:
@@ -2140,7 +2314,7 @@ def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date 
                     yr = ref_year + 1 if (ref_year == 2026 and mon <= 3) else ref_year
                 s_sm = date(yr, mon, d1)
                 e_sm = date(yr, mon, d2)
-                if e_sm >= s_sm and (e_sm - s_sm).days <= 65:
+                if e_sm >= s_sm and (e_sm - s_sm).days <= 120:
                     return s_sm, e_sm
         except ValueError:
             pass
@@ -2156,7 +2330,7 @@ def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date 
     if len(parsed_full) >= 2:
         start_d = min(parsed_full)
         end_d = max(parsed_full)
-        if (end_d - start_d).days <= 65:
+        if (end_d - start_d).days <= 120:
             return start_d, end_d
         return start_d, start_d
 
@@ -2171,7 +2345,7 @@ def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date 
             y1 = y2 - 1 if (m1 >= 10 and m2 <= 3) else y2
             start_d = date(y1, m1, d1)
             end_d = date(y2, m2, d2)
-            if end_d >= start_d and (end_d - start_d).days <= 65:
+            if end_d >= start_d and (end_d - start_d).days <= 120:
                 return start_d, end_d
         except ValueError:
             pass
@@ -2189,7 +2363,7 @@ def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date 
     if len(parsed_dash) >= 2:
         start_d = min(parsed_dash)
         end_d = max(parsed_dash)
-        if (end_d - start_d).days <= 65:
+        if (end_d - start_d).days <= 120:
             return start_d, end_d
         return start_d, start_d
     if len(parsed_dash) == 1:
@@ -2207,7 +2381,7 @@ def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date 
                     pass
         if len(parsed_nf) >= 2:
             s_nf, e_nf = min(parsed_nf), max(parsed_nf)
-            if (e_nf - s_nf).days <= 65:
+            if (e_nf - s_nf).days <= 120:
                 return s_nf, e_nf
             return s_nf, s_nf
 
@@ -2224,7 +2398,7 @@ def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date 
                     pass
         if len(parsed_ny) >= 2:
             s_ny, e_ny = min(parsed_ny), max(parsed_ny)
-            if (e_ny - s_ny).days <= 65:
+            if (e_ny - s_ny).days <= 120:
                 return s_ny, e_ny
 
     d_named = parse_any_german_date(text or "", ref_year=ref_year)
@@ -2240,7 +2414,7 @@ def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date 
             pass
     if len(parsed_sl) >= 2:
         s_sl, e_sl = min(parsed_sl), max(parsed_sl)
-        return (s_sl, e_sl) if (e_sl - s_sl).days <= 65 else (s_sl, s_sl)
+        return (s_sl, e_sl) if (e_sl - s_sl).days <= 120 else (s_sl, s_sl)
     if len(parsed_sl) == 1:
         return parsed_sl[0], parsed_sl[0]
 
@@ -2253,7 +2427,7 @@ def parse_date_span(text: str, ref_year: int = 2026) -> tuple[date | None, date 
             pass
     if len(parsed_iso) >= 2:
         s_is, e_is = min(parsed_iso), max(parsed_iso)
-        return (s_is, e_is) if (e_is - s_is).days <= 65 else (s_is, s_is)
+        return (s_is, e_is) if (e_is - s_is).days <= 120 else (s_is, s_is)
     if len(parsed_iso) == 1:
         return parsed_iso[0], parsed_iso[0]
 
@@ -2341,7 +2515,7 @@ NL_BOILERPLATE_TAIL_RE = re.compile(
 
 NL_JUNK_TITLE_RE = re.compile(
     r"^(?:waar\??|opmerking|datum\s+en\s+locatie|aankomende\s+markten|"
-    r"tickets?|lees\s+verder|privacy\s+en\s+cookies|bereikbaarheidspagina|"
+    r"tickets?|lees\s+verder|toon\s+info|bekijk\s+evenement|favorite_border|uitgelicht|privacy\s+en\s+cookies|bereikbaarheidspagina|"
     r"lijkt\s+deze\s+rommelmarkt\b.*|naast\s+de\s+bekende\b.*|"
     r"meer\s+rommelmarkten\b.*|meld\s+je\s+rommelmarkt\b.*|"
     r"rommelmarkten|vlooienmarkten|kerstmarkten|"
@@ -2408,6 +2582,8 @@ def clean_nl_title(raw_title: str, city: str) -> str:
         esc_c = re.escape(city)
         t = re.sub(rf"\b({esc_c})\s+\1\b", r"\1", t, flags=re.I)
         t = re.sub(rf"\s+{esc_c}$", "", t, flags=re.I).strip(" ,.-|")
+    t = re.sub(r"\s+Nieuw$", "", t).strip(" ,.-|")
+    t = re.sub(r"^Uitgelicht\s+", "", t, flags=re.I).strip(" ,.-|")
     if re.fullmatch(r"Tolkamer\s*\(Lobith\)", t, flags=re.I):
         return "Rommelmarkt Tolkamer (Lobith)"
     return t[:110]
@@ -3528,8 +3704,9 @@ def main():
     # 2b. Источники по Нидерландам (Лимбург / Валкенбюрг, рождественские рынки, все провинции NL)
     st_nl = source_stats.setdefault("nl_sources", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
     visited_nl_sub_urls = {u for _, _, u, _ in NL_SOURCES}
-    for _, nl_cat, nl_url, nl_fallback_city in NL_SOURCES:
+    for nl_mode, nl_cat, nl_url, nl_fallback_city in NL_SOURCES:
         st_nl["total_urls"] += 1
+        use_strict = nl_mode == "nl_market_strict"
         try:
             resp = requests.get(nl_url, headers=HEADERS, timeout=18)
             if resp.status_code == 200:
@@ -3541,9 +3718,10 @@ def main():
                     nl_cat,
                     domain,
                     fallback_city=nl_fallback_city,
+                    strict_market_filter=use_strict,
                 )
-                # Заходим на внутренние страницы событий (без повторного обхода уже посещённых URL)
-                if any(k in domain for k in ("valkenburg", "kerstmarkten", "zuidlimburg", "rommelmarkten", "vlooienmarkten", "animo", "snuffelmarkt", "donevents", "mikado", "vitalis", "bb-evenementen")):
+                # Заходим на внутренние страницы событий только для сайтов, где список требует добора подстраниц
+                if any(k in domain for k in ("valkenburg", "rommelmarkten", "vlooienmarkten", "animo", "snuffelmarkt", "mikado", "vitalis", "bb-evenementen")):
                     sub_links = []
                     for a_tag in nl_soup.find_all("a", href=True):
                         href_s = a_tag["href"]
