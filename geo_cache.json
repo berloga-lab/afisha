@@ -2400,10 +2400,7 @@
     51.76711,
     8.31913
   ],
-  "DE|57076|siefgen": [
-    50.89114,
-    6.20328
-  ],
+  "DE|57076|siefgen": null,
   "DE|49186|bad iburg": [
     52.14781,
     8.05337
@@ -5270,5 +5267,597 @@
   "DE|34613|schwalmstadt": [
     50.92235,
     9.19876
-  ]
+  ],
+  "DE|38707|altenau": [
+    51.80347,
+    10.44728
+  ],
+  "st|DE|untere hauptstraße 13|86441|zusmarshausen-wörleschwang": [
+    48.43706,
+    10.59623
+  ],
+  "st|DE|erzhausstraße 1|92237|sulzbach-rosenberg": [
+    49.48877,
+    11.76453
+  ],
+  "st|DE|kurhausstraße 4|83324|ruhpolding": [
+    47.76017,
+    12.64689
+  ],
+  "st|DE|menckestraße 23|04155|leipzig": [
+    51.35673,
+    12.36427
+  ],
+  "st|DE|dresden münzgasse 10|01067|dresden": null,
+  "st|DE|schloßstraße 32|08606|oelsnitz/vogtland": [
+    50.42238,
+    12.18316
+  ],
+  "st|DE|schlossstraße 1|09328|lunzenau": [
+    50.94397,
+    12.76434
+  ],
+  "st|DE|hoflößnitz knohllweg 37|01445|radebeul": [
+    51.11151,
+    13.66218
+  ],
+  "st|DE|in der fruchthalle fruchthallstraße 10|67655|kaiserslautern": null,
+  "st|DE|lübeck petrikirchhof 1|23552|lübeck": null,
+  "st|DE|schaapkamp 1|22927|großhansdorf": [
+    53.66278,
+    10.28588
+  ],
+  "st|DE|adventsmarkt rathausplatz 1|06502|thale": null,
+  "st|DE|große märkerstraße 10|06108|halle (saale)": [
+    51.48059,
+    11.97154
+  ],
+  "st|DE|adventsmarkt strandstraße 1|18374|ostseeheilbad zingst": null,
+  "st|DE|piratenplatz 1|23936|grevesmühlen": null,
+  "st|DE|crivitzer landstraße 13|19063|schwerin": [
+    53.60017,
+    11.47868
+  ],
+  "st|DE|grammentin dorfstraße 77|17153|grammentin": null,
+  "st|DE|kolonnenstraße 62|10827|schöneberg": [
+    52.48655,
+    13.35922
+  ],
+  "st|DE|luise-str. 49|14195|berlin": [
+    52.45921,
+    13.28796
+  ],
+  "st|DE|lemsahler landstraße 45|22397|hamburg": [
+    53.67402,
+    10.09066
+  ],
+  "DE|03238|finsterwalde": [
+    51.59594,
+    13.72474
+  ],
+  "DE|01844|neustadt": [
+    51.03655,
+    14.22365
+  ],
+  "DE|01968|senftenberg": [
+    51.52074,
+    14.02342
+  ],
+  "DE|01877|demitz-thumitz": [
+    51.14332,
+    14.24518
+  ],
+  "DE|02742|neusalza": [
+    51.03185,
+    14.54319
+  ],
+  "DE|02739|kottmar": [
+    50.99242,
+    14.65206
+  ],
+  "DE|08371|glauchau": [
+    50.81365,
+    12.55614
+  ],
+  "DE|07422|bad blankenburg": [
+    50.68068,
+    11.25092
+  ],
+  "DE|14624|dallgow-döberitz": [
+    52.51228,
+    13.07122
+  ],
+  "st|DE|feldstr. 1|19053|schwerin": [
+    53.62375,
+    11.40582
+  ],
+  "st|DE|mönckebergstraße 23|20095|hamburg": [
+    53.55056,
+    9.99518
+  ],
+  "st|DE|stockmeyerstraße 43|20457|hamburg": [
+    53.54269,
+    10.00845
+  ],
+  "st|DE|moorweidenstraße 36|20146|hamburg": [
+    53.56419,
+    9.98637
+  ],
+  "st|DE|martinistraße 44a|20251|hamburg": [
+    53.59171,
+    9.9817
+  ],
+  "st|DE|bergedorfer schloßstraße 4|21029|hamburg": [
+    53.48966,
+    10.21263
+  ],
+  "st|DE|am wildpark 1|21224|rosengarten": [
+    53.44852,
+    9.88528
+  ],
+  "st|DE|hauptstraße 15|21442|toppenstedt": [
+    53.26366,
+    10.11429
+  ],
+  "st|DE|gräpelweg 8|21029|hamburg": [
+    53.48915,
+    10.21897
+  ],
+  "st|DE|liebigstraße 2|21465|reinbek": [
+    53.52176,
+    10.23111
+  ],
+  "DE|22880|wedel": [
+    53.58862,
+    9.70239
+  ],
+  "DE|25917|enge-sande": [
+    54.7323,
+    8.9657
+  ],
+  "DE|25764|wesselburen": [
+    54.21393,
+    8.91289
+  ],
+  "DE|26197|großenkneten": [
+    52.94457,
+    8.23277
+  ],
+  "DE|30952|ronnenberg": [
+    52.30942,
+    9.65556
+  ],
+  "DE|31547|rehburg-loccum": [
+    52.46634,
+    9.19299
+  ],
+  "DE|33602|mitte": [
+    52.02266,
+    8.5363
+  ],
+  "DE|34576|homberg": [
+    51.01077,
+    9.41315
+  ],
+  "DE|34369|hofgeismar": [
+    51.4954,
+    9.37873
+  ],
+  "DE|34246|vellmar": [
+    51.36273,
+    9.46563
+  ],
+  "DE|34225|baunatal": [
+    51.24918,
+    9.40984
+  ],
+  "DE|35683|dillenburg": [
+    50.74122,
+    8.28418
+  ],
+  "DE|35039|cölbe": [
+    50.85869,
+    8.77149
+  ],
+  "DE|35415|pohlheim": [
+    50.51557,
+    8.73386
+  ],
+  "DE|35510|butzbach": [
+    50.41908,
+    8.63117
+  ],
+  "DE|35398|giessen": [
+    50.56017,
+    8.62667
+  ],
+  "DE|35460|staufenberg": [
+    50.66258,
+    8.76184
+  ],
+  "DE|35305|grünberg": [
+    50.60717,
+    8.95389
+  ],
+  "DE|35423|lich": [
+    50.51071,
+    8.83089
+  ],
+  "DE|35410|hungen": [
+    50.47027,
+    8.90741
+  ],
+  "DE|35686|dillenburg-donsbach": [
+    50.72025,
+    8.23699
+  ],
+  "DE|35274|kirchhain": [
+    50.83964,
+    8.90878
+  ],
+  "DE|35394|giessen": [
+    50.57829,
+    8.72202
+  ],
+  "DE|35781|weilburg a.d. lahn": null,
+  "DE|36199|rotenburg": [
+    51.01178,
+    9.73959
+  ],
+  "DE|36304|alsfeld": [
+    50.76409,
+    9.29803
+  ],
+  "DE|36341|lauterbach": [
+    50.64333,
+    9.37569
+  ],
+  "DE|37127|scheden": [
+    51.48448,
+    9.74096
+  ],
+  "DE|37589|kalefeld": [
+    51.79059,
+    10.0831
+  ],
+  "DE|37327|leinefelde-worbis": [
+    51.38093,
+    10.30111
+  ],
+  "DE|37269|eschwege": [
+    51.17925,
+    10.04002
+  ],
+  "DE|37120|bovenden": [
+    51.59321,
+    9.9374
+  ],
+  "DE|38871|ilsenburg": [
+    51.88333,
+    10.6968
+  ],
+  "DE|38162|cremlingen": [
+    52.26288,
+    10.68187
+  ],
+  "DE|38667|bad harzburg": [
+    51.85949,
+    10.54507
+  ],
+  "DE|38458|velpke": [
+    52.40819,
+    10.95072
+  ],
+  "DE|38889|blankenburg": [
+    51.78152,
+    10.92255
+  ],
+  "DE|39340|haldensleben": [
+    52.28697,
+    11.40736
+  ],
+  "DE|39164|wanzleben": [
+    52.08603,
+    11.39158
+  ],
+  "DE|39179|barleben": [
+    52.20349,
+    11.59241
+  ],
+  "DE|39279|leitzkau": [
+    52.05776,
+    11.95291
+  ],
+  "DE|49685|emstek": [
+    52.85439,
+    8.16644
+  ],
+  "DE|49214|bad rothenfelde": [
+    52.09792,
+    8.15557
+  ],
+  "DE|49832|freren": [
+    52.47218,
+    7.51864
+  ],
+  "DE|49459|lembruch": [
+    52.52809,
+    8.36559
+  ],
+  "DE|52538|gangelt": [
+    51.01118,
+    5.97172
+  ],
+  "DE|54470|bernkastel": [
+    49.92424,
+    7.05802
+  ],
+  "DE|54470|bernkastel-kues": [
+    49.92424,
+    7.05802
+  ],
+  "DE|54338|schweich": [
+    49.8398,
+    6.74358
+  ],
+  "DE|55411|bingen": [
+    49.94742,
+    7.93628
+  ],
+  "DE|55583|bad münster": [
+    49.80256,
+    7.82804
+  ],
+  "DE|55765|birkenfeld nahe": null,
+  "DE|56841|traben-trarbach": [
+    49.94588,
+    7.11646
+  ],
+  "DE|56659|burgbrohl": [
+    50.45755,
+    7.26522
+  ],
+  "DE|56477|rennerod": [
+    50.62738,
+    8.07416
+  ],
+  "DE|56218|mülheim-kärlich": [
+    50.38983,
+    7.49881
+  ],
+  "DE|56424|ebernhahn": [
+    50.47204,
+    7.77002
+  ],
+  "DE|56276|großmaischeid": [
+    50.50214,
+    7.63757
+  ],
+  "DE|56346|st. goarshausen": [
+    50.1799,
+    7.69429
+  ],
+  "DE|61231|bad nauheim": [
+    50.3755,
+    8.74896
+  ],
+  "DE|61476|kronberg": [
+    50.18866,
+    8.51625
+  ],
+  "DE|61169|friedberg": [
+    50.32721,
+    8.75029
+  ],
+  "DE|60388|bergen": [
+    50.15739,
+    8.76325
+  ],
+  "DE|60437|kalbach": [
+    50.18856,
+    8.6405
+  ],
+  "DE|63165|mühlheim": [
+    50.10896,
+    8.84687
+  ],
+  "DE|63526|erlensee": [
+    50.1636,
+    8.98255
+  ],
+  "DE|63538|großkrotzenburg": [
+    50.08534,
+    8.97625
+  ],
+  "DE|63683|ortenberg": [
+    50.35684,
+    9.08331
+  ],
+  "DE|63785|obernburg": [
+    49.84687,
+    9.14938
+  ],
+  "DE|63225|langen": [
+    49.99223,
+    8.66173
+  ],
+  "DE|63571|gelnhausen": [
+    50.20493,
+    9.19298
+  ],
+  "DE|63128|dietzenbach": [
+    50.01117,
+    8.78446
+  ],
+  "DE|63607|wächtersbach": [
+    50.27254,
+    9.27091
+  ],
+  "DE|63584|gründau": [
+    50.23646,
+    9.15362
+  ],
+  "DE|63263|neu-isenburg": [
+    50.04474,
+    8.66341
+  ],
+  "DE|63505|langenselbold": [
+    50.18299,
+    9.04656
+  ],
+  "DE|64625|bensheim an der bergstraße": null,
+  "DE|64646|heppenheim": [
+    49.64368,
+    8.66254
+  ],
+  "DE|64331|weiterstadt": [
+    49.91603,
+    8.59333
+  ],
+  "DE|64579|gernsheim": [
+    49.7514,
+    8.51258
+  ],
+  "DE|64846|groß-zimmern": [
+    49.87522,
+    8.81179
+  ],
+  "DE|64823|groß-umstadt": [
+    49.86878,
+    8.94402
+  ],
+  "DE|64850|schaafheim": [
+    49.91045,
+    9.00478
+  ],
+  "DE|64839|münster": [
+    49.92668,
+    8.84495
+  ],
+  "DE|64673|zwingenberg": [
+    49.72299,
+    8.59458
+  ],
+  "DE|64347|griesheim": [
+    49.86026,
+    8.55926
+  ],
+  "DE|64397|modautal": [
+    49.75523,
+    8.7456
+  ],
+  "DE|64546|mörfelden": [
+    49.98449,
+    8.56998
+  ],
+  "DE|64521|groß-gerau": [
+    49.91103,
+    8.47727
+  ],
+  "DE|65385|rüdesheim": [
+    50.01926,
+    7.89133
+  ],
+  "DE|65582|diez": [
+    50.37479,
+    8.01384
+  ],
+  "DE|65719|hofheim": [
+    50.09461,
+    8.40886
+  ],
+  "DE|65760|eschborn": [
+    50.15069,
+    8.56709
+  ],
+  "DE|65719|wallau": [
+    50.92239,
+    8.46297
+  ],
+  "DE|65795|hattersheim": [
+    50.05554,
+    8.48098
+  ],
+  "DE|65599|dornburg": [
+    50.51149,
+    8.02289
+  ],
+  "DE|65618|selters": [
+    50.35377,
+    8.2778
+  ],
+  "DE|65779|kelkheim": [
+    50.15094,
+    8.43314
+  ],
+  "DE|66802|überherrn": [
+    49.26028,
+    6.70547
+  ],
+  "DE|66440|blieskastel": [
+    49.21535,
+    7.26379
+  ],
+  "DE|66849|landstuhl": [
+    49.4036,
+    7.56013
+  ],
+  "DE|66606|sankt wendel": [
+    49.46695,
+    7.18323
+  ],
+  "DE|66636|tholey": [
+    49.48772,
+    6.99536
+  ],
+  "DE|66538|neunkirchen": [
+    49.34009,
+    7.18202
+  ],
+  "DE|66589|merchweiler": [
+    49.35709,
+    7.06855
+  ],
+  "DE|66640|namborn": [
+    49.51817,
+    7.16464
+  ],
+  "DE|66606|st. wendel": [
+    49.46695,
+    7.18323
+  ],
+  "DE|66636|sotholeytzweiler": null,
+  "DE|66386|st. ingbert": [
+    49.27375,
+    7.1321
+  ],
+  "DE|66693|mettlach": [
+    49.50188,
+    6.55208
+  ],
+  "DE|66679|losheim": [
+    49.50809,
+    6.7319
+  ],
+  "DE|67240|bobenheim": [
+    49.58503,
+    8.37357
+  ],
+  "DE|67240|bobenheim-roxheim": [
+    49.58503,
+    8.37357
+  ],
+  "DE|67245|lambsheim": [
+    49.51853,
+    8.28863
+  ],
+  "DE|67292|kirchheimbolanden": [
+    49.665,
+    7.97682
+  ],
+  "DE|68766|hockenheim": [
+    49.32804,
+    8.53021
+  ],
+  "DE|68782|brühl": null
 }
