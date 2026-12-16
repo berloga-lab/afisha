@@ -3362,5 +3362,37 @@
   "NL|6613AH|balgoij": [
     51.77929,
     5.71667
+  ],
+  "st|DE|steintor 1|48291|telgte": [
+    51.9812,
+    7.78553
+  ],
+  "st|DE|essen opernplatz 10|48291|telgte": null,
+  "st|DE|begegnung emstor 7|48291|telgte": [
+    51.98468,
+    7.78993
+  ],
+  "st|DE|drensteinfurt bahnhofsplatz 2|48317|drensteinfurt": null,
+  "st|DE|drensteinfurt mühlenstraße 10|48317|drensteinfurt": null,
+  "st|NL|neveritaweg 1|1033WB|amsterdam": [
+    52.40128,
+    4.89659
+  ],
+  "st|NL|franklinweg 2|4207HZ|gorinchem": [
+    51.84009,
+    5.00905
+  ],
+  "st|NL|berencamperweg 12|3861MC|nijkerk (gelderland)": [
+    52.23371,
+    5.48471
+  ],
+  "NL|2641AZ|pijnacker": [
+    52.02456,
+    4.41751
+  ],
+  "DE|49082|osanbrück": null,
+  "DE|49179|ostercappeln": [
+    52.37618,
+    8.20373
   ]
 }
