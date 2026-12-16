@@ -53,8 +53,8 @@ BORDER_PLZ_PREFIXES = [
     "490", "491", "492", "493", "494", "495", "496", "497",
 ]
 
-# Точечные 3-значные зоны Мюнстерланда и округа Косфельд (Дюльмен 48249, Косфельд 48653, Зенден 48308 и соседи)
-LOCAL_PLZ3_PREFIXES = ["482", "483", "486", "487"]
+# Точечные 3-значные зоны вокруг Зендена (Мюнстер, Дюльмен, Зенден, Косфельд, Людингхаузен, Хальтерн)
+LOCAL_PLZ3_PREFIXES = ["481", "482", "483", "486", "487", "593", "457"]
 
 STATIC_SOURCES = [
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/termine"),
@@ -62,10 +62,11 @@ STATIC_SOURCES = [
     ("wmd", "christmas", "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-nordrhein-westfalen.html"),
 ]
 
-# Источники по Нидерландам (Лимбург / Валкенбюрг, приграничные провинции и общенациональные каталоги)
+# Источники по Нидерландам (рождественские рынки, Лимбург, приграничные провинции и все 12 провинций NL)
 NL_SOURCES = [
-    # Рабочие источники NL из лога #47 и каталоги барахолок
     ("nl_market", "christmas", "https://www.kerststadvalkenburg.nl/", "Valkenburg"),
+    ("nl_market", "christmas", "https://www.meukisleuk.nl/kerstmarkten", ""),
+    ("nl_market", "christmas", "https://www.dagjeweg.nl/kalender/kerstmarkt", ""),
     ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.vlooienmarktenkalender.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.animo-vlooienmarkten.nl/", ""),
@@ -75,10 +76,15 @@ NL_SOURCES = [
     ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/limburg", "Valkenburg"),
     ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/overijssel", "Enschede"),
     ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/gelderland", "Arnhem"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/drenthe", "Emmen"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/groningen", "Groningen"),
     ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/noord-brabant", "Eindhoven"),
     ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/utrecht", "Utrecht"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/flevoland", "Almere"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/friesland", "Leeuwarden"),
     ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/noord-holland", "Amsterdam"),
     ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/zuid-holland", "Den Haag"),
+    ("nl_market", "flohmarkt", "https://www.meukisleuk.nl/rommelmarkten/zeeland", "Middelburg"),
 ]
 
 # Проверенные вручную события по Нидерландам (источники: iamsterdam.com, rodi.nl, bartsboekje.com, yourlittleblackbook.me).
@@ -131,6 +137,30 @@ MUNICIPAL_SOURCES = [
     ("Warendorf", "48231", [
         "https://www.warendorf.de/veranstaltungen",
     ]),
+    ("Ascheberg", "59387", [
+        "https://www.ascheberg.de/veranstaltungen",
+    ]),
+    ("Nordkirchen", "59394", [
+        "https://www.nordkirchen.de/veranstaltungen",
+    ]),
+    ("Olfen", "59399", [
+        "https://www.olfen.de/veranstaltungen",
+    ]),
+    ("Selm", "59379", [
+        "https://www.selm.de/veranstaltungen",
+    ]),
+    ("Sendenhorst", "48324", [
+        "https://www.sendenhorst.de/veranstaltungen",
+    ]),
+    ("Telgte", "48291", [
+        "https://www.telgte.de/veranstaltungen",
+    ]),
+    ("Everswinkel", "48351", [
+        "https://www.everswinkel.de/veranstaltungen",
+    ]),
+    ("Drensteinfurt", "48317", [
+        "https://www.drensteinfurt.de/veranstaltungen",
+    ]),
 ]
 
 KNOWN_DOMAINS = {
@@ -139,7 +169,10 @@ KNOWN_DOMAINS = {
     "coesfeld.de", "senden-westfalen.de", "duelmen.de", "luedinghausen.de",
     "nottuln.de", "billerbeck.de", "havixbeck.de", "haltern-am-see.de",
     "stadt-muenster.de", "warendorf.de",
-    "meukisleuk.nl", "vlooienmarktenkalender.nl", "kerstmarkten.net",
+    "ascheberg.de", "nordkirchen.de", "olfen.de", "selm.de",
+    "sendenhorst.de", "telgte.de", "everswinkel.de", "drensteinfurt.de",
+    "meukisleuk.nl", "vlooienmarktenkalender.nl", "rommelmarkten.nl",
+    "dagjeweg.nl", "kerstmarkten.net",
     "kerststadvalkenburg.nl", "visitzuidlimburg.nl", "snuffelmarkt.nl",
     "donevents.nl", "org-buro-vitalis.nl", "animo-vlooienmarkten.nl",
     "bb-evenementen.nl", "mikado-markten.nl",
@@ -2322,19 +2355,37 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
         except Exception:
             continue
 
-    # 2. Разбор HTML-карточек, таблиц и ссылок-карточек (article, li, tr, div, a)
-    for block in soup.find_all(["article", "li", "tr", "div", "a"]):
+    # 2. Разбор HTML-карточек, таблиц и ссылок-карточек с отслеживанием заголовков дат дня
+    current_date = None
+    for block in soup.find_all(["h1", "h2", "h3", "h4", "h5", "time", "article", "li", "tr", "div", "a"]):
         raw_multiline = block.get_text("\n", strip=True)
         text = re.sub(r"\s+", " ", raw_multiline).strip()
+        if not text:
+            continue
+
+        # Обновляем текущую дату дня, если встретили заголовок даты (например, "Zaterdag 19 december 2026")
+        if len(text) <= 75 and (block.name in ("h1", "h2", "h3", "h4", "h5", "time") or not block.find(["h2", "h3", "h4"])):
+            d_head, _ = parse_date_span(text, ref_year)
+            if d_head:
+                current_date = d_head
+                if block.name in ("h1", "h2", "h3", "h4", "h5", "time") and len(text) <= 50:
+                    continue
+
+        if block.name not in ("article", "li", "tr", "div", "a"):
+            continue
         if len(text) < 20 or len(text) > 950:
             continue
-        # Пропускаем только крупные контейнеры с 3+ заголовками (карточки часто имеют 2 заголовка: название + дата/место)
+        # Пропускаем общие контейнеры списка (несколько карточек внутри одного div)
         if len(block.find_all(["h2", "h3", "h4"])) > 2:
+            continue
+        if block.name == "div" and (len(block.find_all("article")) > 1 or len(block.find_all("li")) > 2):
             continue
         if is_spam(text) or "geannuleerd" in text.lower() or "afgelast" in text.lower():
             continue
 
         start_d, end_d = parse_date_span(text, ref_year)
+        if not start_d and current_date:
+            start_d = end_d = current_date
         if not start_d:
             continue
 
@@ -3302,8 +3353,9 @@ def main():
                     break
                 time.sleep(0.2)
 
-    # 2b. Источники по Нидерландам (Лимбург / Валкенбюрг, приграничные провинции и общенациональные каталоги)
+    # 2b. Источники по Нидерландам (Лимбург / Валкенбюрг, рождественские рынки, все провинции NL)
     st_nl = source_stats.setdefault("nl_sources", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+    visited_nl_sub_urls = {u for _, _, u, _ in NL_SOURCES}
     for _, nl_cat, nl_url, nl_fallback_city in NL_SOURCES:
         st_nl["total_urls"] += 1
         try:
@@ -3318,19 +3370,18 @@ def main():
                     domain,
                     fallback_city=nl_fallback_city,
                 )
-                # Для Валкенбурга, Лимбурга и каталогов рождественских рынков заходим на внутренние страницы событий
-                if any(k in domain for k in ("valkenburg", "kerstmarkten", "zuidlimburg", "rommelmarkten", "vlooienmarkten", "animo", "dagjeweg")):
+                # Заходим на внутренние страницы событий (без повторного обхода уже посещённых URL)
+                if any(k in domain for k in ("valkenburg", "kerstmarkten", "zuidlimburg", "rommelmarkten", "vlooienmarkten", "animo", "dagjeweg", "meukisleuk")):
                     sub_links = []
                     for a_tag in nl_soup.find_all("a", href=True):
                         href_s = a_tag["href"]
                         low_s = href_s.lower()
                         if any(sk in low_s for sk in ("kerst", "grot", "markt", "event", "agenda", "valkenburg", "maastricht", "heerlen", "roermond", "venlo")):
-                            full_s = urljoin(nl_url, href_s)
-                            if urlparse(full_s).netloc == resp.url and False:
-                                pass
-                            if urlparse(full_s).netloc.endswith(domain) and full_s != nl_url and full_s not in sub_links:
+                            full_s = urljoin(nl_url, href_s).split("#")[0]
+                            if urlparse(full_s).netloc.endswith(domain) and full_s not in visited_nl_sub_urls and full_s not in sub_links:
                                 sub_links.append(full_s)
-                    for sub_u in sub_links[:25]:
+                    for sub_u in sub_links[:15]:
+                        visited_nl_sub_urls.add(sub_u)
                         try:
                             r_sub = requests.get(sub_u, headers=HEADERS, timeout=12)
                             if r_sub.status_code == 200:
@@ -3447,8 +3498,23 @@ def main():
                 )
             )
 
-    # 4. Прицельный добор по 3-значным зонам вокруг Зендена, Дюльмена (482) и Косфельда (486)
+    # 4. Прицельный добор по 3-значным зонам вокруг Зендена, Мюнстера, Дюльмена, Косфельда, Людингхаузена и Хальтерна
     for plz3 in LOCAL_PLZ3_PREFIXES:
+        if today.month in (10, 11, 12, 1):
+            raw_items.extend(
+                scrape_paginated_plz(
+                    "marktcom",
+                    "christmas",
+                    lambda p, z=plz3: (
+                        f"https://www.marktcom.de/weihnachtsmaerkte/plz?q%5Bevent_plz_start%5D={z}"
+                        if p == 1
+                        else f"https://www.marktcom.de/weihnachtsmaerkte/plz?page={p}&q%5Bevent_plz_start%5D={z}"
+                    ),
+                    max_pages=2,
+                    max_date=max_date,
+                    source_stats=source_stats,
+                )
+            )
         raw_items.extend(
             scrape_paginated_plz(
                 "marktcom",
