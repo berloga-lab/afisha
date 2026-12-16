@@ -4149,5 +4149,253 @@
   "DE|21398|neetze": [
     53.27445,
     10.63684
+  ],
+  "DE|02681|wilthen": [
+    51.10028,
+    14.38118
+  ],
+  "DE|12529|schönefeld": [
+    52.36805,
+    13.50481
+  ],
+  "st|DE|ollenhauerstraße 107|13403|berlin": [
+    52.57014,
+    13.32793
+  ],
+  "st|DE|wilhelmstraße 8|13595|berlin": [
+    52.52732,
+    13.19341
+  ],
+  "st|DE|pichelswerderstraße 6|13597|berlin": [
+    52.52951,
+    13.21446
+  ],
+  "st|DE|in der hansastrasse 188|13088|berlin": null,
+  "st|DE|wilkestraße 1|13507|berlin": [
+    52.58865,
+    13.27461
+  ],
+  "st|DE|preußenallee 24|14052|berlin": [
+    52.51306,
+    13.25986
+  ],
+  "st|DE|hegelallee 55|14467|potsdam": [
+    52.40312,
+    13.05694
+  ],
+  "st|DE|auf dem strengfeld 6|14542|werder (havel)": [
+    52.36308,
+    12.93318
+  ],
+  "st|DE|werderdammstraße 1b|14669|ketzin/havel ot paretz": null,
+  "st|DE|messedamm 22|14055|berlin": [
+    52.50124,
+    13.27421
+  ],
+  "st|DE|scharenbergstraße 15|14612|falkensee": [
+    52.56243,
+    13.09119
+  ],
+  "st|DE|hermann-allee 99|14469|potsdam": [
+    52.41849,
+    13.0487
+  ],
+  "st|DE|goerzallee 189|14167|berlin": [
+    52.41681,
+    13.28961
+  ],
+  "st|DE|friedensstraße 10|16515|oranienburg": [
+    52.74808,
+    13.22409
+  ],
+  "st|DE|parkweg 1a|16775|löwenberger land": [
+    52.89354,
+    13.25896
+  ],
+  "st|DE|scheunenweg 29|16766|kremmen": [
+    52.7568,
+    13.02933
+  ],
+  "st|DE|hussitenstr. 1|16321|bernau": [
+    52.67859,
+    13.59192
+  ],
+  "st|DE|edisonstraße 1|16761|hennigsdorf": [
+    52.62842,
+    13.20417
+  ],
+  "st|DE|kastanienallee 4|16775|häsen": [
+    52.94343,
+    13.21244
+  ],
+  "st|DE|chausseestraße 1|15745|wildau": [
+    52.31582,
+    13.60432
+  ],
+  "st|DE|kirchplatz 5|15831|diedersdorf": [
+    52.33878,
+    13.35185
+  ],
+  "DE|15370|fredersdorf-vogelsdorf": [
+    52.49327,
+    13.75889
+  ],
+  "st|DE|marktplatz 1|17033|neubrandenburg": [
+    53.55775,
+    13.26086
+  ],
+  "st|DE|mirabellenstraße 2|17033|neubrandenburg": [
+    53.52438,
+    13.2649
+  ],
+  "st|DE|neue strandstraße 30|17454|zinnowitz": [
+    54.08056,
+    13.91482
+  ],
+  "st|DE|anklamer landstraße 1|17491|greifswald": [
+    54.07702,
+    13.43014
+  ],
+  "st|DE|seeparkpromenade 1|18586|sellin": [
+    54.3739,
+    13.69551
+  ],
+  "st|DE|warmbadstraße 4|18586|sellin auf rügen": null,
+  "st|DE|globusring 1|18184|roggentin": [
+    54.07534,
+    12.20153
+  ],
+  "st|DE|grabenstraße 1|19061|schwerin": [
+    53.59931,
+    11.39265
+  ],
+  "DE|21775|ihlienworth": [
+    53.73876,
+    8.91912
+  ],
+  "DE|21388|soderstorf": [
+    53.14651,
+    10.13561
+  ],
+  "DE|21255|tostedt": [
+    53.27842,
+    9.71193
+  ],
+  "DE|22880|wedel nord-flohmarkt": null,
+  "DE|22869|schenefeld": [
+    53.60157,
+    9.82631
+  ],
+  "DE|23611|bad schwartau": [
+    53.92658,
+    10.69686
+  ],
+  "DE|23769|burg auf fehmarn": [
+    54.43942,
+    11.19694
+  ],
+  "DE|23774|heiligenhafen": [
+    54.36771,
+    10.97338
+  ],
+  "DE|23879|mölln": [
+    53.61806,
+    10.70037
+  ],
+  "DE|23946|boltenhagen": [
+    53.98155,
+    11.19975
+  ],
+  "DE|23758|wangels": [
+    54.27332,
+    10.76637
+  ],
+  "DE|23948|klütz": [
+    53.96687,
+    11.16567
+  ],
+  "DE|24340|eckernförde": [
+    54.46095,
+    9.8275
+  ],
+  "DE|24568|kaltenkirchen": [
+    53.8416,
+    9.9543
+  ],
+  "DE|24211|preetz": [
+    54.23012,
+    10.28557
+  ],
+  "DE|24217|schönberg fa": null,
+  "DE|24217|schönberg": [
+    54.39464,
+    10.37117
+  ],
+  "DE|24253|probsteierhagen": [
+    54.36292,
+    10.29282
+  ],
+  "DE|24866|busdorf": [
+    54.48938,
+    9.5509
+  ],
+  "DE|25746|heide": [
+    54.19507,
+    9.089
+  ],
+  "DE|25826|sankt peter-ording": [
+    54.30799,
+    8.64816
+  ],
+  "DE|25832|tönning": [
+    54.3078,
+    8.88828
+  ],
+  "DE|25876|schwabstedt": [
+    54.4008,
+    9.19963
+  ],
+  "DE|25876|schwabstedt highlights": null,
+  "DE|25746|heide veranstaltungs-plakatierungsserv": null,
+  "DE|25821|bredstedt knöpkes flohmarkt veranstalt": null,
+  "DE|25917|enge-sande knöpkes flohmarkt veranstal": null,
+  "DE|25764|wesselburen kohlosseum": null,
+  "DE|25436|uetersen hmf": null,
+  "DE|25840|friedrichstadt veranstaltungs-plakatie": null,
+  "DE|25821|bredstedt": [
+    54.61085,
+    8.95483
+  ],
+  "DE|25917|enge": [
+    54.72657,
+    8.98091
+  ],
+  "DE|25355|barmstedt": [
+    53.80202,
+    9.77785
+  ],
+  "DE|25436|uetersen": [
+    53.6909,
+    9.67686
+  ],
+  "DE|25451|quickborn": [
+    53.73361,
+    9.90359
+  ],
+  "DE|25761|büsum": [
+    54.15943,
+    8.8668
+  ],
+  "DE|25840|friedrichstadt": [
+    54.376,
+    9.08977
+  ],
+  "DE|26160|bad zwischenahn": [
+    53.17525,
+    7.99056
+  ],
+  "DE|26655|westerstede": [
+    53.2471,
+    7.92495
   ]
 }
