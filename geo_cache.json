@@ -3863,5 +3863,291 @@
   "DE|16775|löwenberger land": [
     52.82112,
     13.25181
+  ],
+  "DE|06449|aschersleben american imbiss": null,
+  "st|DE|petersberg 13|06193|petersberg hansen": null,
+  "st|DE|petersberg 14|06193|petersberg hansen": null,
+  "st|DE|hainichener dorfstraße 1|06712|zeitz": [
+    51.0365,
+    12.16399
+  ],
+  "st|DE|messestrasse 10|06116|halle": [
+    51.45262,
+    12.02528
+  ],
+  "st|DE|juristenstraße 13a|06886|wittenberg": [
+    51.86958,
+    12.64228
+  ],
+  "st|DE|kurpromenade 1|06905|bad schmiedeberg": [
+    51.68392,
+    12.73173
+  ],
+  "st|DE|kalistraße 11|06406|bernburg": [
+    51.77734,
+    11.73697
+  ],
+  "st|DE|dorfstraße 100|07768|seitenroda": [
+    50.80418,
+    11.61231
+  ],
+  "st|DE|ebert-str. 8a|07607|eisenberg": [
+    50.96961,
+    11.89994
+  ],
+  "st|DE|vogel-straße 3|07381|pößneck": [
+    50.69838,
+    11.60004
+  ],
+  "st|DE|carolinenstr. 15|07973|greiz": [
+    50.6537,
+    12.19726
+  ],
+  "st|DE|hofwiesenpark 1|07554|gera": [
+    50.88172,
+    12.07192
+  ],
+  "st|DE|schloßberg 14|07570|weida": [
+    50.77259,
+    12.05857
+  ],
+  "st|DE|wetteraweg 2|07929|saalburg-ebersdorf": [
+    50.50953,
+    11.72327
+  ],
+  "st|DE|schlossgrabenweg 1|08056|zwickau": [
+    50.72102,
+    12.49992
+  ],
+  "st|DE|schloßstraße 8a|08209|auerbach": [
+    50.50798,
+    12.40117
+  ],
+  "st|DE|hohlstrasse 1|08451|crimmitschau": [
+    50.82269,
+    12.39023
+  ],
+  "st|DE|reichenbacherstrasse 148|08468|heinsdorfergrund": [
+    50.6154,
+    12.35059
+  ],
+  "st|DE|damaschke-straße 55|08606|oelsnitz": [
+    50.4202,
+    12.1692
+  ],
+  "st|DE|bergmannsstraße 1|08056|zwickau": [
+    50.70402,
+    12.49661
+  ],
+  "st|DE|messeplatz 1|09116|chemnitz": [
+    50.81782,
+    12.88166
+  ],
+  "st|DE|rathausstraße 1|09009|chemnitz": [
+    50.83268,
+    12.92154
+  ],
+  "st|DE|rathausstraße 15|10178|berlin": [
+    52.51827,
+    13.40783
+  ],
+  "st|DE|eisenbahnstrasse 42|10997|berlin-kreuzberg": [
+    52.50203,
+    13.43203
+  ],
+  "st|DE|kennedy-platz 1|10825|berlin": [
+    52.48483,
+    13.3441
+  ],
+  "st|DE|großbeerenstraße 133|12107|berlin": [
+    52.43099,
+    13.37852
+  ],
+  "st|DE|grünbergallee 279|12526|berlin": [
+    52.39754,
+    13.54533
+  ],
+  "st|DE|sonnenallee 225|12057|berlin": [
+    52.47363,
+    13.45885
+  ],
+  "st|DE|hansastraße 188|13088|berlin": [
+    52.5555,
+    13.4861
+  ],
+  "DE|16766|kremmen": [
+    52.78646,
+    13.03
+  ],
+  "DE|16321|bernau": [
+    52.69088,
+    13.58236
+  ],
+  "DE|16761|hennigsdorf": [
+    52.63037,
+    13.20079
+  ],
+  "DE|16775|häsen": null,
+  "DE|16831|rheinsberg": [
+    53.10935,
+    12.8994
+  ],
+  "DE|15745|wildau": [
+    52.32136,
+    13.62156
+  ],
+  "DE|15370|fredersdorf": [
+    52.1899,
+    12.6398
+  ],
+  "DE|15834|rangsdorf": [
+    52.28416,
+    13.45286
+  ],
+  "DE|15831|diedersdorf": [
+    52.51089,
+    14.32864
+  ],
+  "DE|15370|fredersdorf-vogelsdorf hansen": null,
+  "DE|15517|fürstenwalde": [
+    52.37433,
+    14.0575
+  ],
+  "DE|15907|lübben": [
+    51.94565,
+    13.89314
+  ],
+  "DE|17291|prenzlau": [
+    53.30568,
+    13.86971
+  ],
+  "DE|17335|strasburg": [
+    53.53816,
+    13.74967
+  ],
+  "DE|17389|anklam": [
+    53.83619,
+    13.69754
+  ],
+  "DE|17213|göhren": [
+    54.34066,
+    13.74491
+  ],
+  "DE|17424|heringsdorf": [
+    53.94191,
+    14.14085
+  ],
+  "DE|17454|zinnowitz": [
+    54.07154,
+    13.9026
+  ],
+  "DE|17207|bollewick": [
+    53.35605,
+    12.57999
+  ],
+  "DE|17087|altentreptow beauty jungle beauty jung": null,
+  "DE|17087|altentreptow": [
+    53.6941,
+    13.23936
+  ],
+  "DE|17268|templin": [
+    53.14784,
+    13.58778
+  ],
+  "DE|17235|neustrelitz": [
+    53.3408,
+    13.06995
+  ],
+  "DE|18119|seebad warnemünde": [
+    54.1722,
+    12.07911
+  ],
+  "DE|18311|ribnitz": [
+    54.24315,
+    12.42907
+  ],
+  "DE|18375|ostseebad prerow": [
+    54.44591,
+    12.56602
+  ],
+  "DE|18586|sellin": [
+    54.37706,
+    13.69428
+  ],
+  "DE|18356|barth": [
+    54.36267,
+    12.66526
+  ],
+  "DE|18519|jeeser": [
+    54.17396,
+    13.25412
+  ],
+  "DE|18586|sellin auf rügen": null,
+  "DE|18184|roggentin": [
+    54.07095,
+    12.20361
+  ],
+  "DE|18374|zingst": [
+    54.44046,
+    12.70829
+  ],
+  "DE|18586|ostseebad baabe": [
+    54.36021,
+    13.70437
+  ],
+  "DE|18292|linstow": [
+    53.60967,
+    12.38117
+  ],
+  "DE|19348|perleberg": [
+    53.13421,
+    11.8656
+  ],
+  "DE|19079|banzkow": [
+    53.51187,
+    11.53088
+  ],
+  "DE|19374|mestlin": [
+    53.58028,
+    11.92686
+  ],
+  "DE|19246|zarrentin": [
+    53.55208,
+    10.93131
+  ],
+  "DE|21493|basthorst": [
+    53.57679,
+    10.47375
+  ],
+  "DE|21218|seevetal": [
+    53.38721,
+    9.97273
+  ],
+  "DE|21218|seevetal burg hittfeld": null,
+  "DE|21218|seevetal lübker veranstaltungen der tr": null,
+  "DE|21465|reinbek": [
+    53.53053,
+    10.26375
+  ],
+  "DE|21357|bardowick me-sa flohmarkt bardowick al": null,
+  "DE|21224|rosengarten": [
+    53.3957,
+    9.892
+  ],
+  "DE|21442|toppenstedt": [
+    53.27227,
+    10.10175
+  ],
+  "DE|21423|winsen": [
+    53.35962,
+    10.22353
+  ],
+  "DE|21357|bardowick": [
+    53.3211,
+    10.38147
+  ],
+  "DE|21398|neetze": [
+    53.27445,
+    10.63684
   ]
 }
