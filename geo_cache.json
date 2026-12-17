@@ -6857,5 +6857,426 @@
   "DE|89343|jettingen": [
     48.3916,
     10.46238
+  ],
+  "DE|04910|elsterwerda": [
+    51.46436,
+    13.52208
+  ],
+  "st|DE|plett-straße 27|34132|kassel": [
+    51.28059,
+    9.4505
+  ],
+  "st|DE|heisenberg-straße 10|34123|kassel": [
+    51.28007,
+    9.49681
+  ],
+  "st|DE|hüffertstraße 50|34414|warburg": [
+    51.48746,
+    9.14077
+  ],
+  "st|DE|kramer-straße 6|34576|homberg (efze)": [
+    51.018,
+    9.41355
+  ],
+  "st|DE|plett-straße 40|34132|kassel": [
+    51.28345,
+    9.44864
+  ],
+  "st|DE|nürnbergerstraße 4|34212|melsungen": [
+    51.12569,
+    9.5435
+  ],
+  "st|DE|einstein-straße 4|34277|kassel": [
+    51.27446,
+    9.50517
+  ],
+  "st|DE|damaschkestraße 55|34121|kassel": [
+    51.288,
+    9.49551
+  ],
+  "st|DE|marktplatz 14|34225|baunatal": [
+    51.25502,
+    9.4134
+  ],
+  "st|DE|elisabethstraße 3|35037|marburg": [
+    50.81492,
+    8.76997
+  ],
+  "st|DE|wilhelmsplatz 16|35683|dillenburg": [
+    50.73848,
+    8.28814
+  ],
+  "st|DE|friedhofstraße 4|35039|cölbe": [
+    50.85152,
+    8.78272
+  ],
+  "st|DE|gutenbergstraße 16|35510|butzbach": [
+    50.43306,
+    8.66596
+  ],
+  "st|DE|reis-straße 7|35398|gießen": [
+    50.58475,
+    8.64592
+  ],
+  "st|DE|hauptstraße 1a|35686|dillenburg-donsbach": [
+    50.72059,
+    8.23857
+  ],
+  "st|DE|marktstraße 5|35460|staufenberg": [
+    50.65797,
+    8.73757
+  ],
+  "st|DE|pistorstraße 2|35394|giessen": [
+    50.5687,
+    8.68811
+  ],
+  "st|DE|ernst-straße 12|35781|weilburg a.d. lahn": null,
+  "st|DE|schilde-platz 4|36251|bad hersfeld": [
+    50.87123,
+    9.7075
+  ],
+  "st|DE|graftstraße 7|37170|uslar": [
+    51.65861,
+    9.63349
+  ],
+  "st|DE|bahnhofstraße 2|37127|scheden": [
+    51.45836,
+    9.72691
+  ],
+  "st|DE|herzberger landstraße 8|37520|osterode": [
+    51.7138,
+    10.27467
+  ],
+  "st|DE|bahnhofsallee 1|37081|göttingen": [
+    51.53683,
+    9.92391
+  ],
+  "st|DE|godehardstraße 11|37081|göttingen": [
+    51.53925,
+    9.92332
+  ],
+  "st|DE|rathausplatz 3|37120|bovenden": [
+    51.586,
+    9.93072
+  ],
+  "st|DE|reinhäuser landstraße 177|37083|göttingen": [
+    51.5127,
+    9.94038
+  ],
+  "st|DE|wallstraße 15|37671|höxter": [
+    51.77804,
+    9.37933
+  ],
+  "st|DE|marktplatz 1|38640|goslar": [
+    51.81695,
+    10.33491
+  ],
+  "st|DE|kommißstraße 5|38300|wolfenbüttel": [
+    52.16165,
+    10.53433
+  ],
+  "st|DE|landstraße 9|38667|bad harzburg": [
+    51.90554,
+    10.52549
+  ],
+  "DE|76676|graben-neudorf": [
+    49.15502,
+    8.47939
+  ],
+  "DE|89250|senden": [
+    48.32248,
+    10.06892
+  ],
+  "DE|89150|laichingen": [
+    48.48563,
+    9.68881
+  ],
+  "DE|89129|langenau": [
+    48.49934,
+    10.10676
+  ],
+  "DE|89143|blaubeuren": [
+    48.40987,
+    9.78582
+  ],
+  "DE|89257|illertissen": [
+    48.22797,
+    10.11036
+  ],
+  "DE|90579|langenzenn": [
+    49.48912,
+    10.78261
+  ],
+  "DE|90552|röthenbach": [
+    49.47072,
+    11.25181
+  ],
+  "DE|90522|oberasbach": [
+    49.42224,
+    10.9683
+  ],
+  "DE|91217|hersbruck": [
+    49.50634,
+    11.42744
+  ],
+  "DE|91257|pegnitz": [
+    49.74021,
+    11.52415
+  ],
+  "DE|91589|aurach": [
+    49.24006,
+    10.39635
+  ],
+  "DE|91717|wassertrüdingen": [
+    49.04096,
+    10.60893
+  ],
+  "DE|91567|herrieden": [
+    49.22788,
+    10.48147
+  ],
+  "DE|91074|herzogenaurach": [
+    49.57062,
+    10.87871
+  ],
+  "DE|91093|heßdorf": [
+    49.63847,
+    10.89423
+  ],
+  "DE|91315|höchstadt an der aisch": [
+    49.71485,
+    10.83365
+  ],
+  "DE|91637|wörnitz": [
+    49.24431,
+    10.22986
+  ],
+  "DE|91575|windsbach": [
+    49.25277,
+    10.84327
+  ],
+  "DE|91757|treuchtlingen": [
+    48.9575,
+    10.87008
+  ],
+  "DE|91315|höchstadt a.d.aisch": [
+    49.71485,
+    10.83365
+  ],
+  "DE|91325|adelsdorf": [
+    49.70949,
+    10.89974
+  ],
+  "DE|92421|schwandorf": [
+    49.31712,
+    12.08341
+  ],
+  "DE|92543|guteneck": [
+    49.45897,
+    12.28528
+  ],
+  "DE|92339|beilngries": [
+    49.01303,
+    11.4959
+  ],
+  "DE|92431|neunburg": [
+    49.34493,
+    12.36038
+  ],
+  "DE|92237|sulzbach": [
+    49.5062,
+    11.73665
+  ],
+  "DE|92289|ursensollen": [
+    49.37931,
+    11.78496
+  ],
+  "DE|93128|regenstauf": [
+    49.14534,
+    12.12818
+  ],
+  "DE|93083|obertraubling": [
+    48.95448,
+    12.15215
+  ],
+  "DE|94078|freyung": [
+    48.82034,
+    13.55115
+  ],
+  "DE|94116|hutthurm": [
+    48.69004,
+    13.48116
+  ],
+  "DE|94137|bayerbach": [
+    48.41339,
+    13.12655
+  ],
+  "DE|94529|aicha vorm wald": [
+    48.6816,
+    13.30976
+  ],
+  "DE|94327|bogen": [
+    48.91509,
+    12.71843
+  ],
+  "DE|94342|straßkirchen": [
+    48.83691,
+    12.71982
+  ],
+  "DE|94405|landau": [
+    48.65808,
+    12.71574
+  ],
+  "DE|94405|landau a.d. isar": [
+    48.65808,
+    12.71574
+  ],
+  "DE|95615|marktredwitz": [
+    50.01032,
+    12.10147
+  ],
+  "DE|95502|himmelkron": [
+    50.05703,
+    11.60942
+  ],
+  "DE|95463|bindlach": [
+    49.99612,
+    11.60227
+  ],
+  "DE|95349|thurnau": [
+    50.00053,
+    11.4016
+  ],
+  "DE|95111|rehau": [
+    50.24658,
+    12.05836
+  ],
+  "DE|95482|gefrees": [
+    50.0938,
+    11.73304
+  ],
+  "DE|96215|lichtenfels": [
+    50.09468,
+    11.14357
+  ],
+  "DE|96349|steinwiesen": [
+    50.32478,
+    11.46078
+  ],
+  "DE|96247|michelau": [
+    50.17917,
+    11.12171
+  ],
+  "DE|96465|neustadt": [
+    50.31172,
+    11.11126
+  ],
+  "DE|96114|hirschaid": [
+    49.81139,
+    10.9781
+  ],
+  "DE|96515|sonneberg": [
+    50.40987,
+    11.19446
+  ],
+  "DE|96129|strullendorf": [
+    49.87409,
+    11.00223
+  ],
+  "DE|96178|pommersfelden": [
+    49.77326,
+    10.81635
+  ],
+  "DE|97688|bad kissingen": [
+    50.20263,
+    10.05897
+  ],
+  "DE|97656|oberelsbach": [
+    50.43792,
+    10.0774
+  ],
+  "DE|97215|uffenheim": [
+    49.53747,
+    10.20624
+  ],
+  "DE|97318|kitzingen": [
+    49.74523,
+    10.13805
+  ],
+  "DE|97437|haßfurt": [
+    50.04624,
+    10.50699
+  ],
+  "DE|97346|iphofen": [
+    49.67518,
+    10.31537
+  ],
+  "DE|97332|volkach": [
+    49.86336,
+    10.2414
+  ],
+  "DE|97616|bad neustadt an der saale": [
+    50.32665,
+    10.21275
+  ],
+  "DE|97337|dettelbach": [
+    49.81138,
+    10.13094
+  ],
+  "DE|97725|elfershausen": [
+    50.12943,
+    9.97451
+  ],
+  "DE|97297|waldbüttelbrunn": null,
+  "DE|97301|kitzingen": [
+    49.74776,
+    10.20419
+  ],
+  "DE|97478|knetzgau": [
+    49.97285,
+    10.51657
+  ],
+  "DE|97222|rimpar": null,
+  "DE|97509|kolitzheim": [
+    49.92991,
+    10.25171
+  ],
+  "DE|97762|hammelburg": [
+    50.10381,
+    9.87426
+  ],
+  "DE|97616|bad neustadt a. d. saale": [
+    50.32665,
+    10.21275
+  ],
+  "DE|97447|gerolzhofen": [
+    49.89874,
+    10.33579
+  ],
+  "DE|97702|münnerstadt": [
+    50.25243,
+    10.24476
+  ],
+  "DE|97737|gemünden a.main": [
+    50.0565,
+    9.69298
+  ],
+  "DE|98663|kloster veßra": null,
+  "DE|98630|römhild": [
+    50.39284,
+    10.56493
+  ],
+  "DE|98724|lauscha": [
+    50.49002,
+    11.11895
+  ],
+  "DE|98693|ilmenau": [
+    50.67994,
+    10.91853
+  ],
+  "DE|98646|straufhain": null,
+  "DE|99706|sondershausen": [
+    51.35688,
+    10.80453
   ]
 }
