@@ -1658,10 +1658,17 @@
     function getEffectiveDateIso(ev, todayIso) {
       const startStr = String(ev.date || '9999-12-31').slice(0, 10);
       const endStr = String(ev.endDate || ev.date || '9999-12-31').slice(0, 10);
-      if (startStr < todayIso && endStr >= todayIso) {
-        return todayIso;
-      }
-      return startStr;
+      if (!(startStr < todayIso && endStr >= todayIso)) return startStr;
+      // Растянутые события (>= 45 дней), которые уже идут: сортируем по дате на 2 дня раньше сегодня,
+      // но не раньше старта и не позже конца. Исходные date/endDate не меняются.
+      const spanDays = (Date.parse(endStr) - Date.parse(startStr)) / 864e5;
+      if (spanDays < 45) return todayIso;
+      const d = new Date(todayIso + 'T00:00:00');
+      d.setDate(d.getDate() - 2);
+      const back = toIsoLocal(d);
+      if (back < startStr) return startStr;
+      if (back > endStr) return endStr;
+      return back;
     }
 
     function getFilteredEvents() {

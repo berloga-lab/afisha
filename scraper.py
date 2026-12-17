@@ -332,7 +332,7 @@ MUNICIPAL_SOURCES = [
 
 KNOWN_DOMAINS = {
     "braunsmaerkte.de", "betep.de", "krencky24.de", "marktcom.de",
-    "meine-flohmarkt-termine.de", "meine-kinderflohmarkt-termine.de", "meine-kunsthandwerker-termine.de",
+    "meine-flohmarkt-termine.de", "meine-kinderflohmarkt-termine.de", "meine-kunsthandwerker-termine.de", "meine-kunsthandwerkertermine.de",
     "weihnachtsmarkt-deutschland.de", "christkindlmaerkte.com",
     "coesfeld.de", "senden-westfalen.de", "duelmen.de", "duelmen-marketing.de", "luedinghausen.de",
     "nottuln.de", "billerbeck.de", "havixbeck.de", "haltern-am-see.de",
@@ -4669,7 +4669,7 @@ CKM_BAD_TITLE_RE = re.compile(
     r"routenplaner|route|karte|auf\s+der\s+karte|anzeigen|weiterlesen|"
     r"(?:alle\s+)?weihnachtsmärkte\s+in\s+.*|(?:alle\s+)?christkindlmärkte\s+in\s+.*|"
     r"(?:weihnachtsmarkt\s+)?am\s+wochenende\b.*|besonders\s+gefragt\b.*|"
-    r"nach\s+(?:thema|datum|bundesland|region|ort|monat)\b.*|"
+    r"nach\s+(?:thema|datum|bundesland|region|ort|monat)\b.*|nach\s+weihnachten\b.*|"
     r"(?:heute|morgen|diese\s+woche|nächstes\s+wochenende|beliebteste\s+.*|alle\s+märkte)\b.*|"
     r"eintritt\s+frei|kostenlos|termine|öffnungszeiten)$",
     re.I,
