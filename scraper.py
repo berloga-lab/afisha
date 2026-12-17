@@ -107,23 +107,15 @@ STATIC_SOURCES = [
     ("brauns", "flohmarkt", "https://www.braunsmaerkte.de/termine"),
 ]
 
-# Сезонный каталог weihnachtsmarkt-deutschland.de (НРВ + Нижняя Саксония, окт–янв)
-WMD_SEASONAL_SOURCES = [
-    ("wmd", "christmas", "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-nordrhein-westfalen.html"),
-    ("wmd", "christmas", "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-niedersachsen.html"),
-]
-
-# Региональные туристические и событийные порталы НРВ и Мюнстерланда
+# Региональные туристические и событийные порталы НРВ
+# Примечание: weihnachtsmarkt-deutschland.de отдаёт заглушку «Frühstückstreff», а muensterland.com блокирует CI (HTTP 503).
 # Формат: (домен, [(категория_по_умолчанию, url, только_в_зимний_сезон, это_страница_рождества), ...])
 REGIONAL_SOURCES = [
-    ("muensterland.com", [
-        ("christmas", "https://www.muensterland.com/tourismus/themen/erlebnis-region-muensterland/weihnachtsmaerkte-im-muensterland/", True, True),
-        ("fair", "https://www.muensterland.com/tourismus/veranstaltungen/", False, False),
-        ("fair", "https://www.muensterland.com/veranstaltungen/", False, False),
-    ]),
     ("nrw-tourismus.de", [
+        ("christmas", "https://www.nrw-tourismus.de/weihnachtsmaerkte/eisbahn", True, True),
+        ("christmas", "https://www.nrw-tourismus.de/weihnachtsmaerkte/aussergewoehnliche-kulisse", True, True),
+        ("christmas", "https://www.nrw-tourismus.de/weihnachtsmaerkte/fachwerkromantik", True, True),
         ("christmas", "https://www.nrw-tourismus.de/weihnachtsmaerkte", True, True),
-        ("fair", "https://www.nrw-tourismus.de/veranstaltungen", False, False),
     ]),
 ]
 
@@ -271,8 +263,6 @@ MUNICIPAL_SOURCES = [
     ]),
     ("Dülmen", "48249", [
         "https://www.duelmen.de/veranstaltungen",
-        "https://www.duelmen-marketing.de/veranstaltungen/",
-        "https://www.duelmen-marketing.de/duelmener-winter/",
     ]),
     ("Lüdinghausen", "59348", [
         "https://www.luedinghausen.de/veranstaltungen",
@@ -311,24 +301,22 @@ MUNICIPAL_SOURCES = [
         "https://www.sendenhorst.de/veranstaltungen",
     ]),
     ("Telgte", "48291", [
-        "https://www.telgte.de/veranstaltungen",
+        "https://www.telgte.de/tourismus-kultur/veranstaltungen/",
     ]),
     ("Everswinkel", "48351", [
         "https://www.everswinkel.de/veranstaltungen",
     ]),
     ("Drensteinfurt", "48317", [
-        "https://www.drensteinfurt.de/veranstaltungen",
+        "https://www.drensteinfurt.de/freizeit-tourismus/veranstaltungskalender/",
     ]),
     ("Datteln", "45711", [
-        "https://www.datteln.de/veranstaltungen",
-        "https://www.datteln.de/freizeit-kultur/veranstaltungen",
+        "https://www.datteln.de/eventkalender/kalender",
     ]),
     ("Greven", "48268", [
         "https://www.greven.net/veranstaltungen",
-        "https://www.greven-marketing.de/veranstaltungen",
     ]),
     ("Castrop-Rauxel", "44575", [
-        "https://www.castrop-rauxel.de/veranstaltungen",
+        "https://www.castrop-rauxel.de/veranstaltungskalender",
     ]),
     ("Dorsten", "46282", [
         "https://www.dorsten.de/veranstaltungen",
@@ -362,7 +350,7 @@ KNOWN_DOMAINS = {
     "wordpress.org", "wordpress.com", "cookiebot.com", "onetrust.com", "usercentrics.eu",
     "cloudflare.com", "w3.org", "creativecommons.org", "trustpilot.com",
     "doubleclick.net", "googleadservices.com", "googlesyndication.com",
-    "komoot.de", "komoot.com", "fruehstueckstreff.de",
+    "komoot.de", "komoot.com", "fruehstueckstreff.de", "marktundkunst.com",
 }
 
 DISCOVERY_QUERIES = [
@@ -610,6 +598,8 @@ CITY_COORDS = {
     "weilerswist": (50.7583, 6.8333),
     "aachen": (50.7753, 6.0839),
     "düren": (50.8022, 6.4828),
+    "langerwehe": (50.8167, 6.3583),
+    "merode": (50.7988, 6.3644),
     "jülich": (50.9222, 6.3583),
     "eschweiler": (50.8186, 6.2628),
     "stolberg": (50.7667, 6.2333),
@@ -1924,11 +1914,22 @@ def collapse_city_tail(city: str, aggressive: bool = False) -> str:
 ALLCAPS_TAIL_RE = re.compile(r"\s+[A-ZÄÖÜ]{2,}(?:\s+[A-ZÄÖÜ]{2,})+.*$")
 
 KNOWN_CITIES_BY_LEN = sorted(CITY_COORDS.keys(), key=len, reverse=True)
-CITY_BOUNDARY_PATTERNS = [
-    (known, re.compile(r"\b" + re.escape(known) + r"\b", re.I))
-    for known in KNOWN_CITIES_BY_LEN
-    if len(known) >= 4
-]
+AMBIGUOUS_DE_CITIES = {"essen", "leer", "lage", "wehr", "halle"}
+CITY_BOUNDARY_PATTERNS = []
+for _known_de in KNOWN_CITIES_BY_LEN:
+    if len(_known_de) < 4:
+        continue
+    if _known_de == "essen":
+        _pat_de = re.compile(
+            r"(?<!\b[Zz]um\s)(?<!\b[Bb]eim\s)(?<!\b[Ww]armes\s)(?<!\b[Ll]eckeres\s)(?<!\b[Gg]utes\s)(?<!\b[Ff]ür\s)"
+            r"\bEssen\b"
+            r"(?!\s*(?:und|&|trinken|Trinken|gibt|oder|gehen))",
+        )
+    elif _known_de in AMBIGUOUS_DE_CITIES:
+        _pat_de = re.compile(r"\b" + re.escape(_known_de.capitalize()) + r"\b")
+    else:
+        _pat_de = re.compile(r"\b" + re.escape(_known_de) + r"\b", re.I)
+    CITY_BOUNDARY_PATTERNS.append((_known_de, _pat_de))
 NL_CITIES_BY_LEN = sorted(NL_CITY_COORDS.keys(), key=len, reverse=True)
 AMBIGUOUS_NL_CITIES = {"best", "echt", "heel", "goes", "born", "stein", "bergen", "hoorn", "houten"}
 NL_CITY_BOUNDARY_PATTERNS = []
@@ -2383,7 +2384,6 @@ SEED_CRAWL_PAGES = [
     ("DE", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=48"),
     ("DE", "https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_48.html"),
     ("DE", "https://meine-flohmarkt-termine.de/de/plz-gebiet/48"),
-    ("DE", "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-nordrhein-westfalen.html"),
 ]
 
 _DISCOVER_BAD_DOMAIN_WORDS = (
@@ -2815,7 +2815,7 @@ def _canonical_xmas_city(ev: dict) -> str:
         return "Dessau-Roßlau"
     if low == "burg" and "hohenzollern" in (ev.get("title") or "").lower():
         return "Burg Hohenzollern"
-    if low == "merode" and plz.startswith("52379"):
+    if low == "merode":
         return "Langerwehe"
     return _XMAS_CITY_ALIASES.get(low, city)
 
@@ -2941,6 +2941,15 @@ def merge_city_christmas_markets(events: list[dict]) -> list[dict]:
                 -len(x.get("title", "")),
             ))
 
+            _specialty_spot_re = re.compile(
+                r"(?:schloss|schloß|burgweihnacht|\bburg\s+|museum|eventcenter|\bzoo\b|scheune|halle|"
+                r"werk\s*2|felsenkeller|hafen|mittelalter|historisch|kunsthandwerk|kunstmarkt|"
+                r"wunderland|maritim|feierabend|schlösschen|feinkost|petri|kloster|\bgut\s+|"
+                r"waldweihnacht|winterwald|kirmes|phantasialand|autostadt|playmobil|mediapark|"
+                r"flughafen|kulturbrauerei|ökolog|ökomarkt|fairer|cranger|steeler|benrath)",
+                re.I,
+            )
+
             spot_entries = []
             for ev in cl_evs:
                 title_raw = (ev.get("title") or "").strip()
@@ -2948,8 +2957,18 @@ def merge_city_christmas_markets(events: list[dict]) -> list[dict]:
                     continue
                 toks = _xmas_spot_tokens(ev, city_disp)
                 if not toks and spot_entries:
-                    spot_entries[0]["u"] = _pick_better_event_url(spot_entries[0]["u"], ev.get("u", ""))
-                    continue
+                    # Поглощаем общий городской рынок только в другой основной городской рынок,
+                    # но НЕ в узкую локальную площадку (Eventcenter, Schloss, Museum, Wunderland и т.д.)
+                    main_target = next(
+                        (
+                            se for se in spot_entries
+                            if not se["toks"] or not _specialty_spot_re.search(se["n"])
+                        ),
+                        None,
+                    )
+                    if main_target is not None:
+                        main_target["u"] = _pick_better_event_url(main_target["u"], ev.get("u", ""))
+                        continue
 
                 matched_entry = None
                 for entry in spot_entries:
@@ -4147,7 +4166,7 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     return results
 
 
-def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
+def parse_mft(soup: BeautifulSoup, default_cat: str, source_domain: str = "meine-flohmarkt-termine.de", base_url: str = "https://www.meine-flohmarkt-termine.de") -> list[dict]:
     results = []
     seen_local = set()
     ref_year = datetime.now(TZ).year
@@ -4212,8 +4231,8 @@ def parse_mft(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             "indoor": detect_indoor(f"{title} {text}"),
             "category": cat,
             "description": "",
-            "source": "meine-flohmarkt-termine.de",
-            "url": event_link(block, "https://www.meine-flohmarkt-termine.de"),
+            "source": source_domain,
+            "url": event_link(block, base_url) or base_url,
             "raw_text": text,
         })
 
@@ -5172,9 +5191,16 @@ def parse_regional_portal(
     ref_year = datetime.now(TZ).year
     base_u = page_url or f"https://{source_domain}/"
 
+    _photo_credit_re = re.compile(
+        r"(?:cc-by|©|\bfoto\s*:|\bbild\s*:|tourismus\s+nrw|blick\s+auf\s+den|\bgmbh\s*/|\be\.v\.,|shutterstock|getty|imago|dpa)",
+        re.I,
+    )
+
     def _title_allowed(raw_t: str) -> bool:
         t = (raw_t or "").strip()
         if len(t) < 4 or len(t) > 125:
+            return False
+        if _photo_credit_re.search(t):
             return False
         if BAD_TITLE_RE.fullmatch(t) or CKM_BAD_TITLE_RE.fullmatch(t) or BAD_MUNICIPAL_TITLE_RE.fullmatch(t):
             return False
@@ -5275,10 +5301,16 @@ def parse_regional_portal(
         if not start_d:
             continue
 
+        if el.find_parent("figcaption") is not None:
+            continue
         raw_title = ""
         for tag in el.find_all(["h2", "h3", "h4", "strong", "a"]):
+            if tag.find_parent("figcaption") is not None:
+                continue
             cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
             if len(cand) < 4 or len(cand) > 125:
+                continue
+            if _photo_credit_re.search(cand):
                 continue
             if GERMAN_DATE_RE.fullmatch(cand) or DATE_RANGE_SHORT_RE.fullmatch(cand) or TIME_RE.fullmatch(cand):
                 continue
@@ -5297,6 +5329,8 @@ def parse_regional_portal(
         if is_spam(combined, title=raw_title):
             continue
 
+        item_url = event_link(el, base_u) or base_u
+        url_slug_txt = urlparse(item_url).path.replace("-", " ").replace("/", " ")
         plz = ""
         city = ""
         m_plz = PLZ_CITY_RE.search(text)
@@ -5306,7 +5340,11 @@ def parse_regional_portal(
                 continue
             city = clean_city_name(m_plz.group(2))
         if not city:
-            city = find_known_city_in_text(f"{raw_title} {text}")
+            city = (
+                find_known_city_in_text(raw_title)
+                or find_known_city_in_text(url_slug_txt)
+                or find_known_city_in_text(text)
+            )
         if not city:
             continue
 
@@ -5333,7 +5371,7 @@ def parse_regional_portal(
             "category": cat,
             "description": "",
             "source": source_domain,
-            "url": event_link(el, base_u) or base_u,
+            "url": item_url,
             "raw_text": text[:450],
         })
 
@@ -5726,18 +5764,6 @@ def main():
                 except Exception as exc:
                     print(f"[err]  ckm worker -> {exc}")
 
-    # 1c. Сезонный каталог weihnachtsmarkt-deutschland.de (НРВ + Нижняя Саксония, окт–янв)
-    if today.month in (10, 11, 12, 1):
-        st_wmd = source_stats.setdefault("wmd", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
-        for w_type, w_cat, w_url in WMD_SEASONAL_SOURCES:
-            wfetched, wok = fetch_source(w_type, w_cat, w_url)
-            st_wmd["total_urls"] += 1
-            if wok:
-                st_wmd["ok_urls"] += 1
-            st_wmd["raw_found"] += len(wfetched)
-            raw_items.extend(wfetched)
-            time.sleep(0.2)
-
     # 1d. Региональные каталоги НРВ и Мюнстерланда (muensterland.com, nrw-tourismus.de)
     st_reg = source_stats.setdefault("regional", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
     is_xmas_season = today.month in (10, 11, 12, 1)
@@ -6117,7 +6143,7 @@ def main():
                 if c_country == "NL":
                     c_items = parse_nl_markets(c_soup, "flohmarkt", c_dom, fallback_city="", strict_market_filter=True, page_url=c_url)
                 else:
-                    c_items = parse_mft(c_soup, "flohmarkt") or parse_weihnachtsmarkt_de(c_soup, "christmas", page_url=c_url)
+                    c_items = parse_mft(c_soup, "flohmarkt", source_domain=c_dom, base_url=c_url)
                 st_disc["raw_found"] += len(c_items)
                 raw_items.extend(c_items)
                 print(f"[ok]   discovered ({c_dom}) -> найдено {len(c_items)}")
