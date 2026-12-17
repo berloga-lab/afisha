@@ -8339,5 +8339,113 @@
   "st|DE|krummebergstraße 20|88662|überlingen": [
     47.76817,
     9.16182
+  ],
+  "st|DE|parkweg 1a|16775|löwenberger": [
+    52.89354,
+    13.25896
+  ],
+  "st|DE|seekathstraße 18|64285|darmstadt": null,
+  "st|DE|daimlerstrasse 1|88499|riedlingen": [
+    48.15616,
+    9.49869
+  ],
+  "st|DE|steiff-platz 1|89537|giengen an der brenz": [
+    48.6214,
+    10.24161
+  ],
+  "st|DE|holzstraße 39|89233|pfuhl": [
+    48.4153,
+    10.0385
+  ],
+  "st|DE|angertorstraße 17|89129|langenau": [
+    48.49357,
+    10.11885
+  ],
+  "st|DE|flughafenstrasse 100|90411|nürnberg": [
+    49.49377,
+    11.07637
+  ],
+  "st|DE|am gewerbepark 1|90552|röthenbach": [
+    49.48009,
+    11.22752
+  ],
+  "st|DE|waldstraße 82|90763|fürth": [
+    49.45865,
+    11.00713
+  ],
+  "st|DE|am annaberg 3|90766|fürth": [
+    49.48457,
+    10.94986
+  ],
+  "st|DE|klingehofstraße 40|90411|nürnberg": null,
+  "st|DE|aldi karolinenstraße 90|90763|fürth": [
+    49.46777,
+    10.99569
+  ],
+  "st|DE|jahnstraße 16|90522|oberasbach": [
+    49.42004,
+    10.9693
+  ],
+  "st|DE|rosenstraße 50|90762|fürth": [
+    49.47909,
+    10.9832
+  ],
+  "st|DE|nürnberg kilianstrasse 90|90425|nürnberg": null,
+  "st|DE|klingenhofstraße 40|90411|nürnberg": [
+    49.47576,
+    11.11034
+  ],
+  "st|DE|kapellenstraße 16|91301|forchheim": [
+    49.72032,
+    11.05551
+  ],
+  "st|DE|luther-straße 6|91550|dinkelsbühl": [
+    49.07082,
+    10.31954
+  ],
+  "st|DE|erlangen cumianastraße 4|91058|erlangen": null,
+  "st|DE|erlenweg 2|91717|wassertrüdingen": [
+    49.04642,
+    10.59032
+  ],
+  "st|DE|brauhausstraße 7|91522|ansbach": [
+    49.30499,
+    10.57547
+  ],
+  "st|DE|am eichelberg 2|91567|herrieden": [
+    49.25882,
+    10.50022
+  ],
+  "st|DE|brandt-allee 1|91301|forchheim": [
+    49.70642,
+    11.07021
+  ],
+  "st|DE|cumianastraße 7|91058|erlangen": [
+    49.5762,
+    10.99961
+  ],
+  "st|DE|bahnhofstraße 15|91541|rothenburg ob der tauber": [
+    49.3781,
+    10.19033
+  ],
+  "st|DE|lärchenstraße 1|91575|windsbach": [
+    49.2511,
+    10.8266
+  ],
+  "st|DE|schumacher-straße 14|91052|erlangen": [
+    49.58897,
+    11.03333
+  ],
+  "st|DE|ohmstraße 12|91074|herzogenaurach": [
+    49.57931,
+    10.88621
+  ],
+  "st|DE|im gewerbepark 13|91093|heßdorf": [
+    49.62676,
+    10.92453
+  ],
+  "st|DE|bügstraße 80|91301|forchheim": [
+    49.73296,
+    11.05681
   ]
 }
