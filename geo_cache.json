@@ -7278,5 +7278,143 @@
   "DE|99706|sondershausen": [
     51.35688,
     10.80453
+  ],
+  "st|DE|dieselstraße 13|38122|braunschweig": [
+    52.21601,
+    10.49668
+  ],
+  "st|DE|madamenweg 77|38120|braunschweig": [
+    52.2584,
+    10.48307
+  ],
+  "st|DE|westbahnhof 13|38118|braunschweig": [
+    52.25315,
+    10.49928
+  ],
+  "st|DE|rehse-straße 12|38820|halberstadt": [
+    51.87807,
+    11.05002
+  ],
+  "st|DE|guericke-straße 11|38122|braunschweig": [
+    52.24229,
+    10.51135
+  ],
+  "st|DE|schützenplatz 2|38518|gifhorn": [
+    52.48549,
+    10.53565
+  ],
+  "st|DE|tessenowstraße 9|39114|magdeburg": [
+    52.13459,
+    11.67074
+  ],
+  "st|DE|tessenowstraße 9a|39114|magdeburg": [
+    52.13432,
+    11.66991
+  ],
+  "st|DE|burger-straße 4|39112|magdeburg": [
+    52.11378,
+    11.62205
+  ],
+  "st|DE|strick-weg 12|49082|osnabrück": [
+    52.25098,
+    8.07157
+  ],
+  "st|DE|bahnhofstraße 58|49214|bad rothenfelde": [
+    52.11176,
+    8.17896
+  ],
+  "st|DE|lindenstraße 24a|49808|lingen": [
+    52.51381,
+    7.31602
+  ],
+  "st|DE|schürenkamp 14|49324|melle": [
+    52.1991,
+    8.33796
+  ],
+  "st|DE|richtstraße 20|54338|schweich": [
+    49.8226,
+    6.75309
+  ],
+  "st|DE|altmeier-allee 9|55116|mainz": [
+    50.00685,
+    8.26977
+  ],
+  "st|DE|stresemann-straße 1|55411|bingen": [
+    49.92478,
+    7.93405
+  ],
+  "st|DE|kurhausstraße 906|55583|bad münster": [
+    49.80978,
+    7.84622
+  ],
+  "st|DE|kopernikus-straße 17|55129|mainz": [
+    49.96585,
+    8.25584
+  ],
+  "st|DE|boelckestraße 78|55252|wiesbaden": [
+    50.02165,
+    8.2906
+  ],
+  "st|DE|am bahnhof 5|56841|traben-trarbach": [
+    49.95138,
+    7.1188
+  ],
+  "st|DE|horch-straße 2a|56070|koblenz": [
+    50.38611,
+    7.56337
+  ],
+  "st|DE|guerrickestraße 10|60488|frankfurt": null,
+  "st|DE|borsigallee 26|60388|frankfurt": [
+    50.14051,
+    8.75208
+  ],
+  "st|DE|borsigallee 26|60388|bergen": [
+    50.14051,
+    8.75208
+  ],
+  "st|DE|borsigallee 26|60388|frankfurt am main": [
+    50.14051,
+    8.7514
+  ],
+  "st|DE|grzimek-allee 1|60316|frankfurt am main": [
+    50.11564,
+    8.70196
+  ],
+  "st|DE|mierendorffstraße 8|60320|frankfurt": [
+    50.14189,
+    8.67459
+  ],
+  "st|DE|grzimek-allee 1|60316|frankfurt": [
+    50.11564,
+    8.70196
+  ],
+  "st|DE|ludwig-ring 1|61231|bad nauheim": [
+    50.36357,
+    8.74252
+  ],
+  "st|DE|rathausplatz 2|61440|oberursel": [
+    50.20126,
+    8.58015
+  ],
+  "DE|99885|ohrdruf": [
+    50.79036,
+    10.73511
+  ],
+  "DE|99974|mühlhausen": [
+    51.22269,
+    10.44199
+  ],
+  "DE|99441|umpferstedt": null,
+  "DE|99310|arnstadt": [
+    50.8163,
+    11.01219
+  ],
+  "DE|99331|geratal": [
+    50.71361,
+    10.82682
+  ],
+  "DE|99448|kranichfeld": [
+    50.84976,
+    11.1915
   ]
 }
