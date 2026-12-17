@@ -7905,5 +7905,125 @@
   "st|DE|säbelstraße 1|77871|renchen-ulm": [
     48.58002,
     8.04587
+  ],
+  "st|DE|hohgarten 6|78224|singen": [
+    47.76091,
+    8.8336
+  ],
+  "st|DE|bahnhofstraße 1|78532|tuttlingen": [
+    47.98421,
+    8.81833
+  ],
+  "st|DE|messmer-straße 14|78315|radolfzell": [
+    47.74015,
+    8.97259
+  ],
+  "st|DE|rathausstraße 11|78570|mühlheim": [
+    48.0207,
+    8.87372
+  ],
+  "st|DE|stadionstraße 40|78628|rottweil": [
+    48.14923,
+    8.62634
+  ],
+  "st|DE|stadionstraße 25|78628|rottweil": [
+    48.15865,
+    8.63083
+  ],
+  "st|DE|haslenstraße 9|78662|bösingen": [
+    48.24026,
+    8.56101
+  ],
+  "st|DE|hegaustraße 15|78579|neuhausen ob eck": [
+    47.97042,
+    8.92462
+  ],
+  "st|DE|dillstrasse 2|78333|stockach": [
+    47.84957,
+    9.01404
+  ],
+  "st|DE|höllsteig 76|79856|breitnau": [
+    47.9166,
+    8.07351
+  ],
+  "st|DE|gundelfingerstraße 2|79108|freiburg": [
+    48.02787,
+    7.85986
+  ],
+  "st|DE|hauptstrasse 122|79379|müllheim": [
+    47.80529,
+    7.62706
+  ],
+  "st|DE|strandbadstraße 4|79822|titisee": [
+    47.90137,
+    8.15041
+  ],
+  "st|DE|industriestrasse 1|79379|hügelheim": [
+    47.83133,
+    7.61795
+  ],
+  "st|DE|mitsch-straße 3|79108|freiburg": [
+    48.01617,
+    7.84021
+  ],
+  "st|DE|moltkestraße 66|79336|herbolzheim": [
+    48.21674,
+    7.77329
+  ],
+  "st|DE|europaplatz 1|79108|freiburg": [
+    47.99768,
+    7.85322
+  ],
+  "st|DE|markgrafenstraße 5|79639|grenzach": [
+    47.55277,
+    7.66205
+  ],
+  "st|DE|neuer messplatz 1|79108|freiburg": [
+    48.01624,
+    7.83771
+  ],
+  "st|DE|hauptstraße 11|79650|schopfheim": [
+    47.64959,
+    7.81783
+  ],
+  "st|DE|adenauer-ring 5|79336|herbolzheim": [
+    48.21811,
+    7.7625
+  ],
+  "st|DE|residenzstrasse 1|80995|münchen": [
+    48.14217,
+    11.57787
+  ],
+  "st|DE|merkens-weg 8|80809|münchen": [
+    48.17074,
+    11.54192
+  ],
+  "st|DE|reitknechtstraße 6|80639|münchen": [
+    48.14498,
+    11.52197
+  ],
+  "st|DE|klenzestraße 1|80469|münchen": [
+    48.13361,
+    11.57951
+  ],
+  "st|DE|leonrodstraße 19|80634|münchen": [
+    48.15355,
+    11.5355
+  ],
+  "st|DE|mezger-platz 1|80809|münchen": [
+    48.18196,
+    11.56719
+  ],
+  "st|DE|dülferstraße 34|80933|münchen": [
+    48.21466,
+    11.54983
+  ],
+  "st|DE|kiesselbach-platz 1|81377|münchen": [
+    48.11301,
+    11.5179
+  ],
+  "st|DE|rosenkavalierplatz 4|81925|münchen": [
+    48.15246,
+    11.61967
   ]
 }
