@@ -7416,5 +7416,157 @@
   "DE|99448|kranichfeld": [
     50.84976,
     11.1915
+  ],
+  "DE|24558|henstedt": [
+    53.78247,
+    10.0253
+  ],
+  "DE|25469|halstenbek": [
+    53.62459,
+    9.83832
+  ],
+  "DE|25497|prisdorf": [
+    53.68035,
+    9.7622
+  ],
+  "DE|34327|körle": [
+    51.17605,
+    9.53358
+  ],
+  "st|DE|schlossstraße 36|33824|werther": [
+    52.07516,
+    8.4227
+  ],
+  "st|DE|meisenstraße 59|33607|bielefeld": [
+    52.01662,
+    8.57276
+  ],
+  "st|DE|neanderstraße 58|40699|erkrath": [
+    51.22478,
+    6.90984
+  ],
+  "st|DE|winter-straße 1|61476|kronberg": [
+    50.17834,
+    8.51161
+  ],
+  "st|DE|adenauer-straße 19|63526|erlensee": [
+    50.16187,
+    8.98556
+  ],
+  "st|DE|südliche ringstraße 77|63225|langen": [
+    49.98622,
+    8.66662
+  ],
+  "st|DE|friedhofstraße 1a|63303|dreieich": [
+    49.98204,
+    8.74566
+  ],
+  "st|DE|südliche ringstraße 77|63225|langen (hessen)": [
+    49.98622,
+    8.66662
+  ],
+  "st|DE|einstein-straße 1|63128|dietzenbach": [
+    50.01433,
+    8.79338
+  ],
+  "st|DE|bosch-straße 15|63303|dreieich": [
+    50.03088,
+    8.70361
+  ],
+  "st|DE|oderstrasse 21|63452|hanau": [
+    50.14969,
+    8.9423
+  ],
+  "st|DE|sprendlinger landstraße 140|63069|offenbach": [
+    50.08827,
+    8.75014
+  ],
+  "st|DE|südliche ringstrasse 77|63225|langen": [
+    49.98622,
+    8.66662
+  ],
+  "st|DE|röntgenstraße 1|64846|groß-zimmern": [
+    49.88197,
+    8.81466
+  ],
+  "st|DE|pallaswiesenstraße 85|64293|darmstadt": [
+    49.88257,
+    8.64295
+  ],
+  "st|DE|tiergartenstraße 5|64646|heppenheim": [
+    49.63708,
+    8.61871
+  ],
+  "st|DE|sporthallenstraße 1|64850|schaafheim": [
+    49.92391,
+    9.0035
+  ],
+  "st|DE|frankfurter landstrasse 153|64291|darmstadt": [
+    49.91121,
+    8.65757
+  ],
+  "st|DE|glenz-straße 1|64711|erbach": [
+    49.66323,
+    8.99976
+  ],
+  "st|DE|westendstrasse 60|64546|mörfelden": [
+    49.97244,
+    8.56251
+  ],
+  "st|DE|helvetiastraße 5|64521|groß-gerau": [
+    49.91007,
+    8.49626
+  ],
+  "st|DE|mainzer landstraße 683|65933|frankfurt": [
+    50.09937,
+    8.58733
+  ],
+  "st|DE|mainzer landstraße 683|65933|frankfurt am main": [
+    50.09937,
+    8.58733
+  ],
+  "st|DE|heddingheimerstraße 22|65795|hattersheim": [
+    50.07068,
+    8.47475
+  ],
+  "st|DE|marktstraße 2|65599|dornburg": [
+    50.50384,
+    8.02658
+  ],
+  "st|DE|gagernring 1|65779|kelkheim": [
+    50.14004,
+    8.44972
+  ],
+  "st|DE|chinonplatz 4|65719|hofheim": [
+    50.08528,
+    8.44822
+  ],
+  "st|DE|murnaustraße 1|65189|wiesbaden": [
+    50.06648,
+    8.24763
+  ],
+  "st|DE|poststraße 20|66663|merzig": [
+    49.44287,
+    6.63721
+  ],
+  "st|DE|luitpoldplatz 4|66440|blieskastel": [
+    49.23891,
+    7.2602
+  ],
+  "DE|73265|dettingen unter teck": [
+    48.61168,
+    9.44369
+  ],
+  "DE|79856|hinterzarten": [
+    47.89352,
+    8.07796
+  ],
+  "DE|82515|wolfratshausen": [
+    47.91535,
+    11.42445
+  ],
+  "DE|85653|großhelfendorf": [
+    47.94408,
+    11.7926
   ]
 }
