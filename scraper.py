@@ -2831,6 +2831,9 @@ def _xmas_spot_tokens(ev: dict, city: str) -> set[str]:
         if any(w.startswith(st) for st in city_stems):
             continue
         toks.add(w[:6])
+    for sw in re.findall(r"\b(?:zoo|burg|dom|alm)\b", text):
+        if not any(sw == st or st.startswith(sw) for st in city_stems):
+            toks.add(sw)
     return toks
 
 
@@ -2943,7 +2946,7 @@ def merge_city_christmas_markets(events: list[dict]) -> list[dict]:
 
             _specialty_spot_re = re.compile(
                 r"(?:schloss|schloß|burgweihnacht|\bburg\s+|museum|eventcenter|\bzoo\b|scheune|halle|"
-                r"werk\s*2|felsenkeller|hafen|mittelalter|historisch|kunsthandwerk|kunstmarkt|"
+                r"werk\s*2|felsenkeller|hafen|mittelalter|kunstmarkt|"
                 r"wunderland|maritim|feierabend|schlösschen|feinkost|petri|kloster|\bgut\s+|"
                 r"waldweihnacht|winterwald|kirmes|phantasialand|autostadt|playmobil|mediapark|"
                 r"flughafen|kulturbrauerei|ökolog|ökomarkt|fairer|cranger|steeler|benrath)",
@@ -5175,12 +5178,47 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
     return results
 
 
+_REGIONAL_CITY_ADJ_PATTERNS = [
+    (re.compile(r"\bAachener\b", re.I), "Aachen"),
+    (re.compile(r"\bBochumer\b", re.I), "Bochum"),
+    (re.compile(r"\bBielefelder\b", re.I), "Bielefeld"),
+    (re.compile(r"\bDortmunder\b", re.I), "Dortmund"),
+    (re.compile(r"\bDüsseldorfer\b", re.I), "Düsseldorf"),
+    (re.compile(r"\bEssener\b", re.I), "Essen"),
+    (re.compile(r"\bHattinger\b", re.I), "Hattingen"),
+    (re.compile(r"\bHerforder\b", re.I), "Herford"),
+    (re.compile(r"\bHöxteraner\b", re.I), "Höxter"),
+    (re.compile(r"\bKölner\b", re.I), "Köln"),
+    (re.compile(r"\bLippstädter\b", re.I), "Lippstadt"),
+    (re.compile(r"\bMonschauer\b", re.I), "Monschau"),
+    (re.compile(r"\bMünsteraner\b|\bMünsters\b", re.I), "Münster"),
+    (re.compile(r"\bPaderborner\b", re.I), "Paderborn"),
+    (re.compile(r"\bSiegburger\b", re.I), "Siegburg"),
+    (re.compile(r"\bSiegener\b", re.I), "Siegen"),
+    (re.compile(r"\bSoester\b", re.I), "Soest"),
+    (re.compile(r"\bWiedenbrück(?:er)?\b", re.I), "Rheda-Wiedenbrück"),
+]
+
+
+def _find_regional_city(text: str) -> str:
+    if not text:
+        return ""
+    exact = find_known_city_in_text(text)
+    if exact:
+        return exact
+    for pat, cname in _REGIONAL_CITY_ADJ_PATTERNS:
+        if pat.search(text):
+            return cname
+    return ""
+
+
 def parse_regional_portal(
     soup: BeautifulSoup,
     default_cat: str,
     source_domain: str,
     page_url: str = "",
     is_xmas_page: bool = False,
+    is_detail_page: bool = False,
 ) -> list[dict]:
     """Парсер региональных туристических и событийных порталов (muensterland.com, nrw-tourismus.de):
     1) JSON-LD Event / ItemList
@@ -5271,6 +5309,50 @@ def parse_regional_portal(
         except Exception:
             continue
 
+    # 1b. На детальной странице отдельного события не парсим блок «Похожие ярмарки» других городов —
+    # разбираем только главный заголовок <h1> и основной текст этой страницы (если JSON-LD ничего не дал)
+    if is_detail_page:
+        if results:
+            return results
+        h1_tag = soup.find("h1")
+        raw_h1 = re.sub(r"\s+", " ", h1_tag.get_text(" ", strip=True)).strip(" *|/:;-·") if h1_tag else ""
+        if raw_h1 and _title_allowed(raw_h1):
+            main_el = soup.find("main") or soup.find("article") or soup.body
+            body_text = re.sub(r"\s+", " ", main_el.get_text(" ", strip=True))[:2200] if main_el else ""
+            start_d, end_d = parse_date_span(body_text, ref_year, max_span_days=95)
+            if start_d and not is_spam(f"{raw_h1} {body_text[:900]}", title=raw_h1):
+                url_slug_h1 = urlparse(base_u).path.replace("-", " ").replace("/", " ")
+                plz = ""
+                city = ""
+                m_plz = PLZ_CITY_RE.search(body_text[:1200])
+                if m_plz and is_valid_de_plz(m_plz.group(1)):
+                    plz = m_plz.group(1)
+                    city = clean_city_name(m_plz.group(2))
+                if not city:
+                    city = _find_regional_city(raw_h1) or _find_regional_city(url_slug_h1)
+                if city:
+                    cat = classify_category(f"{raw_h1} {body_text[:900]}", "christmas" if is_xmas_page else default_cat, title=raw_h1)
+                    def_prefix = "Weihnachtsmarkt" if cat == "christmas" else "Stadtfest"
+                    title = sanitize_title(raw_h1, city, default_prefix=def_prefix)
+                    street_hint = extract_clean_street(body_text[:1200], city=city)
+                    venue = build_clean_venue(body_text[:1200], plz, city, street_hint, title=title)
+                    results.append({
+                        "title": title,
+                        "city": city,
+                        "plz": plz,
+                        "venue": venue,
+                        "date": start_d,
+                        "end_date": end_d or start_d,
+                        "time": parse_time(body_text[:1200]),
+                        "indoor": detect_indoor(f"{title} {body_text[:900]}"),
+                        "category": cat,
+                        "description": "",
+                        "source": source_domain,
+                        "url": base_u,
+                        "raw_text": body_text[:450],
+                    })
+        return results
+
     # 2. HTML-карточки, списки, аккордеоны и таблицы
     current_date = None
     for el in soup.find_all(["h1", "h2", "h3", "h4", "h5", "time", "article", "li", "tr", "div", "section"]):
@@ -5329,8 +5411,9 @@ def parse_regional_portal(
         if is_spam(combined, title=raw_title):
             continue
 
-        item_url = event_link(el, base_u) or base_u
-        url_slug_txt = urlparse(item_url).path.replace("-", " ").replace("/", " ")
+        own_url = event_link(el, base_u)
+        item_url = own_url or base_u
+        url_slug_txt = urlparse(own_url).path.replace("-", " ").replace("/", " ") if own_url else ""
         plz = ""
         city = ""
         m_plz = PLZ_CITY_RE.search(text)
@@ -5340,11 +5423,12 @@ def parse_regional_portal(
                 continue
             city = clean_city_name(m_plz.group(2))
         if not city:
-            city = (
-                find_known_city_in_text(raw_title)
-                or find_known_city_in_text(url_slug_txt)
-                or find_known_city_in_text(text)
-            )
+            title_city = _find_regional_city(raw_title)
+            slug_city = _find_regional_city(url_slug_txt)
+            # Если в заголовке и в собственной ссылке карточки указаны разные города — пропускаем
+            if title_city and slug_city and title_city.lower() != slug_city.lower():
+                continue
+            city = title_city or slug_city or _find_regional_city(text)
         if not city:
             continue
 
@@ -5810,6 +5894,7 @@ def main():
                                         reg_domain,
                                         page_url=sub_u,
                                         is_xmas_page=True,
+                                        is_detail_page=True,
                                     )
                                 )
                             time.sleep(0.15)
