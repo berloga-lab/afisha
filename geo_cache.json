@@ -7568,5 +7568,117 @@
   "DE|85653|großhelfendorf": [
     47.94408,
     11.7926
+  ],
+  "st|DE|landstuhl römerstrasse 2c|66849|landstuhl": null,
+  "st|DE|rathausstraße 53|66333|völklingen": [
+    49.24891,
+    6.8502
+  ],
+  "st|DE|stummplatz 1|66538|neunkirchen": [
+    49.34703,
+    7.17413
+  ],
+  "st|DE|am ludwigsplatz 18|66117|saarbrücken": [
+    49.23262,
+    6.98649
+  ],
+  "st|DE|streifstraße 3a|66679|losheim": [
+    49.50368,
+    6.74796
+  ],
+  "st|DE|pfalzring 19|67240|bobenheim": [
+    49.58183,
+    8.35842
+  ],
+  "st|DE|fruchthallstraße 10|67655|kaiserslautern": [
+    49.44572,
+    7.76997
+  ],
+  "st|DE|erzbergerstraße 89|67063|ludwigshafen": [
+    49.49141,
+    8.41292
+  ],
+  "st|DE|obere langgasse 33|67346|speyer": [
+    49.31815,
+    8.42489
+  ],
+  "st|DE|dudenstraße 6|68167|mannheim": [
+    49.50051,
+    8.50103
+  ],
+  "st|DE|schuman-straße 8a|68519|viernheim": [
+    49.52749,
+    8.56736
+  ],
+  "st|DE|rathausstraße 3|68766|hockenheim": [
+    49.31832,
+    8.54939
+  ],
+  "st|DE|schumann-straße 8|68519|viernheim": null,
+  "st|DE|mannheim dudenstraße 6|68167|mannheim": null,
+  "st|DE|gaußstraße 12|68623|lampertheim": [
+    49.59719,
+    8.48681
+  ],
+  "st|DE|kreuzstraße 2|68519|viernheim": [
+    49.53684,
+    8.56945
+  ],
+  "st|DE|ahornstrasse 72|68542|heddesheim": [
+    49.51407,
+    8.61548
+  ],
+  "st|DE|schumann-straße 8a|68519|viernheim": null,
+  "st|DE|spessartstraße 24|68259|mannheim": [
+    49.48465,
+    8.52971
+  ],
+  "st|DE|bürgerhaus kreuzstraße 2|68519|viernheim": [
+    49.53684,
+    8.56945
+  ],
+  "st|DE|fuhr-straße 101|68163|mannheim": [
+    49.469,
+    8.5229
+  ],
+  "st|DE|zollhofgarten 2|69115|heidelberg": [
+    49.40179,
+    8.67218
+  ],
+  "st|DE|birkenauer talstraße 1|69469|weinheim": [
+    49.5553,
+    8.67061
+  ],
+  "st|DE|marienplatz 1|70178|stuttgart": [
+    48.76502,
+    9.16793
+  ],
+  "st|DE|innerer nordbahnhof 1|70191|stuttgart": [
+    48.79972,
+    9.18591
+  ],
+  "st|DE|palm-platz 1|70734|fellbach": [
+    48.80809,
+    9.2734
+  ],
+  "st|DE|tambourstraße 1|70806|kornwestheim": [
+    48.87971,
+    9.19116
+  ],
+  "st|DE|hofäckerstraße 2|70736|fellbach": [
+    48.83405,
+    9.26942
+  ],
+  "st|DE|hauptstrasse 48|70839|gerlingen": [
+    48.79771,
+    9.06243
+  ],
+  "st|DE|albstraße 70|70597|stuttgart": [
+    48.74266,
+    9.16479
+  ],
+  "DE|99848|wutha-farnroda": [
+    50.94084,
+    10.39283
   ]
 }

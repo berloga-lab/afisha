@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 17:57 CET",
+  "updated_at": "2026-12-17 19:22 CET",
   "note": "Новые сайты с ярмарками и барахолками DE/NL, найденные автоматически",
   "candidates": [
     {
@@ -18,18 +18,6 @@
       "domain": "meine-kunsthandwerker-termine.de",
       "country": "DE",
       "url": "https://meine-kunsthandwerker-termine.de",
-      "page_title": "Kunsthandwerkermärkte - heute und in deiner Nähe 🚀 MKT",
-      "future_dates_found": 31,
-      "plz_addresses_found": 30,
-      "query": "seed:krencky24.de",
-      "first_seen": "2026-12-17",
-      "last_checked": "2026-12-17",
-      "status": "ready_to_add"
-    },
-    {
-      "domain": "marktundkunst.com",
-      "country": "DE",
-      "url": "https://marktundkunst.com",
       "page_title": "Kunsthandwerkermärkte - heute und in deiner Nähe 🚀 MKT",
       "future_dates_found": 31,
       "plz_addresses_found": 30,
