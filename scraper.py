@@ -351,9 +351,18 @@ KNOWN_DOMAINS = {
     "donevents.nl", "org-buro-vitalis.nl", "animo-vlooienmarkten.nl",
     "bb-evenementen.nl", "mikado-markten.nl",
     "uitzinnig.nl", "kraam-huren.nl", "zwartemarkten.nl", "das-andere-holland.de",
-    "facebook.com", "instagram.com", "youtube.com", "wikipedia.org",
-    "amazon.de", "ebay.de", "kleinanzeigen.de", "google.com", "google.de",
-    "bing.com", "duckduckgo.com", "pinterest.de",
+    "facebook.com", "instagram.com", "youtube.com", "youtu.be", "wikipedia.org",
+    "amazon.de", "amazon.nl", "amazon.com", "ebay.de", "kleinanzeigen.de",
+    "google.com", "google.de", "google.nl", "goo.gl", "maps.app.goo.gl",
+    "bing.com", "duckduckgo.com", "pinterest.de", "pinterest.com",
+    "apple.com", "apps.apple.com", "play.google.com",
+    "twitter.com", "x.com", "tiktok.com", "linkedin.com", "whatsapp.com", "t.me", "vimeo.com",
+    "openstreetmap.org", "booking.com", "airbnb.com", "tripadvisor.de", "tripadvisor.nl", "tripadvisor.com",
+    "eventim.de", "ticketmaster.de", "ticketmaster.nl", "paypal.com", "paypal.me",
+    "wordpress.org", "wordpress.com", "cookiebot.com", "onetrust.com", "usercentrics.eu",
+    "cloudflare.com", "w3.org", "creativecommons.org", "trustpilot.com",
+    "doubleclick.net", "googleadservices.com", "googlesyndication.com",
+    "komoot.de", "komoot.com", "fruehstueckstreff.de",
 }
 
 DISCOVERY_QUERIES = [
@@ -2371,7 +2380,20 @@ SEED_CRAWL_PAGES = [
     ("NL", "https://www.vlooienmarktenkalender.nl/"),
     ("NL", "https://www.kerstmarkten.net/"),
     ("DE", "https://www.braunsmaerkte.de/termine"),
+    ("DE", "https://www.marktcom.de/termine/plz?q%5Bevent_plz_start%5D=48"),
+    ("DE", "https://krencky24.de/troedelmarkt-flohmarkt_plzgebiet_48.html"),
+    ("DE", "https://meine-flohmarkt-termine.de/de/plz-gebiet/48"),
+    ("DE", "https://www.weihnachtsmarkt-deutschland.de/weihnachtsmarkt-nordrhein-westfalen.html"),
 ]
+
+_DISCOVER_BAD_DOMAIN_WORDS = (
+    "fruehstueck", "dating", "single", "appstore", "cookie", "datenschutz", "impressum", "wetter",
+)
+_DISCOVER_MARKET_WORDS = (
+    "flohmarkt", "trödelmarkt", "troedelmarkt", "trödel", "weihnachtsmarkt",
+    "christkindlmarkt", "adventsmarkt", "jahrmarkt", "krammarkt",
+    "rommelmarkt", "vlooienmarkt", "kerstmarkt", "snuffelmarkt", "kofferbakmarkt", "brocante",
+)
 
 
 def discover_new_market_sites(today: date) -> dict:
@@ -2381,6 +2403,9 @@ def discover_new_market_sites(today: date) -> dict:
         for item in existing.get("candidates", [])
         if item.get("domain")
         and not any(item["domain"] == kd or item["domain"].endswith("." + kd) for kd in KNOWN_DOMAINS)
+        and not any(bw in item["domain"].lower() for bw in _DISCOVER_BAD_DOMAIN_WORDS)
+        and not is_spam(item.get("page_title", ""))
+        and item.get("future_dates_found", 0) >= 1
     }
     candidate_urls = []
 
@@ -2402,7 +2427,11 @@ def discover_new_market_sites(today: date) -> dict:
                 if parsed_u.scheme not in ("http", "https"):
                     continue
                 netloc = parsed_u.netloc.lower().removeprefix("www.")
-                if not netloc or any(netloc == kd or netloc.endswith("." + kd) for kd in KNOWN_DOMAINS):
+                if (
+                    not netloc
+                    or any(netloc == kd or netloc.endswith("." + kd) for kd in KNOWN_DOMAINS)
+                    or any(bw in netloc for bw in _DISCOVER_BAD_DOMAIN_WORDS)
+                ):
                     continue
                 if any(skip_ext in parsed_u.path.lower() for skip_ext in (".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".pdf", ".css", ".js")):
                     continue
@@ -2413,7 +2442,7 @@ def discover_new_market_sites(today: date) -> dict:
 
     checked_domains = set()
     for domain, url, query_used, country_code in candidate_urls:
-        if domain in checked_domains or len(checked_domains) >= 18:
+        if domain in checked_domains or len(checked_domains) >= 24:
             continue
         checked_domains.add(domain)
 
@@ -2424,7 +2453,10 @@ def discover_new_market_sites(today: date) -> dict:
             page_soup = BeautifulSoup(r.text, "html.parser")
             title_tag = page_soup.find("title")
             page_title = re.sub(r"\s+", " ", title_tag.get_text(strip=True))[:100] if title_tag else domain
+            if is_spam(page_title, title=page_title):
+                continue
             text = re.sub(r"\s+", " ", page_soup.get_text(" ", strip=True))
+            text_low = text.lower()
 
             future_dates = 0
             for pat in (GERMAN_DATE_RE, NL_DASH_DATE_RE):
@@ -2437,12 +2469,9 @@ def discover_new_market_sites(today: date) -> dict:
                         pass
 
             plz_hits = len(PLZ_CITY_RE.findall(text)) + len(NL_PLZ_CITY_RE.findall(text))
-            has_market_words = any(
-                w in text.lower()
-                for w in ("flohmarkt", "trödelmarkt", "weihnachtsmarkt", "jahrmarkt", "rommelmarkt", "vlooienmarkt", "kerstmarkt", "markt", "evenement")
-            )
+            has_market_words = any(w in text_low for w in _DISCOVER_MARKET_WORDS)
 
-            if has_market_words and (future_dates >= 1 or plz_hits >= 1):
+            if has_market_words and (future_dates >= 2 or (future_dates >= 1 and plz_hits >= 1)):
                 prev = by_domain.get(domain, {})
                 by_domain[domain] = {
                     "domain": domain,
