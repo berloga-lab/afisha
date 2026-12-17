@@ -7788,5 +7788,122 @@
   "st|DE|maybachstrasse 27|73037|göppingen": [
     48.69693,
     9.66854
+  ],
+  "st|DE|hauptstrasse 49|73329|kuchen": [
+    48.63301,
+    9.80284
+  ],
+  "st|DE|im gewerbepark 8|73329|kuchen": [
+    48.64614,
+    9.79088
+  ],
+  "st|DE|teckstraße 35|73265|dettingen unter teck": [
+    48.61334,
+    9.45743
+  ],
+  "st|DE|blumenstraße 41|73033|göppingen": [
+    48.70472,
+    9.66174
+  ],
+  "st|DE|am marktplatz 10|73655|plüderhausen": [
+    48.79412,
+    9.60195
+  ],
+  "st|DE|am sportplatz 4|73450|neresheim": [
+    48.776,
+    10.34748
+  ],
+  "st|DE|schillerstraße 16|73776|altbach": [
+    48.72573,
+    9.37574
+  ],
+  "st|DE|bleichereistrasse 54|73066|uhingen": [
+    48.71387,
+    9.56318
+  ],
+  "st|DE|salzstraße 27|74076|heilbronn": [
+    49.15313,
+    9.21856
+  ],
+  "st|DE|herrenwiesenstraße 12|74613|öhringen": [
+    49.20044,
+    9.4976
+  ],
+  "st|DE|friedrichstraße 17|74889|sinsheim": [
+    49.25086,
+    8.87885
+  ],
+  "st|DE|layher-straße 1|74889|sinsheim": [
+    49.23729,
+    8.89976
+  ],
+  "st|DE|museumsplatz 1|74889|sinsheim": [
+    49.23883,
+    8.8973
+  ],
+  "st|DE|enzweg 4|74354|besigheim": [
+    48.99908,
+    9.13865
+  ],
+  "st|DE|talstraße 21|74235|erlenbach": [
+    49.1709,
+    9.26376
+  ],
+  "st|DE|wilfenseeweg 70|74172|neckarsulm": [
+    49.18928,
+    9.2438
+  ],
+  "st|DE|weber-strasse 31|74363|güglingen": [
+    49.06353,
+    9.00738
+  ],
+  "st|DE|theaterstraße 21|75175|pforzheim": [
+    48.88967,
+    8.70681
+  ],
+  "st|DE|belremstraße 70|75180|pforzheim": [
+    48.86598,
+    8.67765
+  ],
+  "st|DE|hauptstrasse 7|75038|oberderdingen": [
+    49.06718,
+    8.80538
+  ],
+  "st|DE|ottstraße 52|76744|wörth": [
+    49.05173,
+    8.26671
+  ],
+  "st|DE|am festplatz 1|76744|wörth": null,
+  "st|DE|rubensstraße 21|76149|karlsruhe": [
+    49.04462,
+    8.38305
+  ],
+  "st|DE|bruchbühlweg 5|76689|karlsdorf-neuthard": [
+    49.12916,
+    8.51998
+  ],
+  "st|DE|niddastraße 9|76229|karlsruhe": [
+    49.00708,
+    8.49513
+  ],
+  "st|DE|am tummelplatz 6|76287|rheinstetten": [
+    48.96595,
+    8.29207
+  ],
+  "st|DE|freihofstraße 1|77656|offenburg": [
+    48.48657,
+    7.91732
+  ],
+  "st|DE|kirchgasse 1|77716|haslach": [
+    48.27696,
+    8.08887
+  ],
+  "st|DE|kirchgasse 1|77716|haslach i.k": [
+    48.27696,
+    8.08887
+  ],
+  "st|DE|säbelstraße 1|77871|renchen-ulm": [
+    48.58002,
+    8.04587
   ]
 }
