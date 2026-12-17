@@ -8025,5 +8025,197 @@
   "st|DE|rosenkavalierplatz 4|81925|münchen": [
     48.15246,
     11.61967
+  ],
+  "DE|48455|bad bentheim": [
+    52.29591,
+    7.10861
+  ],
+  "DE|38700|braunlage": [
+    51.72663,
+    10.60954
+  ],
+  "DE|38723|seesen": [
+    51.8899,
+    10.1866
+  ],
+  "DE|82269|geltendorf": [
+    48.13535,
+    11.00667
+  ],
+  "DE|91555|feuchtwangen": [
+    49.1753,
+    10.32135
+  ],
+  "DE|83373|taching": [
+    47.98024,
+    12.71822
+  ],
+  "DE|94405|wolfsdorf so": null,
+  "DE|14712|rathenow": [
+    52.61844,
+    12.32258
+  ],
+  "DE|15910|schlepzig mi": null,
+  "st|DE|lengefeld 27||forchheim": null,
+  "st|DE|christmarkt freiberg 24||hoyerswerda": null,
+  "st|DE|lengefeld 27|09509|pockau-lengefeld": [
+    50.7193,
+    13.19279
+  ],
+  "DE|01468|moritzburg": [
+    51.16209,
+    13.66633
+  ],
+  "DE|09385|lugau": [
+    50.75842,
+    12.75138
+  ],
+  "DE|09619|sayda": [
+    50.75797,
+    13.41411
+  ],
+  "DE|07751|seitenroda": null,
+  "DE|99894|friedrichroda": [
+    50.85283,
+    10.5756
+  ],
+  "st|DE|lutherstadt wittenberg 23|06886|lutherstadt wittenberg": [
+    51.89153,
+    12.72427
+  ],
+  "DE|18225|ostseebad kühlungsborn": [
+    54.13948,
+    11.74548
+  ],
+  "DE|17213|göhren-lebbin": [
+    53.4782,
+    12.51091
+  ],
+  "DE|39012|meran": null,
+  "st|DE|stadtplatz 3|39049|sterzing": null,
+  "DE|39049|sterzing": null,
+  "DE|39100|bozen": null,
+  "DE|39011|lana": null,
+  "DE|39057|st. michael": null,
+  "st|DE|batsche-weg 1|48480|spelle": [
+    52.37089,
+    7.4728
+  ],
+  "DE|53557|rheinland-pfalz": [
+    50.52896,
+    7.33296
+  ],
+  "st|DE|lutzmann-ring 2|65428|rüsselsheim": [
+    49.98633,
+    8.40771
+  ],
+  "DE|67076|strasbourg": null,
+  "DE|79837|st. blasien": [
+    47.77284,
+    8.09574
+  ],
+  "st|DE|burgauerstraße 1|81929|münchen": [
+    48.14412,
+    11.6547
+  ],
+  "st|DE|bäckerstraße 19|81241|münchen": [
+    48.14474,
+    11.4617
+  ],
+  "st|DE|lagerhausstraße 5|81371|münchen": [
+    48.11918,
+    11.55752
+  ],
+  "st|DE|ständlerstraße 20|81549|münchen": [
+    48.10301,
+    11.60223
+  ],
+  "st|DE|sieboldstraße 4|81669|münchen": [
+    48.12421,
+    11.59258
+  ],
+  "st|DE|pasinger bahnhofsplatz 5|81241|münchen": [
+    48.14782,
+    11.46521
+  ],
+  "st|DE|mielich-straße 2|81543|münchen": [
+    48.11606,
+    11.56987
+  ],
+  "st|DE|rathausplatz 1|82205|gilching": [
+    48.10757,
+    11.29761
+  ],
+  "st|DE|wessobrunnerstraße 8|82362|weilheim": [
+    47.84455,
+    11.13579
+  ],
+  "st|DE|alersbergstraße 1|82319|söcking": [
+    48.00779,
+    11.31684
+  ],
+  "st|DE|kastanienallee 18|82041|oberhaching": [
+    48.02198,
+    11.59022
+  ],
+  "st|DE|hammerschmiedweg 6|82515|wolfratshausen": [
+    47.91386,
+    11.42123
+  ],
+  "st|DE|wildmoosstrasse 36|82194|gröbenzell": [
+    48.19198,
+    11.38265
+  ],
+  "st|DE|westendstraße 5|83395|freilassing": [
+    47.83833,
+    12.96228
+  ],
+  "st|DE|trißl-straße 4|83080|oberaudorf": [
+    47.6495,
+    12.17113
+  ],
+  "st|DE|reichenbachstraße 22|83022|rosenheim": [
+    47.85193,
+    12.1286
+  ],
+  "st|DE|kurhausstrasse 4|83324|ruhpolding": [
+    47.76017,
+    12.64689
+  ],
+  "st|DE|kapuzinerweg 1|83022|rosenheim": [
+    47.85958,
+    12.12529
+  ],
+  "st|DE|am sportplatz 1|83734|hausham": [
+    47.74529,
+    11.83441
+  ],
+  "st|DE|jahnstraße 12|83123|amerang": [
+    47.98941,
+    12.30571
+  ],
+  "st|DE|am sportplatz 1|83134|prutting": [
+    47.88985,
+    12.20999
+  ],
+  "st|DE|festplatzstraße 6|84030|ergolding": [
+    48.56188,
+    12.16554
+  ],
+  "st|DE|schulstraße 1|84567|perach": [
+    48.2674,
+    12.77067
+  ],
+  "DE|85276|pfaffenhofen a. d. ilm": [
+    48.54927,
+    11.494
+  ],
+  "DE|91207|lauf a. d. pegnitz": [
+    49.52582,
+    11.26605
+  ],
+  "DE|92318|neumarkt i.d.opf": [
+    49.28225,
+    11.47332
   ]
 }
