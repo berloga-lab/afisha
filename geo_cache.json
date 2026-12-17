@@ -7680,5 +7680,113 @@
   "DE|99848|wutha-farnroda": [
     50.94084,
     10.39283
+  ],
+  "st|DE|katzenbachstraße 27|70563|stuttgart": [
+    48.73261,
+    9.11101
+  ],
+  "st|DE|rosenstraße 94|70794|filderstadt-bernhausen": [
+    48.679,
+    9.20702
+  ],
+  "st|DE|gutenbergstraße 20|70176|stuttgart-west": [
+    48.77392,
+    9.16466
+  ],
+  "st|DE|jahnstraße 60|70771|leinfelden": [
+    48.6662,
+    9.17003
+  ],
+  "st|DE|ruitstrasse 74|71691|freiberg": [
+    48.93528,
+    9.18201
+  ],
+  "st|DE|lilienthal-straße 24|71034|böblingen": [
+    48.68573,
+    8.98371
+  ],
+  "st|DE|schillerstraße 23|71065|sindelfingen": [
+    48.71025,
+    9.009
+  ],
+  "st|DE|ehre-platz 1|71032|böblingen": [
+    48.68344,
+    9.01068
+  ],
+  "st|DE|bahnhofstrasse 19|71638|ludwigsburg": [
+    48.89211,
+    9.18669
+  ],
+  "st|DE|seestraße 29|71083|herrenberg": [
+    48.59842,
+    8.86951
+  ],
+  "st|DE|leonberg römerstraße 110|71229|leonberg": null,
+  "st|DE|bartolomeo-platz 1|71282|hemmingen": null,
+  "st|DE|brunnenstraße 11|71696|möglingen": [
+    48.88746,
+    9.13269
+  ],
+  "st|DE|römerstraße 110|71229|leonberg": [
+    48.79532,
+    9.01475
+  ],
+  "st|DE|zeppelin-platz 1|71034|böblingen": [
+    48.69156,
+    9.00423
+  ],
+  "st|DE|unterer sölbachweg 14|71717|beilstein": null,
+  "st|DE|lembergweg 63|71563|affalterbach": [
+    48.92023,
+    9.31105
+  ],
+  "st|DE|ruhrstrasse 5|71332|waiblingen": [
+    48.81687,
+    9.30034
+  ],
+  "st|DE|alte landstraße 45|72072|tübingen": [
+    48.49626,
+    9.02966
+  ],
+  "st|DE|goethestraße 16|72664|kohlberg": [
+    48.55538,
+    9.33427
+  ],
+  "st|DE|kalbfell-platz 8|72764|reutlingen": [
+    48.49024,
+    9.20724
+  ],
+  "st|DE|eyachstrasse 39|72401|haigerloch-owingen": [
+    48.34049,
+    8.83133
+  ],
+  "st|DE|hirschbergstraße 38|72336|balingen": [
+    48.2729,
+    8.85744
+  ],
+  "st|DE|siemensstraße 4|72818|trochtelfingen": [
+    48.30804,
+    9.23659
+  ],
+  "st|DE|europaplatz 5|72202|nagold": null,
+  "st|DE|eichendorffstraße 51|72622|nürtingen": [
+    48.60699,
+    9.3489
+  ],
+  "st|DE|eyth-strasse 22|72793|pfullingen": [
+    48.47556,
+    9.22727
+  ],
+  "st|DE|kapelleschweg 7|72818|trochtelfingen": [
+    48.30657,
+    9.23856
+  ],
+  "st|DE|burgstraße 14|72202|nagold": [
+    48.55284,
+    8.72327
+  ],
+  "st|DE|maybachstrasse 27|73037|göppingen": [
+    48.69693,
+    9.66854
   ]
 }
