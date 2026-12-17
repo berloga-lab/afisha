@@ -1,30 +1,5 @@
 {
-  "updated_at": "2026-12-17 21:30 CET",
+  "updated_at": "2026-12-17 22:00 CET",
   "note": "Новые сайты с ярмарками и барахолками DE/NL, найденные автоматически",
-  "candidates": [
-    {
-      "domain": "meine-kinderflohmarkt-termine.de",
-      "country": "DE",
-      "url": "https://meine-kinderflohmarkt-termine.de",
-      "page_title": "Kinderflohmarkt Termine im PLZ-Gebiet 🌈 MFT",
-      "future_dates_found": 31,
-      "plz_addresses_found": 31,
-      "query": "seed:krencky24.de",
-      "first_seen": "2026-12-17",
-      "last_checked": "2026-12-17",
-      "status": "ready_to_add"
-    },
-    {
-      "domain": "meine-kunsthandwerker-termine.de",
-      "country": "DE",
-      "url": "https://meine-kunsthandwerker-termine.de",
-      "page_title": "Kunsthandwerkermärkte - heute und in deiner Nähe 🚀 MKT",
-      "future_dates_found": 31,
-      "plz_addresses_found": 30,
-      "query": "seed:krencky24.de",
-      "first_seen": "2026-12-17",
-      "last_checked": "2026-12-17",
-      "status": "ready_to_add"
-    }
-  ]
+  "candidates": []
 }

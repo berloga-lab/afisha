@@ -8217,5 +8217,127 @@
   "DE|92318|neumarkt i.d.opf": [
     49.28225,
     11.47332
+  ],
+  "DE|94405|wolfsdorf": null,
+  "DE|15910|schlepzig": [
+    52.02928,
+    13.89148
+  ],
+  "st|DE|kurhausstraße 906|55583|bad münster am stein-ebernburg": [
+    49.80978,
+    7.84622
+  ],
+  "st|DE|stadtplatz 108|84489|burghausen": [
+    48.15839,
+    12.83338
+  ],
+  "st|DE|berchtesgardnerstraße 11|84489|burghausen": null,
+  "st|DE|brand-straße 5|84069|schierling": [
+    48.84049,
+    12.14251
+  ],
+  "st|DE|hauptplatz 1|85276|pfaffenhofen": [
+    48.52962,
+    11.50887
+  ],
+  "st|DE|danzer-weg 1|85716|münchen": [
+    48.24576,
+    11.64863
+  ],
+  "st|DE|eichendorffstraße 10|85609|aschheim": [
+    48.16492,
+    11.72371
+  ],
+  "st|DE|roßbergerstraße 6|85386|eching": [
+    48.298,
+    11.62255
+  ],
+  "st|DE|schäfflerstraße 14|85077|manching": [
+    48.71279,
+    11.47529
+  ],
+  "st|DE|hauptplatz 1|85276|pfaffenhofen a. d. ilm": [
+    48.52962,
+    11.50887
+  ],
+  "st|DE|hauptstraße 16|86825|bad wörishofen": [
+    48.00577,
+    10.59406
+  ],
+  "st|DE|hungerbachweg 1|86899|landsberg": [
+    48.04857,
+    10.86555
+  ],
+  "st|DE|dunau-ring 10|86663|asbach": [
+    48.68549,
+    10.81797
+  ],
+  "st|DE|schloßstraße 2|86756|reimlingen": [
+    48.81788,
+    10.51298
+  ],
+  "st|DE|prinzregenten-platz 1|87561|oberstdorf": [
+    47.40605,
+    10.27684
+  ],
+  "st|DE|lingg-straße 30|87484|nesselwang": [
+    47.6241,
+    10.50223
+  ],
+  "st|DE|am königsplatz 3|87435|kempten": [
+    47.72513,
+    10.3116
+  ],
+  "st|DE|feichtmayrstraße 3|87435|kempten": [
+    47.71554,
+    10.29371
+  ],
+  "st|DE|gipsmühlweg 5|87645|schwangau": [
+    47.57431,
+    10.73525
+  ],
+  "st|DE|schwabenstrasse 54|87616|marktoberdorf": [
+    47.7885,
+    10.62043
+  ],
+  "st|DE|bahnhofstraße 44|87665|mauerstetten": [
+    47.9007,
+    10.66818
+  ],
+  "st|DE|oberamteistraße 11|88348|bad saulgau": [
+    48.01885,
+    9.49982
+  ],
+  "st|DE|brauereiweg 3|88299|leutkirch": [
+    47.7784,
+    10.04115
+  ],
+  "st|DE|ibergweg 16|88167|maierhöfen": [
+    47.65247,
+    10.05602
+  ],
+  "st|DE|bleicherstraße 20|88212|ravensburg": [
+    47.7904,
+    9.61449
+  ],
+  "st|DE|scheffelstraße 16|88045|friedrichshafen": [
+    47.65632,
+    9.4767
+  ],
+  "st|DE|mittelbergstraße 31|88400|biberach": [
+    48.08936,
+    9.78787
+  ],
+  "st|DE|schulstraße 4|88138|weißensberg": [
+    47.5802,
+    9.7267
+  ],
+  "st|DE|kirchstraße 10|88273|blitzenreute": [
+    47.86442,
+    9.58841
+  ],
+  "st|DE|krummebergstraße 20|88662|überlingen": [
+    47.76817,
+    9.16182
   ]
 }
