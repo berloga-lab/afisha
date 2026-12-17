@@ -8447,5 +8447,125 @@
   "st|DE|bügstraße 80|91301|forchheim": [
     49.73296,
     11.05681
+  ],
+  "st|DE|schloßberg 10|92543|guteneck": [
+    49.44464,
+    12.27792
+  ],
+  "st|DE|dieselstraße 29|92237|sulzbach": [
+    49.49557,
+    11.73456
+  ],
+  "st|DE|schulgasse 1|92289|ursensollen": [
+    49.40201,
+    11.75817
+  ],
+  "st|DE|walhallastraße 22|93083|obertraubling": [
+    48.97152,
+    12.17633
+  ],
+  "st|DE|kirchfeldallee 2|93055|regensburg": [
+    48.99348,
+    12.13572
+  ],
+  "st|DE|herrenstraße 10|93444|bad kötzting": [
+    49.17483,
+    12.85618
+  ],
+  "st|DE|fischhauserstrasse 1|94116|hutthurm": [
+    48.67056,
+    13.47408
+  ],
+  "st|DE|klosterhof 1|94327|bogen": [
+    48.91762,
+    12.66745
+  ],
+  "st|DE|rosengasse 10|94469|deggendorf": [
+    48.832,
+    12.96343
+  ],
+  "st|DE|maximilianstraße 34|95444|bayreuth": [
+    49.94492,
+    11.57451
+  ],
+  "st|DE|frankenring 1|95502|himmelkron": [
+    50.05224,
+    11.62129
+  ],
+  "st|DE|hirtenackerstraße 47|95463|bindlach": [
+    49.98345,
+    11.61225
+  ],
+  "st|DE|marktplatz 1|95349|thurnau": [
+    50.02479,
+    11.39559
+  ],
+  "st|DE|schützenplatz 10|96215|lichtenfels": [
+    50.14823,
+    11.05789
+  ],
+  "st|DE|hauptsmoorstraße 2|96129|strullendorf": [
+    49.85389,
+    10.97289
+  ],
+  "st|DE|industriestrasse 5|96114|hirschaid": [
+    49.81641,
+    11.00408
+  ],
+  "st|DE|karolinenstraße 11|96049|bamberg": [
+    49.89093,
+    10.8856
+  ],
+  "st|DE|auweg 1|97656|oberelsbach": [
+    50.44217,
+    10.12013
+  ],
+  "st|DE|bahnhofplatz 2|97070|würzburg": [
+    49.80195,
+    9.93161
+  ],
+  "st|DE|neubergstraße 1a|97072|würzburg": [
+    49.78403,
+    9.93645
+  ],
+  "st|DE|planck-straße 7|97082|würzburg": [
+    49.79645,
+    9.90051
+  ],
+  "st|DE|bahnhofstraße 63|97346|iphofen": [
+    49.69619,
+    10.25965
+  ],
+  "st|DE|marktplatz 14|97509|kolitzheim": [
+    49.89785,
+    10.26818
+  ],
+  "st|DE|ley-strasse 6|97424|schweinfurt": [
+    50.05762,
+    10.19325
+  ],
+  "st|DE|schloßgasse 11|97877|wertheim": [
+    49.75877,
+    9.51976
+  ],
+  "st|DE|meiningerstrasse 10|97616|bad neustadt an der saale": [
+    50.32542,
+    10.22219
+  ],
+  "st|DE|mainfrankenpark 39|97337|dettelbach": [
+    49.77976,
+    10.06389
+  ],
+  "st|DE|könig-straße 5|98527|suhl": [
+    50.60981,
+    10.68752
+  ],
+  "st|DE|teichstraße 10|98574|schmalkalden": [
+    50.72798,
+    10.45223
+  ],
+  "st|DE|harjesstraße 9|99867|gotha": [
+    50.92701,
+    10.71651
   ]
 }
