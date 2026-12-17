@@ -242,8 +242,8 @@ MANUAL_NL_EVENTS = [
 # Официальные городские афиши (Veranstaltungskalender) вокруг Зендена, Косфельда, Дюльмена и Мюнстерланда
 MUNICIPAL_SOURCES = [
     ("Coesfeld", "48653", [
-        "https://www.coesfeld.de/veranstaltungen/wiederkehrend",
         "https://www.coesfeld.de/veranstaltungen",
+        "https://www.coesfeld.de/veranstaltungen/wiederkehrend",
     ]),
     ("Senden", "48308", [
         "https://www.senden-westfalen.de/veranstaltungskalender",
@@ -251,6 +251,8 @@ MUNICIPAL_SOURCES = [
     ]),
     ("Dülmen", "48249", [
         "https://www.duelmen.de/veranstaltungen",
+        "https://www.duelmen-marketing.de/veranstaltungen/",
+        "https://www.duelmen-marketing.de/duelmener-winter/",
     ]),
     ("Lüdinghausen", "59348", [
         "https://www.luedinghausen.de/veranstaltungen",
@@ -302,7 +304,7 @@ MUNICIPAL_SOURCES = [
 KNOWN_DOMAINS = {
     "braunsmaerkte.de", "betep.de", "krencky24.de", "marktcom.de",
     "meine-flohmarkt-termine.de", "weihnachtsmarkt-deutschland.de", "christkindlmaerkte.com",
-    "coesfeld.de", "senden-westfalen.de", "duelmen.de", "luedinghausen.de",
+    "coesfeld.de", "senden-westfalen.de", "duelmen.de", "duelmen-marketing.de", "luedinghausen.de",
     "nottuln.de", "billerbeck.de", "havixbeck.de", "haltern-am-see.de",
     "stadt-muenster.de", "warendorf.de",
     "ascheberg.de", "nordkirchen.de", "olfen.de", "selm.de",
@@ -1525,7 +1527,7 @@ HARD_SPAM_KEYWORDS = (
     "tussen kunst en kerst", "verkoopexpositie", "winterlicht", "lichtkunstfestival",
     "kerstlunch", "knutseltafel", "kinderkledingruil", "kledingruil", "boekenruil",
     "clothing swap", "community swap", "winterglow vissen",
-    "nieuwjaarsduik", "anime gaming", "cosplay",
+    "nieuwjaarsduik", "frisse duik", "anime gaming", "cosplay",
     "muizenjacht", "kerstvakantie in", "winterzirkus",
     "treintjes kijken", "swingend de kerst", "mehr erfahren",
     "weihnachtscircus", "kerstcircus", "eisvergnügen", "grömitzer eiszeit",
@@ -1550,8 +1552,11 @@ CONTEXT_SPAM_KEYWORDS = (
 SPAM_KEYWORDS = HARD_SPAM_KEYWORDS + CONTEXT_SPAM_KEYWORDS
 
 EXPLICIT_MARKET_TITLE_RE = re.compile(
-    r"\b(?:weihnachtsmarkt|weihnachtszauber|weihnachtsdorf|weihnachtswelt|christkindl?e?s?markt|"
-    r"adventsmarkt|adventszauber|wintermarkt|winterdorf|winterzauber|nikolausmarkt|"
+    r"\b(?:weihnachtsmarkt|weihnachtszauber|weihnachtsdorf|weihnachtswelt|weihnachtstreff|"
+    r"weihnachtszeit|weihnachtsstadt|weihnachtswäldchen|christkindl?e?s?markt|christkindchenmarkt|"
+    r"adventsmarkt|adventszauber|adventsdorf|wintermarkt|winterdorf|winterzauber|winterwelt|"
+    r"winterzeit|wintertraum|dülmener\s+winter|berkel-?winter|nikolausmarkt|nikolausdorf|"
+    r"glühweindorf|glühweintreff|glühweinhütte|hüttenzauber|"
     r"lichtermarkt|krippenmarkt|sternlesmarkt|sternenmarkt|flohmarkt|trödelmarkt|trödel|"
     r"hallenflohmarkt|nachtflohmarkt|antikmarkt|kinderbasar|kerstmarkt|kerstfair|"
     r"rommelmarkt|vlooienmarkt|snuffelmarkt|jaarmarkt|jahrmarkt|krammarkt|stadtfest|braderie)\b",
@@ -1570,8 +1575,9 @@ INDOOR_KEYWORDS = (
 )
 
 CHRISTMAS_KEYWORDS = (
-    "weihnacht", "advent", "nikolaus", "christkind", "glühwein", "winterdorf",
-    "winterzauber", "hüttenzauber", "lichtermarkt", "sternenmarkt", "krippenmarkt",
+    "weihnacht", "advent", "nikolaus", "christkind", "christmarkt", "glühwein",
+    "winterdorf", "winterzauber", "winterwelt", "winterzeit", "dülmener winter", "berkel-winter",
+    "hüttenzauber", "lichtermarkt", "sternenmarkt", "krippenmarkt",
     "wintermarkt", "kerstmarkt", "kerststad", "kerstbraderie", "kerstsfeer",
     "kerstwereld", "kersteditie", "kerstfabriek", "veldkerst", "kerstparade",
     "kerstfair", "kerstdorp", "kerstweekend", "kerstopenstelling", "kerstshoppen",
@@ -1597,6 +1603,7 @@ FAIR_KEYWORDS = (
     "fantasymarkt", "zadenmarkt", "cadeaumarkt", "museum market",
     "foodfestival", "bierfestival", "whiskyfest", "tea festival",
     "chocolade festival", "festival markt", "japanse markt",
+    "design gipfel", "designfestival", "designmarkt", "kreativmarkt",
 )
 
 FLOHMARKT_KEYWORDS = (
@@ -1629,9 +1636,13 @@ STRICT_FLOH_TITLE_WORDS = (
 )
 
 MUNICIPAL_RELEVANT_WORDS = (
-    "weihnachtsmarkt", "adventsmarkt", "nikolausmarkt", "christkindlmarkt",
-    "winterdorf", "winterzauber", "hüttenzauber", "lichtermarkt", "sternenmarkt",
-    "krippenmarkt", "glühwein", "kunsthandwerkermarkt", "kunstmarkt",
+    "weihnachtsmarkt", "weihnachtsdorf", "weihnachtszauber", "weihnachtswelt",
+    "weihnachtstreff", "weihnachtszeit", "weihnachtsstadt", "weihnachtswäldchen",
+    "adventsmarkt", "adventszauber", "adventsdorf", "nikolausmarkt", "nikolausdorf",
+    "christkindlmarkt", "winterdorf", "winterzauber", "winterwelt", "winterzeit",
+    "wintertraum", "dülmener winter", "berkel-winter", "hüttenzauber",
+    "lichtermarkt", "sternenmarkt", "krippenmarkt", "glühwein",
+    "kunsthandwerkermarkt", "kunstmarkt", "designmarkt", "design gipfel",
     "jahrmarkt", "volksfest", "kirmes", "stadtfest", "frühjahrsmarkt",
     "herbstmarkt", "neujahrsmarkt", "ostermarkt", "pfingstmarkt",
     "verkaufsoffen", "schützenfest", "weinfest", "streetfood",
@@ -4766,7 +4777,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
                 raw_title = re.sub(r"\s+", " ", str(node.get("name", ""))).strip()
                 desc = re.sub(r"\s+", " ", str(node.get("description", ""))).strip()
                 combined = f"{raw_title} {desc}"
-                if len(raw_title) < 4 or is_spam(combined):
+                if len(raw_title) < 4 or is_spam(combined, title=raw_title):
                     continue
                 if not any(w in combined.lower() for w in MUNICIPAL_RELEVANT_WORDS):
                     continue
@@ -4829,15 +4840,15 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
 
         if el.name not in ("article", "li", "tr", "div"):
             continue
-        if len(text) < 22 or len(text) > 750:
+        if len(text) < 22 or len(text) > 1200:
             continue
         # Пропускаем общие контейнеры списка, внутри которых сразу несколько карточек
         if len(el.find_all(["h2", "h3", "h4"])) > 1 or len(el.find_all("hr")) > 1:
             continue
-        if is_spam(text) or "abgesagt" in text.lower():
+        if "abgesagt" in text.lower():
             continue
 
-        start_d, end_d = parse_date_span(text, ref_year)
+        start_d, end_d = parse_date_span(text, ref_year, max_span_days=120)
         if not start_d and current_date:
             start_d = end_d = current_date
         if not start_d:
@@ -4863,7 +4874,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
             continue
 
         combined = f"{raw_title} {text}"
-        if is_spam(combined):
+        if is_spam(combined, title=raw_title):
             continue
         if not any(w in combined.lower() for w in MUNICIPAL_RELEVANT_WORDS):
             continue
@@ -5255,7 +5266,6 @@ def main():
         for m_url in m_urls:
             if try_municipal_url(m_url) > 0:
                 city_found_any = True
-                break
             time.sleep(0.2)
 
         if not city_found_any and m_urls:
@@ -5468,7 +5478,21 @@ def main():
                         if p == 1
                         else f"https://www.marktcom.de/weihnachtsmaerkte/plz?page={p}&q%5Bevent_plz_start%5D={z}"
                     ),
-                    max_pages=1,
+                    max_pages=2,
+                    max_date=max_date,
+                    source_stats=source_stats,
+                )
+            )
+            raw_items.extend(
+                scrape_paginated_plz(
+                    "mft",
+                    "christmas",
+                    lambda p, z=plz3: (
+                        f"https://meine-flohmarkt-termine.de/de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/{z}"
+                        if p == 1
+                        else f"https://meine-flohmarkt-termine.de/de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/{z}?page={p}"
+                    ),
+                    max_pages=2,
                     max_date=max_date,
                     source_stats=source_stats,
                 )
