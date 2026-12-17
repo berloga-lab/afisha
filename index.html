@@ -130,6 +130,23 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
       transform: translate(-50%, -50%);
     }
+
+    /* Фон приложения: чёрный для «все страны», приглушённые цвета флага при выборе страны.
+       Цвета тёмные, чтобы карточки и текст оставались читаемыми. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: #020617;
+    }
+    body[data-country="DE"]::before {
+      background: linear-gradient(180deg, #000000 0%, #000000 22%, #4a0d0d 22%, #4a0d0d 60%, #3d3000 60%, #3d3000 100%);
+    }
+    body[data-country="NL"]::before {
+      background: linear-gradient(180deg, #5a1019 0%, #5a1019 33%, #3b4559 33%, #3b4559 66%, #0f2556 66%, #0f2556 100%);
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
@@ -1371,7 +1388,12 @@
     }
 
     function formatEventDate(ev) {
-      const startDt = parseIsoDate(ev.date);
+      let startIso = ev.date;
+      if (ev.effectiveDate && ev.endDate && ev.effectiveDate > ev.date && ev.effectiveDate <= ev.endDate) {
+        const span = (Date.parse(ev.endDate) - Date.parse(ev.date)) / 864e5;
+        if (span >= 45) startIso = ev.effectiveDate;
+      }
+      const startDt = parseIsoDate(startIso);
       const endDt = parseIsoDate(ev.endDate);
       if (startDt && endDt && ev.endDate !== ev.date) {
         const dict = I18N[state.lang] || I18N.ru;
@@ -1664,7 +1686,8 @@
       const spanDays = (Date.parse(endStr) - Date.parse(startStr)) / 864e5;
       if (spanDays < 45) return todayIso;
       const d = new Date(todayIso + 'T00:00:00');
-      d.setDate(d.getDate() - 2);
+      const idSum = String(ev.id || ev.title || '').split('').reduce((s, c) => s + c.charCodeAt(0), 0);
+      d.setDate(d.getDate() - (2 + (idSum % 2)));
       const back = toIsoLocal(d);
       if (back < startStr) return startStr;
       if (back > endStr) return endStr;
@@ -1876,6 +1899,8 @@
       }
 
       syncRadiusUI();
+
+      document.body.dataset.country = state.countryFilter;
 
       document.querySelectorAll('.country-btn').forEach((btn) => {
         const active = btn.dataset.country === state.countryFilter;
