@@ -1528,7 +1528,7 @@ HARD_SPAM_KEYWORDS = (
     "nieuwjaarsduik", "anime gaming", "cosplay",
     "muizenjacht", "kerstvakantie in", "winterzirkus",
     "treintjes kijken", "swingend de kerst", "mehr erfahren",
-    "weihnachtscircus", "eisvergnügen", "grömitzer eiszeit",
+    "weihnachtscircus", "kerstcircus", "eisvergnügen", "grömitzer eiszeit",
     "personen kijken momenteel", "persoon kijkt momenteel", "ijsbanen en schaatsbanen",
     "plaats dan hier", "zin om een markt", "gratis uitjes", "kerststallenroutes",
     "borgen in groningen", "santa run", "kerstwandeling", "kerstsamenzang",
@@ -2147,16 +2147,66 @@ def classify_category(text: str, default_cat: str, title: str = "") -> str:
 
 def build_event_desc_meta(category: str, indoor: bool, raw_text: str = "", title: str = "") -> tuple[str, bool, str]:
     """Возвращает компактный ключ описания (dk), флаг бесплатного входа (free) и организатора (org)."""
-    combined = f"{title} {raw_text}".lower()
+    title_low = (title or "").lower()
+    combined = f"{title_low} {(raw_text or '').lower()}"
 
     if category == "christmas":
-        if any(k in combined for k in ("konzert", "singen", "lieder", "orchester", "chor", "concert", "koor")):
+        if re.search(
+            r"\b(?:fluweelengrot|gemeentegrot|mergelrijk|wilhelminagrot|kerstgrot|unterwelt|felsenkeller|tropfsteinhöhle|weihnachtsgrotte)\b",
+            combined,
+        ):
+            dk = "xmas_cave"
+        elif any(k in title_low for k in ("mittelalter", "dickens", "staufersaga", "piratenmärchen", "ritter")):
+            dk = "xmas_medieval"
+        elif any(
+            k in title_low
+            for k in (
+                "waldweihnacht", "winterwald", "weihnachtswald", "märchenwald",
+                "weihnachtswäldchen", "winterwäldchen", "adventswald", "waldgut", "tannentraum",
+            )
+        ):
+            dk = "xmas_forest"
+        elif re.search(
+            r"\b(?:schloss|schloß|kasteel|kloster|abdij|residenz|hofgut|landgut|gut\s+(?!für\b|und\b|mit\b)[a-zäöüß]{4,}|burgweihnacht|weihnachtsburg|festungsweihnacht|schlossweihnacht|schlossmarkt)\b|\bburg\s+(?!auf\b)[a-zäöüß]{3,}",
+            title_low,
+        ):
+            dk = "xmas_castle"
+        elif any(
+            k in title_low
+            for k in (
+                "kunsthandwerk", "handwerker", "künstler", "krippe",
+                "ökomarkt", "duurzam", "fairer weihnacht", "makersmarkt", "kunstkerst", "spielzeugdorf",
+            )
+        ):
+            dk = "xmas_craft"
+        elif any(k in combined for k in ("konzert", "singen", "lieder", "orchester", "chor", "concert", "koor")):
             dk = "xmas_music"
+        elif any(
+            k in title_low
+            for k in (
+                "winterdorf", "winterwelt", "winterzauber", "wintertraum", "winterzeit",
+                "winterparadijs", "winter wonderland", "winterwonderland", "winterdroom",
+                "winterspektakel", "winterpaleis", "hüttenzauber", "lichterzauber",
+                "lichtermarkt", "winterleuchten", "light safari", "feest van licht",
+                "lumineuze nachten", "kaarslicht", "kaarsenfeest", "ijsbeelden",
+                "eisbahn", "eislaufbahn", "schlittschuh",
+            )
+        ):
+            dk = "xmas_winter"
         else:
             dk = "xmas"
     elif category == "fair":
         if any(k in combined for k in ("karneval", "fasching", "rosenmontag", "optocht", "umzug", "carnaval")):
             dk = "carnival"
+        elif any(k in title_low for k in ("kunst", "creatie", "maker", "handwerk", "design", "mode")):
+            dk = "fair_craft"
+        elif any(
+            k in title_low
+            for k in ("streetfood", "street food", "foodfestival", "weinfest", "bierfestival", "genussmarkt", "bauernmarkt", "streekmarkt", "boerenmarkt")
+        ):
+            dk = "fair_food"
+        elif any(k in title_low for k in ("krammarkt", "krämermarkt", "jaarmarkt", "braderie")):
+            dk = "fair_kram"
         else:
             dk = "fair"
     else:
@@ -2174,6 +2224,12 @@ def build_event_desc_meta(category: str, indoor: bool, raw_text: str = "", title
             dk = "design"
         elif any(k in combined for k in ("nachtflohmarkt", "abendflohmarkt", "avondmarkt")):
             dk = "night"
+        elif any(k in combined for k in ("kofferbak", "kofferflohmarkt", "carboot", "car boot", "autokino", "drive in", "drive-in")):
+            dk = "floh_car"
+        elif any(k in title_low for k in ("bauernmarkt", "lunchmarkt", "street food", "streetfood")):
+            dk = "floh_food"
+        elif any(k in title_low for k in ("sammler", "münzen", "briefmarken", "ansichtskarten", "mineralen", "militaria")):
+            dk = "floh_collector"
         elif "antik" in combined or "antiek" in combined or "brocante" in combined or "curiosa" in combined:
             dk = "antik"
         else:
@@ -2594,6 +2650,326 @@ def deduplicate_and_merge_events(events: list[dict]) -> list[dict]:
             pass2.append(ev)
 
     return pass2
+
+
+_XMAS_CITY_ALIASES = {
+    "freiburg": "Freiburg im Breisgau",
+    "offenbach": "Offenbach am Main",
+    "bernburg (saale)": "Bernburg",
+    "lutherstadt wittenberg": "Wittenberg",
+    "kurort oberwiesenthal": "Oberwiesenthal",
+    "ostseebad sellin": "Sellin",
+    "sellin auf rügen": "Sellin",
+    "rotenburg an der fulda": "Rotenburg",
+    "bensheim an der bergstraße": "Bensheim",
+}
+
+_XMAS_SPOT_STOPWORDS = {
+    "weihnachtsmarkt", "weihnachtsmärkte", "weihnachts", "weihnachten", "weihnacht",
+    "weihnachtsdorf", "weihnachtszauber", "weihnachtswelt", "weihnachtsstadt",
+    "weihnachtszeit", "weihnachtstreff", "christkindlmarkt", "christkindlesmarkt",
+    "christkindelmarkt", "christkindchenmarkt", "adventsmarkt", "advent", "advents",
+    "adventszauber", "adventstreff", "wintermarkt", "winterdorf", "winterzauber",
+    "winterwelt", "winterzeit", "wintertreff", "winter", "nikolausmarkt",
+    "kerstmarkt", "kerstmarkten", "kerst", "kerststad",
+    "markt", "marktplatz", "rathausplatz", "innenstadt", "altstadt", "zentrum",
+    "centrum", "romantischer", "romantische",
+    "kleiner", "kleine", "großer", "grosser",
+    "gemütlicher", "gemütlichster", "gemütliche", "schöner", "festlicher",
+    "rund", "über", "unter", "durch", "beim", "nach", "diese", "dieser",
+    "platz", "straße", "strasse", "kirche", "deutschland", "nederland",
+    "stadt", "original", "treffpunkt", "essen", "trinken",
+}
+
+
+def _canonical_xmas_city(ev: dict) -> str:
+    city = (ev.get("city") or "").strip()
+    country = (ev.get("country") or "DE").upper()
+    if not city:
+        return ""
+    if country == "NL":
+        if city.lower() in ("valkenburg aan de geul", "valkenburg"):
+            return "Valkenburg"
+        return city
+
+    if " - " in city:
+        base = city.split(" - ", 1)[0].strip()
+        if base.lower() in CITY_COORDS or normalize_de_ascii(base) in CITY_COORDS:
+            city = base
+
+    if "-" in city and city.lower() not in CITY_COORDS and normalize_de_ascii(city) not in CITY_COORDS:
+        left = city.split("-", 1)[0].strip()
+        if left.lower() in CITY_COORDS and left.lower() not in ("bad", "neu", "alt", "ober", "unter", "sankt", "st."):
+            city = left
+
+    m_par = re.match(r"^(.+?)\s*\(([^)]+)\)$", city)
+    if m_par:
+        base = m_par.group(1).strip()
+        par = m_par.group(2).strip().lower()
+        if par not in ("oder", "westf.", "saale") and (base.lower() in CITY_COORDS or normalize_de_ascii(base) in CITY_COORDS):
+            city = base
+
+    low = city.lower()
+    venue = ev.get("venue") or ""
+    plz_m = re.search(r"\b(\d{5})\b", venue)
+    plz = plz_m.group(1) if plz_m else ""
+
+    if low == "frankfurt":
+        if plz.startswith("15") or float(ev.get("lng", 8.6)) > 12.0:
+            return "Frankfurt (Oder)"
+        return "Frankfurt am Main"
+    if low == "halle" and (plz.startswith("06") or float(ev.get("lng", 8.0)) > 10.5):
+        return "Halle (Saale)"
+    if low == "waldshut" and plz.startswith("79761"):
+        return "Waldshut-Tiengen"
+    if low == "garmisch" and plz.startswith("82467"):
+        return "Garmisch-Partenkirchen"
+    if low == "bietigheim" and plz.startswith("74321"):
+        return "Bietigheim-Bissingen"
+    if low == "annaberg" and plz.startswith("09456"):
+        return "Annaberg-Buchholz"
+    if low == "dessau" and plz.startswith("068"):
+        return "Dessau-Roßlau"
+    if low == "burg" and "hohenzollern" in (ev.get("title") or "").lower():
+        return "Burg Hohenzollern"
+    if low == "merode" and plz.startswith("52379"):
+        return "Langerwehe"
+    return _XMAS_CITY_ALIASES.get(low, city)
+
+
+def _xmas_spot_tokens(ev: dict, city: str) -> set[str]:
+    title_norm = re.sub(r"([a-zäöüß])([A-ZÄÖÜ])", r"\1 \2", ev.get("title", ""))
+    text = f"{title_norm} {ev.get('venue', '')}".lower()
+    city_stems = {w[:5] for w in re.findall(r"[a-zäöüßà-ÿ]{4,}", (city or "").lower())}
+    toks = set()
+    for w in re.findall(r"[a-zäöüßà-ÿ]{5,}", text):
+        if w in _XMAS_SPOT_STOPWORDS:
+            continue
+        if any(w.startswith(st) for st in city_stems):
+            continue
+        toks.add(w[:6])
+    return toks
+
+
+def _clean_xmas_spot_name(ev: dict, city: str) -> str:
+    t = (ev.get("title") or "").replace("*", "").strip()
+    t = re.sub(r"\s*\.{2,}$", "", t).strip()
+    t = re.sub(r"\b202\d\b", "", t).strip(" ,.-–—·|:")
+    t = re.sub(r"\s+", " ", t)
+    if city:
+        esc = re.escape(city)
+        t2 = re.sub(rf"(?:\s+(?:in|zu|von))?\s+{esc}$", "", t, flags=re.I).strip(" ,.-–—·|:")
+        if len(t2) >= 10:
+            t = t2
+    venue = (ev.get("venue") or "").strip()
+    place = ""
+    if venue:
+        v = venue
+        if city:
+            v = re.sub(rf"(?:,\s*)?(?:\b\d{{4,5}}(?:\s?[A-Z]{{2}})?\s+)?{re.escape(city)}\b", "", v, flags=re.I)
+        v = re.sub(r"\b\d{4,5}(?:\s?[A-Z]{2})?\b", "", v)
+        v = re.sub(r"^[\s,\-–—·]+|[\s,\-–—·]+$", "", v).strip()
+        if len(v) >= 4:
+            cand = v.split(",")[0].strip()
+            if cand.lower() not in ("zentrum", "centrum", "innenstadt", "altstadt", "markt", "stadt", "kerststad"):
+                p_words = [w for w in re.findall(r"[a-zäöüßà-ÿ]{5,}", cand.lower())]
+                if cand.lower() not in t.lower() and not any(w[:6] in t.lower() for w in p_words):
+                    place = cand
+    if place and len(t) + len(place) <= 68:
+        return f"{t} ({place})"
+    return t[:78]
+
+
+def _pick_better_event_url(u1: str, u2: str) -> str:
+    if not u1:
+        return u2 or ""
+    if not u2:
+        return u1
+    p1 = urlparse("https://" + u1.removeprefix("https://").removeprefix("http://")).path.strip("/")
+    p2 = urlparse("https://" + u2.removeprefix("https://").removeprefix("http://")).path.strip("/")
+    g1 = (not p1) or p1.startswith("deutschland/") or p1.endswith(".aspx")
+    g2 = (not p2) or p2.startswith("deutschland/") or p2.endswith(".aspx")
+    if g1 and not g2:
+        return u2
+    return u1
+
+
+def merge_city_christmas_markets(events: list[dict]) -> list[dict]:
+    """Объединяет пересекающиеся рождественские ярмарки внутри одного города в сводную карточку
+    с опорной точкой центра города и списком площадок (spots). Барахолки и обычные ярмарки не затрагивает."""
+    from collections import Counter, defaultdict
+
+    non_xmas = []
+    by_city: dict[tuple[str, str], list[tuple[str, dict]]] = defaultdict(list)
+
+    for ev in events:
+        if ev.get("category") != "christmas":
+            non_xmas.append(ev)
+            continue
+        country = (ev.get("country") or "DE").upper()
+        canon_city = _canonical_xmas_city(ev)
+        if not canon_city:
+            non_xmas.append(ev)
+            continue
+        by_city[(country, canon_city.lower())].append((canon_city, ev))
+
+    merged_xmas = []
+    for (country, _), pairs in by_city.items():
+        city_disp = Counter(cn for cn, _ in pairs).most_common(1)[0][0]
+        evs = [e for _, e in pairs]
+        evs.sort(key=lambda e: (e.get("date", "9999-12-31"), e.get("title", "")))
+
+        clusters = []
+        for ev in evs:
+            try:
+                s = date.fromisoformat(ev["date"])
+                e_d = date.fromisoformat(ev.get("endDate") or ev["date"])
+            except ValueError:
+                merged_xmas.append(ev)
+                continue
+
+            placed = False
+            for cl in clusters:
+                if s <= cl["e"] + timedelta(days=5) and cl["s"] <= e_d + timedelta(days=5):
+                    dist = haversine_km(
+                        float(cl["evs"][0]["lat"]), float(cl["evs"][0]["lng"]),
+                        float(ev["lat"]), float(ev["lng"]),
+                    )
+                    if dist <= 25.0:
+                        cl["evs"].append(ev)
+                        cl["s"] = min(cl["s"], s)
+                        cl["e"] = max(cl["e"], e_d)
+                        placed = True
+                        break
+            if not placed:
+                clusters.append({"s": s, "e": e_d, "evs": [ev]})
+
+        for cl in clusters:
+            cl_evs = cl["evs"]
+            if len(cl_evs) == 1:
+                merged_xmas.append(cl_evs[0])
+                continue
+
+            cl_evs.sort(key=lambda x: (
+                0 if x.get("source") == "christkindlmaerkte.com" else 1,
+                -(date.fromisoformat(x.get("endDate") or x["date"]) - date.fromisoformat(x["date"])).days,
+                -len(_xmas_spot_tokens(x, city_disp)),
+                -len(x.get("title", "")),
+            ))
+
+            spot_entries = []
+            for ev in cl_evs:
+                title_raw = (ev.get("title") or "").strip()
+                if re.match(r"^(?:van\s+|bekijk\s+\d+)", title_raw, re.I):
+                    continue
+                toks = _xmas_spot_tokens(ev, city_disp)
+                if not toks and spot_entries:
+                    continue
+
+                matched_entry = None
+                for entry in spot_entries:
+                    et = entry["toks"]
+                    if toks and et:
+                        inter = len(toks & et)
+                        if inter >= 1 and (inter / min(len(toks), len(et)) >= 0.5):
+                            matched_entry = entry
+                            break
+                    elif not toks and not et:
+                        matched_entry = entry
+                        break
+
+                if matched_entry is not None:
+                    matched_entry["u"] = _pick_better_event_url(matched_entry["u"], ev.get("u", ""))
+                    continue
+
+                spot_entries.append({
+                    "n": _clean_xmas_spot_name(ev, city_disp),
+                    "u": ev.get("u", ""),
+                    "toks": toks,
+                    "ev": ev,
+                })
+
+            coord_dict = NL_CITY_COORDS if country == "NL" else CITY_COORDS
+            center_coords = coord_dict.get(city_disp.lower()) or coord_dict.get(normalize_de_ascii(city_disp))
+            avg_lat = sum(float(e["lat"]) for e in cl_evs) / len(cl_evs)
+            avg_lng = sum(float(e["lng"]) for e in cl_evs) / len(cl_evs)
+            if center_coords and haversine_km(center_coords[0], center_coords[1], avg_lat, avg_lng) <= 25.0:
+                lat, lng = round(center_coords[0], 5), round(center_coords[1], 5)
+            else:
+                lat, lng = round(avg_lat, 5), round(avg_lng, 5)
+
+            if len(spot_entries) <= 1:
+                primary = dict(spot_entries[0]["ev"] if spot_entries else cl_evs[0])
+                primary["city"] = city_disp
+                primary["date"] = cl["s"].isoformat()
+                if cl["e"] != cl["s"]:
+                    primary["endDate"] = cl["e"].isoformat()
+                else:
+                    primary.pop("endDate", None)
+                if any(e.get("free") for e in cl_evs):
+                    primary["free"] = True
+                if not primary.get("org"):
+                    for e in cl_evs:
+                        if e.get("org"):
+                            primary["org"] = e["org"]
+                            break
+                for e in cl_evs:
+                    primary["u"] = _pick_better_event_url(primary.get("u", ""), e.get("u", ""))
+                merged_xmas.append(primary)
+                continue
+
+            plz_list = []
+            for e in cl_evs:
+                m_p = re.search(r"\b(\d{5})\b", e.get("venue") or "")
+                if m_p:
+                    plz_list.append(m_p.group(1))
+            main_plz = Counter(plz_list).most_common(1)[0][0] if plz_list else ""
+            venue_city = f"{main_plz} {city_disp}".strip() if main_plz else city_disp
+
+            best_u = ""
+            best_source = cl_evs[0].get("source", "")
+            for e in cl_evs:
+                prev_u = best_u
+                best_u = _pick_better_event_url(best_u, e.get("u", ""))
+                if best_u != prev_u and e.get("source"):
+                    best_source = e["source"]
+
+            spots_payload = []
+            for entry in spot_entries:
+                sp_obj = {"n": entry["n"]}
+                if entry["u"]:
+                    sp_obj["u"] = entry["u"]
+                spots_payload.append(sp_obj)
+
+            city_title = f"Kerstmarkten {city_disp}" if country == "NL" else f"Weihnachtsmärkte {city_disp}"
+            cid_raw = f"xmas-city|{country}|{city_disp.lower()}|{cl['s'].year}|{cl['s'].month}"
+            ev_id = "ev-" + hashlib.md5(cid_raw.encode("utf-8")).hexdigest()[:12]
+
+            city_ev = {
+                "id": ev_id,
+                "country": country,
+                "title": city_title,
+                "category": "christmas",
+                "city": city_disp,
+                "venue": venue_city,
+                "date": cl["s"].isoformat(),
+                "time": "",
+                "indoor": all(bool(e.get("indoor")) for e in cl_evs),
+                "lat": lat,
+                "lng": lng,
+                "dk": "xmas_city",
+                "source": best_source,
+                "spots": spots_payload,
+            }
+            if cl["e"] != cl["s"]:
+                city_ev["endDate"] = cl["e"].isoformat()
+            if any(e.get("free") for e in cl_evs):
+                city_ev["free"] = True
+            if best_u:
+                city_ev["u"] = best_u
+            merged_xmas.append(city_ev)
+
+    return non_xmas + merged_xmas
 
 
 def load_geo_cache() -> dict:
@@ -3259,6 +3635,8 @@ def is_bad_nl_title(title: str) -> bool:
     if NL_SENTENCE_TITLE_RE.search(t):
         return True
     if t.lower() in NL_CITY_COORDS:
+        return True
+    if re.match(r"^(?:van\s+|bekijk\s+\d+)", t, re.I):
         return True
     if "?" in t or (len(t) > 72 and (". " in t or "!" in t or " vindt " in t.lower())):
         return True
@@ -5257,6 +5635,7 @@ def main():
         normalized.append(ev_obj)
 
     normalized = deduplicate_and_merge_events(normalized)
+    normalized = merge_city_christmas_markets(normalized)
 
     if geocoder.dirty:
         save_geo_cache(geocoder.cache)

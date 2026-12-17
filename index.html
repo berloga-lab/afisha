@@ -491,6 +491,10 @@
         badgeChristmas: 'Рождество',
         badgeFair: 'Ярмарка',
         badgeIndoor: '🏠 Крытая',
+        cityXmasPrefix: 'Рождественские ярмарки:',
+        spotsLabel: 'Площадки в городе:',
+        spotsMore: '+ ещё {n}',
+        spotsCount: ['площадка', 'площадки', 'площадок'],
         btnSave: '☆ Поедем',
         btnSaved: '⭐ В списке',
         btnRoute: '🧭 Маршрут',
@@ -560,6 +564,10 @@
         badgeChristmas: 'Різдво',
         badgeFair: 'Ярмарок',
         badgeIndoor: '🏠 Критий',
+        cityXmasPrefix: 'Різдвяні ярмарки:',
+        spotsLabel: 'Майданчики в місті:',
+        spotsMore: '+ ще {n}',
+        spotsCount: ['майданчик', 'майданчики', 'майданчиків'],
         btnSave: '☆ Поїдемо',
         btnSaved: '⭐ У списку',
         btnRoute: '🧭 Маршрут',
@@ -629,6 +637,10 @@
         badgeChristmas: 'Weihnachtsmarkt',
         badgeFair: 'Jahrmarkt',
         badgeIndoor: '🏠 Überdacht',
+        cityXmasPrefix: 'Weihnachtsmärkte',
+        spotsLabel: 'Märkte in der Stadt:',
+        spotsMore: '+ {n} weitere',
+        spotsCount: ['Markt', 'Märkte', 'Märkte'],
         btnSave: '☆ Merken',
         btnSaved: '⭐ Gemerkt',
         btnRoute: '🧭 Route',
@@ -698,6 +710,10 @@
         badgeChristmas: 'Kerstmarkt',
         badgeFair: 'Jaarmarkt',
         badgeIndoor: '🏠 Overdekt',
+        cityXmasPrefix: 'Kerstmarkten',
+        spotsLabel: 'Locaties in de stad:',
+        spotsMore: '+ nog {n}',
+        spotsCount: ['locatie', 'locaties', 'locaties'],
         btnSave: '☆ Bewaren',
         btnSaved: '⭐ Bewaard',
         btnRoute: '🧭 Route',
@@ -881,7 +897,73 @@
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ru[key] || key;
     }
 
+    function isCityXmasGroup(ev) {
+      return Boolean(ev && Array.isArray(ev.spots) && ev.spots.length > 1);
+    }
+
+    function formatSpotsCount(n) {
+      const forms = t('spotsCount');
+      if (!Array.isArray(forms) || forms.length < 3) return `${n}`;
+      const abs = Math.abs(Number(n)) % 100;
+      const last = abs % 10;
+      let word = forms[2];
+      if (state.lang === 'de' || state.lang === 'nl') {
+        word = abs === 1 ? forms[0] : forms[1];
+      } else {
+        if (abs > 10 && abs < 20) word = forms[2];
+        else if (last === 1) word = forms[0];
+        else if (last >= 2 && last <= 4) word = forms[1];
+      }
+      return `${n} ${word}`;
+    }
+
+    function normalizeSpotUrl(raw) {
+      let u = String(raw || '').trim();
+      if (!u) return '';
+      if (!/^https?:\/\//i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
+      return /^https?:\/\/[\w.-]+\.[a-z]{2,}(?:[\/?#]|$)/i.test(u) ? u : '';
+    }
+
+    function renderSpotItemHtml(sp) {
+      const name = typeof sp === 'string' ? sp : (sp && sp.n ? sp.n : '');
+      if (!name) return '';
+      const url = typeof sp === 'object' && sp ? normalizeSpotUrl(sp.u) : '';
+      const content = url
+        ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-sky-300 underline decoration-slate-600/80 underline-offset-2 transition">${escapeHtml(name)}</a>`
+        : `<span class="text-slate-200">${escapeHtml(name)}</span>`;
+      return `<li class="flex items-start gap-1.5 leading-snug"><span class="text-red-400/90 shrink-0">•</span><span>${content}</span></li>`;
+    }
+
+    function renderSpotsBlockHtml(ev) {
+      if (!isCityXmasGroup(ev)) return '';
+      const spots = ev.spots;
+      const VISIBLE_MAX = 5;
+      const firstHtml = spots.slice(0, VISIBLE_MAX).map(renderSpotItemHtml).join('');
+      const rest = spots.slice(VISIBLE_MAX);
+      const restHtml = rest.length > 0
+        ? `
+          <details class="pt-1 group">
+            <summary class="cursor-pointer list-none text-[11px] font-bold text-orange-300 hover:text-orange-200 select-none inline-flex items-center gap-1">
+              <span>${escapeHtml(t('spotsMore').replace('{n}', String(rest.length)))}</span>
+              <span class="text-[10px] transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <ul class="mt-1.5 space-y-1 text-xs">${rest.map(renderSpotItemHtml).join('')}</ul>
+          </details>
+        `
+        : '';
+      return `
+        <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl px-3 py-2 space-y-1.5">
+          <div class="text-[11px] font-bold text-slate-400">${escapeHtml(t('spotsLabel'))}</div>
+          <ul class="space-y-1 text-xs">${firstHtml}</ul>
+          ${restHtml}
+        </div>
+      `;
+    }
+
     function getEventTitle(ev) {
+      if (isCityXmasGroup(ev) && ev.city) {
+        return `${t('cityXmasPrefix')} ${ev.city}`;
+      }
       let raw = '';
       if (state.lang === 'ru' && ev.title_ru) raw = ev.title_ru;
       else if (state.lang === 'ua' && ev.title_ua) raw = ev.title_ua;
@@ -893,16 +975,76 @@
 
     const DESC_TEMPLATES = {
       floh: {
-        ru: 'Блошиный рынок, винтаж и товары с рук',
+        ru: 'Блошиный рынок, винтаж и вещи с рук',
         ua: 'Блошиний ринок, вінтаж та речі з рук',
         de: 'Floh- & Trödelmarkt',
         nl: 'Rommel- & vlooienmarkt voor tweedehands & curiosa'
       },
+      floh_car: {
+        ru: 'Автомобильная барахолка и торговля с багажников',
+        ua: 'Автомобільна барахолка та торгівля з багажників',
+        de: 'Kofferraum- & Drive-in-Flohmarkt',
+        nl: 'Kofferbakmarkt & tweedehands verkoop'
+      },
+      floh_food: {
+        ru: 'Фермерский и гастрономический маркет',
+        ua: 'Фермерський та гастрономічний маркет',
+        de: 'Bauern-, Genuss- & Streetfood-Markt',
+        nl: 'Streek-, boeren- & foodmarkt'
+      },
+      floh_collector: {
+        ru: 'Ярмарка коллекционеров, редкие вещи и винтаж',
+        ua: 'Ярмарок колекціонерів, рідкісні речі та вінтаж',
+        de: 'Sammler-, Münzen- & Raritätenbörse',
+        nl: 'Verzamelbeurs, munten & curiosa'
+      },
+      xmas_city: {
+        ru: 'Несколько рождественских площадок в одном городе — удобно обойти за одну прогулку',
+        ua: 'Кілька різдвяних майданчиків в одному місті — зручно обійти за одну прогулянку',
+        de: 'Mehrere Weihnachtsmärkte in einer Stadt — ideal für einen gemeinsamen Bummel',
+        nl: 'Meerdere kerstmarkten in één stad — ideaal voor één gezellige wandeling'
+      },
       xmas: {
-        ru: 'Рождественская ярмарка, угощения и праздничные сувениры',
-        ua: 'Різдвяний ярмарок, частування та святкові сувеніри',
+        ru: 'Рождественская ярмарка, глинтвейн и праздничные сувениры',
+        ua: 'Різдвяний ярмарок, глінтвейн та святкові сувеніри',
         de: 'Weihnachtsmarkt mit Glühwein, Ständen & Geschenkideen',
         nl: 'Kerstmarkt met glühwein, kraampjes en cadeautips'
+      },
+      xmas_cave: {
+        ru: 'Подземная рождественская ярмарка в пещерах или погребах',
+        ua: 'Підземний різдвяний ярмарок у печерах або підземеллях',
+        de: 'Weihnachtsmarkt in historischen Grotten & Gewölben',
+        nl: 'Ondergrondse kerstmarkt in grotten & gewelven'
+      },
+      xmas_medieval: {
+        ru: 'Средневековая рождественская ярмарка, ремёсла и угощения',
+        ua: 'Середньовічний різдвяний ярмарок, ремесла та частування',
+        de: 'Mittelalterlicher & historischer Weihnachtsmarkt',
+        nl: 'Middeleeuwse & historische kerstsfeer met ambachten'
+      },
+      xmas_castle: {
+        ru: 'Рождественская ярмарка у замка или старинной усадьбы',
+        ua: 'Різдвяний ярмарок біля замку або старовинної садиби',
+        de: 'Schloss-, Burg- oder Gutshof-Weihnachtsmarkt',
+        nl: 'Kerstmarkt bij een kasteel, abdij of landgoed'
+      },
+      xmas_forest: {
+        ru: 'Лесная рождественская ярмарка с огоньками и глинтвейном',
+        ua: 'Лісовий різдвяний ярмарок з вогниками та глінтвейном',
+        de: 'Waldweihnacht mit Lichtern, Tannen & Glühwein',
+        nl: 'Sfeervolle bos- & winterkerstmarkt met lichtjes'
+      },
+      xmas_craft: {
+        ru: 'Рождественский маркет ремесленников, ручной работы и подарков',
+        ua: 'Різдвяний маркет ремісників, ручної роботи та подарунків',
+        de: 'Weihnachtlicher Kunsthandwerker- & Geschenkmarkt',
+        nl: 'Kerstmarkt met ambacht, handwerk en cadeaus'
+      },
+      xmas_winter: {
+        ru: 'Зимний городок, праздничная иллюминация и сезонные угощения',
+        ua: 'Зимове містечко, святкова ілюмінація та сезонні частування',
+        de: 'Winterdorf, Lichterzauber & winterliche Gastronomie',
+        nl: 'Winterdorp, lichtjes & winterse gezelligheid'
       },
       xmas_music: {
         ru: 'Рождественский музыкальный вечер, песни и глинтвейн',
@@ -915,6 +1057,24 @@
         ua: 'Міський ярмарок, атракціони та святкова торгівля',
         de: 'Stadt- & Jahrmarkt mit buntem Marktbetrieb',
         nl: 'Jaarmarkt, braderie en gezellige kramen'
+      },
+      fair_craft: {
+        ru: 'Ярмарка мастеров, искусства и авторских изделий',
+        ua: 'Ярмарок майстрів, мистецтва та авторських виробів',
+        de: 'Kunst-, Kreativ- & Handwerkermarkt',
+        nl: 'Kunst-, creatie- & makersmarkt'
+      },
+      fair_food: {
+        ru: 'Гастрономическая ярмарка, уличная еда и локальные продукты',
+        ua: 'Гастрономічний ярмарок, вулична їжа та локальні продукти',
+        de: 'Genuss-, Bauern- & Streetfood-Markt',
+        nl: 'Food-, streek- & boerenmarkt'
+      },
+      fair_kram: {
+        ru: 'Традиционная торговая ярмарка с уличными рядами',
+        ua: 'Традиційний торговий ярмарок з вуличними рядами',
+        de: 'Traditioneller Kram- & Jahrmarkt',
+        nl: 'Traditionele jaarmarkt & braderie'
       },
       carnival: {
         ru: 'Карнавальное шествие, костюмы и уличный праздник',
@@ -982,10 +1142,8 @@
     function getFallbackDescription(ev) {
       const lang = DESC_EXTRAS[state.lang] ? state.lang : 'ru';
       const defaultKey = ev.category === 'christmas' ? 'xmas' : (ev.category === 'fair' ? 'fair' : 'floh');
-      // Общие шаблоны (floh/xmas/fair) повторяют название категории и ничего не сообщают — их не показываем.
-      const GENERIC_DK = ['floh', 'xmas', 'fair'];
       const tplKey = ev.dk || defaultKey;
-      const tpl = GENERIC_DK.includes(tplKey) ? null : DESC_TEMPLATES[tplKey];
+      const tpl = DESC_TEMPLATES[tplKey] || DESC_TEMPLATES[defaultKey];
       const parts = tpl ? [tpl[lang] || tpl.ru] : [];
       const ex = DESC_EXTRAS[lang];
       if (ev.indoor) parts.push(ex.indoor);
@@ -1123,6 +1281,10 @@
       const venue = (ev.venue || ev.address || '').trim();
       const loc = parseLocationParts(ev);
       const countrySuffix = (ev.country || 'DE').toUpperCase() === 'NL' ? 'Netherlands' : 'Germany';
+      if (isCityXmasGroup(ev)) {
+        const centerDest = [venue || city, countrySuffix].filter(Boolean).join(', ');
+        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(centerDest || `${ev.lat},${ev.lng}`)}`;
+      }
       let destination = '';
 
       if (loc.detail) {
@@ -1327,7 +1489,7 @@
       const fields = [
         'id', 'country', 'title', 'title_ru', 'title_ua', 'title_de', 'title_nl',
         'category', 'city', 'venue', 'date', 'endDate', 'time', 'indoor',
-        'lat', 'lng', 'dk', 'source', 'u', 'org', 'free', 'description',
+        'lat', 'lng', 'dk', 'source', 'u', 'org', 'free', 'spots', 'description',
         'description_ru', 'description_ua', 'description_de', 'description_nl'
       ];
       const snap = {};
@@ -1782,6 +1944,7 @@
                   <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${meta.badgeClass}">
                     ${meta.icon} ${escapeHtml(meta.label)}
                   </span>
+                  ${isCityXmasGroup(ev) ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/15 text-red-200 border border-red-500/40">📍 ${escapeHtml(formatSpotsCount(ev.spots.length))}</span>` : ''}
                   ${ev.indoor ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-700/60">${escapeHtml(t('badgeIndoor'))}</span>` : ''}
                 </div>
                 <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-orange-500/15 text-orange-300 border border-orange-500/40 shrink-0">
@@ -1802,6 +1965,8 @@
                   ${locationHtml}
                 </div>
               </div>
+
+              ${renderSpotsBlockHtml(ev)}
 
               <div class="space-y-1">
                 ${descText ? `<p class="text-xs text-slate-300/85 leading-relaxed">${escapeHtml(descText)}</p>` : ''}
@@ -1927,15 +2092,20 @@
             popupAnchor: [0, -17]
           });
 
+          const popupSpotsHtml = isCityXmasGroup(ev)
+            ? `<ul class="text-[11px] text-slate-700 space-y-0.5 pl-1 border-t border-slate-200 pt-1">${ev.spots.slice(0, 4).map((sp) => `<li>• ${escapeHtml(typeof sp === 'string' ? sp : (sp && sp.n ? sp.n : ''))}</li>`).join('')}${ev.spots.length > 4 ? `<li class="text-slate-500 font-semibold">${escapeHtml(t('spotsMore').replace('{n}', String(ev.spots.length - 4)))}</li>` : ''}</ul>`
+            : '';
+
           const popupHtml = `
-            <div class="space-y-1.5 text-slate-900 min-w-[200px]">
+            <div class="space-y-1.5 text-slate-900 min-w-[200px] max-w-[260px]">
               <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
-                <span style="color:${meta.color};">${meta.icon} ${escapeHtml(meta.label)}</span>
-                <span class="px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-700">${escapeHtml(distText)}</span>
+                <span style="color:${meta.color};">${meta.icon} ${escapeHtml(meta.label)}${isCityXmasGroup(ev) ? ` · ${escapeHtml(formatSpotsCount(ev.spots.length))}` : ''}</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-orange-100 text-orange-700 shrink-0">${escapeHtml(distText)}</span>
               </div>
               <div class="text-sm font-extrabold leading-snug">${escapeHtml(titleText)}</div>
               <div class="text-xs font-semibold text-slate-700">${ICON_CAL} ${escapeHtml(formattedDate)}</div>
               <div class="text-xs text-slate-600">📍 ${escapeHtml(locationLine)}</div>
+              ${popupSpotsHtml}
               <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="block text-center py-2 px-2.5 rounded-lg bg-slate-900 text-white text-xs font-bold no-underline">${escapeHtml(t('btnRoute'))}</a>
             </div>
           `;
