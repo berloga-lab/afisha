@@ -5,6 +5,7 @@
 """
 
 import hashlib
+import html
 import json
 import math
 import os
@@ -331,7 +332,8 @@ MUNICIPAL_SOURCES = [
 
 KNOWN_DOMAINS = {
     "braunsmaerkte.de", "betep.de", "krencky24.de", "marktcom.de",
-    "meine-flohmarkt-termine.de", "weihnachtsmarkt-deutschland.de", "christkindlmaerkte.com",
+    "meine-flohmarkt-termine.de", "meine-kinderflohmarkt-termine.de", "meine-kunsthandwerker-termine.de",
+    "weihnachtsmarkt-deutschland.de", "christkindlmaerkte.com",
     "coesfeld.de", "senden-westfalen.de", "duelmen.de", "duelmen-marketing.de", "luedinghausen.de",
     "nottuln.de", "billerbeck.de", "havixbeck.de", "haltern-am-see.de",
     "stadt-muenster.de", "warendorf.de",
@@ -900,6 +902,11 @@ CITY_COORDS = {
     "neustadt an der weinstraße": (49.3501, 8.1361),
     "landau in der pfalz": (49.1989, 8.1186),
     "bad kreuznach": (49.8414, 7.8672),
+    "bad münster am stein-ebernburg": (49.8114, 7.8439),
+    "bad münster am stein": (49.8114, 7.8439),
+    "bad muenster am stein": (49.8114, 7.8439),
+    "bad münster": (49.8114, 7.8439),
+    "bad muenster": (49.8114, 7.8439),
     "frankenthal": (49.5333, 8.3536),
     "pirmasens": (49.2000, 7.6056),
     "zweibrücken": (49.2494, 7.3608),
@@ -1932,6 +1939,8 @@ for _known_de in KNOWN_CITIES_BY_LEN:
             r"\bEssen\b"
             r"(?!\s*(?:und|&|trinken|Trinken|gibt|oder|gehen))",
         )
+    elif _known_de in ("münster", "muenster"):
+        _pat_de = re.compile(r"(?<!\b[Bb]ad\s)\b" + re.escape(_known_de) + r"\b", re.I)
     elif _known_de in AMBIGUOUS_DE_CITIES:
         _pat_de = re.compile(r"\b" + re.escape(_known_de.capitalize()) + r"\b")
     else:
@@ -1960,6 +1969,22 @@ NL_FOREIGN_CITY_RE = re.compile(
     r"\b(?:Manchester|Cochem|Keulen|Köln|Oberhausen|Düsseldorf|Aken|Aachen|Münster|"
     r"Antwerpen|Brugge|Brussel|Gent|Londen|Parijs|Praag|Wenen|Berlijn|"
     r"Dortmund|Essen|Duisburg|Bochum|Krefeld|Osnabrück|Bremen|Oldenburg|CentrO|Monschau|Rüdesheim)\b",
+    re.I,
+)
+
+DE_FOREIGN_CITIES = {
+    "bozen", "bolzano", "meran", "merano", "sterzing", "vipiteno",
+    "brixen", "bressanone", "bruneck", "brunico", "lana", "eppan",
+    "kaltern", "klausen", "glurns", "innichen",
+    "strasbourg", "straßburg", "colmar", "mulhouse", "metz", "nancy",
+    "wissembourg", "haguenau", "obernai", "riquewihr", "kaysersberg",
+    "salzburg", "innsbruck", "wien", "graz", "bregenz", "dornbirn",
+    "kufstein", "kitzbühel", "seefeld", "hall in tirol",
+    "zürich", "basel", "bern", "luzern", "winterthur", "st. gallen",
+    "schaffhausen", "aarau", "luxembourg", "luxemburg",
+}
+DE_FOREIGN_TITLE_RE = re.compile(
+    r"\b(?:mercatino\s+di\s+natale|mercatini\s+di\s+natale|südtirol|suedtirol|eppan|vipiteno|bolzano|merano)\b",
     re.I,
 )
 
@@ -2041,7 +2066,15 @@ def extract_landmark(text: str) -> str:
 
 
 def clean_city_name(raw_city: str, strict: bool = False) -> str:
-    city = (raw_city or "").strip(" ,.-|/:;*")
+    city = html.unescape(raw_city or "").strip(" ,.-|/:;*")
+    city = re.sub(
+        r"^(?:Baden-Württemberg|Bayern|Brandenburg|Hessen|Mecklenburg-Vorpommern|"
+        r"Niedersachsen|Nordrhein-Westfalen|Rheinland-Pfalz|Saarland|"
+        r"Sachsen-Anhalt|Sachsen|Schleswig-Holstein|Thüringen)\s*[-–/:]\s*",
+        "",
+        city,
+        flags=re.I,
+    ).strip(" ,.-|/:;*")
     low_init = city.lower()
     low_init_uml = normalize_de_ascii(low_init)
     for known in KNOWN_CITIES_BY_LEN:
@@ -2079,6 +2112,7 @@ def clean_city_name(raw_city: str, strict: bool = False) -> str:
         else:
             city = main_p
 
+    city = re.sub(r"\s+(?:Mo|Di|Mi|Do|Fr|Sa|So)\.?$", "", city).strip(" ,.-")
     city = re.sub(r"\s+(?:[A-Za-z]|a\.?\s*d\.?|i\.?\s*d\.?)$", "", city).strip(" ,.-")
     typos = {
         "regebsurg": "Regensburg",
@@ -2089,6 +2123,7 @@ def clean_city_name(raw_city: str, strict: bool = False) -> str:
         "rothenburg o. d": "Rothenburg ob der Tauber",
         "hamburg-st": "Hamburg",
         "berlin-prenzlauer": "Berlin",
+        "haltern": "Haltern am See",
     }
     if city.lower() in typos:
         city = typos[city.lower()]
@@ -2157,7 +2192,7 @@ def short_city_label(city: str) -> str:
 
 def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "", default_prefix: str = "Trödelmarkt") -> str:
     city_short = short_city_label(fallback_city)
-    t = (raw_title or "").replace("\u00ad", "")
+    t = html.unescape(raw_title or "").replace("\u00ad", "")
     t = re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", t, flags=re.I)
     t = JUNK_BETEP_RE.sub("", t)
     t = re.sub(
@@ -2742,13 +2777,30 @@ def deduplicate_and_merge_events(events: list[dict]) -> list[dict]:
 _XMAS_CITY_ALIASES = {
     "freiburg": "Freiburg im Breisgau",
     "offenbach": "Offenbach am Main",
+    "esslingen": "Esslingen am Neckar",
+    "landau": "Landau in der Pfalz",
     "bernburg (saale)": "Bernburg",
     "lutherstadt wittenberg": "Wittenberg",
     "kurort oberwiesenthal": "Oberwiesenthal",
     "ostseebad sellin": "Sellin",
     "sellin auf rügen": "Sellin",
     "rotenburg an der fulda": "Rotenburg",
+    "rotenburg a. d. fulda": "Rotenburg",
     "bensheim an der bergstraße": "Bensheim",
+    "lauf a. d. pegnitz": "Lauf",
+    "neumarkt i.d.opf": "Neumarkt",
+    "pfaffenhofen a. d. ilm": "Pfaffenhofen",
+    "königstein (sächsische schweiz)": "Königstein",
+    "trebsen/mulde": "Trebsen",
+    "bernkastel": "Bernkastel-Kues",
+    "laufenburg (baden)": "Laufenburg",
+    "rothenburg/o": "Rothenburg",
+    "st. ingbert": "Sankt Ingbert",
+    "bad münster": "Bad Kreuznach",
+    "bad muenster": "Bad Kreuznach",
+    "bad münster am stein": "Bad Kreuznach",
+    "bad muenster am stein": "Bad Kreuznach",
+    "bad münster am stein-ebernburg": "Bad Kreuznach",
 }
 
 _XMAS_SPOT_STOPWORDS = {
@@ -2804,11 +2856,12 @@ def _canonical_xmas_city(ev: dict) -> str:
     plz_m = re.search(r"\b(\d{5})\b", venue)
     plz = plz_m.group(1) if plz_m else ""
 
+    ev_u_low = (ev.get("u") or "").lower()
     if low == "frankfurt":
-        if plz.startswith("15") or float(ev.get("lng", 8.6)) > 12.0:
+        if plz.startswith("15") or "frankfurt-oder" in ev_u_low or "/brandenburg/" in ev_u_low or float(ev.get("lng", 8.6)) > 12.0:
             return "Frankfurt (Oder)"
         return "Frankfurt am Main"
-    if low == "halle" and (plz.startswith("06") or float(ev.get("lng", 8.0)) > 10.5):
+    if low == "halle" and (plz.startswith("06") or "halle-saale" in ev_u_low or "/sachsen-anhalt/" in ev_u_low or float(ev.get("lng", 8.0)) > 10.5):
         return "Halle (Saale)"
     if low == "waldshut" and plz.startswith("79761"):
         return "Waldshut-Tiengen"
@@ -2968,7 +3021,7 @@ def merge_city_christmas_markets(events: list[dict]) -> list[dict]:
             spot_entries = []
             for ev in cl_evs:
                 title_raw = (ev.get("title") or "").strip()
-                if re.match(r"^(?:van\s+|vanaf$|op\s+(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\b|bekijk\s+\d+)", title_raw, re.I):
+                if re.match(r"^(?:van\s+|vanaf$|op\s+(?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\b|bekijk\s+\d+)", title_raw, re.I) or CKM_BAD_TITLE_RE.fullmatch(title_raw):
                     continue
                 toks = _xmas_spot_tokens(ev, city_disp)
                 if not toks and spot_entries:
@@ -3790,7 +3843,7 @@ def clean_nl_city(raw_city: str) -> str:
 
 def clean_nl_title(raw_title: str, city: str) -> str:
     """Очищает заголовок нидерландской карточки от мягких переносов, приклеенных дат, описаний местности и служебных хвостов."""
-    t = (raw_title or "").replace("\u00ad", "")
+    t = html.unescape(raw_title or "").replace("\u00ad", "")
     t = re.sub(r"\s+", " ", t).strip(" *|/:;-·")
     if re.fullmatch(r"meer\s+(?:informatie|info)|bekijk(?:\s+(?:meer|evenement))?|toon\s+info|details|info", t, flags=re.I):
         return ""
@@ -4615,6 +4668,9 @@ CKM_BAD_TITLE_RE = re.compile(
     r"^(?:mehr|mehr\s+infos?|details|info|zum\s+markt|zur\s+website|website|"
     r"routenplaner|route|karte|auf\s+der\s+karte|anzeigen|weiterlesen|"
     r"(?:alle\s+)?weihnachtsmärkte\s+in\s+.*|(?:alle\s+)?christkindlmärkte\s+in\s+.*|"
+    r"(?:weihnachtsmarkt\s+)?am\s+wochenende\b.*|besonders\s+gefragt\b.*|"
+    r"nach\s+(?:thema|datum|bundesland|region|ort|monat)\b.*|"
+    r"(?:heute|morgen|diese\s+woche|nächstes\s+wochenende|beliebteste\s+.*|alle\s+märkte)\b.*|"
     r"eintritt\s+frei|kostenlos|termine|öffnungszeiten)$",
     re.I,
 )
@@ -4700,8 +4756,10 @@ def parse_christkindlmaerkte(
 
     # 2. HTML-карточки, строки таблиц и списки
     for block in soup.find_all(["article", "tr", "li", "div", "section"]):
-        # Пропускаем крупные контейнеры, объединяющие несколько карточек
+        # Пропускаем крупные контейнеры и обёртки секций, объединяющие карточки или фильтры
         if len(block.find_all("article")) > 1 or len(block.find_all("tr")) > 2:
+            continue
+        if block.name in ("div", "section") and (block.find("article") is not None or len(block.find_all("li")) > 2):
             continue
         if len(block.find_all(["h2", "h3", "h4"])) > 2:
             continue
@@ -4714,6 +4772,10 @@ def parse_christkindlmaerkte(
         start_d, end_d = parse_date_span(text, ref_year, max_span_days=95)
         if not start_d:
             continue
+
+        item_url = event_link(block, base_u) or page_url or base_u
+        item_url_low = item_url.lower()
+        page_url_low = (page_url or "").lower()
 
         plz = ""
         city = ""
@@ -4728,14 +4790,26 @@ def parse_christkindlmaerkte(
         if not city:
             continue
 
+        # Уточняем города-тёзки по URL карточки и земле страницы
+        city_low_ckm = city.lower()
+        if city_low_ckm == "halle" and ("halle-saale" in item_url_low or "sachsen-anhalt" in page_url_low or "saale" in text.lower()):
+            city = "Halle (Saale)"
+        elif city_low_ckm == "frankfurt" and ("frankfurt-oder" in item_url_low or "brandenburg" in page_url_low or "oder" in text.lower()):
+            city = "Frankfurt (Oder)"
+        elif city_low_ckm in ("münster", "muenster") and ("bad-muenster" in item_url_low or "rheinland-pfalz" in page_url_low or "bad muenster" in text.lower() or "bad münster" in text.lower()):
+            city = "Bad Kreuznach"
+
+        saw_bad_section_heading = False
         raw_title = ""
         for tag in block.find_all(["h2", "h3", "h4", "strong", "a"]):
-            cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
+            cand = html.unescape(re.sub(r"\s+", " ", tag.get_text(" ", strip=True))).strip(" *|/:;-·")
             if len(cand) < 4 or len(cand) > 125:
                 continue
             if GERMAN_DATE_RE.fullmatch(cand) or DATE_RANGE_SHORT_RE.fullmatch(cand) or TIME_RE.fullmatch(cand):
                 continue
             if BAD_TITLE_RE.fullmatch(cand) or CKM_BAD_TITLE_RE.fullmatch(cand):
+                if tag.name in ("h2", "h3", "h4"):
+                    saw_bad_section_heading = True
                 continue
             if plz and cand.startswith(plz):
                 continue
@@ -4750,6 +4824,8 @@ def parse_christkindlmaerkte(
                 break
 
         if not raw_title:
+            if saw_bad_section_heading:
+                continue
             raw_title = f"Weihnachtsmarkt {city}"
 
         if is_spam(text, title=raw_title):
@@ -4776,7 +4852,7 @@ def parse_christkindlmaerkte(
             "category": "christmas",
             "description": "",
             "source": source_domain,
-            "url": event_link(block, base_u) or page_url or base_u,
+            "url": item_url,
             "raw_text": text[:450],
         })
 
@@ -5601,7 +5677,17 @@ def parse_regional_portal(
             raw_title = _extract_inline_title_from_text(text)
         if not raw_title:
             continue
+        raw_title = html.unescape(raw_title)
         raw_title = re.sub(r"^\d{1,2}\.\d{1,2}\.20\d{2}\s+", "", raw_title).strip(" -–|:")
+        # Отсекаем приклеенную дату в скобках и подзаголовок (как на regiofreizeit.de)
+        raw_title_cut = re.sub(
+            r"\s*\(\s*\d{1,2}\.\d{1,2}\.?(?:20\d{2})?\s*(?:[–—-]|\bbis\b)[^)]*\)?.*$",
+            "",
+            raw_title,
+            flags=re.I,
+        ).strip(" -–|:,")
+        if len(raw_title_cut) >= 4:
+            raw_title = raw_title_cut
         if not _title_allowed(raw_title):
             continue
 
@@ -5630,6 +5716,11 @@ def parse_regional_portal(
         if not city:
             continue
 
+        # Убираем повтор названия города в самом начале заголовка («Datteln Dattelner Weihnachtsdorf» -> «Dattelner Weihnachtsdorf»)
+        if city and raw_title.lower().startswith(city.lower() + " "):
+            rem_t = raw_title[len(city):].strip(" -–|:,")
+            if _title_allowed(rem_t):
+                raw_title = rem_t
         cat = classify_category(combined, "christmas" if is_xmas_page else default_cat, title=raw_title)
         def_prefix = "Weihnachtsmarkt" if cat == "christmas" else "Stadtfest"
         title = sanitize_title(raw_title, city, default_prefix=def_prefix)
@@ -6465,6 +6556,10 @@ def main():
         city = item["city"].strip()
         if not city:
             continue
+        if country == "DE":
+            c_low = city.lower()
+            if c_low in DE_FOREIGN_CITIES or normalize_de_ascii(c_low) in DE_FOREIGN_CITIES or DE_FOREIGN_TITLE_RE.search(item["title"]):
+                continue
 
         coords = item.get("preset_coords") or geocoder.lookup(city, plz, item.get("venue", ""), country=country, title=item.get("title", ""))
         if not coords:
