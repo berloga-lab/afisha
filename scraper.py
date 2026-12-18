@@ -201,6 +201,11 @@ NL_SOURCES = [
     # Общие агрегаторы NL (обрабатываются со строгим тематическим фильтром)
     ("nl_market_strict", "flohmarkt", "https://kraam-huren.nl/standplaats.html", ""),
     ("nl_market_strict", "flohmarkt", "https://zwartemarkten.nl/zwartemarkt.html", ""),
+    ("nl_market_strict", "fair", "https://najaarsmarkten.nl/", ""),
+    ("nl_market_strict", "craft", "https://kunstmarkten.nl/", ""),
+    ("nl_market_strict", "flohmarkt", "https://boekenmarkten.nl/", ""),
+    ("nl_market_strict", "flohmarkt", "https://antiekmarkten.nl/", ""),
+    ("nl_market_strict", "flohmarkt", "https://kofferbakmarkten.nl/", ""),
 ]
 
 # Проверенные вручную события по Нидерландам (источники: iamsterdam.com, rodi.nl, bartsboekje.com, yourlittleblackbook.me).
@@ -349,6 +354,7 @@ KNOWN_DOMAINS = {
     "donevents.nl", "org-buro-vitalis.nl", "animo-vlooienmarkten.nl",
     "bb-evenementen.nl", "mikado-markten.nl",
     "uitzinnig.nl", "kraam-huren.nl", "zwartemarkten.nl", "das-andere-holland.de",
+    "najaarsmarkten.nl", "kunstmarkten.nl", "boekenmarkten.nl", "antiekmarkten.nl", "kofferbakmarkten.nl",
     "facebook.com", "instagram.com", "youtube.com", "youtu.be", "wikipedia.org",
     "amazon.de", "amazon.nl", "amazon.com", "ebay.de", "kleinanzeigen.de",
     "google.com", "google.de", "google.nl", "goo.gl", "maps.app.goo.gl",
@@ -1589,6 +1595,8 @@ HARD_SPAM_KEYWORDS = (
     "intratuin", "tuincentrum", "amsterdam light festival",
     "flohmarktladen", "regalvermietung", "shop-verkauf", "weihnachtsausstellung",
     "woon en tuinwinkel", "kerstwinkel", "bezoek onze",
+    "winterfestival", "kever winterfestijn", "con-con", "carnavalssoos",
+    "animation festival", "trouwbeleving",
 )
 
 # Слова, которые считаются спамом ТОЛЬКО если в заголовке нет явного названия ярмарки/рынка
@@ -1636,7 +1644,7 @@ CHRISTMAS_KEYWORDS = (
     "kerstfair", "kerstdorp", "kerstweekend", "kerstopenstelling", "kerstshoppen",
     "kerst in ", "kerst op ", "kerst bij ",
     "winterfair", "winterwonderland", "winter wonderland", "winterdroom", "wintertraum",
-    "winterpaleis", "winterparadijs", "winterplein", "winterspektakel", "winterfest",
+    "winterpaleis", "winterparadijs", "winterplein", "winterspektakel",
     "winterwarmte", "winterwärme", "winterliches", "winters ", "winterburg",
     "winterweken", "winterwochen", "brabantse winter", "decemberdagen",
     "magisch maastricht", "dickens", "kaarslicht", "ijsbeelden",
@@ -1664,7 +1672,7 @@ FLOHMARKT_KEYWORDS = (
     "kinderbasar", "basar", "kleidermarkt", "börse", "mädelsflohmarkt",
     "nachtflohmarkt", "hallenflohmarkt", "hoftrödel", "garagenflohmarkt",
     "schallplatten", "spielzeug", "modellbahn",
-    "filmbörse", "comic", "retro games", "kleiderwirbel", "mädchen klamotte",
+    "filmbörse", "comic", "retro games", "kleiderwirbel", "mädchen klamotte", "mädchenklamotte", "mädelsklamotte", "frauenflohmarkt", "keine neuware", "vlooien-", "verzamelmarkt",
     "rommelmarkt", "vlooienmarkt", "vooienmarkt", "kofferbakmarkt", "kofferbak",
     "curiosa", "brocante", "verzamelbeurs", "tweedehands",
     "boekenmarkt", "boekenbeurs", "boekverkoop", "platenbeurs", "platenmarkt",
@@ -1680,7 +1688,7 @@ FLOHMARKT_KEYWORDS = (
 
 STRICT_FLOH_TITLE_WORDS = (
     "flohmarkt", "floh- und trödelmarkt", "trödelmarkt", "trödel",
-    "kleidermarkt", "mädelsflohmarkt", "nachtflohmarkt",
+    "kleidermarkt", "mädelsflohmarkt", "mädchenklamotte", "mädelsklamotte", "frauenflohmarkt", "keine neuware", "nachtflohmarkt", "vlooien-", "verzamelmarkt",
     "hallenflohmarkt", "modellbahn", "schallplatten", "filmbörse",
     "rommelmarkt", "kerstrommelmarkt", "vlooienmarkt", "vooienmarkt",
     "kofferbakmarkt", "brocante", "snuffelmarkt", "antiekmarkt", "vintage",
@@ -1709,6 +1717,7 @@ MODEL_EXCLUDE_FOR_KIDS = (
 
 FARMERS_WEEKLY_KEYWORDS = (
     "wochenmarkt", "frischemarkt", "weekmarkt", "warenmarkt",
+    "wöchentlicher", "wöchentliche", "wöchentlich", "wekelijkse", "wekelijks",
 )
 
 FARMERS_KEYWORDS = (
@@ -1871,7 +1880,7 @@ GERMAN_NAMED_NO_YEAR_RE = re.compile(
     re.I,
 )
 NL_DASH_DATE_RE = re.compile(r"\b(\d{1,2})-(\d{1,2})-(20\d{2})\b")
-NL_SHORT_DASH_DATE_RE = re.compile(r"\b(\d{1,2})-(\d{1,2})(?!-\d)\b")
+NL_SHORT_DASH_DATE_RE = re.compile(r"\b([0-3]\d)-([01]\d)(?!-\d|\.)\b")
 NL_VANDAAG_UNTIL_RE = re.compile(
     r"\bvandaag\s*(?:t/m|tot\s+en\s+met|tot)\s*(\d{1,2})\.?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*['’]?(20\d{2}))?\b",
     re.I,
@@ -2043,7 +2052,8 @@ DE_FOREIGN_CITIES = {
     "schaffhausen", "aarau", "luxembourg", "luxemburg",
 }
 DE_FOREIGN_TITLE_RE = re.compile(
-    r"\b(?:mercatino\s+di\s+natale|mercatini\s+di\s+natale|südtirol|suedtirol|eppan|vipiteno|bolzano|merano)\b",
+    r"\b(?:mercatino\s+di\s+natale|mercatini\s+di\s+natale|südtirol|suedtirol|eppan|vipiteno|bolzano|merano|"
+    r"winterthur|messe\s+salzburg)\b",
     re.I,
 )
 
@@ -2286,6 +2296,8 @@ def is_weekly_farmers_market(title: str, raw_text: str = "") -> bool:
     if any(k in t_low for k in FARMERS_WEEKLY_KEYWORDS):
         return True
     full_low = f"{t_low} {(raw_text or '').lower()}"
+    if re.search(r"\b(?:wöchentlich\w*|wekelijks\w*)\b", full_low):
+        return True
     if any(k in full_low for k in ("wochenmarkt", "weekmarkt")) and not any(
         w in t_low for w in ("bauernmarkt", "hofmarkt", "regionalmarkt", "boerenmarkt", "streekmarkt", "oogstmarkt")
     ):
@@ -2325,14 +2337,21 @@ def classify_category(text: str, default_cat: str, title: str = "") -> str:
 
     if any(k in full_low for k in CHRISTMAS_KEYWORDS):
         return "christmas"
+    if default_cat in ("kids", "farmers", "craft"):
+        if default_cat == "kids" and any(k in full_low for k in KIDS_KEYWORDS) and not any(m in full_low for m in MODEL_EXCLUDE_FOR_KIDS):
+            return "kids"
+        if default_cat == "farmers" and any(k in full_low for k in FARMERS_KEYWORDS):
+            return "farmers"
+        if default_cat == "craft" and any(k in full_low for k in CRAFT_KEYWORDS):
+            return "craft"
+    if any(k in full_low for k in FLOHMARKT_KEYWORDS):
+        return "flohmarkt"
     if any(k in full_low for k in KIDS_KEYWORDS) and not any(m in full_low for m in MODEL_EXCLUDE_FOR_KIDS):
         return "kids"
     if any(k in full_low for k in FARMERS_KEYWORDS):
         return "farmers"
     if any(k in full_low for k in CRAFT_KEYWORDS):
         return "craft"
-    if any(k in full_low for k in FLOHMARKT_KEYWORDS):
-        return "flohmarkt"
     if any(k in full_low for k in FAIR_KEYWORDS):
         return "fair"
     return default_cat
@@ -6234,6 +6253,8 @@ def scrape_paginated_plz(
 
         if not ok or not fetched:
             break
+        if default_cat != "flohmarkt" and len(fetched) < 8:
+            break
         earliest_on_page = min(it["date"] for it in fetched)
         if earliest_on_page > max_date:
             break
@@ -6538,12 +6559,20 @@ def main():
         ]),
     ]
     active_extra_feeds = []
+    seen_probe_sigs: dict[tuple[str, str], set[str]] = {}
     for src_t, cat_name, builders in EXTRA_CATEGORY_SPECS:
         for bld in builders:
             probe_ok = False
+            probe_urls_sig = set()
             for probe_z in ("48", "40"):
                 p_items, ok_p = fetch_source(src_t, cat_name, bld(1, probe_z))
                 if ok_p and len(p_items) > 0:
+                    probe_urls_sig = {it.get("url") or f"{it.get('city')}|{it.get('date')}|{it.get('title')}" for it in p_items}
+                    prev_sig = seen_probe_sigs.setdefault((src_t, cat_name), set())
+                    if prev_sig and probe_urls_sig.issubset(prev_sig):
+                        print(f"[probe] Пропуск дубля раздела {src_t}/{cat_name}")
+                        break
+                    prev_sig.update(probe_urls_sig)
                     raw_items.extend(p_items)
                     st_p = source_stats.setdefault(src_t, {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
                     st_p["total_urls"] += 1
@@ -6627,7 +6656,7 @@ def main():
             )
 
         for ex_src, ex_cat, ex_bld in active_extra_feeds:
-            ex_pages = 2 if is_nrw else 1
+            ex_pages = 2 if plz2 in ("48", "59") else 1
             zone_items.extend(
                 scrape_paginated_plz(
                     ex_src,
@@ -6686,18 +6715,6 @@ def main():
                 source_stats=source_stats,
             )
         )
-
-        for ex_src, ex_cat, ex_bld in active_extra_feeds:
-            raw_items.extend(
-                scrape_paginated_plz(
-                    ex_src,
-                    ex_cat,
-                    lambda p, z=plz3, b=ex_bld: b(p, z),
-                    max_pages=1,
-                    max_date=max_date,
-                    source_stats=source_stats,
-                )
-            )
 
     discovered_info = discover_new_market_sites(today)
 
@@ -6768,6 +6785,14 @@ def main():
         city = item["city"].strip()
         if not city:
             continue
+        # Отсекаем ошибочно распарсенные рождественские/адвент-ярмарки с датой старта в феврале–августе
+        if (
+            item["category"] == "christmas"
+            and 2 <= ev_date.month <= 8
+            and any(w in item["title"].lower() for w in ("weihnacht", "advent", "nikolaus", "christkind", "kerst"))
+        ):
+            continue
+
         if country == "DE":
             c_low = city.lower()
             if c_low in DE_FOREIGN_CITIES or normalize_de_ascii(c_low) in DE_FOREIGN_CITIES or DE_FOREIGN_TITLE_RE.search(item["title"]):
