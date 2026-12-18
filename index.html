@@ -10,7 +10,7 @@
 
   <!-- PWA настройки (без агрессивного Service Worker кэша) -->
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#020617" />
+  <meta name="theme-color" content="#111319" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -131,57 +131,126 @@
       transform: translate(-50%, -50%);
     }
 
-    /* Фон страны: приглушённые цвета флага с длинными мягкими переходами. */
+    /* Фон страны (по концепту презентации): глубокий графит / мягкий триколор DE и NL */
+    html {
+      background: #111319;
+    }
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: #020617;
+      background: linear-gradient(180deg, #16181f 0%, #13151b 48%, #0f1117 100%);
       transition: background 450ms ease;
     }
     body[data-country="DE"]::before {
       background: linear-gradient(180deg,
-        #080a10 0%, #0d0b12 13%, #241018 27%,
-        #4b1826 42%, #64202a 53%, #713522 66%,
-        #806020 82%, #9a792b 100%);
+        #060608 0%,
+        #0b0909 14%,
+        #1d070a 28%,
+        #38090e 42%,
+        #4b0e12 55%,
+        #582113 69%,
+        #653c16 84%,
+        #6d5221 95%,
+        #523d19 100%);
     }
     body[data-country="NL"]::before {
       background: linear-gradient(180deg,
-        #541522 0%, #67202c 15%, #71303c 29%,
-        #5c5260 44%, #536477 58%, #344d70 73%,
-        #1d3768 88%, #102653 100%);
+        #53131f 0%,
+        #541924 18%,
+        #50252f 31%,
+        #4d3c44 43%,
+        #4e4c56 52%,
+        #404656 62%,
+        #24304e 75%,
+        #152447 89%,
+        #0d1931 100%);
     }
 
-    /* Полупрозрачные поверхности: фон флага слегка просвечивает, текст остаётся контрастным. */
+    /* Матовое стекло: фон страны мягко просвечивает сквозь шапку, панель и карточки */
+    .mr-glass-header {
+      background: rgba(10, 12, 18, 0.52) !important;
+      border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      backdrop-filter: blur(18px) saturate(130%);
+    }
+    .mr-glass-header select,
+    .mr-glass-header button {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+    .mr-glass-header select option {
+      background-color: #16181f;
+      color: #f8fafc;
+    }
+    .mr-scroll-mask {
+      -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    }
     .mr-glass-panel {
-      background: rgba(15, 23, 42, 0.84) !important;
-      border-color: rgba(203, 213, 225, 0.15) !important;
-      -webkit-backdrop-filter: blur(16px) saturate(125%);
-      backdrop-filter: blur(16px) saturate(125%);
-      box-shadow: 0 12px 34px rgba(2, 6, 23, 0.18);
+      background-color: rgba(12, 14, 20, 0.44) !important;
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.03)) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      backdrop-filter: blur(18px) saturate(130%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.24);
+    }
+    .mr-glass-panel #cityInput,
+    .mr-glass-panel #radiusSliderBox,
+    .mr-glass-panel .bg-slate-950 {
+      background-color: rgba(8, 10, 16, 0.36) !important;
+      border-color: rgba(255, 255, 255, 0.13) !important;
+    }
+    .mr-glass-panel #btnLocateMe {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+    .mr-glass-panel #advancedFiltersPanel,
+    .mr-glass-panel #countryFilterButtons {
+      border-color: rgba(255, 255, 255, 0.10) !important;
     }
     .mr-glass-card {
-      background: rgba(15, 23, 42, 0.76) !important;
-      border-color: rgba(203, 213, 225, 0.17) !important;
-      -webkit-backdrop-filter: blur(14px) saturate(120%);
-      backdrop-filter: blur(14px) saturate(120%);
-      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.2);
+      background-color: rgba(12, 14, 20, 0.30) !important;
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.04)) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(125%);
+      backdrop-filter: blur(16px) saturate(125%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 10px 28px rgba(0, 0, 0, 0.24);
+    }
+    .mr-glass-card.border-slate-800 {
+      border-color: rgba(255, 255, 255, 0.16) !important;
+    }
+    body[data-country="all"] .mr-glass-card {
+      background-color: rgba(18, 21, 30, 0.44) !important;
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035)) !important;
     }
     .mr-glass-card .mr-glass-detail {
-      background: rgba(2, 6, 23, 0.56) !important;
-      border-color: rgba(148, 163, 184, 0.16) !important;
+      background-color: rgba(8, 10, 16, 0.30) !important;
+      border-color: rgba(255, 255, 255, 0.11) !important;
+    }
+    .mr-glass-card .btn-toggle-save.bg-slate-800\/90 {
+      background-color: rgba(10, 12, 18, 0.40) !important;
+      border-color: rgba(255, 255, 255, 0.16) !important;
+    }
+    .cat-tab.bg-slate-900,
+    #btnViewList.bg-slate-900,
+    #btnViewMap.bg-slate-900,
+    #btnShowMoreEvents {
+      background-color: rgba(12, 14, 20, 0.42) !important;
+      border-color: rgba(255, 255, 255, 0.13) !important;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
     }
     @media (prefers-reduced-motion: reduce) {
       body::before { transition: none; }
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+<body data-country="all" class="bg-transparent text-slate-100 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- ШАПКА -->
-  <header class="sticky top-0 z-30 bg-slate-950/95 backdrop-blur border-b border-slate-800">
+  <header class="mr-glass-header sticky top-0 z-30 bg-slate-950/80 backdrop-blur border-b border-slate-800">
     <div class="max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="w-9 h-9 rounded-xl bg-orange-500/15 border border-orange-500/40 flex items-center justify-center text-lg shrink-0">📡</span>
@@ -239,7 +308,7 @@
         <span id="savedCountBadge" class="px-1.5 py-0.5 text-[10px] leading-none rounded-full bg-amber-400 text-slate-950 font-extrabold">0</span>
       </button>
       <div class="relative min-w-0 flex-1">
-    <nav id="categoryScroller" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 pr-8">
+    <nav id="categoryScroller" class="mr-scroll-mask flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 pr-8">
       <button type="button" data-cat="all" class="cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
         <span class="text-sm">📌</span>
         <span data-i18n="catAll">Все</span>
@@ -258,7 +327,6 @@
       </button>
 
     </nav>
-        <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-slate-950 to-transparent"></div>
       </div>
     </div>
 
@@ -998,7 +1066,7 @@
         `
         : '';
       return `
-        <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl px-3 py-2 space-y-1.5">
+        <div class="mr-glass-detail border border-slate-800/80 rounded-xl px-3 py-2 space-y-1.5">
           <div class="text-[11px] font-bold text-slate-400">${escapeHtml(t('spotsLabel'))}</div>
           <ul class="space-y-1 text-xs">${firstHtml}</ul>
           ${restHtml}
