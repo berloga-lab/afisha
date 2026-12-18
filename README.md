@@ -1,77 +1,104 @@
-MarktRadar (berloga-lab/afisha) — паспорт проекта
+# MarktRadar (berloga-lab/afisha) — паспорт проекта
 
-Состояние на 16 декабря 2026 г. Репозиторий: github.com/berloga-lab/afisha · сайт: berloga-lab.github.io/afisha · автообновление: GitHub Actions Update Afisha NRW · центр по умолчанию: Senden (PLZ 48308) · языки: RU, UA, DE, NL.
+Состояние на 18 декабря 2026 г.
+Репозиторий: github.com/berloga-lab/afisha · сайт: berloga-lab.github.io/afisha · автообновление: GitHub Actions «Update Afisha NRW» · центр по умолчанию: Senden (PLZ 48308) · языки интерфейса: RU, UA, DE, NL, FR, EN.
 
-1. Назначение
+## 1. Назначение
 
-Лёгкое мобильное веб-приложение (PWA) для поиска блошиных рынков, антикварных базаров, городских праздников и рождественских ярмарок. Охват: 94 зоны PLZ2 Германии и 12 провинций Нидерландов.
+Лёгкое мобильное веб-приложение (PWA) для поиска блошиных рынков, антикварных базаров, ремесленных, фермерских и детских рынков, городских праздников и рождественских ярмарок. Охват: Германия, Нидерланды, Бельгия, Люксембург.
 
-Файл	Роль
-index.html	SPA-клиент (Tailwind CDN, Leaflet, MarkerCluster, i18n, фильтры, избранное в LocalStorage)
-scraper.py	ETL: requests + BeautifulSoup, антиспам, геокодинг, нормализация, дедупликация, экспорт
-check_events.py	Автоматическая приёмка events.json (см. п. 5), запускается после scraper.py
-events.json	Итоговая БД: 5 670 событий (DE 5 044, NL 626), ~1,85 МБ, компактный JSON
-geo_cache.json	Кэш геокоординат (Nominatim) и топонимов
-discovered_sources.json	Кандидаты в новые источники
-manifest.json	PWA-манифест (без агрессивного Service Worker)
+| Файл | Роль |
+|---|---|
+| `index.html` | SPA-клиент (Tailwind CDN, Leaflet, MarkerCluster, i18n, фильтры, избранное в LocalStorage, GoatCounter) |
+| `scraper.py` | ETL: requests + BeautifulSoup, антиспам, геокодинг, нормализация, дедупликация, экспорт |
+| `check_events.py` | Приёмка `events.json` (см. п. 5), запускается после `scraper.py` |
+| `events.json` | Итоговая БД: 5 516 событий (DE 4 747, NL 649, BE 85, LU 35), ~2,2 МБ, компактный JSON |
+| `geo_cache.json` | Кэш геокоординат (Nominatim) и топонимов |
+| `discovered_sources.json` | Кандидаты в новые источники |
+| `manifest.json`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `og-image.png` | PWA-манифест и фирменные иконки (тёмно-синий и оранжевый) |
 
-2. Формат events.json
+## 2. Формат events.json
 
-Верхний уровень: updated_at, region, source_health, discovered_candidates_count, events.
+Верхний уровень: `updated_at`, `region`, `source_health`, `discovered_candidates_count`, `events`.
 
-Событие: id, country (DE|NL), title, category (flohmarkt|christmas|fair), city, venue, date, endDate?, time, indoor, lat, lng, dk, source, u?, org?, free?.
+Событие: `id`, `country` (DE | NL | BE | LU), `title`, `category`, `city`, `venue`, `date`, `endDate?`, `time`, `indoor`, `lat`, `lng`, `dk`, `source`, `u?`, `org?`, `free?`, `weekly?`, `spots?`.
 
-• dk — код шаблона описания (floh, xmas, fair, antik, women, model, kids, design, night, vinyl, books, xmas_music, carnival); текст строится на клиенте.
-• time — "HH:MM – HH:MM", "HH:MM+" (известно только начало) или "" (время неизвестно). Клиент выводит «время уточняйте» / «с 08:00» / «ab 08:00» / «vanaf 08:00» по языку. Придуманных значений по умолчанию больше нет.
-• u — ссылка на страницу события без схемы (www.marktcom.de/veranstaltung/…), клиент добавляет https://. Заполняется для marktcom.de, meine-flohmarkt-termine.de, krencky24.de; ссылка берётся только если в блоке она однозначна (event_link()), иначе поля нет.
-• source_health — по каждой группе источников: ok_urls, total_urls, raw_found.
+- `category`: flohmarkt, christmas, fair, farmers, craft, kids.
+- `dk` — код шаблона описания (floh, xmas, fair, antik, women, model, kids, design, night, vinyl, books, xmas_music, carnival); текст строится на клиенте.
+- `time` — `"HH:MM – HH:MM"`, `"HH:MM+"` (известно только начало) или `""` (время неизвестно).
+- `u` — ссылка на страницу события без схемы; клиент добавляет `https://`. Только если ссылка в блоке однозначна.
+- `spots` — список площадок для сборных карточек города (Рождество).
+- `source_health` — по каждой группе источников: `ok_urls`, `total_urls`, `raw_found`.
 
-3. Источники
+## 3. Источники
 
-Германия: krencky24.de (94 PLZ), marktcom.de (94 PLZ2 + добор секторов вокруг Зендена + weihnachtsmaerkte), meine-flohmarkt-termine.de (94 PLZ2 + weihnachtsmarkt), braunsmaerkte.de, christkindlmaerkte.com (16 земель), муниципальные календари 18 городов Мюнстерланда (JS-рендеринг, отдача минимальна: 51 URL → 11 записей).
+**Германия:** krencky24.de (95 URL), marktcom.de (220 URL), meine-flohmarkt-termine.de (mft, 606 URL), braunsmaerkte.de, christkindlmaerkte.com (16 земель), региональные порталы, муниципальные календари городов Мюнстерланда (53 URL).
 
-Нидерланды: uitzinnig.nl (12 провинций), rommelmarkten.nl, vlooienmarktenkalender.nl, donevents.nl, animo-vlooienmarkten.nl, snuffelmarkt.nl, mikado-markten.nl, org-buro-vitalis.nl, bb-evenementen.nl, kerstmarkten.net, kerststadvalkenburg.nl, das-andere-holland.de, kraam-huren.nl и zwartemarkten.nl (фильтр nl_market_strict), MANUAL_NL_EVENTS.
+**Нидерланды:** uitzinnig.nl, rommelmarkten.nl, vlooienmarktenkalender.nl, donevents.nl, najaarsmarkten.nl, boekenmarkten.nl, kunstmarkten.nl, kerstmarkten.net, kraam-huren.nl и zwartemarkten.nl (фильтр `nl_market_strict`), bb-evenementen.nl, das-andere-holland.de, MANUAL_NL_EVENTS и другие (54 URL).
 
-Факт по NL на 16.12.2026: 626 событий, 582 из них в радиусе 150 км от Amsterdam (проблема «2 события» от 15.12 решена). Севернее 52,9° с.ш. только 43 события (Groningen — 4).
+**Бельгия:** rommelmarkten.be, rommelmarkt.be, brocantes.be, quefaire.be, uitinvlaanderen.be, kerstmarkten.net (17 URL).
 
-4. Ключевые технические решения
+**Люксембург:** vdl.lu, esch.lu, visitluxembourg.com, kerstmarkten.net (8 URL).
 
-Модуль	Решение
-HTTP	Автоопределение UTF-8 в http_get() при отсутствии charset
-Города	CITY_STOP_RE + CITY_STEM_RE (основы Floh/Trödel/Schwarzm/Veranstalt…: прежний \b не ловил «Flohmarkt») + collapse_city_tail() для marktcom/mft/krencky/brauns (хвосты «am Main», «an der Saale», «(Bergstraße)» сохраняются)
-Время	parse_time() возвращает интервал, HH:MM+ или пустую строку; default_time игнорируется
-Антиспам	HARD_SPAM_KEYWORDS + CONTEXT_SPAM_KEYWORDS с пропуском по EXPLICIT_MARKET_TITLE_RE
-Схема	Компактный JSON, описания по кодам dk
-Геокодер	Раздельные CITY_COORDS (DE) и NL_CITY_COORDS; контроль дистанции по PLZ до 115 км; лимиты Nominatim 180 city / 30 street
-Дедупликация	2 прохода: по фингерпринту, затем кросс-источники через _distinctive_tokens()
+Крупнейшие источники по числу событий в базе: meine-flohmarkt-termine.de (1 991), marktcom.de (1 455), krencky24.de (924), christkindlmaerkte.com (323), kraam-huren.nl (234).
 
-5. Приёмка (автоматизирована: python check_events.py events.json [prev_events.json])
+## 4. Состояние данных на 18.12.2026
 
-Критические (код возврата 1): <3 000 событий; mojibake; дубли id; координаты вне страны; endDate < date; больше 5 грязных названий городов; русское «с» в time; падение источника >30% относительно предыдущего файла.
-Предупреждения: прошедшие события; одно и то же время у >30% событий.
-Ручная выборка остаётся: Bremen (раздельные Bremer Weihnachtsmarkt и Schlachte-Zauber), Aurich (дистанция ~0 км), фильтр «Сегодня» на 4 языках.
+- Период охвата: ноябрь 2026 — апрель 2027; прошедших событий, пустых дат и координат, дублей id нет.
+- Нидерланды: 649 событий; при центре Amsterdam и радиусе 150 км — 679 (605 NL, 67 DE, 7 BE). Проблема «2 события» от 15.12 решена.
+- Вокруг Senden (радиус 150 км): 1 634 события.
+- Долгоиграющих событий (≥ 45 дней): 31.
 
-6. Клиент (index.html)
+## 5. Ключевые технические решения
 
-Табы «Все / Барахолки / Рождество / Ярмарки / Поедем»; центр по CITY_DIRECTORY + запасной поиск Nominatim (city/town/village); радиус 5–150 км, ROAD_FACTOR = 1.3; фильтры страны, дат, дней недели, крытых; список/карта, пагинация по 60, маршруты Google Maps, Web Share. Время карточки: formatEventTime() (ключи i18n timeUnknown, timeFrom). Интерфейс (16.12.2026): «Поедем» вынесена из прокручиваемых вкладок и всегда видна (⭐ + счётчик), у вкладок справа затухание; ползунок радиуса перенесён в панель «Фильтры», в свёрнутом виде под кнопкой — строка активных фильтров; все активные фильтры оранжевые; даты диапазона короткие («16–19 дек», «16.–19.12.»); иконка даты — встроенный SVG; общие шаблоны описаний (floh/xmas/fair) не показываются; «Источник» — ссылка на событие, если есть u; ползунок перерисовывает список через requestAnimationFrame.
+| Модуль | Решение |
+|---|---|
+| HTTP | Автоопределение UTF-8 в `http_get()` при отсутствии charset |
+| Города | `CITY_STOP_RE` + `CITY_STEM_RE`, `collapse_city_tail()` для marktcom, mft, krencky, brauns |
+| Время | `parse_time()` возвращает интервал, `HH:MM+` или пустую строку; придуманных значений нет |
+| Антиспам | `HARD_SPAM_KEYWORDS` + `CONTEXT_SPAM_KEYWORDS` с пропуском по `EXPLICIT_MARKET_TITLE_RE` |
+| Геокодер | Раздельные `CITY_COORDS` (DE) и `NL_CITY_COORDS`; контроль дистанции по PLZ; лимиты Nominatim 180 city / 30 street |
+| Дедупликация | 2 прохода: по фингерпринту, затем кросс-источники через `_distinctive_tokens()` |
+| Схема | Компактный JSON, описания по кодам `dk` |
 
-7. Известные проблемы
+### Приёмка: `python check_events.py events.json [prev_events.json]`
 
-• Нет порога деградации источников в самом workflow: подключить check_events.py с предыдущим events.json.
-• marktcom: открывается 220 из 322 URL, mft — 204 из 304, NL — 36 из 47.
-• В «Рождество» попадают выставки и садовые центры (New Voices IV, Intratuin, Tuincentrum Daniels, Amsterdam Light Festival) — добавить в HARD_SPAM_KEYWORDS или переклассифицировать.
-• 259 из 395 нидерландских барахолок приходят из каталогов аренды стендов (kraam-huren.nl, zwartemarkten.nl) — выборочно проверить качество.
-• Муниципальные календари практически не дают данных.
-• Ссылки u пока только у трёх немецких источников (нидерландские и christkindlmaerkte.com — без ссылки); привязка не проверялась на живых страницах — после первого прогона открыть несколько карточек и сверить. check_events.py предупреждает, если одна ссылка стоит у более чем 3 событий.
+Критические (код возврата 1): меньше 3 000 событий; mojibake; дубли id; координаты вне страны; `endDate < date`; больше 5 грязных названий городов; русское «с» в `time`; падение источника больше 30% относительно предыдущего файла.
+Предупреждения: прошедшие события; одно и то же время у более чем 30% событий; одна ссылка у более чем 3 событий.
 
-8. Бэклог
+## 6. Клиент (index.html)
 
-1. Северные провинции NL (Groningen, Friesland).
-2. Весенняя ревизия категории «Ярмарки» (Kirmes, Frühlingsmarkt) в 2027 г.
-3. GoatCounter: раскомментировать скрипт в index.html и подставить код сайта.
-4. Подключить check_events.py шагом в workflow.
-5. Не добавлять headless-браузеры (Playwright/Puppeteer) — архитектура остаётся на requests.
+- Вверху: «Поедем» (⭐ + счётчик, бейдж скрыт при нуле) и выпадающий список категорий со счётчиками по текущим фильтрам («Барахолки (26)»).
+- Поиск центра по `CITY_DIRECTORY` + запасной поиск Nominatim; кнопка геолокации.
+- Панель «Фильтры»: радиус 5–150 км (`ROAD_FACTOR = 1.3`), страна, период (Сегодня / Эти выходные / 7 дней / 30 дней и произвольный диапазон «С … По»), дни недели, крытые. Внизу панели липкая кнопка «Показать N», которая сворачивает панель и прокручивает к списку. В свёрнутом виде под кнопкой строка активных фильтров, все активные фильтры оранжевые.
+- Список и карта; пагинация по 60 карточек; маршруты Google Maps; Web Share; избранное в LocalStorage.
+- Повторяющиеся события (одно название, город, место, категория) сворачиваются в одну карточку с ближайшей датой и строкой «Ещё даты: …». «Список (N)» считает карточки, «На карте (N)» считает все даты. В «Поедем» группировки нет.
+- Год в дате показывается, только если он не текущий («9 янв 2027 (Сб)»).
+- Даты диапазонов короткие («16–19 дек», «16.–19.12.»); общие шаблоны описаний (floh/xmas/fair) не показываются; «Источник» ведёт на событие, если есть `u`.
+- Аналитика: GoatCounter (`marktradar.goatcounter.com`).
 
-9. Передача контекста
+## 7. Известные проблемы
 
-Для новой сессии достаточно этого паспорта плюс актуальные scraper.py, index.html, events.json.
+- Часть источников не отвечает: mft 423 из 606 URL, nl_sources 41 из 54, be_sources 11 из 17, municipal 48 из 53, **lu_sources 2 из 8 (0 событий)**.
+- Один и тот же рынок получает чуть разные координаты в разные даты (например, Antik Trödelmarkt Ottmarsbocholt, расхождение ~0,4 км): геокодер нужно вызывать один раз на связку «название + место».
+- Для растянутых событий (≥ 45 дней, идущих сейчас) в карточке пишется «сегодня»; нужна «эффективная дата» (дата начала на 2–3 дня раньше сегодня для сортировки и показа; `date` и `endDate` в базе не менять).
+- В «Рождество» могут попадать выставки и садовые центры; проверить и добавить в `HARD_SPAM_KEYWORDS` или переклассифицировать.
+- Много нидерландских барахолок приходят из каталогов аренды стендов (kraam-huren.nl, zwartemarkten.nl) — выборочно проверять качество.
+- Муниципальные календари дают мало данных.
+- Ссылки `u` есть только у трёх немецких источников; после прогона выборочно открывать карточки и сверять.
+
+## 8. Бэклог
+
+1. Исправить координаты повторяющихся событий в `scraper.py` (один геокод на связку «название + место»).
+2. «Эффективная дата» для длинных идущих событий.
+3. Почистить мёртвые ссылки источников, особенно LU и NL.
+4. Добавить «Nach Weihnachten geöffnet» в отсекаемые заголовки скрапера.
+5. Подключить `check_events.py` шагом в workflow с предыдущим `events.json`.
+6. Интерфейс: убрать дублирование радиуса (ползунок, чипы, строка «Радиус»), переименовать «Поедем» понятнее (например, «В планы»).
+7. Весенняя ревизия категории «Ярмарки» (Kirmes, Frühlingsmarkt) в 2027 г.
+8. Северные провинции NL (Groningen, Friesland).
+9. Не добавлять headless-браузеры (Playwright/Puppeteer): архитектура остаётся на requests.
+
+## 9. Передача контекста
+
+Для новой сессии достаточно этого паспорта плюс актуальные `scraper.py`, `index.html` и `events.json`.
