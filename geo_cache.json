@@ -8957,5 +8957,38 @@
   "st|DE|niedermayerstraße 100|84036|landshut": [
     48.55026,
     12.18854
+  ],
+  "st|BE|industrieweg 228|3344|eeklo": null,
+  "BE|6880|orgeo luxembourg": [
+    49.84808,
+    5.31505
+  ],
+  "BE|7090|braine-le-comte hainaut": [
+    50.61617,
+    4.14245
+  ],
+  "BE|7784|warneton hainaut": [
+    50.74557,
+    2.93139
+  ],
+  "st|DE|alleestraße 80|44793|bochum": [
+    51.47965,
+    7.20301
+  ],
+  "st|DE|pfarrhofgasse 21|88630|pfullendorf": [
+    47.92587,
+    9.25811
+  ],
+  "st|DE|wartburgallee 53|99817|eisenach": [
+    50.96899,
+    10.32396
+  ],
+  "st|DE|schloßgasse 18|99448|kranichfeld": [
+    50.85304,
+    11.20609
+  ],
+  "st|DE|zum güterbahnhof 20|99085|erfurt": [
+    50.97478,
+    11.05031
   ]
 }
