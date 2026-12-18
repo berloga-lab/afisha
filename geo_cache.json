@@ -8779,5 +8779,120 @@
   "DE|97357|prichsenstadt": [
     49.82829,
     10.36614
+  ],
+  "st|NL|mensingheweg 7||roden": [
+    53.13424,
+    6.43576
+  ],
+  "st|NL|eikenweg 56||oosterhout": [
+    51.61173,
+    4.88602
+  ],
+  "st|NL|muijenweg 12||heiloo": [
+    52.60121,
+    4.69811
+  ],
+  "st|DE|carolinenstraße 15|07973|greiz": [
+    50.6537,
+    12.19726
+  ],
+  "st|DE|bergweg 1|07333|unterwellenborn": [
+    50.65496,
+    11.42627
+  ],
+  "st|DE|schlossstraße 10|21354|bleckede": [
+    53.29618,
+    10.72781
+  ],
+  "st|DE|am kiekeberg 1|21224|rosengarten-ehestorf": [
+    53.43993,
+    9.90456
+  ],
+  "DE|21279|wenzendorf": [
+    53.36385,
+    9.74258
+  ],
+  "st|DE|marschdamm 2c|21640|horneburg": [
+    53.50937,
+    9.58692
+  ],
+  "st|DE|heidbergstraße 89|22846|norderstedt": [
+    53.70604,
+    9.99079
+  ],
+  "st|DE|fortmann-straße 32|28759|bremen": [
+    53.16939,
+    8.62974
+  ],
+  "st|DE|europaplatz 3|34582|borken": [
+    51.04815,
+    9.28051
+  ],
+  "DE|35440|linden": [
+    50.53264,
+    8.66875
+  ],
+  "st|DE|quellenstraße 58|59556|bad waldliesborn": [
+    51.71415,
+    8.33697
+  ],
+  "DE|65366|geisenheim": [
+    50.03246,
+    7.93927
+  ],
+  "st|DE|schlosshof 1|69214|eppelheim": null,
+  "st|DE|untere bachstraße 135|72461|albstadt": [
+    48.24591,
+    9.0212
+  ],
+  "st|DE|siemensstraße 4|72657|altenriet": null,
+  "st|DE|marktplatz 4|78234|engen": [
+    47.8521,
+    8.77047
+  ],
+  "st|DE|reichenaustrasse 21|78467|konstanz": [
+    47.67129,
+    9.16596
+  ],
+  "st|DE|alkostraße 14|83512|wasserburg": null,
+  "st|DE|bosco-straße 1|83671|benediktbeuern": null,
+  "DE|83671|benediktbeuern": [
+    47.70605,
+    11.41008
+  ],
+  "st|DE|breitweg 20|86830|schwabmünchen": [
+    48.18421,
+    10.76637
+  ],
+  "st|DE|roßbergerstraße 6|85653|großhelfendorf": null,
+  "st|DE|rathausplatz 2|85521|ottobrunn": [
+    48.06497,
+    11.66536
+  ],
+  "st|DE|römerstraße 10|88069|tettnang": [
+    47.63623,
+    9.63452
+  ],
+  "st|DE|scholl-platz 2|90552|röthenbach a.d. peg": null,
+  "st|DE|schützenstraße 24|95111|rehau": [
+    50.24954,
+    12.04055
+  ],
+  "st|DE|prichsenstadt kirchgasse 21|97357|prichsenstadt": null,
+  "st|DE|friedhofstraße 5|97421|schweinfurt": [
+    50.07546,
+    10.21816
+  ],
+  "st|DE|gasometerweg 2|99974|mühlhausen": [
+    51.22123,
+    10.45776
+  ],
+  "st|DE|brauhausstraße 1|99310|arnstadt": [
+    50.82711,
+    10.95298
+  ],
+  "st|DE|gutshof 19a|99331|geratal": [
+    50.73069,
+    10.82422
   ]
 }
