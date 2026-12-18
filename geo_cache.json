@@ -8990,5 +8990,17 @@
   "st|DE|zum güterbahnhof 20|99085|erfurt": [
     50.97478,
     11.05031
+  ],
+  "st|DE|bahnhofstraße 20|25764|dithmarschen - wesselburen": [
+    54.20515,
+    8.93073
+  ],
+  "st|DE|tietz-straße 14|66115|saarbrücken": [
+    49.23825,
+    6.95673
+  ],
+  "st|DE|bismarckstraße 18|72574|bad urach": [
+    48.49227,
+    9.39697
   ]
 }
