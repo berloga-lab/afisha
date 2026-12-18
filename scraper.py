@@ -26,6 +26,7 @@ TZ = ZoneInfo("Europe/Berlin")
 OUTPUT_FILE = "events.json"
 GEO_CACHE_FILE = "geo_cache.json"
 DISCOVERED_SOURCES_FILE = "discovered_sources.json"
+OSM_MARKETS_CACHE_FILE = "osm_markets_cache.json"
 
 HEADERS = {
     "User-Agent": (
@@ -294,9 +295,6 @@ LU_SOURCES = [
     ("lu_market_strict", "farmers", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/marches-de-la-ville", "Luxembourg"),
     ("lu_market", "christmas", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/winterlights", "Luxembourg"),
     ("lu_market", "christmas", "https://www.kerstmarkten.net/luxemburg/", ""),
-    ("lu_market_strict", "fair", "https://www.visitluxembourg.com/events?search=market", ""),
-    ("lu_market_strict", "christmas", "https://www.visitluxembourg.com/events?search=weihnachtsmarkt", ""),
-    ("lu_market_strict", "flohmarkt", "https://www.visitluxembourg.com/events?search=flohmarkt", ""),
     ("lu_market_strict", "fair", "https://agenda.esch.lu/", "Esch-sur-Alzette"),
 ]
 
@@ -2092,7 +2090,7 @@ FAIR_KEYWORDS = (
     "herbstmarkt", "neujahrsmarkt", "ostermarkt", "pfingstmarkt",
     "verkaufsoffen", "schützenfest", "weinfest", "streetfood",
     "krammarkt", "rummel",
-    "karneval", "fasching", "rosenmontag", "optocht", "umzug", "osterfeuer",
+    "karneval", "fasching", "fastnacht", "weiberfastnacht", "rosenmontag", "rosenmontagszug", "rosenmontagsumzug", "karnevalsumzug", "faschingsumzug", "fastnachtsumzug", "karnevalszug", "carnavalsoptocht", "lichtjesoptocht", "optocht", "osterfeuer",
     "frühlingsfest", "herbstfest", "sommerfest", "open air", "open-air",
     "jaarmarkt", "braderie", "stadsfeest", "kermis", "carnaval", "vrijmarkt", "koningsdag",
     "boerenmarkt", "lentemarkt", "lentefair", "lente fair", "voorjaarsfair",
@@ -2284,7 +2282,7 @@ LANDMARK_RE = re.compile(
 )
 
 BAD_TITLE_RE = re.compile(
-    r"^\[?\s*(alle\s+)?(mehr(\s+(informatie|info|erfahren))?|details|info|karte|weiterlesen|bekijk(\s+(meer|evenement|details))?|toon\s+info|meer(\s+info)?|favorite_border|city|veranstaltung|veranstaltungen|подробности|privacy|facebook|newsletter|distance|province|belgique|bruxelles|adresse|vendredi|samedi|dimanche|décembre|decembre|janvier|février|fevrier|mars|avril|vandaag|vandaag\s+gesloten|dans\s+la\s+même\s+catégorie|que\s+faire\s+à\s+proximité\??|suivez\s+quefaire\.be.*|\[email\s+protected\])\s*\]?$",
+    r"^\[?\s*(alle\s+)?(mehr(\s+(informatie|info|erfahren))?|details|info|karte|weiterlesen|bekijk(\s+(meer|evenement|details))?|toon\s+info|meer(\s+info)?|favorite_border|city|veranstaltung|veranstaltungen|подробности|privacy|facebook|newsletter|la\s+newsletter\b.*|plus\s+de\s+filtres|tous\s+les\s+(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)s?|nach\s+weihnachten\s+geöffnet\b.*|geöffnet\s+nach\s+weihnachten\b.*|distance|province|belgique|bruxelles|adresse|vendredi|samedi|dimanche|décembre|decembre|janvier|février|fevrier|mars|avril|vandaag|vandaag\s+gesloten|dans\s+la\s+même\s+catégorie|que\s+faire\s+à\s+proximité\??|suivez\s+quefaire\.be.*|\[email\s+protected\])\s*\]?$",
     re.I,
 )
 JUNK_BETEP_RE = re.compile(
@@ -2591,7 +2589,7 @@ _BE_LU_FAKE_CITIES = {
 
 def clean_be_city(raw_city: str) -> str:
     c = re.sub(r"\s*\([^)]*\)", "", raw_city or "").strip(" ,.-|/:;")
-    c = re.split(r"\b(?:België|Belgie|Belgique|Belgium|Brocante|Rommelmarkt|Vlooienmarkt|Téléphone|Telephone|Partager)\b", c, flags=re.I)[0].strip(" ,.-|/:;")
+    c = re.split(r"\b(?:België|Belgie|Belgique|Belgium|Hainaut|Brabant\s+wallon|Vlaams-Brabant|Oost-Vlaanderen|West-Vlaanderen|Brocante|Rommelmarkt|Vlooienmarkt|Téléphone|Telephone|Partager)\b", c, flags=re.I)[0].strip(" ,.-|/:;")
     known = find_known_be_city_in_text(c)
     res = known or c[:38]
     if res.lower().strip() in _BE_LU_FAKE_CITIES or res.lower().startswith("vandaag "):
@@ -2962,7 +2960,7 @@ def build_event_desc_meta(category: str, indoor: bool, raw_text: str = "", title
         else:
             dk = "craft"
     elif category == "fair":
-        if any(k in combined for k in ("karneval", "fasching", "rosenmontag", "optocht", "umzug", "carnaval")):
+        if any(k in combined for k in ("karneval", "fasching", "fastnacht", "weiberfastnacht", "rosenmontag", "rosenmontagszug", "karnevalsumzug", "faschingsumzug", "karnevalszug", "carnavalsoptocht", "lichtjesoptocht", "optocht", "carnaval")):
             dk = "carnival"
         elif any(k in title_low for k in ("kunst", "creatie", "maker", "handwerk", "design", "mode")):
             dk = "fair_craft"
@@ -4551,7 +4549,9 @@ def is_bad_nl_title(title: str) -> bool:
     t = re.sub(r"^[\W_]+|[\W_]+$", "", re.sub(r"\s+", " ", t)).strip()
     if len(t) < 4:
         return True
-    if NL_JUNK_TITLE_RE.fullmatch(t):
+    if NL_JUNK_TITLE_RE.fullmatch(t) or BAD_TITLE_RE.fullmatch(t):
+        return True
+    if re.fullmatch(r"\(?\d{1,2}e\s+[eé]dition\)?", t, re.I):
         return True
     if NL_SENTENCE_TITLE_RE.search(t):
         return True
@@ -4615,11 +4615,12 @@ def clean_nl_title(raw_title: str, city: str) -> str:
             t = f"{t} {city}"
     if re.fullmatch(r"Tolkamer\s*\(Lobith\)", t, flags=re.I):
         return "Rommelmarkt Tolkamer (Lobith)"
-    t = re.sub(r"^(?:MARCH[EÉ]\s+DE\s+NO[EË]L|SALON,\s*MARCHE|CONCERT\s+DE\s+NO[EË]L|BOURSE/FOIRE\s+AUX\s+LIVRES|ANIMATION,\s*FETE,\.?\.?|SPORT/\s*MARCHE,\s*RANDONNEE)\s+", "", t, flags=re.I).strip(" ,.-|")
+    t = re.sub(r"^(?:MARCH[EÉ]\s+DE\s+NO[EË]L|SALON,\s*MARCHE|CONCERT\s+DE\s+NO[EË]L|BOURSE/FOIRE\s+AUX\s+LIVRES|ANIMATION,\s*FETE,\.?\.?|SPORT/\s*MARCHE,\s*RANDONNEE)\s+", "", t).strip(" ,.-|")
     t = re.sub(r"\s+\d+\s+exposants?\b.*$", "", t, flags=re.I).strip(" ,.-|")
     t = re.sub(r"\s+(?:Gratuit\s+)?Aujourd['’]hui\b.*$", "", t, flags=re.I).strip(" ,.-|")
     t = re.sub(r"\s+Du\s+(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b.*$", "", t, flags=re.I).strip(" ,.-|")
     t = re.sub(r"\s+Tous\s+les\s+(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche).*$", "", t, flags=re.I).strip(" ,.-|")
+    t = re.sub(r"\s+(?:Gratuit|Enfants(?:\s+\d+\+)?)(?:\s+(?:Samedi|Dimanche|Vendredi|Jeudi|Mercredi|Mardi|Lundi))?$", "", t, flags=re.I).strip(" ,.-|")
     t = re.sub(r"\s+Du$", "", t).strip(" ,.-|")
     return t[:110]
 
@@ -5972,6 +5973,351 @@ def _is_relevant_municipal_title(raw_title: str) -> bool:
     return bool(EXPLICIT_MARKET_TITLE_RE.search(t) or any(w in low for w in MUNICIPAL_RELEVANT_WORDS))
 
 
+
+def _ical_unescape(val: str) -> str:
+    return (
+        (val or "")
+        .replace("\\n", " ")
+        .replace("\\N", " ")
+        .replace("\\,", ",")
+        .replace("\\;", ";")
+        .replace("\\\\", "\\")
+        .strip()
+    )
+
+
+def _parse_ical_dt(raw_val: str) -> tuple[date | None, str]:
+    val = (raw_val or "").strip()
+    m_dt = re.match(r"^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})", val)
+    if m_dt:
+        try:
+            d = date(int(m_dt.group(1)), int(m_dt.group(2)), int(m_dt.group(3)))
+            return d, f"{int(m_dt.group(4)):02d}:{int(m_dt.group(5)):02d}"
+        except ValueError:
+            return None, ""
+    m_d = re.match(r"^(\d{4})(\d{2})(\d{2})$", val)
+    if m_d:
+        try:
+            return date(int(m_d.group(1)), int(m_d.group(2)), int(m_d.group(3))), ""
+        except ValueError:
+            return None, ""
+    return None, ""
+
+
+def parse_ical_events(ics_text: str, city: str, plz: str, source_domain: str, page_url: str = "", country: str = "DE") -> list[dict]:
+    """Парсит стандартный календарь iCal (.ics) с городских и региональных сайтов."""
+    if not ics_text or "BEGIN:VEVENT" not in ics_text:
+        return []
+    unfolded = re.sub(r"\r?\n[ \t]", "", ics_text)
+    results = []
+    seen_local = set()
+
+    for block in unfolded.split("BEGIN:VEVENT")[1:]:
+        body = block.split("END:VEVENT", 1)[0]
+        props = {}
+        for ln in body.splitlines():
+            if ":" not in ln:
+                continue
+            k_part, v_part = ln.split(":", 1)
+            k_name = k_part.split(";", 1)[0].strip().upper()
+            if k_name not in props:
+                props[k_name] = v_part.strip()
+
+        raw_title = _ical_unescape(props.get("SUMMARY", ""))
+        desc = _ical_unescape(props.get("DESCRIPTION", ""))
+        loc = _ical_unescape(props.get("LOCATION", ""))
+        ev_url = _ical_unescape(props.get("URL", ""))
+        combined = f"{raw_title} {desc} {loc}"
+
+        if not raw_title or not _is_relevant_municipal_title(raw_title) or is_spam(combined, title=raw_title):
+            continue
+
+        start_d, t_start = _parse_ical_dt(props.get("DTSTART", ""))
+        end_d, t_end = _parse_ical_dt(props.get("DTEND", ""))
+        if not start_d:
+            continue
+        if end_d and not t_start and not t_end and end_d > start_d:
+            end_d = end_d - timedelta(days=1)
+        if not end_d or end_d < start_d:
+            end_d = start_d
+
+        time_str = ""
+        if t_start and t_end and t_end > t_start:
+            time_str = f"{t_start} – {t_end}"
+        elif t_start:
+            time_str = f"{t_start}+"
+        else:
+            time_str = parse_time(desc)
+
+        cat = classify_category(combined, "fair", title=raw_title)
+        title = sanitize_title(raw_title, city, default_prefix="Stadtfest")
+        street_hint = extract_clean_street(f"{loc} {desc}", city=city)
+        venue = build_clean_venue(f"{loc} {desc}", plz, city, street_hint, title=title)
+
+        local_key = (start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:28])
+        if local_key in seen_local:
+            continue
+        seen_local.add(local_key)
+
+        results.append({
+            "title": title,
+            "city": city,
+            "country": country,
+            "plz": plz,
+            "venue": venue,
+            "date": start_d,
+            "end_date": end_d,
+            "time": time_str,
+            "indoor": detect_indoor(combined),
+            "category": cat,
+            "description": "",
+            "source": source_domain,
+            "url": ev_url if ev_url.startswith("http") else (page_url or f"https://{source_domain}/"),
+            "raw_text": combined[:400],
+        })
+
+    return results
+
+
+_OSM_DOW_MAP = {"mo": 0, "tu": 1, "we": 2, "th": 3, "fr": 4, "sa": 5, "su": 6}
+
+
+def parse_osm_opening_hours(oh: str) -> list[tuple[int, str]]:
+    """Разбирает стандартное расписание OSM opening_hours (напр. 'Tu,Fr 07:00-13:00; Sa 08:00-14:00')
+    в список кортежей (weekday_0mon, 'HH:MM – HH:MM')."""
+    if not oh:
+        return []
+    oh_clean = oh.strip()
+    if oh_clean.lower() in ("24/7", "unknown", "closed", "off"):
+        return []
+    out: dict[int, str] = {}
+    for rule in oh_clean.split(";"):
+        rule = rule.strip()
+        if not rule or re.search(r"\b(?:off|closed|ph\s+off)\b", rule, re.I):
+            continue
+        m_rule = re.match(
+            r"^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*[-,]\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))*)\s+(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})",
+            rule,
+            re.I,
+        )
+        if not m_rule:
+            continue
+        days_part, t1, t2 = m_rule.group(1), m_rule.group(2), m_rule.group(3)
+        try:
+            h1, m1 = map(int, t1.split(":"))
+            h2, m2 = map(int, t2.split(":"))
+            if not (5 <= h1 <= 22 and 6 <= h2 <= 23 and (h2 > h1 or (h2 == h1 and m2 > m1))):
+                continue
+            time_fmt = f"{h1:02d}:{m1:02d} – {h2:02d}:{m2:02d}"
+        except ValueError:
+            continue
+
+        for chunk in days_part.split(","):
+            chunk = chunk.strip().lower()
+            if "-" in chunk:
+                p = [x.strip() for x in chunk.split("-", 1)]
+                if p[0] in _OSM_DOW_MAP and p[1] in _OSM_DOW_MAP:
+                    d1, d2 = _OSM_DOW_MAP[p[0]], _OSM_DOW_MAP[p[1]]
+                    if d1 <= d2:
+                        for dw in range(d1, d2 + 1):
+                            out[dw] = time_fmt
+            elif chunk in _OSM_DOW_MAP:
+                out[_OSM_DOW_MAP[chunk]] = time_fmt
+
+    if not out or len(out) > 4:
+        return []
+    return sorted(out.items())
+
+
+def _nearest_city_for_coords(lat: float, lng: float, country: str) -> str:
+    coord_dict = {"NL": NL_CITY_COORDS, "BE": BE_CITY_COORDS, "LU": LU_CITY_COORDS}.get(country, CITY_COORDS)
+    best_name = ""
+    best_dist = 18.0
+    for cname, (clat, clng) in coord_dict.items():
+        d = haversine_km(lat, lng, clat, clng)
+        if d < best_dist:
+            best_dist = d
+            best_name = cname
+    if not best_name:
+        return ""
+    if country == "BE":
+        return BE_CITY_CANONICAL.get(best_name, best_name.title())
+    if country == "LU":
+        return LU_CITY_CANONICAL.get(best_name, best_name.title())
+    if country == "NL":
+        return NL_CANONICAL_CITY_CASE.get(best_name, best_name.title())
+    return best_name[0].upper() + best_name[1:]
+
+
+def fetch_overpass_weekly_markets(today: date, days_ahead: int = 28) -> tuple[list[dict], dict]:
+    """Собирает регулярные еженедельные рынки (amenity=marketplace + opening_hours) из OpenStreetMap Overpass API
+    с недельным кэшированием в osm_markets_cache.json и мягким fallback при недоступности сервера."""
+    stat = {"ok_urls": 0, "total_urls": 0, "raw_found": 0}
+    regions = [
+        ("DE", "50.30,5.86,52.53,9.46"),
+        ("NL", "50.75,3.35,53.55,7.22"),
+        ("BE", "49.49,2.54,51.51,6.41"),
+        ("LU", "49.44,5.73,50.19,6.53"),
+    ]
+    endpoints = (
+        "https://overpass-api.de/api/interpreter",
+        "https://overpass.kumi.systems/api/interpreter",
+    )
+
+    cached_elements = None
+    if os.path.exists(OSM_MARKETS_CACHE_FILE):
+        try:
+            c_data = json.load(open(OSM_MARKETS_CACHE_FILE, "r", encoding="utf-8"))
+            c_date = date.fromisoformat(str(c_data.get("fetched_date", ""))[:10])
+            if (today - c_date).days < 7 and isinstance(c_data.get("regions"), dict):
+                cached_elements = c_data["regions"]
+                print(f"[ok]   osm_overpass: использован свежий кэш от {c_date.isoformat()}")
+        except Exception:
+            cached_elements = None
+
+    regions_data: dict[str, list] = {}
+    if cached_elements is not None:
+        regions_data = cached_elements
+        stat["total_urls"] = len(regions)
+        stat["ok_urls"] = sum(1 for cc, _ in regions if regions_data.get(cc))
+    else:
+        for cc, bbox in regions:
+            stat["total_urls"] += 1
+            query = (
+                f"[out:json][timeout:25];"
+                f"(node[\"amenity\"=\"marketplace\"][\"opening_hours\"]({bbox});"
+                f"way[\"amenity\"=\"marketplace\"][\"opening_hours\"]({bbox}););"
+                f"out center tags;"
+            )
+            fetched_ok = False
+            for ep in endpoints:
+                try:
+                    resp = http_get(
+                        ep,
+                        params={"data": query},
+                        headers={"User-Agent": "MarktRadar-Bot/1.8 (berloga-lab)"},
+                        timeout=30,
+                    )
+                    if resp.status_code == 200:
+                        js = resp.json()
+                        els = js.get("elements", []) if isinstance(js, dict) else []
+                        regions_data[cc] = els
+                        stat["ok_urls"] += 1
+                        fetched_ok = True
+                        print(f"[ok]   osm_overpass ({cc}) -> получено {len(els)} рынков")
+                        break
+                    else:
+                        print(f"[skip] osm_overpass ({cc} @ {ep}) -> HTTP {resp.status_code}")
+                except Exception as exc:
+                    print(f"[err]  osm_overpass ({cc} @ {ep}) -> {exc}")
+                time.sleep(1.0)
+            if not fetched_ok:
+                regions_data[cc] = []
+            time.sleep(1.5)
+
+        if any(regions_data.values()):
+            try:
+                with open(OSM_MARKETS_CACHE_FILE, "w", encoding="utf-8") as f:
+                    json.dump({"fetched_date": today.isoformat(), "regions": regions_data}, f, ensure_ascii=False)
+            except Exception as exc:
+                print(f"[warn] Не удалось сохранить {OSM_MARKETS_CACHE_FILE}: {exc}")
+
+    results = []
+    seen_osm = set()
+    default_titles = {
+        "DE": "Wochenmarkt",
+        "NL": "Weekmarkt",
+        "BE": "Wekelijkse markt",
+        "LU": "Marché hebdomadaire",
+    }
+
+    for region_cc, elements in regions_data.items():
+        for el in elements or []:
+            tags = el.get("tags") or {}
+            lat = el.get("lat") or (el.get("center") or {}).get("lat")
+            lng = el.get("lon") or (el.get("center") or {}).get("lon")
+            if lat is None or lng is None:
+                continue
+            lat, lng = float(lat), float(lng)
+
+            tag_cc = str(tags.get("addr:country", "")).strip().upper()
+            cc = tag_cc if tag_cc in ("DE", "NL", "BE", "LU") else region_cc
+
+            if cc == "NL" and not (50.7 <= lat <= 53.6 and 3.3 <= lng <= 7.25):
+                continue
+            if cc == "BE" and not (49.48 <= lat <= 51.52 and 2.52 <= lng <= 6.42):
+                continue
+            if cc == "LU" and not (49.44 <= lat <= 50.19 and 5.73 <= lng <= 6.53):
+                continue
+            if cc == "DE" and not (47.2 <= lat <= 55.1 and 5.86 <= lng <= 15.1):
+                continue
+
+            schedule = parse_osm_opening_hours(tags.get("opening_hours", ""))
+            if not schedule:
+                continue
+
+            raw_city = str(tags.get("addr:city") or tags.get("addr:town") or tags.get("addr:village") or "").strip()
+            if cc == "DE":
+                city = clean_city_name(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
+            elif cc == "NL":
+                city = clean_nl_city(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
+            elif cc == "BE":
+                city = clean_be_city(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
+            else:
+                city = clean_lu_city(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
+            if not city:
+                continue
+
+            raw_name = str(tags.get("name") or "").strip()
+            if not raw_name or raw_name.lower() == city.lower():
+                title = f"{default_titles[cc]} {city}"
+            else:
+                title = sanitize_title(raw_name, city, default_prefix=default_titles[cc])
+
+            plz = str(tags.get("addr:postcode", "")).strip()
+            street = str(tags.get("addr:street", "")).strip()
+            hnum = str(tags.get("addr:housenumber", "")).strip()
+            st_full = f"{street} {hnum}".strip() if street else ""
+            venue_parts = [p for p in [st_full, f"{plz} {city}".strip()] if p]
+            venue = ", ".join(dict.fromkeys(venue_parts))[:120]
+
+            website = str(tags.get("website") or tags.get("contact:website") or "").strip()
+            osm_type = "way" if el.get("type") == "way" else "node"
+            ev_url = website if website.startswith("http") else f"https://www.openstreetmap.org/{osm_type}/{el.get('id', '')}"
+
+            osm_uid = f"{osm_type}/{el.get('id', '')}"
+            if osm_uid in seen_osm:
+                continue
+            seen_osm.add(osm_uid)
+
+            cat = "flohmarkt" if any(k in title.lower() for k in ("flohmarkt", "trödel", "rommelmarkt", "vlooienmarkt", "brocante", "puces", "floumaart")) else "farmers"
+            for dow, time_fmt in schedule:
+                for offset in range(days_ahead):
+                    d_cand = today + timedelta(days=offset)
+                    if d_cand.weekday() == dow:
+                        results.append({
+                            "title": title,
+                            "city": city,
+                            "country": cc,
+                            "plz": plz,
+                            "venue": venue,
+                            "date": d_cand,
+                            "end_date": d_cand,
+                            "time": time_fmt,
+                            "indoor": str(tags.get("indoor", "")).lower() == "yes",
+                            "category": cat,
+                            "weekly": True,
+                            "preset_coords": (round(lat, 5), round(lng, 5)),
+                            "description": "",
+                            "source": "openstreetmap.org",
+                            "url": ev_url,
+                            "raw_text": f"{title} {tags.get('opening_hours', '')}",
+                        })
+
+    stat["raw_found"] = len(results)
+    return results, stat
+
+
 def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_domain: str, page_url: str = "") -> list[dict]:
     """Парсер официальных городских афиш:
     1) JSON-LD Event (schema.org)
@@ -7020,12 +7366,36 @@ def main():
                 if resp.status_code == 200:
                     st_mun["ok_urls"] += 1
                     domain = urlparse(target_url).netloc.lower().removeprefix("www.")
-                    m_soup = BeautifulSoup(resp.text, "html.parser")
-                    m_items = parse_municipal_calendar(m_soup, m_city, m_plz, domain, page_url=target_url)
+                    ctype_m = (resp.headers.get("Content-Type") or "").lower()
+                    if target_url.lower().endswith(".ics") or "text/calendar" in ctype_m or "BEGIN:VCALENDAR" in resp.text[:400]:
+                        m_items = parse_ical_events(resp.text, m_city, m_plz, domain, page_url=target_url)
+                        m_soup = None
+                    else:
+                        m_soup = BeautifulSoup(resp.text, "html.parser")
+                        m_items = parse_municipal_calendar(m_soup, m_city, m_plz, domain, page_url=target_url)
+                        ics_feed_url = ""
+                        for a_ics in m_soup.find_all("a", href=True):
+                            h_ics = a_ics["href"].strip()
+                            low_ics = h_ics.lower()
+                            if (low_ics.endswith(".ics") or "format=ical" in low_ics or "type=ical" in low_ics or "ical.ics" in low_ics) and not re.search(r"(?:event|termin|id=\d{4,})", low_ics):
+                                full_ics = urljoin(target_url, h_ics).split("#")[0]
+                                if urlparse(full_ics).netloc.endswith(domain) and full_ics not in tried_urls:
+                                    ics_feed_url = full_ics
+                                    break
+                        if ics_feed_url:
+                            tried_urls.add(ics_feed_url)
+                            try:
+                                r_ics = http_get(ics_feed_url, timeout=14)
+                                if r_ics.status_code == 200 and "BEGIN:VEVENT" in r_ics.text:
+                                    ics_items = parse_ical_events(r_ics.text, m_city, m_plz, domain, page_url=ics_feed_url)
+                                    m_items.extend(ics_items)
+                                    print(f"[ok]   municipal iCal ({m_city} - {ics_feed_url}) -> найдено {len(ics_items)}")
+                            except Exception:
+                                pass
                     st_mun["raw_found"] += len(m_items)
                     raw_items.extend(m_items)
                     print(f"[ok]   municipal ({m_city} - {target_url}) -> найдено {len(m_items)}")
-                    if not m_items:
+                    if not m_items and m_soup is not None:
                         t_tag = m_soup.find("title")
                         t_txt = t_tag.get_text(" ", strip=True)[:80] if t_tag else ""
                         jld_cnt = len(m_soup.find_all("script", type="application/ld+json"))
@@ -7151,7 +7521,7 @@ def main():
             "LU",
             "lu_sources",
             LU_SOURCES,
-            ("vdl.lu", "agenda.esch.lu", "visitluxembourg.com"),
+            ("vdl.lu", "agenda.esch.lu"),
             ("marche", "markt", "brocante", "noel", "winterlights", "floh", "chrescht"),
         ),
     ):
@@ -7271,6 +7641,14 @@ def main():
                     "url": w_url,
                     "raw_text": w_title,
                 })
+
+    # 2g. Регулярные еженедельные рынки из OpenStreetMap (Overpass API с недельным кэшем)
+    try:
+        osm_items, osm_stat = fetch_overpass_weekly_markets(today, days_ahead=28)
+        source_stats["osm_overpass"] = osm_stat
+        raw_items.extend(osm_items)
+    except Exception as exc:
+        print(f"[err]  osm_overpass -> {exc}")
 
     # 3. Вся Германия — все 94 действующие 2-значные PLZ-зоны (многопоточный сбор с мягким троттлингом)
     stats_lock = threading.Lock()
@@ -7505,6 +7883,7 @@ def main():
     normalized = []
     seen_keys = set()
     spot_counts = {}
+    recurring_coords_cache = {}
 
     for item in raw_items:
         ev_date = item["date"]
@@ -7537,24 +7916,31 @@ def main():
             if c_low in DE_FOREIGN_CITIES or normalize_de_ascii(c_low) in DE_FOREIGN_CITIES or DE_FOREIGN_TITLE_RE.search(item["title"]):
                 continue
 
-        coords = item.get("preset_coords") or geocoder.lookup(city, plz, item.get("venue", ""), country=country, title=item.get("title", ""))
-        if not coords:
-            continue
-        base_lat, base_lng = coords
-
         norm_title = re.sub(r"\W+", "", item["title"].lower())[:26]
         dedup_key = (country, city.lower(), ev_date.isoformat(), norm_title)
         if dedup_key in seen_keys:
             continue
-        seen_keys.add(dedup_key)
 
-        if item.get("preset_coords"):
-            lat, lng = round(base_lat, 5), round(base_lng, 5)
+        # Единая геопривязка для повторяющихся событий: один геокод и одно смещение на связку «страна + город + название + место»
+        norm_venue = re.sub(r"\W+", "", (item.get("venue") or "").lower())[:26]
+        loc_cache_key = (country, city.lower(), norm_title, norm_venue)
+        if loc_cache_key in recurring_coords_cache:
+            lat, lng = recurring_coords_cache[loc_cache_key]
         else:
-            spot_key = (round(base_lat, 3), round(base_lng, 3))
-            idx = spot_counts.get(spot_key, 0)
-            spot_counts[spot_key] = idx + 1
-            lat, lng = apply_small_jitter(base_lat, base_lng, item["title"] + ev_date.isoformat(), idx)
+            coords = item.get("preset_coords") or geocoder.lookup(city, plz, item.get("venue", ""), country=country, title=item.get("title", ""))
+            if not coords:
+                continue
+            base_lat, base_lng = coords
+            if item.get("preset_coords"):
+                lat, lng = round(base_lat, 5), round(base_lng, 5)
+            else:
+                spot_key = (round(base_lat, 3), round(base_lng, 3))
+                idx = spot_counts.get(spot_key, 0)
+                spot_counts[spot_key] = idx + 1
+                lat, lng = apply_small_jitter(base_lat, base_lng, item["title"] + (item.get("venue") or ""), idx)
+            recurring_coords_cache[loc_cache_key] = (lat, lng)
+
+        seen_keys.add(dedup_key)
 
         dk, is_free, org_name = build_event_desc_meta(
             item["category"], item["indoor"], item.get("raw_text", ""), item["title"]
