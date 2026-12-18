@@ -2,18 +2,12 @@
   "id": "./",
   "name": "MarktRadar",
   "short_name": "MarktRadar",
-  "description": "Floh-, Kinder-, Bauern-, Kunsthandwerker-, Weihnachts- und Jahrmärkte in DE, NL, BE & LU",
+  "description": "Find markets, flea markets and fairs nearby.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#111319",
-  "theme_color": "#111319",
-  "categories": [
-    "lifestyle",
-    "travel",
-    "navigation"
-  ],
+  "background_color": "#070e1d",
+  "theme_color": "#070e1d",
   "icons": [
     {
       "src": "./icon-192.png",

@@ -3,13 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MarktRadar</title>
-  <meta name="description" content="Винтаж, барахолки, хендмейд, локальные и сезонные рынки — без поиска по десятку разных сайтов." />
+  <title>MarktRadar — ярмарки и рынки рядом</title>
+  <meta name="description" content="Находи барахолки, фермерские рынки, ремесленные и сезонные ярмарки рядом с собой. Выбирай город, период, категорию и расстояние." />
+  <meta name="theme-color" content="#070e1d" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Превью ссылки для WhatsApp, Telegram, Facebook и других сервисов -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="MarktRadar — все ярмарки рядом на одной карте" />
-  <meta property="og:description" content="Винтаж, барахолки, хендмейд, локальные и сезонные рынки — без поиска по десятку разных сайтов." />
+  <meta property="og:site_name" content="MarktRadar" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="MarktRadar — ярмарки и рынки рядом" />
+  <meta property="og:description" content="Найди барахолки, рынки и ярмарки рядом с собой. Выбери город, период и расстояние." />
   <meta property="og:url" content="https://berloga-lab.github.io/afisha/" />
-  <meta property="og:image" content="https://berloga-lab.github.io/afisha/icon-512.png" />
+  <meta property="og:image" content="https://berloga-lab.github.io/afisha/og-image.png" />
+  <meta property="og:image:secure_url" content="https://berloga-lab.github.io/afisha/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MarktRadar — оранжевая геометка с павильоном рынка на тёмно-синем фоне" />
+
+  <!-- Карточка ссылки для X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MarktRadar — ярмарки и рынки рядом" />
+  <meta name="twitter:description" content="Найди барахолки, рынки и ярмарки рядом с собой." />
+  <meta name="twitter:image" content="https://berloga-lab.github.io/afisha/og-image.png" />
 
   <!-- Очищаем устаревший ?v=... из адреса до запуска аналитики, чтобы статистика не дробилась -->
   <script>
@@ -28,20 +45,15 @@
   <!-- Аналитика посещений (GoatCounter) -->
   <script data-goatcounter="https://marktradar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
-  <!-- PWA настройки (без агрессивного Service Worker кэша) -->
+  <!-- PWA: Android, iOS и установка на главный экран -->
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#111319" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MarktRadar" />
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Ccircle cx='64' cy='64' r='44' fill='none' stroke='%23f97316' stroke-width='8'/%3E%3Ccircle cx='64' cy='64' r='22' fill='none' stroke='%23f97316' stroke-width='5' stroke-opacity='0.65'/%3E%3Ccircle cx='64' cy='64' r='10' fill='%23f97316'/%3E%3C/svg%3E"
-  />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
 
