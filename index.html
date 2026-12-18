@@ -1581,14 +1581,10 @@
     }
 
     function formatEventDate(ev) {
-      let startIso = ev.date;
-      if (ev.effectiveDate && ev.endDate && ev.effectiveDate > ev.date && ev.effectiveDate <= ev.endDate) {
-        const span = (Date.parse(ev.endDate) - Date.parse(ev.date)) / 864e5;
-        if (span >= 45) startIso = ev.effectiveDate;
-      }
+      const startIso = ev.displayStartDate || ev.date;
       const startDt = parseIsoDate(startIso);
       const endDt = parseIsoDate(ev.endDate);
-      if (startDt && endDt && ev.endDate !== ev.date) {
+      if (startDt && endDt && ev.endDate !== startIso) {
         const dict = I18N[state.lang] || I18N.ru;
         const sameMonth = startDt.getMonth() === endDt.getMonth() && startDt.getFullYear() === endDt.getFullYear();
         if (state.lang === 'de') {
@@ -1870,14 +1866,23 @@
       renderAll();
     }
 
-    function getEffectiveDateIso(ev, todayIso) {
+    function getSortDateIso(ev, todayIso) {
+      const startStr = String(ev.date || '9999-12-31').slice(0, 10);
+      const endStr = String(ev.endDate || ev.date || '9999-12-31').slice(0, 10);
+      // Все уже идущие сегодня события попадают в общую группу сегодняшнего дня (todayIso),
+      // чтобы растянутые ярмарки не перепрыгивали вперёд обычных.
+      if (startStr < todayIso && endStr >= todayIso) return todayIso;
+      return startStr;
+    }
+
+    function getDisplayStartIso(ev, todayIso) {
       const startStr = String(ev.date || '9999-12-31').slice(0, 10);
       const endStr = String(ev.endDate || ev.date || '9999-12-31').slice(0, 10);
       if (!(startStr < todayIso && endStr >= todayIso)) return startStr;
-      // Растянутые события (>= 45 дней), которые уже идут: сортируем по дате на 2 дня раньше сегодня,
-      // но не раньше старта и не позже конца. Исходные date/endDate не меняются.
+      // Только для отображения растянутых событий (>= 45 дней), которые уже идут:
+      // сдвигаем видимую дату старта на 2–3 дня раньше сегодня. Исходные date/endDate не меняются.
       const spanDays = (Date.parse(endStr) - Date.parse(startStr)) / 864e5;
-      if (spanDays < 45) return todayIso;
+      if (spanDays < 45) return startStr;
       const d = new Date(todayIso + 'T00:00:00');
       const idSum = String(ev.id || ev.title || '').split('').reduce((s, c) => s + c.charCodeAt(0), 0);
       d.setDate(d.getDate() - (2 + (idSum % 2)));
@@ -1897,13 +1902,15 @@
         const evCityLow = String(ev.city || '').trim().toLowerCase();
         const isCenterCity = Boolean(centerCityLow && evCityLow && evCityLow === centerCityLow && distKm < 10);
         const distGroup = isCenterCity ? 0 : Math.max(1, Math.floor(distKm / 2) + 1);
-        const effectiveDate = getEffectiveDateIso(ev, todayIso);
+        const sortDate = getSortDateIso(ev, todayIso);
+        const displayStartDate = getDisplayStartIso(ev, todayIso);
         const endIso = String(ev.endDate || ev.date || '9999-12-31').slice(0, 10);
         return {
           ...ev,
           distKm,
           distGroup,
-          effectiveDate,
+          sortDate,
+          displayStartDate,
           endIso
         };
       });
@@ -1927,7 +1934,8 @@
 
       if (state.sortBy === 'date') {
         filtered.sort((a, b) => {
-          if (a.effectiveDate !== b.effectiveDate) return a.effectiveDate.localeCompare(b.effectiveDate);
+          if (a.sortDate !== b.sortDate) return a.sortDate.localeCompare(b.sortDate);
+          if (a.endIso !== b.endIso) return a.endIso.localeCompare(b.endIso);
           if (a.distGroup !== b.distGroup) return a.distGroup - b.distGroup;
           if (a.distKm !== b.distKm) return a.distKm - b.distKm;
           return getEventTitle(a).localeCompare(getEventTitle(b));
@@ -1935,7 +1943,8 @@
       } else {
         filtered.sort((a, b) => {
           if (a.distGroup !== b.distGroup) return a.distGroup - b.distGroup;
-          if (a.effectiveDate !== b.effectiveDate) return a.effectiveDate.localeCompare(b.effectiveDate);
+          if (a.sortDate !== b.sortDate) return a.sortDate.localeCompare(b.sortDate);
+          if (a.endIso !== b.endIso) return a.endIso.localeCompare(b.endIso);
           if (a.distKm !== b.distKm) return a.distKm - b.distKm;
           return getEventTitle(a).localeCompare(getEventTitle(b));
         });
