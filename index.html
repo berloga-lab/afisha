@@ -593,6 +593,12 @@
             </button>
           </div>
         </div>
+
+        <div class="sticky bottom-3 pt-2">
+          <button id="btnApplyFilters" type="button" class="w-full py-3 rounded-xl text-sm font-extrabold bg-orange-500 hover:bg-orange-400 text-white border border-orange-300/40 shadow-lg shadow-black/40 transition">
+            <span id="applyFiltersLabel" data-i18n="showResults">Показать</span> (<span id="applyFiltersCount">0</span>)
+          </button>
+        </div>
       </div>
     </section>
 
@@ -748,6 +754,8 @@
         period30d: '30 дней',
         dateFrom: 'С',
         dateTo: 'По',
+        showResults: 'Показать',
+        moreDates: 'Ещё даты',
         dayAll: 'Все дни',
         daySat: 'Сб',
         daySun: 'Вс',
@@ -838,6 +846,8 @@
         period30d: '30 днів',
         dateFrom: 'З',
         dateTo: 'По',
+        showResults: 'Показати',
+        moreDates: 'Ще дати',
         dayAll: 'Всі дні',
         daySat: 'Сб',
         daySun: 'Нд',
@@ -928,6 +938,8 @@
         period30d: '30 Tage',
         dateFrom: 'Von',
         dateTo: 'Bis',
+        showResults: 'Anzeigen',
+        moreDates: 'Weitere Termine',
         dayAll: 'Alle Tage',
         daySat: 'Sa',
         daySun: 'So',
@@ -1018,6 +1030,8 @@
         period30d: '30 dagen',
         dateFrom: 'Van',
         dateTo: 'Tot',
+        showResults: 'Tonen',
+        moreDates: 'Meer data',
         dayAll: 'Alle dagen',
         daySat: 'Za',
         daySun: 'Zo',
@@ -1108,6 +1122,8 @@
         period30d: '30 jours',
         dateFrom: 'Du',
         dateTo: 'Au',
+        showResults: 'Afficher',
+        moreDates: 'Autres dates',
         dayAll: 'Tous les jours',
         daySat: 'Sam',
         daySun: 'Dim',
@@ -1198,6 +1214,8 @@
         period30d: '30 days',
         dateFrom: 'From',
         dateTo: 'To',
+        showResults: 'Show',
+        moreDates: 'More dates',
         dayAll: 'All days',
         daySat: 'Sat',
         daySun: 'Sun',
@@ -2004,15 +2022,21 @@
       return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
     }
 
+    function yearSuffix(d, de) {
+      const y = d.getFullYear();
+      if (y === new Date().getFullYear()) return '';
+      return de ? ` ${y}` : ` ${y}`;
+    }
+
     function formatSingleDate(dt) {
       const dict = I18N[state.lang] || I18N.ru;
       const day = dt.getDate();
       const mon = dict.months[dt.getMonth() + 1] || '';
       const wd = dict.weekdays[dt.getDay()] || '';
       if (state.lang === 'de') {
-        return `${day}. ${mon} (${wd})`;
+        return `${day}. ${mon}${yearSuffix(dt, true)} (${wd})`;
       }
-      return `${day} ${mon} (${wd})`;
+      return `${day} ${mon}${yearSuffix(dt, false)} (${wd})`;
     }
 
     function formatEventDate(ev) {
@@ -2024,12 +2048,14 @@
         const sameMonth = startDt.getMonth() === endDt.getMonth() && startDt.getFullYear() === endDt.getFullYear();
         if (state.lang === 'de') {
           const mm = (d) => String(d.getMonth() + 1).padStart(2, '0');
-          if (sameMonth) return `${startDt.getDate()}.–${endDt.getDate()}.${mm(endDt)}.`;
-          return `${startDt.getDate()}.${mm(startDt)}. – ${endDt.getDate()}.${mm(endDt)}.`;
+          const yDe = (d) => (d.getFullYear() === new Date().getFullYear() ? '' : String(d.getFullYear()));
+          if (sameMonth) return `${startDt.getDate()}.–${endDt.getDate()}.${mm(endDt)}.${yDe(endDt)}`;
+          return `${startDt.getDate()}.${mm(startDt)}.${startDt.getFullYear() !== endDt.getFullYear() ? yDe(startDt) : ''} – ${endDt.getDate()}.${mm(endDt)}.${yDe(endDt)}`;
         }
         const mon = (d) => dict.months[d.getMonth() + 1];
-        if (sameMonth) return `${startDt.getDate()}–${endDt.getDate()} ${mon(endDt)}`;
-        return `${startDt.getDate()} ${mon(startDt)} – ${endDt.getDate()} ${mon(endDt)}`;
+        if (sameMonth) return `${startDt.getDate()}–${endDt.getDate()} ${mon(endDt)}${yearSuffix(endDt, false)}`;
+        const startYr = startDt.getFullYear() !== endDt.getFullYear() ? yearSuffix(startDt, false) : '';
+        return `${startDt.getDate()} ${mon(startDt)}${startYr} – ${endDt.getDate()} ${mon(endDt)}${yearSuffix(endDt, false)}`;
       }
       if (startDt) {
         return formatSingleDate(startDt);
@@ -2335,7 +2361,7 @@
       return back;
     }
 
-    function getFilteredEvents() {
+    function getFilteredEvents(skipSort) {
       const todayIso = toIsoLocal(new Date());
       const centerCityLow = String(state.center.name || '').trim().toLowerCase();
 
@@ -2376,7 +2402,9 @@
         });
       }
 
-      if (state.sortBy === 'date') {
+      if (skipSort) {
+        /* counting only */
+      } else if (state.sortBy === 'date') {
         filtered.sort((a, b) => {
           if (a.sortDate !== b.sortDate) return a.sortDate.localeCompare(b.sortDate);
           if (a.endIso !== b.endIso) return a.endIso.localeCompare(b.endIso);
@@ -2520,6 +2548,7 @@
         Array.from(catSel.options).forEach((opt) => {
           if (optLabels[opt.value]) opt.textContent = optLabels[opt.value];
         });
+        applyCategoryCountLabels();
       }
       const newCatSel = document.getElementById('newCategory');
       if (newCatSel) {
@@ -2537,9 +2566,15 @@
     function updateControlsUI(filteredCount) {
       applyStaticTranslations();
 
-      document.getElementById('savedCountBadge').textContent = getSavedEventsList().length;
-      document.getElementById('countListBtn').textContent = filteredCount;
+      const savedN = getSavedEventsList().length;
+      const savedBadgeEl = document.getElementById('savedCountBadge');
+      savedBadgeEl.textContent = savedN;
+      savedBadgeEl.classList.toggle('hidden', savedN === 0);
+      const listCount = (state.cardCount != null) ? state.cardCount : filteredCount;
+      document.getElementById('countListBtn').textContent = listCount;
       document.getElementById('countMapBtn').textContent = filteredCount;
+      const applyCntEl = document.getElementById('applyFiltersCount');
+      if (applyCntEl) applyCntEl.textContent = listCount;
 
       const savedBtn = document.getElementById('btnSavedTab');
       if (savedBtn) {
@@ -2660,15 +2695,82 @@
       }
     }
 
+    function groupRecurringEvents(events) {
+      if (state.category === 'saved') return events;
+      const groups = new Map();
+      const out = [];
+      events.forEach((ev) => {
+        if (isCityXmasGroup(ev) || ev.weekly) { out.push(ev); return; }
+        const key = [
+          String(ev.country || 'DE').toUpperCase(),
+          ev.category,
+          String(ev.title || '').trim().toLowerCase(),
+          String(ev.city || '').trim().toLowerCase(),
+          String(ev.venue || '').trim().toLowerCase()
+        ].join('|');
+        let g = groups.get(key);
+        if (!g) { g = { items: [], slot: out.length }; groups.set(key, g); out.push(null); }
+        g.items.push(ev);
+      });
+      groups.forEach((g) => {
+        const items = g.items.slice().sort((a, b) =>
+          String(a.sortDate || '').localeCompare(String(b.sortDate || '')) ||
+          String(a.endIso || '').localeCompare(String(b.endIso || ''))
+        );
+        const first = items[0];
+        const rest = items.slice(1);
+        out[g.slot] = rest.length ? { ...first, _moreDates: rest.map((x) => formatEventDate(x)) } : first;
+      });
+      return out;
+    }
+
+    var catCounts = null;
+    var catCountsTimer = null;
+
+    function applyCategoryCountLabels() {
+      const sel = document.getElementById('categorySelect');
+      if (!sel || !catCounts) return;
+      Array.from(sel.options).forEach((o) => {
+        if (o.value === 'saved') return;
+        const base = o.textContent.replace(/\s*\(\d+\)$/, '');
+        const n = catCounts[o.value];
+        o.textContent = (n == null) ? base : `${base} (${n})`;
+      });
+    }
+
+    function refreshCategoryCounts() {
+      if (state.category === 'saved') return;
+      const prev = state.category;
+      const counts = {};
+      try {
+        ['all', 'flohmarkt', 'kids', 'farmers', 'craft', 'christmas', 'fair'].forEach((c) => {
+          state.category = c;
+          counts[c] = groupRecurringEvents(getFilteredEvents(true)).length;
+        });
+      } finally {
+        state.category = prev;
+      }
+      catCounts = counts;
+      applyCategoryCountLabels();
+    }
+
+    function scheduleCategoryCounts() {
+      clearTimeout(catCountsTimer);
+      catCountsTimer = setTimeout(refreshCategoryCounts, 150);
+    }
+
     function renderAll() {
       const events = getFilteredEvents();
+      const cards = groupRecurringEvents(events);
+      state.cardCount = cards.length;
       updateControlsUI(events.length);
+      scheduleCategoryCounts();
 
       const listEl = document.getElementById('listView');
-      if (events.length === 0) {
+      if (cards.length === 0) {
         listEl.innerHTML = `<div class="bg-slate-900 rounded-2xl border border-slate-800 p-8 text-center text-sm text-slate-400">${escapeHtml(t('emptyState'))}</div>`;
       } else {
-        const visibleEvents = events.slice(0, state.visibleLimit);
+        const visibleEvents = cards.slice(0, state.visibleLimit);
         const cardsHtml = visibleEvents.map((ev) => {
           const meta = getCategoryMeta(ev.category);
           const isSaved = state.savedIds.includes(ev.id);
@@ -2704,6 +2806,7 @@
                 <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <span class="text-sm font-extrabold text-white">${ICON_CAL} ${escapeHtml(formattedDate)}</span>
                 </div>
+                ${ev._moreDates && ev._moreDates.length ? `<div class="text-[11px] leading-snug text-slate-400"><span class="font-bold text-orange-300/90">${escapeHtml(t('moreDates'))}:</span> ${escapeHtml(ev._moreDates.slice(0, 8).join(' · '))}${ev._moreDates.length > 8 ? ' …' : ''}</div>` : ''}
                 <div class="flex flex-wrap items-baseline gap-x-1 leading-snug">
                   <span class="text-xs">📍</span>
                   ${locationHtml}
@@ -2742,12 +2845,12 @@
           `;
         }).join('');
 
-        const hasMore = events.length > visibleEvents.length;
+        const hasMore = cards.length > visibleEvents.length;
         const showMoreHtml = hasMore
           ? `<button id="btnShowMoreEvents" type="button" class="w-full py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-orange-300 border border-slate-700 hover:border-orange-500/70 text-sm font-extrabold transition">${escapeHtml(
               t('showMoreBtn')
                 .replace('{shown}', String(visibleEvents.length))
-                .replace('{total}', String(events.length))
+                .replace('{total}', String(cards.length))
             )}</button>`
           : '';
         listEl.innerHTML = cardsHtml + showMoreHtml;
@@ -2963,6 +3066,13 @@
       document.getElementById('btnToggleFilters').addEventListener('click', () => {
         state.filtersOpen = !state.filtersOpen;
         updateControlsUI(getFilteredEvents().length);
+      });
+
+      document.getElementById('btnApplyFilters').addEventListener('click', () => {
+        state.filtersOpen = false;
+        updateControlsUI(getFilteredEvents().length);
+        const sw = document.querySelector('.mr-view-switcher');
+        if (sw) sw.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
       document.getElementById('btnResetFilters').addEventListener('click', () => {
