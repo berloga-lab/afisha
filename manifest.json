@@ -2,7 +2,7 @@
   "id": "./",
   "name": "MarktRadar",
   "short_name": "MarktRadar",
-  "description": "Floh-, Kinder-, Bauern-, Kunsthandwerker-, Weihnachts- und Jahrmärkte in DE & NL",
+  "description": "Floh-, Kinder-, Bauern-, Kunsthandwerker-, Weihnachts- und Jahrmärkte in DE, NL, BE & LU",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -186,6 +186,29 @@
         #152447 89%,
         #0d1931 100%);
     }
+    body[data-country="BE"]::before {
+      background: linear-gradient(125deg,
+        #07080b 0%,
+        #0c0d11 22%,
+        #241c0d 38%,
+        #523e14 52%,
+        #5b3a15 62%,
+        #4e1819 78%,
+        #3f0d14 92%,
+        #28090e 100%);
+    }
+    body[data-country="LU"]::before {
+      background: linear-gradient(180deg,
+        #591722 0%,
+        #5a1d28 17%,
+        #542d37 30%,
+        #4f444d 42%,
+        #4b535e 52%,
+        #365269 64%,
+        #1c4f73 78%,
+        #124568 90%,
+        #0c314b 100%);
+    }
 
     /* Матовое стекло: фон страны мягко просвечивает сквозь шапку, панель и карточки */
     .mr-glass-header {
@@ -266,8 +289,7 @@
       background-color: rgba(255, 255, 255, 0.08) !important;
       border-color: rgba(255, 255, 255, 0.14) !important;
     }
-    .mr-glass-panel #advancedFiltersPanel,
-    .mr-glass-panel #countryFilterButtons {
+    .mr-glass-panel #advancedFiltersPanel {
       border-color: rgba(255, 255, 255, 0.10) !important;
     }
     .mr-glass-card {
@@ -332,6 +354,8 @@
           <option value="ua">🇺🇦 UA</option>
           <option value="de">🇩🇪 DE</option>
           <option value="nl">🇳🇱 NL</option>
+          <option value="fr">🇫🇷 FR</option>
+          <option value="en">🇬🇧 EN</option>
         </select>
 
         <button
@@ -504,10 +528,21 @@
         <!-- Группа: Страна -->
         <div class="space-y-1.5 pt-2 border-t border-white/10">
           <div data-i18n="filterGroupCountry" class="text-[10px] font-bold uppercase tracking-wider text-slate-400/80 pl-0.5">Страна</div>
-          <div id="countryFilterButtons" class="flex flex-wrap items-center gap-1.5">
-            <button type="button" data-country="all" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🌍 Все страны</button>
-            <button type="button" data-country="DE" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🇩🇪 Германия</button>
-            <button type="button" data-country="NL" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🇳🇱 Нидерланды</button>
+          <div class="relative">
+            <select
+              id="countrySelect"
+              aria-label="Страна"
+              class="mr-cat-select w-full py-2 pl-3 pr-9 rounded-xl text-xs sm:text-sm font-bold text-slate-100 border outline-none transition cursor-pointer truncate"
+            >
+              <option value="all">🌍 Все страны</option>
+              <option value="DE">🇩🇪 Германия</option>
+              <option value="NL">🇳🇱 Нидерланды</option>
+              <option value="BE">🇧🇪 Бельгия</option>
+              <option value="LU">🇱🇺 Люксембург</option>
+            </select>
+            <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-300" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
           </div>
         </div>
 
@@ -688,6 +723,8 @@
         countryAll: '🌍 Все страны',
         countryDE: '🇩🇪 Германия',
         countryNL: '🇳🇱 Нидерланды',
+        countryBE: '🇧🇪 Бельгия',
+        countryLU: '🇱🇺 Люксембург',
         periodAll: 'Все даты',
         periodToday: 'Сегодня',
         periodWeekend: 'Эти выходные',
@@ -774,6 +811,8 @@
         countryAll: '🌍 Всі країни',
         countryDE: '🇩🇪 Німеччина',
         countryNL: '🇳🇱 Нідерланди',
+        countryBE: '🇧🇪 Бельгія',
+        countryLU: '🇱🇺 Люксембург',
         periodAll: 'Всі дати',
         periodToday: 'Сьогодні',
         periodWeekend: 'Ці вихідні',
@@ -860,6 +899,8 @@
         countryAll: '🌍 Alle Länder',
         countryDE: '🇩🇪 Deutschland',
         countryNL: '🇳🇱 Niederlande',
+        countryBE: '🇧🇪 Belgien',
+        countryLU: '🇱🇺 Luxemburg',
         periodAll: 'Alle Termine',
         periodToday: 'Heute',
         periodWeekend: 'Dieses WE',
@@ -946,6 +987,8 @@
         countryAll: '🌍 Alle landen',
         countryDE: '🇩🇪 Duitsland',
         countryNL: '🇳🇱 Nederland',
+        countryBE: '🇧🇪 België',
+        countryLU: '🇱🇺 Luxemburg',
         periodAll: 'Alle data',
         periodToday: 'Vandaag',
         periodWeekend: 'Dit weekend',
@@ -992,6 +1035,182 @@
         toastAdded: 'Evenement toegevoegd',
         months: ['', 'jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'],
         weekdays: ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za']
+      },
+      fr: {
+        timeUnknown: 'horaires à vérifier',
+        timeFrom: 'dès',
+        subtitle: 'Brocantes & marchés',
+        addBtn: '+ Ajouter',
+        shareBtn: 'Partager',
+        shareText: 'Carte pratique de toutes les brocantes et marchés à proximité — idéal pour planifier le week-end :',
+        toastCopied: 'Lien copié',
+        updatedPrefix: 'Mis à jour :',
+        loadingDb: 'Chargement des données...',
+        sourcePrefix: 'Source :',
+        catAll: 'Tout',
+        catAllOpt: 'Toutes catégories',
+        catSelectLabel: 'Catégorie',
+        catFlohmarkt: 'Brocantes & puces',
+        catKids: 'Enfants & jouets',
+        catFarmers: 'Marchés fermiers',
+        catCraft: 'Artisanat & art',
+        catChristmas: 'Noël',
+        catFair: 'Foires & fêtes',
+        catSaved: 'Favoris',
+        filterGroupRadius: 'Rayon',
+        filterGroupCountry: 'Pays',
+        filterGroupPeriod: 'Période',
+        filterGroupDays: 'Jours & format',
+        cityPlaceholder: 'Ville ou code postal...',
+        findBtn: 'Trouver',
+        locateTitle: 'Ma position',
+        centerLabel: 'Centre :',
+        radiusLabel: 'Rayon :',
+        kmUnit: 'km',
+        allRegion: 'Sans limite',
+        autoRadiusBadge: 'auto',
+        toastAutoRadius: 'Rayon étendu à « Sans limite » pour le pays sélectionné',
+        filtersBtn: 'Filtres',
+        resetFiltersBtn: 'Réinitialiser',
+        countryAll: '🌍 Tous les pays',
+        countryDE: '🇩🇪 Allemagne',
+        countryNL: '🇳🇱 Pays-Bas',
+        countryBE: '🇧🇪 Belgique',
+        countryLU: '🇱🇺 Luxembourg',
+        periodAll: 'Toutes dates',
+        periodToday: "Aujourd'hui",
+        periodWeekend: 'Ce week-end',
+        period7d: '7 jours',
+        period30d: '30 jours',
+        dayAll: 'Tous les jours',
+        daySat: 'Sam',
+        daySun: 'Dim',
+        dayWeekday: 'Semaine',
+        indoorBtn: 'Couvert',
+        sortDist: '↕ Distance',
+        sortDate: '↕ Date',
+        viewList: 'Liste',
+        viewMap: 'Carte',
+        mapCount: 'Sur la carte : {n}',
+        emptyState: 'Aucun événement trouvé pour ces filtres',
+        showMoreBtn: 'Afficher plus ({shown} sur {total})',
+        badgeFlohmarkt: 'Brocante',
+        badgeKids: 'Bourse enfants',
+        badgeFarmers: 'Marché fermier',
+        badgeCraft: 'Artisanat',
+        badgeWeekly: 'Hebdomadaire',
+        badgeChristmas: 'Noël',
+        badgeFair: 'Foire',
+        badgeIndoor: '🏠 Couvert',
+        cityXmasPrefix: 'Marchés de Noël :',
+        spotsLabel: 'Lieux dans la ville :',
+        spotsMore: '+ {n} autres',
+        spotsCount: ['lieu', 'lieux', 'lieux'],
+        btnSave: '☆ Favori',
+        btnSaved: '⭐ Enregistré',
+        btnRoute: '🧭 Itinéraire',
+        myLocationName: 'Ma position',
+        cityNotFound: 'Ville introuvable',
+        geoUnsupported: 'Géolocalisation non prise en charge',
+        geoError: 'Position GPS indisponible',
+        modalTitle: 'Ajouter un événement',
+        modalName: 'Nom *',
+        modalCat: 'Catégorie',
+        modalCity: 'Ville / code postal *',
+        modalAddr: 'Adresse du lieu',
+        modalCancel: 'Annuler',
+        modalSave: 'Enregistrer',
+        toastAdded: 'Événement ajouté',
+        months: ['', 'jan', 'fév', 'mar', 'avr', 'mai', 'juin', 'juil', 'août', 'sep', 'oct', 'nov', 'déc'],
+        weekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam']
+      },
+      en: {
+        timeUnknown: 'check times',
+        timeFrom: 'from',
+        subtitle: 'Flea & local markets',
+        addBtn: '+ Add',
+        shareBtn: 'Share',
+        shareText: 'Handy map of all nearby flea markets and fairs — easy to pick a weekend trip:',
+        toastCopied: 'Link copied',
+        updatedPrefix: 'Updated:',
+        loadingDb: 'Loading data...',
+        sourcePrefix: 'Source:',
+        catAll: 'All',
+        catAllOpt: 'All categories',
+        catSelectLabel: 'Category',
+        catFlohmarkt: 'Flea markets',
+        catKids: 'Kids & toys',
+        catFarmers: 'Farmers markets',
+        catCraft: 'Crafts & art',
+        catChristmas: 'Christmas',
+        catFair: 'Fairs',
+        catSaved: 'Saved',
+        filterGroupRadius: 'Radius',
+        filterGroupCountry: 'Country',
+        filterGroupPeriod: 'Period',
+        filterGroupDays: 'Days & format',
+        cityPlaceholder: 'City or postal code...',
+        findBtn: 'Search',
+        locateTitle: 'My location',
+        centerLabel: 'Center:',
+        radiusLabel: 'Radius:',
+        kmUnit: 'km',
+        allRegion: 'No limit',
+        autoRadiusBadge: 'auto',
+        toastAutoRadius: 'Radius expanded to "No limit" for the selected country',
+        filtersBtn: 'Filters',
+        resetFiltersBtn: 'Reset',
+        countryAll: '🌍 All countries',
+        countryDE: '🇩🇪 Germany',
+        countryNL: '🇳🇱 Netherlands',
+        countryBE: '🇧🇪 Belgium',
+        countryLU: '🇱🇺 Luxembourg',
+        periodAll: 'All dates',
+        periodToday: 'Today',
+        periodWeekend: 'This weekend',
+        period7d: '7 days',
+        period30d: '30 days',
+        dayAll: 'All days',
+        daySat: 'Sat',
+        daySun: 'Sun',
+        dayWeekday: 'Weekdays',
+        indoorBtn: 'Indoor',
+        sortDist: '↕ Distance',
+        sortDate: '↕ Date',
+        viewList: 'List',
+        viewMap: 'Map',
+        mapCount: 'On map: {n}',
+        emptyState: 'No events found for selected filters',
+        showMoreBtn: 'Show more ({shown} of {total})',
+        badgeFlohmarkt: 'Flea market',
+        badgeKids: 'Kids market',
+        badgeFarmers: 'Farmers market',
+        badgeCraft: 'Crafts',
+        badgeWeekly: 'Weekly',
+        badgeChristmas: 'Christmas',
+        badgeFair: 'Fair',
+        badgeIndoor: '🏠 Indoor',
+        cityXmasPrefix: 'Christmas markets:',
+        spotsLabel: 'Locations in town:',
+        spotsMore: '+ {n} more',
+        spotsCount: ['spot', 'spots', 'spots'],
+        btnSave: '☆ Save',
+        btnSaved: '⭐ Saved',
+        btnRoute: '🧭 Route',
+        myLocationName: 'My location',
+        cityNotFound: 'City not found',
+        geoUnsupported: 'Geolocation not supported',
+        geoError: 'Could not get GPS location',
+        modalTitle: 'Add custom event',
+        modalName: 'Title *',
+        modalCat: 'Category',
+        modalCity: 'City / postal code *',
+        modalAddr: 'Venue address',
+        modalCancel: 'Cancel',
+        modalSave: 'Save',
+        toastAdded: 'Event added',
+        months: ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
       }
     };
 
@@ -1098,7 +1317,31 @@
       { name: 'Trier', aliases: ['trier', 'трир'], plz: '54290', lat: 49.7499, lng: 6.6371 },
       { name: 'Koblenz', aliases: ['koblenz', 'кобленц'], plz: '56068', lat: 50.3569, lng: 7.5890 },
       { name: 'Darmstadt', aliases: ['darmstadt', 'дармштадт'], plz: '64283', lat: 49.8728, lng: 8.6512 },
-      { name: 'Paderborn', aliases: ['paderborn', 'падерборн'], plz: '33098', lat: 51.7189, lng: 8.7575 }
+      { name: 'Paderborn', aliases: ['paderborn', 'падерборн'], plz: '33098', lat: 51.7189, lng: 8.7575 },
+      { name: 'Brussel', aliases: ['brussel', 'bruxelles', 'brussels', 'брюссель'], plz: '1000', lat: 50.8503, lng: 4.3517 },
+      { name: 'Antwerpen', aliases: ['antwerpen', 'anvers', 'antwerp', 'антверпен'], plz: '2000', lat: 51.2194, lng: 4.4025 },
+      { name: 'Gent', aliases: ['gent', 'gand', 'ghent', 'гент'], plz: '9000', lat: 51.0543, lng: 3.7174 },
+      { name: 'Brugge', aliases: ['brugge', 'bruges', 'брюгге'], plz: '8000', lat: 51.2093, lng: 3.2247 },
+      { name: 'Liège', aliases: ['liège', 'liege', 'luik', 'льеж', 'льєж'], plz: '4000', lat: 50.6326, lng: 5.5797 },
+      { name: 'Hasselt', aliases: ['hasselt', 'хасселт', 'хассельт'], plz: '3500', lat: 50.9307, lng: 5.3325 },
+      { name: 'Leuven', aliases: ['leuven', 'louvain', 'лёвен', 'левен'], plz: '3000', lat: 50.8798, lng: 4.7005 },
+      { name: 'Mechelen', aliases: ['mechelen', 'malines', 'мехелен'], plz: '2800', lat: 51.0259, lng: 4.4776 },
+      { name: 'Namur', aliases: ['namur', 'namen', 'намюр'], plz: '5000', lat: 50.4674, lng: 4.8720 },
+      { name: 'Charleroi', aliases: ['charleroi', 'шарлеруа'], plz: '6000', lat: 50.4108, lng: 4.4446 },
+      { name: 'Mons', aliases: ['mons', 'монс'], plz: '7000', lat: 50.4542, lng: 3.9567 },
+      { name: 'Oostende', aliases: ['oostende', 'ostende', 'остенде'], plz: '8400', lat: 51.2154, lng: 2.9287 },
+      { name: 'Kortrijk', aliases: ['kortrijk', 'courtrai', 'кортрийк'], plz: '8500', lat: 50.8279, lng: 3.2649 },
+      { name: 'Tongeren', aliases: ['tongeren', 'tongres', 'тонгерен'], plz: '3700', lat: 50.7805, lng: 5.4648 },
+      { name: 'Durbuy', aliases: ['durbuy', 'дюрбюи', 'дюрбюї'], plz: '6940', lat: 50.3522, lng: 5.4564 },
+      { name: 'Eupen', aliases: ['eupen', 'эйпен', 'ойпен'], plz: '4700', lat: 50.6279, lng: 6.0365 },
+      { name: 'Arlon', aliases: ['arlon', 'арлон'], plz: '6700', lat: 49.6836, lng: 5.8167 },
+      { name: 'Luxembourg', aliases: ['luxembourg', 'luxemburg', 'lëtzebuerg', 'люксембург'], plz: '1111', lat: 49.6116, lng: 6.1319 },
+      { name: 'Esch-sur-Alzette', aliases: ['esch-sur-alzette', 'esch', 'эш-сюр-альзетт', 'еш-сюр-альзетт'], plz: '4000', lat: 49.4958, lng: 5.9806 },
+      { name: 'Differdange', aliases: ['differdange', 'differdingen', 'дифферданж'], plz: '4500', lat: 49.5242, lng: 5.8914 },
+      { name: 'Dudelange', aliases: ['dudelange', 'düdelingen', 'дюделанж'], plz: '3400', lat: 49.4806, lng: 6.0875 },
+      { name: 'Echternach', aliases: ['echternach', 'эхтернах'], plz: '6400', lat: 49.8117, lng: 6.4214 },
+      { name: 'Vianden', aliases: ['vianden', 'вианден'], plz: '9400', lat: 49.9350, lng: 6.2089 },
+      { name: 'Ettelbruck', aliases: ['ettelbruck', 'ettelbrück', 'эттельбрюк'], plz: '9000', lat: 49.8475, lng: 6.1042 }
     ];
 
     const STORAGE_KEY_SAVED = 'afisha_nrw_saved_v4';
@@ -1115,6 +1358,8 @@
       if (nav.startsWith('uk')) return 'ua';
       if (nav.startsWith('de')) return 'de';
       if (nav.startsWith('nl')) return 'nl';
+      if (nav.startsWith('fr')) return 'fr';
+      if (nav.startsWith('en')) return 'en';
       return 'ru';
     }
 
@@ -1169,7 +1414,7 @@
       const abs = Math.abs(Number(n)) % 100;
       const last = abs % 10;
       let word = forms[2];
-      if (state.lang === 'de' || state.lang === 'nl') {
+      if (state.lang === 'de' || state.lang === 'nl' || state.lang === 'fr' || state.lang === 'en') {
         word = abs === 1 ? forms[0] : forms[1];
       } else {
         if (abs > 10 && abs < 20) word = forms[2];
@@ -1231,6 +1476,8 @@
       else if (state.lang === 'ua' && ev.title_ua) raw = ev.title_ua;
       else if (state.lang === 'de' && ev.title_de) raw = ev.title_de;
       else if (state.lang === 'nl' && ev.title_nl) raw = ev.title_nl;
+      else if (state.lang === 'fr' && ev.title_fr) raw = ev.title_fr;
+      else if (state.lang === 'en' && ev.title_en) raw = ev.title_en;
       else raw = ev.title || '';
       return raw.replace(/(?<!\bStr)(?<!\bNr)\.$/, '').trim();
     }
@@ -1240,181 +1487,241 @@
         ru: 'Блошиный рынок, винтаж и вещи с рук',
         ua: 'Блошиний ринок, вінтаж та речі з рук',
         de: 'Floh- & Trödelmarkt',
-        nl: 'Rommel- & vlooienmarkt voor tweedehands & curiosa'
+        nl: 'Rommel- & vlooienmarkt voor tweedehands & curiosa',
+        fr: 'Brocante, vide-greniers, vintage et trouvailles d\'occasion',
+        en: 'Flea market, vintage finds and secondhand goods'
       },
       floh_car: {
         ru: 'Автомобильная барахолка и торговля с багажников',
         ua: 'Автомобільна барахолка та торгівля з багажників',
         de: 'Kofferraum- & Drive-in-Flohmarkt',
-        nl: 'Kofferbakmarkt & tweedehands verkoop'
+        nl: 'Kofferbakmarkt & tweedehands verkoop',
+        fr: 'Vide-coffre et brocante en plein air',
+        en: 'Car boot sale and drive-in flea market'
       },
       floh_food: {
         ru: 'Фермерский и гастрономический маркет',
         ua: 'Фермерський та гастрономічний маркет',
         de: 'Bauern-, Genuss- & Streetfood-Markt',
-        nl: 'Streek-, boeren- & foodmarkt'
+        nl: 'Streek-, boeren- & foodmarkt',
+        fr: 'Marché gourmand, produits locaux et street food',
+        en: 'Farmers, gourmet and street-food market'
       },
       floh_collector: {
         ru: 'Ярмарка коллекционеров, редкие вещи и винтаж',
         ua: 'Ярмарок колекціонерів, рідкісні речі та вінтаж',
         de: 'Sammler-, Münzen- & Raritätenbörse',
-        nl: 'Verzamelbeurs, munten & curiosa'
+        nl: 'Verzamelbeurs, munten & curiosa',
+        fr: 'Bourse de collectionneurs, objets rares et curiosités',
+        en: 'Collectors fair, rare items and curiosities'
       },
       xmas_city: {
         ru: 'Несколько рождественских площадок в одном городе — удобно обойти за одну прогулку',
         ua: 'Кілька різдвяних майданчиків в одному місті — зручно обійти за одну прогулянку',
         de: 'Mehrere Weihnachtsmärkte in einer Stadt — ideal für einen gemeinsamen Bummel',
-        nl: 'Meerdere kerstmarkten in één stad — ideaal voor één gezellige wandeling'
+        nl: 'Meerdere kerstmarkten in één stad — ideaal voor één gezellige wandeling',
+        fr: 'Plusieurs marchés de Noël dans la même ville — idéal pour une balade',
+        en: 'Multiple Christmas markets in one city — easy to explore in one walk'
       },
       xmas: {
         ru: 'Рождественская ярмарка, глинтвейн и праздничные сувениры',
         ua: 'Різдвяний ярмарок, глінтвейн та святкові сувеніри',
         de: 'Weihnachtsmarkt mit Glühwein, Ständen & Geschenkideen',
-        nl: 'Kerstmarkt met glühwein, kraampjes en cadeautips'
+        nl: 'Kerstmarkt met glühwein, kraampjes en cadeautips',
+        fr: 'Marché de Noël, vin chaud, chalets et idées cadeaux',
+        en: 'Christmas market with mulled wine, stalls and festive gifts'
       },
       xmas_cave: {
         ru: 'Подземная рождественская ярмарка в пещерах или погребах',
         ua: 'Підземний різдвяний ярмарок у печерах або підземеллях',
         de: 'Weihnachtsmarkt in historischen Grotten & Gewölben',
-        nl: 'Ondergrondse kerstmarkt in grotten & gewelven'
+        nl: 'Ondergrondse kerstmarkt in grotten & gewelven',
+        fr: 'Marché de Noël souterrain dans des grottes ou caves historiques',
+        en: 'Underground Christmas market in historic caves or cellars'
       },
       xmas_medieval: {
         ru: 'Средневековая рождественская ярмарка, ремёсла и угощения',
         ua: 'Середньовічний різдвяний ярмарок, ремесла та частування',
         de: 'Mittelalterlicher & historischer Weihnachtsmarkt',
-        nl: 'Middeleeuwse & historische kerstsfeer met ambachten'
+        nl: 'Middeleeuwse & historische kerstsfeer met ambachten',
+        fr: 'Marché de Noël médiéval, artisanat d\'époque et spécialités',
+        en: 'Medieval & historic Christmas market with traditional crafts'
       },
       xmas_castle: {
         ru: 'Рождественская ярмарка у замка или старинной усадьбы',
         ua: 'Різдвяний ярмарок біля замку або старовинної садиби',
         de: 'Schloss-, Burg- oder Gutshof-Weihnachtsmarkt',
-        nl: 'Kerstmarkt bij een kasteel, abdij of landgoed'
+        nl: 'Kerstmarkt bij een kasteel, abdij of landgoed',
+        fr: 'Marché de Noël au château, à l\'abbaye ou dans un domaine historique',
+        en: 'Christmas market at a castle, abbey or historic estate'
       },
       xmas_forest: {
         ru: 'Лесная рождественская ярмарка с огоньками и глинтвейном',
         ua: 'Лісовий різдвяний ярмарок з вогниками та глінтвейном',
         de: 'Waldweihnacht mit Lichtern, Tannen & Glühwein',
-        nl: 'Sfeervolle bos- & winterkerstmarkt met lichtjes'
+        nl: 'Sfeervolle bos- & winterkerstmarkt met lichtjes',
+        fr: 'Marché de Noël en forêt avec illuminations et vin chaud',
+        en: 'Forest Christmas market with fairy lights and mulled wine'
       },
       xmas_craft: {
         ru: 'Рождественский маркет ремесленников, ручной работы и подарков',
         ua: 'Різдвяний маркет ремісників, ручної роботи та подарунків',
         de: 'Weihnachtlicher Kunsthandwerker- & Geschenkmarkt',
-        nl: 'Kerstmarkt met ambacht, handwerk en cadeaus'
+        nl: 'Kerstmarkt met ambacht, handwerk en cadeaus',
+        fr: 'Marché de Noël artisanal, créations faites main et cadeaux',
+        en: 'Christmas artisan market with handmade crafts and gifts'
       },
       xmas_winter: {
         ru: 'Зимний городок, праздничная иллюминация и сезонные угощения',
         ua: 'Зимове містечко, святкова ілюмінація та сезонні частування',
         de: 'Winterdorf, Lichterzauber & winterliche Gastronomie',
-        nl: 'Winterdorp, lichtjes & winterse gezelligheid'
+        nl: 'Winterdorp, lichtjes & winterse gezelligheid',
+        fr: 'Village d\'hiver, illuminations féeriques et spécialités de saison',
+        en: 'Winter village, festive lights and seasonal treats'
       },
       xmas_music: {
         ru: 'Рождественский музыкальный вечер, песни и глинтвейн',
         ua: 'Різдвяний музичний вечір, пісні та глінтвейн',
         de: 'Advents- & Weihnachtsmusik mit Glühwein & Plätzchen',
-        nl: 'Kerstmuziek & optredens met glühwein en lekkernijen'
+        nl: 'Kerstmuziek & optredens met glühwein en lekkernijen',
+        fr: 'Soirée musicale de Noël, chants et vin chaud',
+        en: 'Festive Christmas music, carols and mulled wine'
       },
       fair: {
         ru: 'Городская ярмарка, аттракционы и праздничная торговля',
         ua: 'Міський ярмарок, атракціони та святкова торгівля',
         de: 'Stadt- & Jahrmarkt mit buntem Marktbetrieb',
-        nl: 'Jaarmarkt, braderie en gezellige kramen'
+        nl: 'Jaarmarkt, braderie en gezellige kramen',
+        fr: 'Foire de ville, braderie, animations et stands',
+        en: 'Town fair, street stalls and festive atmosphere'
       },
       fair_craft: {
         ru: 'Ярмарка мастеров, искусства и авторских изделий',
         ua: 'Ярмарок майстрів, мистецтва та авторських виробів',
         de: 'Kunst-, Kreativ- & Handwerkermarkt',
-        nl: 'Kunst-, creatie- & makersmarkt'
+        nl: 'Kunst-, creatie- & makersmarkt',
+        fr: 'Marché d\'art, de créateurs et d\'artisanat',
+        en: 'Arts, makers and handmade craft fair'
       },
       fair_food: {
         ru: 'Гастрономическая ярмарка, уличная еда и локальные продукты',
         ua: 'Гастрономічний ярмарок, вулична їжа та локальні продукти',
         de: 'Genuss-, Bauern- & Streetfood-Markt',
-        nl: 'Food-, streek- & boerenmarkt'
+        nl: 'Food-, streek- & boerenmarkt',
+        fr: 'Foire gastronomique, street food et produits du terroir',
+        en: 'Food festival, street food and regional specialties'
       },
       fair_kram: {
         ru: 'Традиционная торговая ярмарка с уличными рядами',
         ua: 'Традиційний торговий ярмарок з вуличними рядами',
         de: 'Traditioneller Kram- & Jahrmarkt',
-        nl: 'Traditionele jaarmarkt & braderie'
+        nl: 'Traditionele jaarmarkt & braderie',
+        fr: 'Grande braderie et foire commerciale traditionnelle',
+        en: 'Traditional street fair and open-air market'
       },
       carnival: {
         ru: 'Карнавальное шествие, костюмы и уличный праздник',
         ua: 'Карнавальна хода, костюми та вуличне свято',
         de: 'Karnevalsumzug & Straßenkarneval',
-        nl: 'Carnavalsoptocht, kostuums en straatfeest'
+        nl: 'Carnavalsoptocht, kostuums en straatfeest',
+        fr: 'Cortège de carnaval, déguisements et fête de rue',
+        en: 'Carnival parade, costumes and street celebration'
       },
       women: {
         ru: 'Женский маркет одежды, обуви и аксессуаров',
         ua: 'Жіночий маркет одягу, взуття та аксесуарів',
         de: 'Mädels- & Modeflohmarkt für Kleidung & Accessoires',
-        nl: 'Kleding- & modebeurs voor dames en accessoires'
+        nl: 'Kleding- & modebeurs voor dames en accessoires',
+        fr: 'Vide-dressing féminin : vêtements, chaussures et accessoires',
+        en: 'Women\'s fashion flea market for clothes and accessories'
       },
       kids: {
         ru: 'Детский базар одежды, игрушек и колясок',
         ua: 'Дитячий базар одягу, іграшок та візочків',
         de: 'Kinder- & Babybasar für Kleidung & Spielzeug',
-        nl: 'Kinderkleding- & speelgoedbeurs'
+        nl: 'Kinderkleding- & speelgoedbeurs',
+        fr: 'Bourse aux jouets, vêtements enfants et puériculture',
+        en: 'Kids & baby market for clothes, toys and strollers'
       },
       model: {
         ru: 'Ярмарка моделей железных дорог и коллекционных игрушек',
         ua: 'Ярмарок моделей залізниць та колекційних іграшок',
         de: 'Modellbahn- & Spielzeugbörse für Sammler',
-        nl: 'Modelspoor- & verzamelaarsbeurs'
+        nl: 'Modelspoor- & verzamelaarsbeurs',
+        fr: 'Bourse de modélisme ferroviaire et jouets de collection',
+        en: 'Model train, die-cast and collectible toy fair'
       },
       vinyl: {
         ru: 'Ярмарка виниловых пластинок, комиксов и медиа',
         ua: 'Ярмарок вінілових платівок, коміксів та медіа',
         de: 'Schallplatten-, Vinyl- & Medienbörse',
-        nl: 'Platen-, vinyl- & mediabeurs'
+        nl: 'Platen-, vinyl- & mediabeurs',
+        fr: 'Bourse aux vinyles, disques, BD et médias',
+        en: 'Vinyl records, comics and media collectors fair'
       },
       books: {
         ru: 'Книжная ярмарка и букинистический рынок',
         ua: 'Книжковий ярмарок та букіністичний ринок',
         de: 'Bücher- & Antiquariatsmarkt',
-        nl: 'Boeken- & antiquariaatsmarkt'
+        nl: 'Boeken- & antiquariaatsmarkt',
+        fr: 'Marché aux livres, bouquinistes et éditions anciennes',
+        en: 'Book market and antique book fair'
       },
       design: {
         ru: 'Маркет дизайна, хендмейда и авторских изделий',
         ua: 'Маркет дизайну, хендмейду та авторських виробів',
         de: 'Design- & Kunsthandwerkermarkt',
-        nl: 'Design- & kunstnijverheidsmarkt'
+        nl: 'Design- & kunstnijverheidsmarkt',
+        fr: 'Marché de design, fait main et créations originales',
+        en: 'Design, handmade and independent makers market'
       },
       night: {
         ru: 'Вечерний блошиный рынок с музыкой и стритфудом',
         ua: 'Вечірній блошиний ринок з музикою та стрітфудом',
         de: 'Nacht- & Abendflohmarkt mit Musik & Streetfood',
-        nl: 'Avondrommelmarkt met muziek en streetfood'
+        nl: 'Avondrommelmarkt met muziek en streetfood',
+        fr: 'Brocante nocturne avec musique et street food',
+        en: 'Night flea market with music and street food'
       },
       antik: {
         ru: 'Ярмарка антиквариата, винтажа и редких вещей',
         ua: 'Ярмарок антикваріату, вінтажу та рідкісних речей',
         de: 'Antik- & Sammlermarkt',
-        nl: 'Antiek-, brocante- & curiosamarkt'
+        nl: 'Antiek-, brocante- & curiosamarkt',
+        fr: 'Marché d\'antiquités, brocante et objets rares',
+        en: 'Antiques, vintage and collectibles market'
       },
       farmers: {
         ru: 'Фермерский и региональный рынок: свежие продукты от местных хозяйств',
         ua: 'Фермерський та регіональний ринок: свіжі продукти від місцевих господарств',
         de: 'Bauern- & Regionalmarkt mit frischen Produkten direkt vom Hof',
-        nl: 'Boeren- & streekmarkt met verse producten van lokale makers'
+        nl: 'Boeren- & streekmarkt met verse producten van lokale makers',
+        fr: 'Marché fermier et du terroir : produits frais en direct des producteurs',
+        en: 'Farmers & regional market with fresh local produce'
       },
       farmers_weekly: {
         ru: 'Еженедельный городской рынок: свежие овощи, фрукты, сыр, хлеб и локальные продукты',
         ua: 'Щотижневий міський ринок: свіжі овочі, фрукти, сир, хліб та локальні продукти',
         de: 'Wochenmarkt mit frischem Obst, Gemüse, Käse, Brot & regionalen Spezialitäten',
-        nl: 'Weekmarkt met verse groenten, fruit, kaas, brood en streekproducten'
+        nl: 'Weekmarkt met verse groenten, fruit, kaas, brood en streekproducten',
+        fr: 'Marché hebdomadaire : fruits, légumes frais, fromages, pain et produits locaux',
+        en: 'Weekly town market with fresh produce, cheese, bread and local goods'
       },
       craft: {
         ru: 'Ярмарка ремесленников, хендмейда и авторских изделий',
         ua: 'Ярмарок ремісників, хендмейду та авторських виробів',
         de: 'Kunsthandwerker-, Kreativ- & Handwerkermarkt',
-        nl: 'Ambachts-, kunst- & creatieve markt met handwerk'
+        nl: 'Ambachts-, kunst- & creatieve markt met handwerk',
+        fr: 'Marché artisanal, fait main et créations locales',
+        en: 'Artisan, handmade and local crafts market'
       },
       craft_pottery: {
         ru: 'Ярмарка керамики, гончарного искусства и ручной работы',
         ua: 'Ярмарок кераміки, гончарного мистецтва та ручної роботи',
         de: 'Töpfer-, Keramik- & Kunsthandwerkermarkt',
-        nl: 'Keramiek-, pottenbakkers- & ambachtsmarkt'
+        nl: 'Keramiek-, pottenbakkers- & ambachtsmarkt',
+        fr: 'Marché potier, céramique et artisanat d\'art',
+        en: 'Pottery, ceramics and artisan craft market'
       }
     };
 
@@ -1422,7 +1729,9 @@
       ru: { indoor: 'в помещении', free: 'вход свободный', org: 'орг.: ' },
       ua: { indoor: 'у приміщенні', free: 'вхід вільний', org: 'орг.: ' },
       de: { indoor: 'überdacht', free: 'Eintritt frei', org: 'Veranstalter: ' },
-      nl: { indoor: 'overdekt', free: 'gratis entree', org: 'organisatie: ' }
+      nl: { indoor: 'overdekt', free: 'gratis entree', org: 'organisatie: ' },
+      fr: { indoor: 'couvert', free: 'entrée gratuite', org: 'org. : ' },
+      en: { indoor: 'indoor', free: 'free entry', org: 'org.: ' }
     };
 
     function getFallbackDescription(ev) {
@@ -1451,6 +1760,8 @@
       else if (state.lang === 'ua' && ev.description_ua) rawDesc = ev.description_ua;
       else if (state.lang === 'de' && ev.description_de) rawDesc = ev.description_de;
       else if (state.lang === 'nl' && ev.description_nl) rawDesc = ev.description_nl;
+      else if (state.lang === 'fr' && ev.description_fr) rawDesc = ev.description_fr;
+      else if (state.lang === 'en' && ev.description_en) rawDesc = ev.description_en;
       else rawDesc = ev.description || '';
 
       rawDesc = rawDesc
@@ -1506,7 +1817,8 @@
     }
 
     function parseLocationParts(ev) {
-      const flag = (ev.country || 'DE').toUpperCase() === 'NL' ? '🇳🇱' : '🇩🇪';
+      const COUNTRY_FLAGS = { DE: '🇩🇪', NL: '🇳🇱', BE: '🇧🇪', LU: '🇱🇺' };
+      const flag = COUNTRY_FLAGS[(ev.country || 'DE').toUpperCase()] || '🇩🇪';
       const city = (ev.city || '').trim();
       let venue = (ev.venue || '').trim();
       venue = venue.split(/\s+(?:ab\s+\d|Veranstalter\b|\d{2}\.\d{2}\.20\d{2})/i)[0].trim();
@@ -1518,8 +1830,8 @@
       if (city) {
         const escCity = escapeRegExp(city);
         const cleanedDetail = venue
-          .replace(new RegExp(`(?:,\\s*)?(?:\\b\\d{4,5}(?:\\s?[A-Z]{2})?\\s+)?${escCity}\\b`, 'ig'), '')
-          .replace(/^\s*\d{4,5}(?:\s?[A-Z]{2})?\s*$/, '')
+          .replace(new RegExp(`(?:,\\s*)?(?:\\b(?:L-)?\\d{4,5}(?:\\s?[A-Z]{2})?\\s+)?${escCity}\\b`, 'ig'), '')
+          .replace(/^\s*(?:L-)?\d{4,5}(?:\s?[A-Z]{2})?\s*$/, '')
           .replace(/^[\s,\-—·]+|[\s,\-—·]+$/g, '')
           .trim();
         if (cleanedDetail && cleanedDetail.toLowerCase() !== city.toLowerCase()) {
@@ -1573,7 +1885,8 @@
       const city = (ev.city || '').trim();
       const venue = (ev.venue || ev.address || '').trim();
       const loc = parseLocationParts(ev);
-      const countrySuffix = (ev.country || 'DE').toUpperCase() === 'NL' ? 'Netherlands' : 'Germany';
+      const COUNTRY_NAMES = { DE: 'Germany', NL: 'Netherlands', BE: 'Belgium', LU: 'Luxembourg' };
+      const countrySuffix = COUNTRY_NAMES[(ev.country || 'DE').toUpperCase()] || 'Germany';
       if (isCityXmasGroup(ev)) {
         const centerDest = [venue || city, countrySuffix].filter(Boolean).join(', ');
         return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(centerDest || `${ev.lat},${ev.lng}`)}`;
@@ -2114,10 +2427,26 @@
       });
       syncRadiusUI();
 
-      const countryMap = { all: 'countryAll', DE: 'countryDE', NL: 'countryNL' };
-      document.querySelectorAll('.country-btn').forEach((btn) => {
-        btn.textContent = t(countryMap[btn.dataset.country]);
-      });
+      const countryMap = { all: 'countryAll', DE: 'countryDE', NL: 'countryNL', BE: 'countryBE', LU: 'countryLU' };
+      const countrySel = document.getElementById('countrySelect');
+      if (countrySel) {
+        countrySel.setAttribute('aria-label', t('filterGroupCountry'));
+        const existingVals = new Set(Array.from(countrySel.options).map((o) => o.value));
+        const extraCodes = Array.from(new Set(
+          state.events
+            .map((ev) => String(ev.country || 'DE').toUpperCase())
+            .filter((cc) => cc && !existingVals.has(cc))
+        )).sort();
+        extraCodes.forEach((cc) => {
+          const opt = document.createElement('option');
+          opt.value = cc;
+          opt.textContent = cc;
+          countrySel.appendChild(opt);
+        });
+        Array.from(countrySel.options).forEach((opt) => {
+          if (countryMap[opt.value]) opt.textContent = t(countryMap[opt.value]);
+        });
+      }
 
       const periodMap = { all: 'periodAll', today: 'periodToday', weekend: 'periodWeekend', '7d': 'period7d', '30d': 'period30d' };
       document.querySelectorAll('.period-btn').forEach((btn) => {
@@ -2218,7 +2547,11 @@
       if (summaryEl) {
         const names = [];
         const lbl = (sel) => { const b = document.querySelector(sel); return b ? b.textContent.replace(/\s+/g, ' ').trim() : ''; };
-        if (state.countryFilter !== 'all') names.push(lbl(`.country-btn[data-country="${state.countryFilter}"]`));
+        if (state.countryFilter !== 'all') {
+          const cSel = document.getElementById('countrySelect');
+          const cOpt = cSel ? Array.from(cSel.options).find((o) => o.value === state.countryFilter) : null;
+          if (cOpt) names.push(cOpt.textContent.replace(/\s+/g, ' ').trim());
+        }
         if (state.periodFilter !== 'all') names.push(lbl(`.period-btn[data-period="${state.periodFilter}"]`));
         if (state.dayFilter !== 'all') names.push(lbl(`.day-btn[data-day="${state.dayFilter}"]`));
         if (state.indoorOnly) names.push(lbl('#btnIndoorToggle'));
@@ -2229,7 +2562,7 @@
       syncRadiusUI();
 
       document.body.dataset.country = state.countryFilter;
-      const themeColors = { all: '#16181f', DE: '#060608', NL: '#53131f' };
+      const themeColors = { all: '#16181f', DE: '#060608', NL: '#53131f', BE: '#07080b', LU: '#591722' };
       const activeThemeColor = themeColors[state.countryFilter] || '#16181f';
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta && themeMeta.getAttribute('content') !== activeThemeColor) {
@@ -2237,12 +2570,11 @@
       }
       document.documentElement.style.backgroundColor = activeThemeColor;
 
-      document.querySelectorAll('.country-btn').forEach((btn) => {
-        const active = btn.dataset.country === state.countryFilter;
-        btn.className = active
-          ? 'country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition bg-orange-500/20 text-orange-300 border-orange-500'
-          : 'country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-600';
-      });
+      const countrySel = document.getElementById('countrySelect');
+      if (countrySel) {
+        if (countrySel.value !== state.countryFilter) countrySel.value = state.countryFilter;
+        countrySel.classList.toggle('mr-cat-select-active', state.countryFilter !== 'all');
+      }
 
       document.querySelectorAll('.period-btn').forEach((btn) => {
         const active = btn.dataset.period === state.periodFilter;
@@ -2524,7 +2856,7 @@
       }
 
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=de,nl&q=${encodeURIComponent(query)}`);
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=de,nl,be,lu&q=${encodeURIComponent(query)}`);
         const data = await res.json();
         if (data && data.length > 0) {
           const settlementTypes = new Set(['city', 'town', 'village', 'municipality', 'borough', 'suburb', 'hamlet']);
@@ -2630,10 +2962,8 @@
         renderAll();
       });
 
-      document.getElementById('countryFilterButtons').addEventListener('click', (e) => {
-        const btn = e.target.closest('.country-btn');
-        if (!btn) return;
-        const nextCountry = btn.dataset.country;
+      document.getElementById('countrySelect').addEventListener('change', (e) => {
+        const nextCountry = e.target.value || 'all';
         state.countryFilter = nextCountry;
         state.visibleLimit = 60;
         if (nextCountry === 'all') {
@@ -2748,7 +3078,7 @@
         const todayIso = toIsoLocal(new Date());
         const customEv = {
           id: 'ev-custom-' + Date.now(),
-          country: state.center.lng < 6.0 && state.center.lat > 50.7 ? 'NL' : 'DE',
+          country: (state.center.lat >= 49.42 && state.center.lat <= 50.20 && state.center.lng >= 5.72 && state.center.lng <= 6.55) ? 'LU' : (state.center.lat >= 49.45 && state.center.lat <= 51.45 && state.center.lng >= 2.50 && state.center.lng <= 6.05 && !(state.center.lat > 51.25 && state.center.lng > 4.60)) ? 'BE' : (state.center.lng < 6.0 && state.center.lat > 50.7 ? 'NL' : 'DE'),
           title: document.getElementById('newTitle').value.trim(),
           category: document.getElementById('newCategory').value,
           city: state.center.name,
