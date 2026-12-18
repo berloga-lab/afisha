@@ -185,9 +185,50 @@
       background-color: #16181f;
       color: #f8fafc;
     }
-    .mr-scroll-mask {
-      -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-      mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    .mr-cat-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: rgba(12, 14, 20, 0.44);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+      border-color: rgba(255, 255, 255, 0.15);
+      -webkit-backdrop-filter: blur(14px) saturate(125%);
+      backdrop-filter: blur(14px) saturate(125%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+    .mr-cat-select.mr-cat-select-active {
+      background-color: rgba(249, 115, 22, 0.18);
+      border-color: rgba(251, 146, 60, 0.72);
+    }
+    .mr-cat-select.mr-cat-select-muted {
+      opacity: 0.78;
+    }
+    .mr-cat-select option {
+      background-color: #16181f;
+      color: #f8fafc;
+    }
+    .mr-view-switcher {
+      background-color: rgba(12, 14, 20, 0.46);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border-color: rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(16px) saturate(125%);
+      backdrop-filter: blur(16px) saturate(125%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    .mr-view-tab-active {
+      background-color: rgba(249, 115, 22, 0.26);
+      background-image: linear-gradient(180deg, rgba(251, 146, 60, 0.24), rgba(234, 88, 12, 0.18));
+      border-color: rgba(251, 146, 60, 0.68);
+      color: #fff7ed;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .mr-view-tab-idle {
+      background: transparent;
+      border-color: transparent;
+      color: #cbd5e1;
+    }
+    .mr-view-tab-idle:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.05);
     }
     .mr-glass-panel {
       background-color: rgba(12, 14, 20, 0.44) !important;
@@ -234,8 +275,6 @@
       border-color: rgba(255, 255, 255, 0.16) !important;
     }
     .cat-tab.bg-slate-900,
-    #btnViewList.bg-slate-900,
-    #btnViewMap.bg-slate-900,
     #btnShowMoreEvents {
       background-color: rgba(12, 14, 20, 0.42) !important;
       border-color: rgba(255, 255, 255, 0.13) !important;
@@ -281,9 +320,13 @@
           id="btnShareApp"
           type="button"
           title="Поделиться"
-          class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-bold transition shrink-0 flex items-center gap-1"
+          class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-bold transition shrink-0 flex items-center gap-1.5"
         >
-          <span>📤</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
           <span id="shareBtnText" class="hidden sm:inline">Поделиться</span>
         </button>
 
@@ -300,33 +343,28 @@
 
   <main class="max-w-3xl w-full mx-auto px-3.5 py-3 flex-1 space-y-3">
 
-    <!-- ГОРИЗОНТАЛЬНОЕ МЕНЮ КАТЕГОРИЙ -->
+    <!-- КАТЕГОРИИ: ИЗБРАННОЕ + ВЫПАДАЮЩИЙ СПИСОК -->
     <div id="categoryTabs" class="flex items-center gap-2">
-      <button type="button" data-cat="saved" aria-label="Поедем" class="cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
-        <span class="text-sm">⭐</span>
-        <span data-i18n="catSaved" class="hidden sm:inline">Поедем</span>
+      <button id="btnSavedTab" type="button" data-cat="saved" aria-label="Поедем" class="cat-tab shrink-0 whitespace-nowrap py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
+        <span class="text-sm leading-none">⭐</span>
+        <span data-i18n="catSaved">Поедем</span>
         <span id="savedCountBadge" class="px-1.5 py-0.5 text-[10px] leading-none rounded-full bg-amber-400 text-slate-950 font-extrabold">0</span>
       </button>
       <div class="relative min-w-0 flex-1">
-    <nav id="categoryScroller" class="mr-scroll-mask flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 pr-8">
-      <button type="button" data-cat="all" class="cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
-        <span class="text-sm">📌</span>
-        <span data-i18n="catAll">Все</span>
-      </button>
-      <button type="button" data-cat="flohmarkt" class="cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
-        <span class="text-sm">🛍️</span>
-        <span data-i18n="catFlohmarkt">Барахолки</span>
-      </button>
-      <button type="button" data-cat="christmas" class="cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
-        <span class="text-sm">🎄</span>
-        <span data-i18n="catChristmas">Рождество</span>
-      </button>
-      <button type="button" data-cat="fair" class="cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
-        <span class="text-sm">🎪</span>
-        <span data-i18n="catFair">Ярмарки</span>
-      </button>
-
-    </nav>
+        <select
+          id="categorySelect"
+          aria-label="Категория"
+          class="mr-cat-select w-full py-2.5 pl-3.5 pr-9 rounded-2xl text-xs sm:text-sm font-bold text-slate-100 border outline-none transition cursor-pointer truncate"
+        >
+          <option value="saved" hidden>📌 Все категории</option>
+          <option value="all">📌 Все категории</option>
+          <option value="flohmarkt">🛍️ Барахолки</option>
+          <option value="christmas">🎄 Рождество</option>
+          <option value="fair">🎪 Ярмарки</option>
+        </select>
+        <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-300" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
       </div>
     </div>
 
@@ -353,9 +391,13 @@
           id="btnLocateMe"
           type="button"
           title="Моё местоположение"
-          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm transition shrink-0"
+          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 transition shrink-0 flex items-center justify-center"
         >
-          🎯
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+            <circle cx="12" cy="12" r="7" stroke-opacity="0.55"/>
+          </svg>
         </button>
       </div>
 
@@ -377,7 +419,14 @@
           aria-controls="advancedFiltersPanel"
           class="px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 bg-slate-950 text-slate-200 border-slate-700 hover:border-slate-500"
         >
-          <span>⚙️</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <circle cx="9" cy="6" r="2" fill="currentColor"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <circle cx="15" cy="12" r="2" fill="currentColor"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+            <circle cx="11" cy="18" r="2" fill="currentColor"/>
+          </svg>
           <span id="filtersBtnText">Фильтры</span>
           <span id="activeFiltersBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] leading-none font-extrabold bg-orange-500 text-white">0</span>
           <span id="filtersChevron" class="text-[10px] text-slate-400 ml-0.5">▾</span>
@@ -404,82 +453,104 @@
       <div id="filtersSummary" class="hidden text-[11px] font-semibold text-orange-300/90 truncate"></div>
 
       <!-- СВОРАЧИВАЕМАЯ ПАНЕЛЬ ДОПОЛНИТЕЛЬНЫХ ФИЛЬТРОВ -->
-      <div id="advancedFiltersPanel" class="hidden pt-2.5 border-t border-slate-800 space-y-2.5">
-        <!-- Ползунок радиуса (внутри панели, чтобы свёрнутый экран был компактным) -->
-        <div class="flex items-center gap-2">
-          <span class="text-[11px] font-bold text-slate-500 shrink-0">5</span>
-          <input
-            id="radiusRange"
-            type="range"
-            min="5"
-            max="150"
-            step="5"
-            value="35"
-            autocomplete="off"
-            class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer transition-opacity"
-          />
-          <span class="text-[11px] font-bold text-slate-500 shrink-0">150</span>
-        </div>
-        <!-- Быстрые пресеты радиуса -->
-        <div id="quickRadiusButtons" class="flex flex-wrap gap-1.5">
-          <button type="button" data-radius="15" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">15 км</button>
-          <button type="button" data-radius="35" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">35 км</button>
-          <button type="button" data-radius="60" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">60 км</button>
-          <button type="button" data-radius="100" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">100 км</button>
-          <button type="button" data-radius="999" id="btnRadiusAll" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Без лимита</button>
-        </div>
-
-        <!-- Фильтр по странам -->
-        <div id="countryFilterButtons" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/70">
-          <button type="button" data-country="all" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🌍 Все страны</button>
-          <button type="button" data-country="DE" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🇩🇪 Германия</button>
-          <button type="button" data-country="NL" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🇳🇱 Нидерланды</button>
+      <div id="advancedFiltersPanel" class="hidden pt-2.5 border-t border-slate-800 space-y-3">
+        <!-- Группа: Радиус -->
+        <div class="space-y-1.5">
+          <div data-i18n="filterGroupRadius" class="text-[10px] font-bold uppercase tracking-wider text-slate-400/80 pl-0.5">Радиус</div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold text-slate-500 shrink-0">5</span>
+            <input
+              id="radiusRange"
+              type="range"
+              min="5"
+              max="150"
+              step="5"
+              value="35"
+              autocomplete="off"
+              class="w-full h-1.5 bg-slate-800 rounded-lg cursor-pointer transition-opacity"
+            />
+            <span class="text-[11px] font-bold text-slate-500 shrink-0">150</span>
+          </div>
+          <div id="quickRadiusButtons" class="flex flex-wrap gap-1.5">
+            <button type="button" data-radius="15" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">15 км</button>
+            <button type="button" data-radius="35" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">35 км</button>
+            <button type="button" data-radius="60" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">60 км</button>
+            <button type="button" data-radius="100" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">100 км</button>
+            <button type="button" data-radius="999" id="btnRadiusAll" class="radius-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Без лимита</button>
+          </div>
         </div>
 
-        <!-- Фильтр по периоду дат -->
-        <div id="periodFilterButtons" class="flex flex-wrap items-center gap-1.5">
-          <button type="button" data-period="all" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Все даты</button>
-          <button type="button" data-period="today" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Сегодня</button>
-          <button type="button" data-period="weekend" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Эти выходные</button>
-          <button type="button" data-period="7d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">7 дней</button>
-          <button type="button" data-period="30d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">30 дней</button>
+        <!-- Группа: Страна -->
+        <div class="space-y-1.5 pt-2 border-t border-white/10">
+          <div data-i18n="filterGroupCountry" class="text-[10px] font-bold uppercase tracking-wider text-slate-400/80 pl-0.5">Страна</div>
+          <div id="countryFilterButtons" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-country="all" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🌍 Все страны</button>
+            <button type="button" data-country="DE" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🇩🇪 Германия</button>
+            <button type="button" data-country="NL" class="country-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">🇳🇱 Нидерланды</button>
+          </div>
         </div>
 
-        <!-- Фильтры дней недели + Крытые -->
-        <div id="regularFilters" class="flex flex-wrap items-center gap-1.5">
-          <button type="button" data-day="all" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Все дни</button>
-          <button type="button" data-day="sat" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Сб</button>
-          <button type="button" data-day="sun" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Вс</button>
-          <button type="button" data-day="weekday" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Будни</button>
+        <!-- Группа: Период -->
+        <div class="space-y-1.5 pt-2 border-t border-white/10">
+          <div data-i18n="filterGroupPeriod" class="text-[10px] font-bold uppercase tracking-wider text-slate-400/80 pl-0.5">Период</div>
+          <div id="periodFilterButtons" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-period="all" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Все даты</button>
+            <button type="button" data-period="today" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Сегодня</button>
+            <button type="button" data-period="weekend" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Эти выходные</button>
+            <button type="button" data-period="7d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">7 дней</button>
+            <button type="button" data-period="30d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">30 дней</button>
+          </div>
+        </div>
 
-          <button
-            id="btnIndoorToggle"
-            type="button"
-            class="px-3 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1"
-          >
-            <span>🏠</span>
-            <span id="indoorBtnText">Крытые</span>
-          </button>
+        <!-- Группа: Дни и формат -->
+        <div class="space-y-1.5 pt-2 border-t border-white/10">
+          <div data-i18n="filterGroupDays" class="text-[10px] font-bold uppercase tracking-wider text-slate-400/80 pl-0.5">Дни и формат</div>
+          <div id="regularFilters" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-day="all" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Все дни</button>
+            <button type="button" data-day="sat" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Сб</button>
+            <button type="button" data-day="sun" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Вс</button>
+            <button type="button" data-day="weekday" class="day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">Будни</button>
+
+            <button
+              id="btnIndoorToggle"
+              type="button"
+              class="px-3 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1"
+            >
+              <span>🏠</span>
+              <span id="indoorBtnText">Крытые</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ПЕРЕКЛЮЧАТЕЛЬ СПИСОК / НА КАРТЕ -->
-    <section class="grid grid-cols-2 gap-2">
+    <section class="mr-view-switcher grid grid-cols-2 gap-1 p-1 rounded-2xl border">
       <button
         id="btnViewList"
         type="button"
-        class="py-2.5 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap"
+        class="py-2 px-2.5 rounded-xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap"
       >
-        <span>📋</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"/>
+          <line x1="8" y1="12" x2="21" y2="12"/>
+          <line x1="8" y1="18" x2="21" y2="18"/>
+          <circle cx="3.5" cy="6" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="3.5" cy="12" r="1" fill="currentColor" stroke="none"/>
+          <circle cx="3.5" cy="18" r="1" fill="currentColor" stroke="none"/>
+        </svg>
         <span><span id="viewListLabel">Список</span> (<span id="countListBtn">0</span>)</span>
       </button>
       <button
         id="btnViewMap"
         type="button"
-        class="py-2.5 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap"
+        class="py-2 px-2.5 rounded-xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap"
       >
-        <span>🗺️</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+          <line x1="9" y1="3" x2="9" y2="18"/>
+          <line x1="15" y1="6" x2="15" y2="21"/>
+        </svg>
         <span><span id="viewMapLabel">На карте</span> (<span id="countMapBtn">0</span>)</span>
       </button>
     </section>
@@ -566,10 +637,16 @@
         loadingDb: 'Загрузка базы...',
         sourcePrefix: 'Источник:',
         catAll: 'Все',
+        catAllOpt: 'Все категории',
+        catSelectLabel: 'Категория',
         catFlohmarkt: 'Барахолки',
         catChristmas: 'Рождество',
         catFair: 'Ярмарки',
         catSaved: 'Поедем',
+        filterGroupRadius: 'Радиус',
+        filterGroupCountry: 'Страна',
+        filterGroupPeriod: 'Период',
+        filterGroupDays: 'Дни и формат',
         cityPlaceholder: 'Город или индекс PLZ...',
         findBtn: 'Найти',
         locateTitle: 'Моё местоположение',
@@ -639,10 +716,16 @@
         loadingDb: 'Завантаження бази...',
         sourcePrefix: 'Джерело:',
         catAll: 'Всі',
+        catAllOpt: 'Усі категорії',
+        catSelectLabel: 'Категорія',
         catFlohmarkt: 'Барахолки',
         catChristmas: 'Різдво',
         catFair: 'Ярмарки',
         catSaved: 'Поїдемо',
+        filterGroupRadius: 'Радіус',
+        filterGroupCountry: 'Країна',
+        filterGroupPeriod: 'Період',
+        filterGroupDays: 'Дні та формат',
         cityPlaceholder: 'Місто або індекс PLZ...',
         findBtn: 'Знайти',
         locateTitle: 'Моє місцезнаходження',
@@ -712,10 +795,16 @@
         loadingDb: 'Daten werden geladen...',
         sourcePrefix: 'Quelle:',
         catAll: 'Alle',
+        catAllOpt: 'Alle Kategorien',
+        catSelectLabel: 'Kategorie',
         catFlohmarkt: 'Flohmärkte',
         catChristmas: 'Weihnachten',
         catFair: 'Jahrmärkte',
         catSaved: 'Merkliste',
+        filterGroupRadius: 'Umkreis',
+        filterGroupCountry: 'Land',
+        filterGroupPeriod: 'Zeitraum',
+        filterGroupDays: 'Tage & Format',
         cityPlaceholder: 'Stadt oder PLZ...',
         findBtn: 'Suchen',
         locateTitle: 'Mein Standort',
@@ -785,10 +874,16 @@
         loadingDb: 'Gegevens laden...',
         sourcePrefix: 'Bron:',
         catAll: 'Alles',
+        catAllOpt: 'Alle categorieën',
+        catSelectLabel: 'Categorie',
         catFlohmarkt: 'Rommelmarkt',
         catChristmas: 'Kerst',
         catFair: 'Jaarmarkt',
         catSaved: 'Bewaard',
+        filterGroupRadius: 'Straal',
+        filterGroupCountry: 'Land',
+        filterGroupPeriod: 'Periode',
+        filterGroupDays: 'Dagen & type',
         cityPlaceholder: 'Stad of postcode...',
         findBtn: 'Zoek',
         locateTitle: 'Mijn locatie',
@@ -983,6 +1078,7 @@
       radiusAutoExpanded: false,
       filtersOpen: false,
       category: 'all',
+      lastListCategory: 'all',
       countryFilter: 'all',
       periodFilter: 'all',
       dayFilter: 'all',
@@ -1939,6 +2035,21 @@
       document.getElementById('btnCancelAdd').textContent = t('modalCancel');
       document.getElementById('btnSubmitAdd').textContent = t('modalSave');
 
+      const catSel = document.getElementById('categorySelect');
+      if (catSel) {
+        catSel.setAttribute('aria-label', t('catSelectLabel'));
+        const optLabels = {
+          saved: `📌 ${t('catAllOpt')}`,
+          all: `📌 ${t('catAllOpt')}`,
+          flohmarkt: `🛍️ ${t('catFlohmarkt')}`,
+          christmas: `🎄 ${t('catChristmas')}`,
+          fair: `🎪 ${t('catFair')}`
+        };
+        Array.from(catSel.options).forEach((opt) => {
+          if (optLabels[opt.value]) opt.textContent = optLabels[opt.value];
+        });
+      }
+
       const langSel = document.getElementById('langSelect');
       if (langSel && langSel.value !== state.lang) {
         langSel.value = state.lang;
@@ -1952,12 +2063,21 @@
       document.getElementById('countListBtn').textContent = filteredCount;
       document.getElementById('countMapBtn').textContent = filteredCount;
 
-      document.querySelectorAll('.cat-tab').forEach((btn) => {
-        const active = btn.dataset.cat === state.category;
-        btn.className = active
-          ? 'cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition bg-orange-500 text-white border-orange-400 shadow-sm'
-          : 'cat-tab shrink-0 whitespace-nowrap py-2 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700';
-      });
+      const savedBtn = document.getElementById('btnSavedTab');
+      if (savedBtn) {
+        const savedActive = state.category === 'saved';
+        savedBtn.className = savedActive
+          ? 'cat-tab shrink-0 whitespace-nowrap py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition bg-orange-500 text-white border-orange-400 shadow-sm'
+          : 'cat-tab shrink-0 whitespace-nowrap py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition bg-slate-900 text-slate-200 border-slate-800 hover:border-slate-600';
+        savedBtn.setAttribute('aria-pressed', String(savedActive));
+      }
+      const catSel = document.getElementById('categorySelect');
+      if (catSel) {
+        const targetVal = state.category === 'saved' ? 'saved' : state.category;
+        if (catSel.value !== targetVal) catSel.value = targetVal;
+        catSel.classList.toggle('mr-cat-select-active', state.category !== 'all' && state.category !== 'saved');
+        catSel.classList.toggle('mr-cat-select-muted', state.category === 'saved');
+      }
 
       const activeExtraCount = getActiveExtraFilterCount();
       const filtersPanel = document.getElementById('advancedFiltersPanel');
@@ -1998,6 +2118,13 @@
       syncRadiusUI();
 
       document.body.dataset.country = state.countryFilter;
+      const themeColors = { all: '#16181f', DE: '#060608', NL: '#53131f' };
+      const activeThemeColor = themeColors[state.countryFilter] || '#16181f';
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta && themeMeta.getAttribute('content') !== activeThemeColor) {
+        themeMeta.setAttribute('content', activeThemeColor);
+      }
+      document.documentElement.style.backgroundColor = activeThemeColor;
 
       document.querySelectorAll('.country-btn').forEach((btn) => {
         const active = btn.dataset.country === state.countryFilter;
@@ -2033,14 +2160,19 @@
 
       const btnList = document.getElementById('btnViewList');
       const btnMap = document.getElementById('btnViewMap');
+      const baseTabCls = 'py-2 px-2.5 rounded-xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap';
       if (state.viewMode === 'list') {
-        btnList.className = 'py-2.5 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-blue-500 text-white border-blue-400';
-        btnMap.className = 'py-2.5 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-slate-900 text-slate-300 border-slate-800';
+        btnList.className = `${baseTabCls} mr-view-tab-active`;
+        btnMap.className = `${baseTabCls} mr-view-tab-idle`;
+        btnList.setAttribute('aria-pressed', 'true');
+        btnMap.setAttribute('aria-pressed', 'false');
         document.getElementById('listSection').classList.remove('hidden');
         document.getElementById('mapView').classList.add('hidden');
       } else {
-        btnMap.className = 'py-2.5 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-blue-500 text-white border-blue-400';
-        btnList.className = 'py-2.5 px-2.5 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-1.5 border whitespace-nowrap bg-slate-900 text-slate-300 border-slate-800';
+        btnMap.className = `${baseTabCls} mr-view-tab-active`;
+        btnList.className = `${baseTabCls} mr-view-tab-idle`;
+        btnMap.setAttribute('aria-pressed', 'true');
+        btnList.setAttribute('aria-pressed', 'false');
         document.getElementById('listSection').classList.add('hidden');
         document.getElementById('mapView').classList.remove('hidden');
       }
@@ -2420,10 +2552,22 @@
         renderAll();
       });
 
-      document.getElementById('categoryTabs').addEventListener('click', (e) => {
-        const btn = e.target.closest('.cat-tab');
-        if (!btn) return;
-        state.category = btn.dataset.cat;
+      document.getElementById('btnSavedTab').addEventListener('click', () => {
+        if (state.category === 'saved') {
+          state.category = state.lastListCategory || 'all';
+        } else {
+          state.lastListCategory = state.category;
+          state.category = 'saved';
+        }
+        state.visibleLimit = 60;
+        renderAll();
+      });
+
+      document.getElementById('categorySelect').addEventListener('change', (e) => {
+        const nextCat = e.target.value;
+        if (!nextCat || nextCat === 'saved') return;
+        state.category = nextCat;
+        state.lastListCategory = nextCat;
         state.visibleLimit = 60;
         renderAll();
       });
