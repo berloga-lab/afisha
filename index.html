@@ -359,6 +359,9 @@
           <option value="saved" hidden>📌 Все категории</option>
           <option value="all">📌 Все категории</option>
           <option value="flohmarkt">🛍️ Барахолки</option>
+          <option value="kids">🧸 Детские</option>
+          <option value="farmers">🧺 Фермерские</option>
+          <option value="craft">🎨 Ремесленники</option>
           <option value="christmas">🎄 Рождество</option>
           <option value="fair">🎪 Ярмарки</option>
         </select>
@@ -591,9 +594,12 @@
           <div>
             <label id="modalCatLabel" class="block text-xs font-bold text-slate-400 mb-1">Категория</label>
             <select id="newCategory" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none">
-              <option value="flohmarkt">🛍️ Flohmarkt</option>
-              <option value="christmas">🎄 Weihnachtsmarkt</option>
-              <option value="fair">🎪 Jahrmarkt</option>
+              <option value="flohmarkt">🛍️ Барахолки</option>
+              <option value="kids">🧸 Детские</option>
+              <option value="farmers">🧺 Фермерские</option>
+              <option value="craft">🎨 Ремесленники</option>
+              <option value="christmas">🎄 Рождество</option>
+              <option value="fair">🎪 Ярмарки</option>
             </select>
           </div>
           <div>
@@ -640,6 +646,9 @@
         catAllOpt: 'Все категории',
         catSelectLabel: 'Категория',
         catFlohmarkt: 'Барахолки',
+        catKids: 'Детские',
+        catFarmers: 'Фермерские',
+        catCraft: 'Ремесленники',
         catChristmas: 'Рождество',
         catFair: 'Ярмарки',
         catSaved: 'Поедем',
@@ -679,6 +688,10 @@
         emptyState: 'По выбранным фильтрам событий не найдено',
         showMoreBtn: 'Показать ещё ({shown} из {total})',
         badgeFlohmarkt: 'Барахолка',
+        badgeKids: 'Детский рынок',
+        badgeFarmers: 'Фермерский',
+        badgeCraft: 'Ремесленники',
+        badgeWeekly: 'Еженедельный',
         badgeChristmas: 'Рождество',
         badgeFair: 'Ярмарка',
         badgeIndoor: '🏠 Крытая',
@@ -719,6 +732,9 @@
         catAllOpt: 'Усі категорії',
         catSelectLabel: 'Категорія',
         catFlohmarkt: 'Барахолки',
+        catKids: 'Дитячі',
+        catFarmers: 'Фермерські',
+        catCraft: 'Ремісники',
         catChristmas: 'Різдво',
         catFair: 'Ярмарки',
         catSaved: 'Поїдемо',
@@ -758,6 +774,10 @@
         emptyState: 'За вибраними фільтрами подій не знайдено',
         showMoreBtn: 'Показати ще ({shown} з {total})',
         badgeFlohmarkt: 'Барахолка',
+        badgeKids: 'Дитячий ринок',
+        badgeFarmers: 'Фермерський',
+        badgeCraft: 'Ремісники',
+        badgeWeekly: 'Щотижневий',
         badgeChristmas: 'Різдво',
         badgeFair: 'Ярмарок',
         badgeIndoor: '🏠 Критий',
@@ -798,6 +818,9 @@
         catAllOpt: 'Alle Kategorien',
         catSelectLabel: 'Kategorie',
         catFlohmarkt: 'Flohmärkte',
+        catKids: 'Kindermärkte',
+        catFarmers: 'Bauernmärkte',
+        catCraft: 'Kunsthandwerk',
         catChristmas: 'Weihnachten',
         catFair: 'Jahrmärkte',
         catSaved: 'Merkliste',
@@ -837,6 +860,10 @@
         emptyState: 'Keine Veranstaltungen gefunden',
         showMoreBtn: 'Mehr anzeigen ({shown} von {total})',
         badgeFlohmarkt: 'Flohmarkt',
+        badgeKids: 'Kinderbasar',
+        badgeFarmers: 'Bauernmarkt',
+        badgeCraft: 'Kunsthandwerk',
+        badgeWeekly: 'Wochenmarkt',
         badgeChristmas: 'Weihnachtsmarkt',
         badgeFair: 'Jahrmarkt',
         badgeIndoor: '🏠 Überdacht',
@@ -877,6 +904,9 @@
         catAllOpt: 'Alle categorieën',
         catSelectLabel: 'Categorie',
         catFlohmarkt: 'Rommelmarkt',
+        catKids: 'Kindermarkten',
+        catFarmers: 'Boerenmarkten',
+        catCraft: 'Ambacht & Kunst',
         catChristmas: 'Kerst',
         catFair: 'Jaarmarkt',
         catSaved: 'Bewaard',
@@ -916,6 +946,10 @@
         emptyState: 'Geen evenementen gevonden',
         showMoreBtn: 'Meer tonen ({shown} van {total})',
         badgeFlohmarkt: 'Rommelmarkt',
+        badgeKids: 'Kinderbeurs',
+        badgeFarmers: 'Boerenmarkt',
+        badgeCraft: 'Ambacht',
+        badgeWeekly: 'Weekmarkt',
         badgeChristmas: 'Kerstmarkt',
         badgeFair: 'Jaarmarkt',
         badgeIndoor: '🏠 Overdekt',
@@ -1339,6 +1373,30 @@
         ua: 'Ярмарок антикваріату, вінтажу та рідкісних речей',
         de: 'Antik- & Sammlermarkt',
         nl: 'Antiek-, brocante- & curiosamarkt'
+      },
+      farmers: {
+        ru: 'Фермерский и региональный рынок: свежие продукты от местных хозяйств',
+        ua: 'Фермерський та регіональний ринок: свіжі продукти від місцевих господарств',
+        de: 'Bauern- & Regionalmarkt mit frischen Produkten direkt vom Hof',
+        nl: 'Boeren- & streekmarkt met verse producten van lokale makers'
+      },
+      farmers_weekly: {
+        ru: 'Еженедельный городской рынок: свежие овощи, фрукты, сыр, хлеб и локальные продукты',
+        ua: 'Щотижневий міський ринок: свіжі овочі, фрукти, сир, хліб та локальні продукти',
+        de: 'Wochenmarkt mit frischem Obst, Gemüse, Käse, Brot & regionalen Spezialitäten',
+        nl: 'Weekmarkt met verse groenten, fruit, kaas, brood en streekproducten'
+      },
+      craft: {
+        ru: 'Ярмарка ремесленников, хендмейда и авторских изделий',
+        ua: 'Ярмарок ремісників, хендмейду та авторських виробів',
+        de: 'Kunsthandwerker-, Kreativ- & Handwerkermarkt',
+        nl: 'Ambachts-, kunst- & creatieve markt met handwerk'
+      },
+      craft_pottery: {
+        ru: 'Ярмарка керамики, гончарного искусства и ручной работы',
+        ua: 'Ярмарок кераміки, гончарного мистецтва та ручної роботи',
+        de: 'Töpfer-, Keramik- & Kunsthandwerkermarkt',
+        nl: 'Keramiek-, pottenbakkers- & ambachtsmarkt'
       }
     };
 
@@ -1351,7 +1409,14 @@
 
     function getFallbackDescription(ev) {
       const lang = DESC_EXTRAS[state.lang] ? state.lang : 'ru';
-      const defaultKey = ev.category === 'christmas' ? 'xmas' : (ev.category === 'fair' ? 'fair' : 'floh');
+      const defaultKeyMap = {
+        christmas: 'xmas',
+        fair: 'fair',
+        kids: 'kids',
+        farmers: ev.weekly ? 'farmers_weekly' : 'farmers',
+        craft: 'craft'
+      };
+      const defaultKey = defaultKeyMap[ev.category] || 'floh';
       const tplKey = ev.dk || defaultKey;
       const tpl = DESC_TEMPLATES[tplKey] || DESC_TEMPLATES[defaultKey];
       const parts = tpl ? [tpl[lang] || tpl.ru] : [];
@@ -1529,6 +1594,15 @@
       if (cat === 'flohmarkt') {
         return { label: t('badgeFlohmarkt'), icon: '🛍️', color: '#f97316', badgeClass: 'bg-amber-950/80 text-amber-300 border-amber-700/60' };
       }
+      if (cat === 'kids') {
+        return { label: t('badgeKids'), icon: '🧸', color: '#ec4899', badgeClass: 'bg-pink-950/80 text-pink-300 border-pink-700/60' };
+      }
+      if (cat === 'farmers') {
+        return { label: t('badgeFarmers'), icon: '🧺', color: '#16a34a', badgeClass: 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60' };
+      }
+      if (cat === 'craft') {
+        return { label: t('badgeCraft'), icon: '🎨', color: '#9333ea', badgeClass: 'bg-purple-950/80 text-purple-300 border-purple-700/60' };
+      }
       if (cat === 'christmas') {
         return { label: t('badgeChristmas'), icon: '🎄', color: '#dc2626', badgeClass: 'bg-red-950/80 text-red-300 border-red-700/60' };
       }
@@ -1700,7 +1774,7 @@
       const fields = [
         'id', 'country', 'title', 'title_ru', 'title_ua', 'title_de', 'title_nl',
         'category', 'city', 'venue', 'date', 'endDate', 'time', 'indoor',
-        'lat', 'lng', 'dk', 'source', 'u', 'org', 'free', 'spots', 'description',
+        'lat', 'lng', 'dk', 'source', 'u', 'org', 'free', 'weekly', 'spots', 'description',
         'description_ru', 'description_ua', 'description_de', 'description_nl'
       ];
       const snap = {};
@@ -1924,6 +1998,7 @@
           const evCountry = (ev.country || 'DE').toUpperCase();
           if (state.countryFilter !== 'all' && evCountry !== state.countryFilter) return false;
           if (state.radiusKm !== 999 && ev.distKm > state.radiusKm) return false;
+          if (state.category === 'all' && ev.weekly) return false;
           if (state.category !== 'all' && ev.category !== state.category) return false;
           if (!matchesDatePeriod(ev)) return false;
           if (!matchesDayFilter(ev)) return false;
@@ -2045,16 +2120,25 @@
       document.getElementById('btnSubmitAdd').textContent = t('modalSave');
 
       const catSel = document.getElementById('categorySelect');
+      const optLabels = {
+        saved: `📌 ${t('catAllOpt')}`,
+        all: `📌 ${t('catAllOpt')}`,
+        flohmarkt: `🛍️ ${t('catFlohmarkt')}`,
+        kids: `🧸 ${t('catKids')}`,
+        farmers: `🧺 ${t('catFarmers')}`,
+        craft: `🎨 ${t('catCraft')}`,
+        christmas: `🎄 ${t('catChristmas')}`,
+        fair: `🎪 ${t('catFair')}`
+      };
       if (catSel) {
         catSel.setAttribute('aria-label', t('catSelectLabel'));
-        const optLabels = {
-          saved: `📌 ${t('catAllOpt')}`,
-          all: `📌 ${t('catAllOpt')}`,
-          flohmarkt: `🛍️ ${t('catFlohmarkt')}`,
-          christmas: `🎄 ${t('catChristmas')}`,
-          fair: `🎪 ${t('catFair')}`
-        };
         Array.from(catSel.options).forEach((opt) => {
+          if (optLabels[opt.value]) opt.textContent = optLabels[opt.value];
+        });
+      }
+      const newCatSel = document.getElementById('newCategory');
+      if (newCatSel) {
+        Array.from(newCatSel.options).forEach((opt) => {
           if (optLabels[opt.value]) opt.textContent = optLabels[opt.value];
         });
       }
@@ -2215,6 +2299,7 @@
                     ${meta.icon} ${escapeHtml(meta.label)}
                   </span>
                   ${isCityXmasGroup(ev) ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/15 text-red-200 border border-red-500/40">📍 ${escapeHtml(formatSpotsCount(ev.spots.length))}</span>` : ''}
+                  ${ev.weekly ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-lime-950/80 text-lime-300 border border-lime-700/60">🗓️ ${escapeHtml(t('badgeWeekly'))}</span>` : ''}
                   ${ev.indoor ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-700/60">${escapeHtml(t('badgeIndoor'))}</span>` : ''}
                 </div>
                 <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-orange-500/15 text-orange-300 border border-orange-500/40 shrink-0">

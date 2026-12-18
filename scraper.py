@@ -179,6 +179,8 @@ NL_SOURCES = [
     ("nl_market", "fair", "https://www.uitzinnig.nl/friesland/markten-en-fairs.aspx", ""),
     ("nl_market", "fair", "https://www.uitzinnig.nl/flevoland/markten-en-fairs.aspx", ""),
     ("nl_market", "fair", "https://www.uitzinnig.nl/zeeland/markten-en-fairs.aspx", ""),
+    ("nl_market", "farmers", "https://www.uitzinnig.nl/streekmarkten.aspx", ""),
+    ("nl_market", "craft", "https://www.uitzinnig.nl/kunstmarkten.aspx", ""),
     # Барахолки и организаторы NL
     ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/provincie/overijssel/", ""),
@@ -1551,7 +1553,7 @@ HARD_SPAM_KEYWORDS = (
     "geannuleerd", "afgelast", "vervalt",
     "urlaub", "weihnachtsurlaub", "betriebsferien", "geschlossen", "ruhetag",
     "kein flohmarkt", "kein trödel",
-    "wochenmarkt", "frischemarkt", "ü60", "seniorentreff", "schrottwichteln",
+    "ü60", "seniorentreff", "schrottwichteln",
     "nachtwächter", "musikschule", "instagram-algorithmus",
     "weihnachtsfeier im drk", "kulturnacht", "stadt-dialog", "ehrenamtsbörse", "kunst im rahaus", "kunst im rathaus",
     "für singles", "singleparty", "singletreff", "single-dinner", "silvesterparty",
@@ -1607,8 +1609,10 @@ EXPLICIT_MARKET_TITLE_RE = re.compile(
     r"winterzeit|wintertraum|dülmener\s+winter|berkel-?winter|nikolausmarkt|nikolausdorf|"
     r"glühweindorf|glühweintreff|glühweinhütte|hüttenzauber|"
     r"lichtermarkt|krippenmarkt|sternlesmarkt|sternenmarkt|flohmarkt|trödelmarkt|trödel|"
-    r"hallenflohmarkt|nachtflohmarkt|antikmarkt|kinderbasar|kerstmarkt|kerstfair|"
-    r"rommelmarkt|vlooienmarkt|snuffelmarkt|jaarmarkt|jahrmarkt|krammarkt|stadtfest|braderie)\b",
+    r"hallenflohmarkt|nachtflohmarkt|antikmarkt|kinderbasar|babybasar|kinderflohmarkt|kindertrödel|"
+    r"bauernmarkt|hofmarkt|wochenmarkt|frischemarkt|regionalmarkt|erzeugermarkt|boerenmarkt|streekmarkt|"
+    r"kunsthandwerkermarkt|handwerkermarkt|kreativmarkt|designmarkt|töpfermarkt|keramikmarkt|kunstmarkt|makersmarkt|"
+    r"kerstmarkt|kerstfair|rommelmarkt|vlooienmarkt|snuffelmarkt|jaarmarkt|jahrmarkt|krammarkt|stadtfest|braderie)\b",
     re.I,
 )
 
@@ -1676,12 +1680,59 @@ FLOHMARKT_KEYWORDS = (
 
 STRICT_FLOH_TITLE_WORDS = (
     "flohmarkt", "floh- und trödelmarkt", "trödelmarkt", "trödel",
-    "kinderbasar", "kleidermarkt", "mädelsflohmarkt", "nachtflohmarkt",
+    "kleidermarkt", "mädelsflohmarkt", "nachtflohmarkt",
     "hallenflohmarkt", "modellbahn", "schallplatten", "filmbörse",
     "rommelmarkt", "kerstrommelmarkt", "vlooienmarkt", "vooienmarkt",
     "kofferbakmarkt", "brocante", "snuffelmarkt", "antiekmarkt", "vintage",
     "neuzelbeurs", "boekenbeurs", "platenmarkt", "platenbeurs", "vinylmarkt",
     "kledingbeurs", "carbootsale", "bazaar", "ij-hallen",
+)
+
+KIDS_KEYWORDS = (
+    "kinderflohmarkt", "kindertrödel", "kindertroedel", "kinderbasar",
+    "babybasar", "babyflohmarkt", "baby- und kind", "baby- & kind",
+    "baby und kind", "baby & kind", "kindersachen", "kinderkleider",
+    "kinderbekleidung", "kinderkleidung", "kinder- und baby", "kinder & baby",
+    "kinder-flohmarkt", "kinder-trödel", "kinder-basar", "kinder-kleider",
+    "spielzeugbasar", "spielzeugflohmarkt",
+    "bambiniflohmarkt", "bambinibasar", "zwergenbasar", "zwergenmarkt",
+    "mäusebasar", "kiddybörse", "kidsflohmarkt", "kidsbasar",
+    "rund ums kind", "alles fürs kind", "alles für das kind",
+    "kinderkledingbeurs", "kinderkledingmarkt", "kinderbeurs", "kinderrommelmarkt",
+    "kindervlooienmarkt", "babybeurs", "speelgoedbeurs", "speelgoedmarkt",
+    "детск",
+)
+
+MODEL_EXCLUDE_FOR_KIDS = (
+    "modellbahn", "modelleisenbahn", "modellbau", "modelspoor", "modellauto", "modellspielzeug",
+)
+
+FARMERS_WEEKLY_KEYWORDS = (
+    "wochenmarkt", "frischemarkt", "weekmarkt", "warenmarkt",
+)
+
+FARMERS_KEYWORDS = (
+    "bauernmarkt", "bauern- und", "hofmarkt", "hofladen", "regionalmarkt",
+    "erzeugermarkt", "landmarkt", "frischemarkt", "wochenmarkt", "weekmarkt",
+    "warenmarkt", "ökomarkt", "biomarkt", "bio-markt", "genussmarkt",
+    "schlemmermarkt", "feinschmeckermarkt", "spargelmarkt", "erdbeermarkt",
+    "apfelmarkt", "erntedankmarkt", "erntemarkt", "fischmarkt", "käsemarkt",
+    "boerenmarkt", "streekmarkt", "streekproductenmarkt", "oogstmarkt",
+    "boerderijmarkt", "biologische markt", "versmarkt", "pure markt",
+    "фермер",
+)
+
+CRAFT_KEYWORDS = (
+    "kunsthandwerkermarkt", "kunsthandwerk", "handwerkermarkt", "handwerker-markt",
+    "kreativmarkt", "kreativ-markt", "kreativmesse", "kreativbörse",
+    "designmarkt", "design-markt", "design gipfel", "designfestival",
+    "töpfermarkt", "toepfermarkt", "keramikmarkt", "kunstmarkt", "künstlermarkt",
+    "kunst- und handwerk", "kunst & handwerk", "kunst und handwerk",
+    "kunst & creatie", "kunst en creatie", "kunst- en creatie",
+    "makersmarkt", "maker market", "makers market", "creamarkt", "creabeurs",
+    "handgemacht", "handmade", "handgemaakt", "handwerkbeurs", "ambachtsmarkt",
+    "manufakturmarkt", "geschenkemarkt", "kunstkaufhaus", "stoffmarkt", "nähmarkt",
+    "ремесл",
 )
 
 MUNICIPAL_RELEVANT_WORDS = (
@@ -1697,11 +1748,11 @@ MUNICIPAL_RELEVANT_WORDS = (
     "verkaufsoffen", "schützenfest", "weinfest", "streetfood",
     "krammarkt", "wintermarkt", "rummel", "karneval", "rosenmontag",
     "frühlingsfest", "herbstfest", "sommerfest", "osterfeuer",
-) + FLOHMARKT_KEYWORDS
+) + FLOHMARKT_KEYWORDS + KIDS_KEYWORDS + FARMERS_KEYWORDS + CRAFT_KEYWORDS
 
 BAD_MUNICIPAL_TITLE_RE = re.compile(
     r"^(?:startseite|veranstaltung|veranstaltungen|veranstaltungskalender|event|events|"
-    r"termin|termine|übersicht|kalender|aktuelles|märkte|marktplatz|wochenmarkt|"
+    r"termin|termine|übersicht|kalender|aktuelles|märkte|marktplatz|"
     r"ehrenamt|tourismus\s*&\s*freizeit|kunst\s+im\s+rathaus|"
     r"ausstellung\b.*|vernissage\b.*|lesung\b.*|vortrag\b.*|führung\b.*|stadtführung\b.*|"
     r"konzert\b.*|theater\b.*|kabarett\b.*|comedy\b.*|kino\b.*|film\b.*|"
@@ -1730,6 +1781,14 @@ MARKET_TITLE_WORDS = (
 )
 
 GERMAN_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
+FULL_DATE_RANGE_RE = re.compile(
+    r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\s*(?:[–—-]|\bbis\b|\bt/m\b|\btot(?:\s+en\s+met)?\b)\s*(\d{1,2})\.(\d{1,2})\.(20\d{2})\b",
+    re.I,
+)
+NL_DASH_RANGE_RE = re.compile(
+    r"\b(\d{1,2})-(\d{1,2})-(20\d{2})\s*(?:[–—-]|\bbis\b|\bt/m\b|\btot(?:\s+en\s+met)?\b)\s*(\d{1,2})-(\d{1,2})-(20\d{2})\b",
+    re.I,
+)
 DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.?\s*(?:[–—-]|\bbis\b)\s*(\d{1,2})\.(\d{1,2})\.?(?:\s*(20\d{2}))?\b", re.I)
 TIME_RE = re.compile(r"(?<!\d\.)\b([0-2]?\d[:.][0-5]\d)(?!\.\d)\s*(?:[-–—]|bis|до)\s*([0-2]?\d[:.][0-5]\d)(?!\.\d)\b", re.I)
 TIME_UHR_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*Uhr\s*(?:[-–—]|bis)\s*(\d{1,2})(?::(\d{2}))?\s*Uhr\b", re.I)
@@ -2222,6 +2281,18 @@ def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "", de
     return t[:120]
 
 
+def is_weekly_farmers_market(title: str, raw_text: str = "") -> bool:
+    t_low = (title or "").lower()
+    if any(k in t_low for k in FARMERS_WEEKLY_KEYWORDS):
+        return True
+    full_low = f"{t_low} {(raw_text or '').lower()}"
+    if any(k in full_low for k in ("wochenmarkt", "weekmarkt")) and not any(
+        w in t_low for w in ("bauernmarkt", "hofmarkt", "regionalmarkt", "boerenmarkt", "streekmarkt", "oogstmarkt")
+    ):
+        return True
+    return False
+
+
 def classify_category(text: str, default_cat: str, title: str = "") -> str:
     t_low = (title or "").lower()
     full_low = f"{t_low} {(text or '').lower()}"
@@ -2229,11 +2300,24 @@ def classify_category(text: str, default_cat: str, title: str = "") -> str:
     if t_low:
         has_xmas_in_title = any(k in t_low for k in CHRISTMAS_KEYWORDS)
         has_strict_floh_in_title = any(k in t_low for k in STRICT_FLOH_TITLE_WORDS)
+        has_kids_in_title = any(k in t_low for k in KIDS_KEYWORDS) and not any(m in t_low for m in MODEL_EXCLUDE_FOR_KIDS)
+        has_farmers_in_title = any(k in t_low for k in FARMERS_KEYWORDS)
+        has_craft_in_title = any(k in t_low for k in CRAFT_KEYWORDS)
 
+        if has_kids_in_title:
+            return "kids"
+        if has_xmas_in_title and not has_strict_floh_in_title:
+            return "christmas"
+        if has_farmers_in_title and not any(w in t_low for w in ("trödel", "flohmarkt", "rommelmarkt", "vlooienmarkt")):
+            return "farmers"
+        if has_craft_in_title and not any(w in t_low for w in ("trödelhalle", "trödelmarkt", "flohmarkt", "rommelmarkt", "vlooienmarkt")):
+            return "craft"
         if has_strict_floh_in_title:
             return "flohmarkt"
-        if has_xmas_in_title:
-            return "christmas"
+        if has_farmers_in_title:
+            return "farmers"
+        if has_craft_in_title:
+            return "craft"
         if any(k in t_low for k in FLOHMARKT_KEYWORDS):
             return "flohmarkt"
         if any(k in t_low for k in FAIR_KEYWORDS):
@@ -2241,6 +2325,12 @@ def classify_category(text: str, default_cat: str, title: str = "") -> str:
 
     if any(k in full_low for k in CHRISTMAS_KEYWORDS):
         return "christmas"
+    if any(k in full_low for k in KIDS_KEYWORDS) and not any(m in full_low for m in MODEL_EXCLUDE_FOR_KIDS):
+        return "kids"
+    if any(k in full_low for k in FARMERS_KEYWORDS):
+        return "farmers"
+    if any(k in full_low for k in CRAFT_KEYWORDS):
+        return "craft"
     if any(k in full_low for k in FLOHMARKT_KEYWORDS):
         return "flohmarkt"
     if any(k in full_low for k in FAIR_KEYWORDS):
@@ -2298,6 +2388,20 @@ def build_event_desc_meta(category: str, indoor: bool, raw_text: str = "", title
             dk = "xmas_winter"
         else:
             dk = "xmas"
+    elif category == "kids":
+        dk = "kids"
+    elif category == "farmers":
+        if is_weekly_farmers_market(title, raw_text):
+            dk = "farmers_weekly"
+        else:
+            dk = "farmers"
+    elif category == "craft":
+        if any(k in title_low for k in ("töpfer", "toepfer", "keramik")):
+            dk = "craft_pottery"
+        elif any(k in title_low for k in ("design", "mode")):
+            dk = "design"
+        else:
+            dk = "craft"
     elif category == "fair":
         if any(k in combined for k in ("karneval", "fasching", "rosenmontag", "optocht", "umzug", "carnaval")):
             dk = "carnival"
@@ -2434,7 +2538,16 @@ _DISCOVER_BAD_DOMAIN_WORDS = (
 _DISCOVER_MARKET_WORDS = (
     "flohmarkt", "trödelmarkt", "troedelmarkt", "trödel", "weihnachtsmarkt",
     "christkindlmarkt", "adventsmarkt", "jahrmarkt", "krammarkt",
+    "kinderflohmarkt", "kinderbasar", "babybasar", "kindersachen",
+    "bauernmarkt", "hofmarkt", "wochenmarkt", "regionalmarkt", "boerenmarkt", "streekmarkt",
+    "kunsthandwerk", "kreativmarkt", "designmarkt", "töpfermarkt", "makersmarkt",
     "rommelmarkt", "vlooienmarkt", "kerstmarkt", "snuffelmarkt", "kofferbakmarkt", "brocante",
+)
+_DISCOVER_LINK_HINTS = (
+    "floh", "trödel", "troedel", "markt", "basar", "bazar", "börse", "boerse",
+    "rommel", "vlooien", "kerst", "weihnacht", "kinder", "baby", "bauern",
+    "boeren", "streek", "kunst", "kreativ", "handwerk", "design", "töpfer",
+    "toepfer", "termin", "agenda", "kalender", "event",
 )
 
 
@@ -2460,6 +2573,8 @@ def discover_new_market_sites(today: date) -> dict:
             if r_seed.status_code != 200:
                 continue
             s_soup = BeautifulSoup(r_seed.text, "html.parser")
+            seed_picked = []
+            seen_seed_doms = set()
             for a_tag in s_soup.find_all("a", href=True):
                 raw_href = a_tag["href"].strip()
                 if raw_href.startswith(("mailto:", "tel:", "javascript:", "#")):
@@ -2471,20 +2586,28 @@ def discover_new_market_sites(today: date) -> dict:
                 netloc = parsed_u.netloc.lower().removeprefix("www.")
                 if (
                     not netloc
+                    or netloc in seen_seed_doms
                     or any(netloc == kd or netloc.endswith("." + kd) for kd in KNOWN_DOMAINS)
                     or any(bw in netloc for bw in _DISCOVER_BAD_DOMAIN_WORDS)
                 ):
                     continue
                 if any(skip_ext in parsed_u.path.lower() for skip_ext in (".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".pdf", ".css", ".js")):
                     continue
-                candidate_urls.append((netloc, full_u, f"seed:{urlparse(seed_url).netloc}", seed_country))
+                anchor_txt = re.sub(r"\s+", " ", a_tag.get_text(" ", strip=True)).lower()
+                hint_blob = f"{netloc} {parsed_u.path.lower()} {anchor_txt}"
+                score = sum(2 for h in _DISCOVER_LINK_HINTS if h in netloc) + sum(1 for h in _DISCOVER_LINK_HINTS if h in hint_blob)
+                seen_seed_doms.add(netloc)
+                seed_picked.append((score, netloc, full_u, f"seed:{urlparse(seed_url).netloc}", seed_country))
+            seed_picked.sort(key=lambda x: x[0], reverse=True)
+            candidate_urls.extend(seed_picked[:10])
             time.sleep(0.25)
         except Exception as exc:
             print(f"[discover] Резервный обход '{seed_url}': {exc}")
 
+    candidate_urls.sort(key=lambda x: x[0], reverse=True)
     checked_domains = set()
-    for domain, url, query_used, country_code in candidate_urls:
-        if domain in checked_domains or len(checked_domains) >= 24:
+    for _, domain, url, query_used, country_code in candidate_urls:
+        if domain in checked_domains or len(checked_domains) >= 30:
             continue
         checked_domains.add(domain)
 
@@ -2505,6 +2628,22 @@ def discover_new_market_sites(today: date) -> dict:
                 for m in pat.finditer(text):
                     try:
                         d = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+                        if today <= d <= today + timedelta(days=180):
+                            future_dates += 1
+                    except ValueError:
+                        pass
+            for m in ISO_DATE_RE.finditer(text):
+                try:
+                    d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+                    if today <= d <= today + timedelta(days=180):
+                        future_dates += 1
+                except ValueError:
+                    pass
+            for m in GERMAN_NAMED_DATE_RE.finditer(text):
+                mon = GERMAN_MONTHS.get(m.group(2).lower(), 0)
+                if mon:
+                    try:
+                        d = date(int(m.group(3)), mon, int(m.group(1)))
                         if today <= d <= today + timedelta(days=180):
                             future_dates += 1
                     except ValueError:
@@ -2627,6 +2766,8 @@ def _merge_event_into(prev: dict, ev: dict) -> None:
         prev["endDate"] = new_end.isoformat()
     if ev.get("free") and not prev.get("free"):
         prev["free"] = True
+    if ev.get("weekly") and not prev.get("weekly"):
+        prev["weekly"] = True
     if ev.get("org") and not prev.get("org"):
         prev["org"] = ev["org"]
     if ev.get("u"):
@@ -3517,6 +3658,26 @@ def parse_date_span(text: str, ref_year: int = 2026, max_span_days: int = 65) ->
         except ValueError:
             pass
 
+    m_full_range = FULL_DATE_RANGE_RE.search(text or "")
+    if m_full_range:
+        try:
+            s_fr = date(int(m_full_range.group(3)), int(m_full_range.group(2)), int(m_full_range.group(1)))
+            e_fr = date(int(m_full_range.group(6)), int(m_full_range.group(5)), int(m_full_range.group(4)))
+            if e_fr >= s_fr and (e_fr - s_fr).days <= max_span_days:
+                return s_fr, e_fr
+        except ValueError:
+            pass
+
+    m_dash_range = NL_DASH_RANGE_RE.search(text or "")
+    if m_dash_range:
+        try:
+            s_dr = date(int(m_dash_range.group(3)), int(m_dash_range.group(2)), int(m_dash_range.group(1)))
+            e_dr = date(int(m_dash_range.group(6)), int(m_dash_range.group(5)), int(m_dash_range.group(4)))
+            if e_dr >= s_dr and (e_dr - s_dr).days <= max_span_days:
+                return s_dr, e_dr
+        except ValueError:
+            pass
+
     full_matches = GERMAN_DATE_RE.findall(text or "")
     parsed_full = []
     for d_tup in full_matches:
@@ -3928,7 +4089,7 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
                 cat = classify_category(combined, "" if strict_market_filter else default_cat, title=cleaned_j)
                 if not cat:
                     continue
-                def_prefix = "Kerstmarkt" if cat == "christmas" else "Rommelmarkt"
+                def_prefix = {"christmas": "Kerstmarkt", "kids": "Kinderbeurs", "farmers": "Boerenmarkt", "craft": "Ambachtsmarkt"}.get(cat, "Rommelmarkt")
                 title = sanitize_title(cleaned_j, city, default_prefix=def_prefix)
                 venue_parts = [p for p in [loc_name, street_str, f"{plz_cand} {city}".strip()] if p]
                 venue = ", ".join(dict.fromkeys(venue_parts))[:120]
@@ -4061,7 +4222,7 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
         cat = classify_category(combined, "" if strict_market_filter else default_cat, title=cleaned_t)
         if not cat:
             continue
-        def_prefix = "Kerstmarkt" if cat == "christmas" else "Rommelmarkt"
+        def_prefix = {"christmas": "Kerstmarkt", "kids": "Kinderbeurs", "farmers": "Boerenmarkt", "craft": "Ambachtsmarkt"}.get(cat, "Rommelmarkt")
         title = sanitize_title(cleaned_t, city, default_prefix=def_prefix)
 
         nl_street = ""
@@ -4209,7 +4370,7 @@ def parse_marktcom(soup: BeautifulSoup, default_cat: str) -> list[dict]:
             continue
 
         street_hint = extract_clean_street(text, city=city)
-        def_prefix = "Weihnachtsmarkt" if cat == "christmas" else "Trödelmarkt"
+        def_prefix = {"christmas": "Weihnachtsmarkt", "kids": "Kinderflohmarkt", "farmers": "Bauernmarkt", "craft": "Kunsthandwerkermarkt"}.get(cat, "Trödelmarkt")
         title = sanitize_title(raw_title, city, street_hint, default_prefix=def_prefix)
         cat = classify_category(text, default_cat, title=title)
         venue = build_clean_venue(text, plz, city, street_hint, title=title)
@@ -4278,7 +4439,7 @@ def parse_mft(soup: BeautifulSoup, default_cat: str, source_domain: str = "meine
 
         street_hint = extract_clean_street(text, city=city)
         cat = classify_category(text, default_cat, title=raw_title)
-        def_prefix = "Weihnachtsmarkt" if cat == "christmas" else "Trödelmarkt"
+        def_prefix = {"christmas": "Weihnachtsmarkt", "kids": "Kinderflohmarkt", "farmers": "Bauernmarkt", "craft": "Kunsthandwerkermarkt"}.get(cat, "Trödelmarkt")
         title = sanitize_title(raw_title, city, street_hint, default_prefix=def_prefix)
         cat = classify_category(text, default_cat, title=title)
         venue = build_clean_venue(text, plz, city, street_hint, title=title)
@@ -4346,7 +4507,7 @@ def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 
         street_hint = extract_clean_street(text, city=city)
         cat = classify_category(text, default_cat, title=raw_title)
-        def_prefix = "Weihnachtsmarkt" if cat == "christmas" else "Trödelmarkt"
+        def_prefix = {"christmas": "Weihnachtsmarkt", "kids": "Kinderflohmarkt", "farmers": "Bauernmarkt", "craft": "Kunsthandwerkermarkt"}.get(cat, "Trödelmarkt")
         title = sanitize_title(raw_title, city, street_hint, default_prefix=def_prefix)
         cat = classify_category(text, default_cat, title=title)
         venue = build_clean_venue(text, plz, city, street_hint, title=title)
@@ -6137,22 +6298,7 @@ def main():
                 except Exception as exc:
                     print(f"[err]  ckm worker -> {exc}")
 
-        # 1c. Второй всегерманский каталог рождественских ярмарок (alle-weihnachtsmaerkte.de, все 16 земель)
-        st_awm = source_stats.setdefault("alle_weihnachtsmaerkte", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
-        with ThreadPoolExecutor(max_workers=4) as awpool:
-            awfuts = [
-                awpool.submit(scrape_alle_weihnachtsmaerkte_state, slug, 6)
-                for slug in DE_XMAS_STATE_SLUGS
-            ]
-            for awfut in as_completed(awfuts):
-                try:
-                    awfetched, awok, awtot = awfut.result()
-                    st_awm["ok_urls"] += awok
-                    st_awm["total_urls"] += awtot
-                    st_awm["raw_found"] += len(awfetched)
-                    raw_items.extend(awfetched)
-                except Exception as exc:
-                    print(f"[err]  awm worker -> {exc}")
+        # alle-weihnachtsmaerkte.de отключён (отдаёт 0 карточек на текущей вёрстке; домен оставлен в KNOWN_DOMAINS)
 
     # 1d. Региональные каталоги НРВ (nrw-tourismus.de, regiofreizeit.de, datteln-erleben.de)
     st_reg = source_stats.setdefault("regional", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
@@ -6369,6 +6515,47 @@ def main():
     # 3. Вся Германия — все 94 действующие 2-значные PLZ-зоны (многопоточный сбор с мягким троттлингом)
     stats_lock = threading.Lock()
 
+    # Предварительная проверка доп. разделов (детские, фермерские, ремесленники) на зонах 48 / 40,
+    # чтобы не гонять вхолостую десятки запросов, если путь на сайте изменился
+    EXTRA_CATEGORY_SPECS = [
+        ("mft", "kids", [
+            lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kinderflohmarkt/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kinderflohmarkt/plz-gebiet/{z}?page={p}",
+            lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kinderbasar/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kinderbasar/plz-gebiet/{z}?page={p}",
+        ]),
+        ("mft", "farmers", [
+            lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/bauernmarkt/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/bauernmarkt/plz-gebiet/{z}?page={p}",
+            lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/wochenmarkt/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/wochenmarkt/plz-gebiet/{z}?page={p}",
+        ]),
+        ("mft", "craft", [
+            lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kunsthandwerkermarkt/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kunsthandwerkermarkt/plz-gebiet/{z}?page={p}",
+            lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kreativmarkt/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kreativmarkt/plz-gebiet/{z}?page={p}",
+        ]),
+        ("marktcom", "kids", [
+            lambda p, z: f"https://www.marktcom.de/kinderflohmaerkte/plz?q%5Bevent_plz_start%5D={z}" if p == 1 else f"https://www.marktcom.de/kinderflohmaerkte/plz?page={p}&q%5Bevent_plz_start%5D={z}",
+        ]),
+        ("marktcom", "craft", [
+            lambda p, z: f"https://www.marktcom.de/kunsthandwerkermaerkte/plz?q%5Bevent_plz_start%5D={z}" if p == 1 else f"https://www.marktcom.de/kunsthandwerkermaerkte/plz?page={p}&q%5Bevent_plz_start%5D={z}",
+        ]),
+    ]
+    active_extra_feeds = []
+    for src_t, cat_name, builders in EXTRA_CATEGORY_SPECS:
+        for bld in builders:
+            probe_ok = False
+            for probe_z in ("48", "40"):
+                p_items, ok_p = fetch_source(src_t, cat_name, bld(1, probe_z))
+                if ok_p and len(p_items) > 0:
+                    raw_items.extend(p_items)
+                    st_p = source_stats.setdefault(src_t, {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+                    st_p["total_urls"] += 1
+                    st_p["ok_urls"] += 1
+                    st_p["raw_found"] += len(p_items)
+                    probe_ok = True
+                    break
+                time.sleep(0.15)
+            if probe_ok:
+                active_extra_feeds.append((src_t, cat_name, bld))
+                print(f"[probe] Подключён раздел {src_t}/{cat_name}")
+
     def scrape_de_plz2_zone(plz2: str) -> list[dict]:
         zone_items = []
         local_stats = {}
@@ -6439,6 +6626,19 @@ def main():
                 )
             )
 
+        for ex_src, ex_cat, ex_bld in active_extra_feeds:
+            ex_pages = 2 if is_nrw else 1
+            zone_items.extend(
+                scrape_paginated_plz(
+                    ex_src,
+                    ex_cat,
+                    lambda p, z=plz2, b=ex_bld: b(p, z),
+                    max_pages=ex_pages,
+                    max_date=max_date,
+                    source_stats=local_stats,
+                )
+            )
+
         with stats_lock:
             for k_src, v_st in local_stats.items():
                 dst = source_stats.setdefault(k_src, {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
@@ -6486,6 +6686,18 @@ def main():
                 source_stats=source_stats,
             )
         )
+
+        for ex_src, ex_cat, ex_bld in active_extra_feeds:
+            raw_items.extend(
+                scrape_paginated_plz(
+                    ex_src,
+                    ex_cat,
+                    lambda p, z=plz3, b=ex_bld: b(p, z),
+                    max_pages=1,
+                    max_date=max_date,
+                    source_stats=source_stats,
+                )
+            )
 
     discovered_info = discover_new_market_sites(today)
 
@@ -6599,6 +6811,8 @@ def main():
             "dk": dk,
             "source": item.get("source", ""),
         }
+        if item["category"] == "farmers" and is_weekly_farmers_market(item["title"], item.get("raw_text", "")):
+            ev_obj["weekly"] = True
         if is_free:
             ev_obj["free"] = True
         if org_name:
