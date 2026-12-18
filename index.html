@@ -568,6 +568,10 @@
             <button type="button" data-period="7d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">7 дней</button>
             <button type="button" data-period="30d" class="period-btn px-3 py-1.5 rounded-full text-xs font-bold border transition">30 дней</button>
           </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <label class="flex items-center gap-1.5 text-xs text-slate-400"><span data-i18n="dateFrom">С</span><input id="dateFromFilter" type="date" class="bg-slate-950 text-slate-200 border border-slate-700 rounded-lg px-2 py-1.5 text-xs min-w-0" /></label>
+            <label class="flex items-center gap-1.5 text-xs text-slate-400"><span data-i18n="dateTo">По</span><input id="dateToFilter" type="date" class="bg-slate-950 text-slate-200 border border-slate-700 rounded-lg px-2 py-1.5 text-xs min-w-0" /></label>
+          </div>
         </div>
 
         <!-- Группа: Дни и формат -->
@@ -742,6 +746,8 @@
         periodWeekend: 'Эти выходные',
         period7d: '7 дней',
         period30d: '30 дней',
+        dateFrom: 'С',
+        dateTo: 'По',
         dayAll: 'Все дни',
         daySat: 'Сб',
         daySun: 'Вс',
@@ -830,6 +836,8 @@
         periodWeekend: 'Ці вихідні',
         period7d: '7 днів',
         period30d: '30 днів',
+        dateFrom: 'З',
+        dateTo: 'По',
         dayAll: 'Всі дні',
         daySat: 'Сб',
         daySun: 'Нд',
@@ -918,6 +926,8 @@
         periodWeekend: 'Dieses WE',
         period7d: '7 Tage',
         period30d: '30 Tage',
+        dateFrom: 'Von',
+        dateTo: 'Bis',
         dayAll: 'Alle Tage',
         daySat: 'Sa',
         daySun: 'So',
@@ -1006,6 +1016,8 @@
         periodWeekend: 'Dit weekend',
         period7d: '7 dagen',
         period30d: '30 dagen',
+        dateFrom: 'Van',
+        dateTo: 'Tot',
         dayAll: 'Alle dagen',
         daySat: 'Za',
         daySun: 'Zo',
@@ -1094,6 +1106,8 @@
         periodWeekend: 'Ce week-end',
         period7d: '7 jours',
         period30d: '30 jours',
+        dateFrom: 'Du',
+        dateTo: 'Au',
         dayAll: 'Tous les jours',
         daySat: 'Sam',
         daySun: 'Dim',
@@ -1182,6 +1196,8 @@
         periodWeekend: 'This weekend',
         period7d: '7 days',
         period30d: '30 days',
+        dateFrom: 'From',
+        dateTo: 'To',
         dayAll: 'All days',
         daySat: 'Sat',
         daySun: 'Sun',
@@ -1390,6 +1406,8 @@
       lastListCategory: 'all',
       countryFilter: 'all',
       periodFilter: 'all',
+      customDateFrom: '',
+      customDateTo: '',
       dayFilter: 'all',
       indoorOnly: false,
       sortBy: 'distance',
@@ -2020,6 +2038,14 @@
     }
 
     function matchesDatePeriod(ev) {
+      if (state.customDateFrom || state.customDateTo) {
+        const startStr = (ev.date || '').slice(0, 10);
+        const endStr = (ev.endDate || ev.date || '').slice(0, 10);
+        if (!startStr) return true;
+        const from = state.customDateFrom || '0000-01-01';
+        const to = state.customDateTo || '9999-12-31';
+        return startStr <= to && endStr >= from;
+      }
       if (state.periodFilter === 'all') return true;
       const startStr = (ev.date || '').slice(0, 10);
       const endStr = (ev.endDate || ev.date || '').slice(0, 10);
@@ -2093,7 +2119,7 @@
     function getActiveExtraFilterCount() {
       let count = 0;
       if (state.countryFilter !== 'all') count++;
-      if (state.periodFilter !== 'all') count++;
+      if (state.periodFilter !== 'all' || state.customDateFrom || state.customDateTo) count++;
       if (state.dayFilter !== 'all') count++;
       if (state.indoorOnly) count++;
       return count;
@@ -2564,7 +2590,8 @@
           const cOpt = cSel ? Array.from(cSel.options).find((o) => o.value === state.countryFilter) : null;
           if (cOpt) names.push(cOpt.textContent.replace(/\s+/g, ' ').trim());
         }
-        if (state.periodFilter !== 'all') names.push(lbl(`.period-btn[data-period="${state.periodFilter}"]`));
+        if (state.customDateFrom || state.customDateTo) names.push(`${state.customDateFrom || '…'} — ${state.customDateTo || '…'}`);
+        else if (state.periodFilter !== 'all') names.push(lbl(`.period-btn[data-period="${state.periodFilter}"]`));
         if (state.dayFilter !== 'all') names.push(lbl(`.day-btn[data-day="${state.dayFilter}"]`));
         if (state.indoorOnly) names.push(lbl('#btnIndoorToggle'));
         summaryEl.textContent = names.filter(Boolean).join(' · ');
@@ -2941,6 +2968,10 @@
       document.getElementById('btnResetFilters').addEventListener('click', () => {
         state.countryFilter = 'all';
         state.periodFilter = 'all';
+        state.customDateFrom = '';
+        state.customDateTo = '';
+        document.getElementById('dateFromFilter').value = '';
+        document.getElementById('dateToFilter').value = '';
         state.dayFilter = 'all';
         state.indoorOnly = false;
         if (state.radiusAutoExpanded) {
@@ -2999,12 +3030,39 @@
         const btn = e.target.closest('.period-btn');
         if (!btn) return;
         state.periodFilter = btn.dataset.period;
+        state.customDateFrom = '';
+        state.customDateTo = '';
+        document.getElementById('dateFromFilter').value = '';
+        document.getElementById('dateToFilter').value = '';
         if (state.periodFilter === 'today') {
           state.dayFilter = 'all';
         }
         state.visibleLimit = 60;
         renderAll();
       });
+
+      const dateFromInput = document.getElementById('dateFromFilter');
+      const dateToInput = document.getElementById('dateToFilter');
+      const applyCustomDateRange = () => {
+        state.customDateFrom = dateFromInput.value;
+        state.customDateTo = dateToInput.value;
+        if (state.customDateFrom || state.customDateTo) {
+          state.periodFilter = 'custom';
+          if (state.customDateFrom && state.customDateTo && state.customDateFrom > state.customDateTo) {
+            const previousFrom = state.customDateFrom;
+            state.customDateFrom = state.customDateTo;
+            state.customDateTo = previousFrom;
+            dateFromInput.value = state.customDateFrom;
+            dateToInput.value = state.customDateTo;
+          }
+        } else {
+          state.periodFilter = 'all';
+        }
+        state.visibleLimit = 60;
+        renderAll();
+      };
+      dateFromInput.addEventListener('change', applyCustomDateRange);
+      dateToInput.addEventListener('change', applyCustomDateRange);
 
       document.getElementById('btnSavedTab').addEventListener('click', () => {
         if (state.category === 'saved') {
