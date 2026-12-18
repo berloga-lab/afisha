@@ -8567,5 +8567,217 @@
   "st|DE|harjesstraße 9|99867|gotha": [
     50.92701,
     10.71651
+  ],
+  "st|DE|elberstraße 23|48273|emsdetten": null,
+  "DE|04416|markkleeberg": [
+    51.26632,
+    12.38734
+  ],
+  "st|DE|nordstraße 1|04416|markkleeberg": [
+    51.28539,
+    12.42878
+  ],
+  "DE|04519|rackwitz": [
+    51.45762,
+    12.36532
+  ],
+  "DE|06130|halle": [
+    51.4514,
+    11.97991
+  ],
+  "st|DE|dieselstraße 47|06130|halle": [
+    51.4559,
+    11.99251
+  ],
+  "st|DE|bebel-straße 1|06268|querfurt": [
+    51.37642,
+    11.59123
+  ],
+  "st|DE|wedding leopoldplatz 1335|13465|berlin": null,
+  "st|DE|klosterberg 2|17087|altentreptow": [
+    53.69929,
+    13.25412
+  ],
+  "DE|17454|ostseebad zinnowitz": [
+    54.07154,
+    13.9026
+  ],
+  "st|DE|curie-straße 5|21337|lüneburg": [
+    53.25605,
+    10.41526
+  ],
+  "st|DE|gerberstraße 36|22113|oststeinbek": [
+    53.54657,
+    10.16975
+  ],
+  "DE|23946|ostseebad boltenhagen": [
+    53.98155,
+    11.19975
+  ],
+  "st|DE|haßstraße 22|24103|kiel": [
+    54.32453,
+    10.13825
+  ],
+  "st|DE|willy-brand-platz 1|24768|rendsburg": null,
+  "DE|24594|hohenwestedt": [
+    54.08981,
+    9.65141
+  ],
+  "DE|25524|breitenburg": [
+    53.90051,
+    9.55974
+  ],
+  "st|DE|altfelderweg 11|25718|friedrichskoog": [
+    54.00333,
+    8.87725
+  ],
+  "DE|29646|bispingen": [
+    53.11712,
+    9.99379
+  ],
+  "DE|30890|barsinghausen": [
+    52.32581,
+    9.48044
+  ],
+  "st|DE|heilswannenweg 24|31008|elze": [
+    52.11828,
+    9.73048
+  ],
+  "DE|31303|burgdorf": [
+    52.47109,
+    10.01747
+  ],
+  "st|DE|kantstraße 2|31224|peine": [
+    52.32082,
+    10.23414
+  ],
+  "DE|31319|sehnde": [
+    52.32208,
+    9.96762
+  ],
+  "DE|31867|lauenau": [
+    52.27301,
+    9.36901
+  ],
+  "st|DE|holzgasse 6|34131|kassel": null,
+  "DE|35075|gladenbach": [
+    50.77753,
+    8.57858
+  ],
+  "st|DE|meisenstraße 59|33605|bielefeld": [
+    52.01662,
+    8.57276
+  ],
+  "st|DE|kurfürstenstraße 13|42369|wuppertal": [
+    51.22984,
+    7.19663
+  ],
+  "st|DE|schumacher-straße 41|44532|lünen": [
+    51.61121,
+    7.52741
+  ],
+  "DE|49740|haselünne": [
+    52.67626,
+    7.47091
+  ],
+  "st|DE|industriestraße 19|49716|meppen": [
+    52.66315,
+    7.30181
+  ],
+  "st|DE|lindenstraße 24|49808|lingen": [
+    52.51395,
+    7.31403
+  ],
+  "st|DE|aachenerstraße 63|54294|trier": [
+    49.75544,
+    6.62517
+  ],
+  "DE|54472|burgen": null,
+  "DE|55765|birkenfeld": [
+    49.64577,
+    7.16533
+  ],
+  "st|DE|ringstraße 85|55129|mainz": [
+    49.95919,
+    8.27716
+  ],
+  "st|DE|europaplatz 3|63128|dietzenbach": [
+    50.01945,
+    8.78326
+  ],
+  "st|DE|kanalstraße 6|67227|frankenthal": [
+    49.53553,
+    8.35648
+  ],
+  "st|DE|luitpoldstraße 9|67483|edesheim": [
+    49.26271,
+    8.13262
+  ],
+  "st|DE|quellenstraße 7|70376|stuttgart": [
+    48.80804,
+    9.19971
+  ],
+  "st|DE|rosenstraße 94|70329|stuttgart": [
+    48.77363,
+    9.18566
+  ],
+  "st|DE|schulstraße 21|71296|heimsheim": [
+    48.80865,
+    8.8589
+  ],
+  "st|DE|am sportplatz 4|73642|welzheim": null,
+  "DE|72280|dornstetten": [
+    48.47971,
+    8.50297
+  ],
+  "DE|74819|mosbach": [
+    49.39114,
+    9.12689
+  ],
+  "DE|77731|willstätt": [
+    48.55104,
+    7.89562
+  ],
+  "DE|78234|engen": [
+    47.86194,
+    8.77114
+  ],
+  "DE|79872|bernau": [
+    47.79631,
+    8.03707
+  ],
+  "DE|79337|kenzingen": null,
+  "DE|82418|murnau": [
+    47.6803,
+    11.19921
+  ],
+  "DE|84130|dingolfing": [
+    48.62105,
+    12.47964
+  ],
+  "DE|85521|ottobrunn": [
+    48.07499,
+    11.65217
+  ],
+  "DE|86570|inchenhofen": [
+    48.52309,
+    11.10278
+  ],
+  "DE|88630|pfullendorf": [
+    47.91851,
+    9.25804
+  ],
+  "DE|91161|hilpoltstein": [
+    49.17083,
+    11.22906
+  ],
+  "DE|90610|winkelhaid": [
+    49.40888,
+    11.30553
+  ],
+  "DE|90552|röthenbach a.d. peg": null,
+  "DE|97357|prichsenstadt": [
+    49.82829,
+    10.36614
   ]
 }
