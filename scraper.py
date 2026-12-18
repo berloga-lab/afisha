@@ -277,12 +277,11 @@ BE_SOURCES = [
     ("be_market", "flohmarkt", "https://www.rommelmarkten.be/brussel/", "Brussel"),
     ("be_market", "flohmarkt", "https://www.rommelmarkt.be/", ""),
     ("be_market", "flohmarkt", "https://www.brocantes.be/", ""),
-    ("be_market", "flohmarkt", "https://brocabrac.fr/be/", ""),
-    ("be_market", "flohmarkt", "https://www.quefaire.be/brocantes/", ""),
+    ("be_market_strict", "flohmarkt", "https://www.quefaire.be/brocantes/", ""),
     # Сезонные, ремесленные и фермерские рынки Бельгии
     ("be_market", "christmas", "https://www.kerstmarkten.net/belgie/", ""),
-    ("be_market", "christmas", "https://www.quefaire.be/marches-de-noel/", ""),
-    ("be_market", "craft", "https://www.quefaire.be/marches-artisanaux/", ""),
+    ("be_market_strict", "christmas", "https://www.quefaire.be/marches-de-noel/", ""),
+    ("be_market_strict", "craft", "https://www.quefaire.be/marches-artisanaux/", ""),
     ("be_market_strict", "flohmarkt", "https://www.uitinvlaanderen.be/agenda/q/rommelmarkt", ""),
     ("be_market_strict", "christmas", "https://www.uitinvlaanderen.be/agenda/q/kerstmarkt", ""),
     ("be_market_strict", "farmers", "https://www.uitinvlaanderen.be/agenda/q/boerenmarkt", ""),
@@ -294,7 +293,6 @@ LU_SOURCES = [
     ("lu_market_strict", "fair", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches", "Luxembourg"),
     ("lu_market_strict", "farmers", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/marches-de-la-ville", "Luxembourg"),
     ("lu_market", "christmas", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/winterlights", "Luxembourg"),
-    ("lu_market", "flohmarkt", "https://brocabrac.fr/lu/", ""),
     ("lu_market", "christmas", "https://www.kerstmarkten.net/luxemburg/", ""),
     ("lu_market_strict", "fair", "https://www.visitluxembourg.com/events?search=market", ""),
     ("lu_market_strict", "christmas", "https://www.visitluxembourg.com/events?search=weihnachtsmarkt", ""),
@@ -1452,6 +1450,16 @@ BE_CITY_COORDS = {
     "roeselare": (50.9465, 3.1227),
     "turnhout": (51.3225, 4.9447),
     "tongeren": (50.7805, 5.4648),
+    "wieze": (50.9889, 4.0725),
+    "wingene": (51.0575, 3.2775),
+    "zwevezele": (51.0369, 3.2089),
+    "gullegem": (50.8442, 3.2022),
+    "lauwe": (50.7939, 3.1869),
+    "gesves": (50.4022, 5.0750),
+    "thieusies": (50.5217, 4.0312),
+    "laeken": (50.8808, 4.3492),
+    "jemeppe-sur-sambre": (50.4647, 4.6667),
+    "havré": (50.4592, 4.0447),
     "tongres": (50.7805, 5.4648),
     "sint-truiden": (50.8168, 5.1864),
     "lommel": (51.2300, 5.3135),
@@ -2276,7 +2284,7 @@ LANDMARK_RE = re.compile(
 )
 
 BAD_TITLE_RE = re.compile(
-    r"^\[?\s*(alle\s+)?(mehr(\s+(informatie|info|erfahren))?|details|info|karte|weiterlesen|bekijk(\s+(meer|evenement))?|toon\s+info|meer(\s+info)?|favorite_border|city|veranstaltung|veranstaltungen|подробности)\s*\]?$",
+    r"^\[?\s*(alle\s+)?(mehr(\s+(informatie|info|erfahren))?|details|info|karte|weiterlesen|bekijk(\s+(meer|evenement|details))?|toon\s+info|meer(\s+info)?|favorite_border|city|veranstaltung|veranstaltungen|подробности|privacy|facebook|newsletter|distance|province|belgique|bruxelles|adresse|vendredi|samedi|dimanche|décembre|decembre|janvier|février|fevrier|mars|avril|vandaag|vandaag\s+gesloten|dans\s+la\s+même\s+catégorie|que\s+faire\s+à\s+proximité\??|suivez\s+quefaire\.be.*|\[email\s+protected\])\s*\]?$",
     re.I,
 )
 JUNK_BETEP_RE = re.compile(
@@ -2353,8 +2361,8 @@ NL_LANDMARK_RE = re.compile(
     r"Vrijthof|Marktplein|MECC\s+Maastricht|MECC|Brabanthallen|Jaarbeurs|IJsselhallen|Megaland)\b",
     re.I,
 )
-BE_PLZ_CITY_RE = re.compile(r"\b([1-9]\d{3})\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ\'\- ]{1,38})")
-LU_PLZ_CITY_RE = re.compile(r"\b(?:L-)?([1-9]\d{3})\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ\'\- ]{1,38})")
+BE_PLZ_CITY_RE = re.compile(r"\b(?!20[23]\d\b)([1-9]\d{3})\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ\'\- ]{1,38})")
+LU_PLZ_CITY_RE = re.compile(r"\b(?:L-)?(?!20[23]\d\b)([1-9]\d{3})\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ\'\- ]{1,38})")
 FR_NL_STREET_RE = re.compile(
     r"\b((?:Rue|Avenue|Place|Boulevard|Chaussée|Chaussee|Quai|Grand-Place|Parvis|Allée|Esplanade)\s+[A-ZÀ-ÿa-zà-ÿ0-9\'\- ]{3,40}|"
     r"[A-ZÀ-ÿ][a-zà-ÿ\-]+(?:straat|laan|plein|weg|steenweg|kaai|dreef|markt|baan|kade|gracht)(?:\s*\d{1,4}[a-zA-Z]?)?)\b"
@@ -2573,19 +2581,31 @@ def find_known_lu_city_in_text(text: str) -> str:
     return ""
 
 
+_BE_LU_FAKE_CITIES = {
+    "vandaag", "vandaag gesloten", "vandaag gesloten gratis", "vandaag gesloten betaald",
+    "rommelmarkten", "rommelmarkt", "samedi", "vendredi", "dimanche", "pina's", "adresse",
+    "distance", "décembre", "decembre", "janvier", "février", "newsletter", "facebook",
+    "belgique", "province", "privacy",
+}
+
+
 def clean_be_city(raw_city: str) -> str:
     c = re.sub(r"\s*\([^)]*\)", "", raw_city or "").strip(" ,.-|/:;")
-    c = re.split(r"\b(?:België|Belgie|Belgique|Belgium|Brocante|Rommelmarkt|Vlooienmarkt)\b", c, flags=re.I)[0].strip(" ,.-|/:;")
+    c = re.split(r"\b(?:België|Belgie|Belgique|Belgium|Brocante|Rommelmarkt|Vlooienmarkt|Téléphone|Telephone|Partager)\b", c, flags=re.I)[0].strip(" ,.-|/:;")
     known = find_known_be_city_in_text(c)
     res = known or c[:38]
+    if res.lower().strip() in _BE_LU_FAKE_CITIES or res.lower().startswith("vandaag "):
+        return ""
     return BE_CITY_CANONICAL.get(res.lower(), res)
 
 
 def clean_lu_city(raw_city: str) -> str:
     c = re.sub(r"\s*\([^)]*\)", "", raw_city or "").strip(" ,.-|/:;")
-    c = re.split(r"\b(?:Grand-Duché|Brocante|Marché|Weihnachtsmarkt)\b", c, flags=re.I)[0].strip(" ,.-|/:;")
+    c = re.split(r"\b(?:Grand-Duché|Brocante|Marché|Weihnachtsmarkt|Téléphone|Telephone)\b", c, flags=re.I)[0].strip(" ,.-|/:;")
     known = find_known_lu_city_in_text(c)
     res = known or c[:38]
+    if res.lower().strip() in _BE_LU_FAKE_CITIES or res.lower().startswith("vandaag "):
+        return ""
     return LU_CITY_CANONICAL.get(res.lower(), res)
 
 
@@ -4595,6 +4615,12 @@ def clean_nl_title(raw_title: str, city: str) -> str:
             t = f"{t} {city}"
     if re.fullmatch(r"Tolkamer\s*\(Lobith\)", t, flags=re.I):
         return "Rommelmarkt Tolkamer (Lobith)"
+    t = re.sub(r"^(?:MARCH[EÉ]\s+DE\s+NO[EË]L|SALON,\s*MARCHE|CONCERT\s+DE\s+NO[EË]L|BOURSE/FOIRE\s+AUX\s+LIVRES|ANIMATION,\s*FETE,\.?\.?|SPORT/\s*MARCHE,\s*RANDONNEE)\s+", "", t, flags=re.I).strip(" ,.-|")
+    t = re.sub(r"\s+\d+\s+exposants?\b.*$", "", t, flags=re.I).strip(" ,.-|")
+    t = re.sub(r"\s+(?:Gratuit\s+)?Aujourd['’]hui\b.*$", "", t, flags=re.I).strip(" ,.-|")
+    t = re.sub(r"\s+Du\s+(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b.*$", "", t, flags=re.I).strip(" ,.-|")
+    t = re.sub(r"\s+Tous\s+les\s+(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche).*$", "", t, flags=re.I).strip(" ,.-|")
+    t = re.sub(r"\s+Du$", "", t).strip(" ,.-|")
     return t[:110]
 
 
@@ -4797,6 +4823,13 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
                     raw_title = ln_a
                     break
 
+        if not raw_title and "rommelmarkten.be" in source_domain:
+            blk_url = event_link(block, base_u)
+            m_slug = re.search(r"/rommelmarkt/\d+/([^/?#]+)", blk_url)
+            if m_slug:
+                slug_t = re.sub(r"-+", " ", m_slug.group(1)).strip().capitalize()
+                if len(slug_t) >= 4:
+                    raw_title = slug_t
         if not raw_title:
             if not strict_market_filter and default_cat == "flohmarkt":
                 raw_title = f"{def_floh_prefix} {city}"
@@ -4861,7 +4894,7 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
     return results
 
 
-_LINK_SKIP_RE = re.compile(r"^(?:mailto:|tel:|javascript:|#)|impressum|datenschutz|kontakt|login|facebook\.com|instagram\.com|google\.[a-z]+/maps|goo\.gl|\.pdf$", re.I)
+_LINK_SKIP_RE = re.compile(r"^(?:mailto:|tel:|javascript:|#)|impressum|datenschutz|kontakt|login|privacyverklaring|cdn-cgi/l/email-protection|twitter\.com/share|facebook\.com|instagram\.com|google\.[a-z]+/maps|goo\.gl|\.pdf$", re.I)
 
 
 def event_link(block, base_url: str) -> str:
@@ -7111,15 +7144,15 @@ def main():
             "BE",
             "be_sources",
             BE_SOURCES,
-            ("rommelmarkten.be", "rommelmarkt.be", "brocantes.be", "brocabrac.fr", "quefaire.be"),
-            ("rommelmarkt", "brocante", "kerst", "noel", "markt", "marche", "antwerpen", "gent", "brugge", "brussel", "liege", "hasselt"),
+            ("rommelmarkten.be", "rommelmarkt.be", "brocantes.be", "quefaire.be"),
+            ("rommelmarkt", "brocantes/", "marches-de-noel", "marches-artisanaux", "kerstmarkt", "antwerpen", "gent", "brugge", "brussel"),
         ),
         (
             "LU",
             "lu_sources",
             LU_SOURCES,
-            ("vdl.lu", "brocabrac.fr", "agenda.esch.lu", "visitluxembourg.com"),
-            ("marche", "markt", "brocante", "noel", "winterlights", "floh", "chrescht", "luxembourg", "esch"),
+            ("vdl.lu", "agenda.esch.lu", "visitluxembourg.com"),
+            ("marche", "markt", "brocante", "noel", "winterlights", "floh", "chrescht"),
         ),
     ):
         st_b = source_stats.setdefault(b_stat_key, {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
@@ -7148,7 +7181,7 @@ def main():
                         for a_tag in b_soup.find_all("a", href=True):
                             href_s = a_tag["href"]
                             low_s = href_s.lower()
-                            if any(sk in low_s for sk in b_sub_kw):
+                            if any(sk in low_s for sk in b_sub_kw) and not low_s.endswith(".shtml") and "privacyverklaring" not in low_s and "email-protection" not in low_s:
                                 full_s = urljoin(b_url, href_s).split("#")[0]
                                 if urlparse(full_s).netloc.endswith(domain) and full_s not in visited_b_sub and full_s not in sub_links_b:
                                     sub_links_b.append(full_s)
@@ -7200,6 +7233,44 @@ def main():
             "raw_text": m_title,
         })
 
+    # 2f. Постоянные знаковые еженедельные рынки и барахолки Бельгии и Люксембурга (ближайшие 4 недели)
+    BE_LU_WEEKLY_MARKETS = [
+        # (country, city, title, venue, category, weekday_0mon, time, source, url)
+        ("LU", "Luxembourg", "Stater Maart (Marché hebdomadaire)", "Place Guillaume II (Knuedler), Luxembourg", "farmers", 2, "07:30 – 14:00", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/marches-de-la-ville"),
+        ("LU", "Luxembourg", "Stater Maart (Marché hebdomadaire)", "Place Guillaume II (Knuedler), Luxembourg", "farmers", 5, "07:30 – 14:00", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/marches-de-la-ville"),
+        ("LU", "Luxembourg", "Floumaart — Brocante Place d'Armes", "Place d'Armes, Luxembourg", "flohmarkt", 5, "08:00 – 18:00", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/marches-de-la-ville"),
+        ("LU", "Esch-sur-Alzette", "Marché hebdomadaire d'Esch-sur-Alzette", "Place de l'Hôtel de Ville, Esch-sur-Alzette", "farmers", 1, "07:30 – 13:00", "esch.lu", "https://agenda.esch.lu/"),
+        ("LU", "Esch-sur-Alzette", "Marché hebdomadaire d'Esch-sur-Alzette", "Place de l'Hôtel de Ville, Esch-sur-Alzette", "farmers", 4, "07:30 – 13:00", "esch.lu", "https://agenda.esch.lu/"),
+        ("LU", "Dudelange", "Marché hebdomadaire de Dudelange", "Place de l'Hôtel de Ville, Dudelange", "farmers", 3, "08:00 – 12:30", "dudelange.lu", "https://www.dudelange.lu/"),
+        ("LU", "Ettelbruck", "Marché hebdomadaire d'Ettelbruck", "Place de la Libération, Ettelbruck", "farmers", 4, "07:30 – 12:30", "ettelbruck.lu", "https://ettelbruck.lu/"),
+        ("LU", "Diekirch", "Marché hebdomadaire de Diekirch", "Place Guillaume, Diekirch", "farmers", 1, "07:30 – 12:30", "diekirch.lu", "https://www.diekirch.lu/"),
+        ("BE", "Brussel", "Vlooienmarkt Vossenplein / Jeu de Balle", "Place du Jeu de Balle, Brussel", "flohmarkt", 5, "06:00 – 15:00", "bruxelles.be", "https://www.bruxelles.be/"),
+        ("BE", "Brussel", "Vlooienmarkt Vossenplein / Jeu de Balle", "Place du Jeu de Balle, Brussel", "flohmarkt", 6, "06:00 – 15:00", "bruxelles.be", "https://www.bruxelles.be/"),
+        ("BE", "Tongeren", "Antiek- en Brocantemarkt Tongeren", "Leopoldwal & Veemarkt, Tongeren", "flohmarkt", 6, "07:00 – 13:00", "tongeren.be", "https://www.tongeren.be/"),
+        ("BE", "Liège", "Marché de la Batte", "Quai de la Batte, Liège", "farmers", 6, "08:00 – 14:30", "liege.be", "https://www.liege.be/"),
+        ("BE", "Antwerpen", "Vogelenmarkt Antwerpen", "Theaterplein, Antwerpen", "farmers", 6, "08:00 – 13:00", "antwerpen.be", "https://www.antwerpen.be/"),
+    ]
+    for w_cc, w_city, w_title, w_venue, w_cat, w_dow, w_time, w_src, w_url in BE_LU_WEEKLY_MARKETS:
+        for offset in range(28):
+            d_cand = today + timedelta(days=offset)
+            if d_cand.weekday() == w_dow:
+                raw_items.append({
+                    "title": w_title,
+                    "city": w_city,
+                    "country": w_cc,
+                    "plz": "",
+                    "venue": w_venue,
+                    "date": d_cand,
+                    "end_date": d_cand,
+                    "time": w_time,
+                    "indoor": False,
+                    "category": w_cat,
+                    "weekly": True,
+                    "description": "",
+                    "source": w_src,
+                    "url": w_url,
+                    "raw_text": w_title,
+                })
 
     # 3. Вся Германия — все 94 действующие 2-значные PLZ-зоны (многопоточный сбор с мягким троттлингом)
     stats_lock = threading.Lock()
