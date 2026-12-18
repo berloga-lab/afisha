@@ -8894,5 +8894,68 @@
   "st|DE|gutshof 19a|99331|geratal": [
     50.73069,
     10.82422
+  ],
+  "st|NL|kooizandweg 9||enkhuizen": [
+    52.71266,
+    5.28835
+  ],
+  "BE|2026|rommelmarkten": null,
+  "BE|9280|wieze": [
+    50.98015,
+    4.08032
+  ],
+  "st|BE|industrieweg 228|3344|pina's": null,
+  "BE|3344|pina's": null,
+  "BE|2500|bienne": [
+    50.35121,
+    4.21558
+  ],
+  "BE|2026|bienne marché de noël": null,
+  "BE|2026|samedi": [
+    50.85168,
+    4.35046
+  ],
+  "BE|2000|neuchâtel": null,
+  "BE|1530|payerne": null,
+  "BE|1580|avenches": null,
+  "BE|2026|vandaag gesloten gratis": null,
+  "BE|2027|vandaag": null,
+  "BE|2026|vandaag": null,
+  "BE|2027|vandaag gesloten betaald": null,
+  "BE|7061|thieusies": [
+    50.52165,
+    4.0312
+  ],
+  "BE|7061|thieusies téléphone": null,
+  "BE|7021|havré": [
+    50.45919,
+    4.04468
+  ],
+  "BE|7021|havré téléphone": null,
+  "LU|2027|vandaag": null,
+  "st|DE|strandpromenade 7|18225|ostseebad kühlungsborn": [
+    54.15306,
+    11.72953
+  ],
+  "DE|18581|putbus auf rügen": null,
+  "st|DE|niendorfer kirchenweg 17|22459|hamburg": [
+    53.62014,
+    9.94886
+  ],
+  "st|DE|saseler parkweg 3|22393|hamburg": [
+    53.65471,
+    10.10997
+  ],
+  "st|DE|schulstraße 13|74572|blaufelden": [
+    49.29899,
+    9.97204
+  ],
+  "st|DE|hastreiter-straße 2|84130|dingolfing": [
+    48.62919,
+    12.50107
+  ],
+  "st|DE|niedermayerstraße 100|84036|landshut": [
+    48.55026,
+    12.18854
   ]
 }
