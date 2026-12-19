@@ -148,6 +148,7 @@ KNOWN_DOMAINS = {
     "antikport.cz", "ceskotvori.cz", "hobbyvystaviste.cz", "blesitrhy.cz", "antiktrhy.cz",
     "farmarsketrziste.cz", "trhyjirak.cz", "kudyznudy.cz", "prague.eu", "brnenskevanoce.cz", "brno.cz",
     "zberatelom.sk", "burzoblsak.sk", "staratrznica.sk", "folklorfest.sk",
+    "mapafarem.cz", "stankar.cz", "trhovka.sk", "antikmedia.sk", "citylife.sk", "gopresov.sk", "expocenter.sk",
     "visitbratislava.com", "visitkosice.org", "presov.sk", "banskabystrica.sk", "zilina.sk", "trnava.sk", "nitra.sk",
     "facebook.com", "instagram.com", "youtube.com", "youtu.be", "wikipedia.org",
     "amazon.de", "amazon.nl", "amazon.com", "ebay.de", "kleinanzeigen.de",
@@ -608,16 +609,16 @@ MARKET_TITLE_WORDS = (
     "preußenstadion", "stadion", "konzert", "singen", "karneval", "ярмар", "рынок", "барахол",
 )
 
-GERMAN_DATE_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b")
+GERMAN_DATE_RE = re.compile(r"\b(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d{2})\b")
 FULL_DATE_RANGE_RE = re.compile(
-    r"\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\s*(?:[–—-]|\bbis\b|\bt/m\b|\btot(?:\s+en\s+met)?\b)\s*(\d{1,2})\.(\d{1,2})\.(20\d{2})\b",
+    r"\b(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d{2})\s*(?:[–—-]|\bbis\b|\bt/m\b|\btot(?:\s+en\s+met)?\b|\bdo\b)\s*(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d{2})\b",
     re.I,
 )
 NL_DASH_RANGE_RE = re.compile(
-    r"\b(\d{1,2})-(\d{1,2})-(20\d{2})\s*(?:[–—-]|\bbis\b|\bt/m\b|\btot(?:\s+en\s+met)?\b)\s*(\d{1,2})-(\d{1,2})-(20\d{2})\b",
+    r"\b(\d{1,2})-(\d{1,2})-(20\d{2})\s*(?:[–—-]|\bbis\b|\bt/m\b|\btot(?:\s+en\s+met)?\b|\bdo\b)\s*(\d{1,2})-(\d{1,2})-(20\d{2})\b",
     re.I,
 )
-DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.?\s*(?:[–—-]|\bbis\b)\s*(\d{1,2})\.(\d{1,2})\.?(?:\s*(20\d{2}))?\b", re.I)
+DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.\s?(\d{1,2})\.?\s*(?:[–—-]|\bbis\b|\bdo\b)\s*(\d{1,2})\.\s?(\d{1,2})\.?(?:\s*(20\d{2}))?\b", re.I)
 TIME_RE = re.compile(r"(?<!\d\.)\b([0-2]?\d[:.][0-5]\d)(?!\.\d)\s*(?:[-–—]|bis|до)\s*([0-2]?\d[:.][0-5]\d)(?!\.\d)\b", re.I)
 TIME_UHR_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*Uhr\s*(?:[-–—]|bis)\s*(\d{1,2})(?::(\d{2}))?\s*Uhr\b", re.I)
 TIME_SHORT_UHR_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*[-–—]\s*(\d{1,2})(?::(\d{2}))?\s*Uhr\b", re.I)
@@ -1677,6 +1678,12 @@ def extract_real_url(href: str) -> str:
 
 
 SEED_CRAWL_PAGES = [
+    ("CZ", "https://www.antikport.cz/kalendar/"),
+    ("CZ", "https://ceskotvori.cz/akce"),
+    ("CZ", "https://www.hobbyvystaviste.cz/inpage/sberatelske-burzy-blesi-trhy-795/"),
+    ("SK", "https://www.zberatelom.sk/najblizsie-udalosti/"),
+    ("SK", "https://www.folklorfest.sk/jarmoky-trhy-a-hody/"),
+    ("SK", "https://trhovka.sk/trhy"),
     ("BE", "https://www.rommelmarkten.be/"),
     ("LU", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches"),
     ("NL", "https://www.rommelmarkten.nl/"),
@@ -1698,12 +1705,14 @@ _DISCOVER_MARKET_WORDS = (
     "bauernmarkt", "hofmarkt", "wochenmarkt", "regionalmarkt", "boerenmarkt", "streekmarkt",
     "kunsthandwerk", "kreativmarkt", "designmarkt", "töpfermarkt", "makersmarkt",
     "rommelmarkt", "vlooienmarkt", "kerstmarkt", "snuffelmarkt", "kofferbakmarkt", "brocante",
+    "bleší", "blesi", "blší", "blšák", "burza", "jarmark", "jarmok", "farmářské trhy", "starožitnosti", "vianočné trhy", "vánoční trhy",
 )
 _DISCOVER_LINK_HINTS = (
     "floh", "trödel", "troedel", "markt", "basar", "bazar", "börse", "boerse",
     "rommel", "vlooien", "kerst", "weihnacht", "kinder", "baby", "bauern",
     "boeren", "streek", "kunst", "kreativ", "handwerk", "design", "töpfer",
     "toepfer", "termin", "agenda", "kalender", "event",
+    "trhy", "burz", "jarmark", "jarmok", "blsak", "blesi", "antik", "akce", "podujat",
 )
 
 
@@ -1835,7 +1844,7 @@ def discover_new_market_sites(today: date) -> dict:
 
     result_payload = {
         "updated_at": datetime.now(TZ).strftime("%Y-%m-%d %H:%M %Z"),
-        "note": "Новые сайты с ярмарками и барахолками DE/NL, найденные автоматически",
+        "note": "Новые сайты с ярмарками и барахолками (DE/NL/BE/LU/CZ/SK), найденные автоматически",
         "candidates": sorted_candidates,
     }
     save_discovered_sources(result_payload)
