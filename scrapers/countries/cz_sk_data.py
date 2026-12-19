@@ -1,18 +1,42 @@
 """Справочники координат, полигоны границ, канонизации городов и источники для Чехии (CZ) и Словакии (SK)."""
 
-# Источники по Чехии (барахолки, антикварные бурзы, ремесленные и сезонные ярмарки)
+# Источники по Чехии (барахолки, антикварные бурзы, ремесленные, фермерские и сезонные ярмарки)
 CZ_SOURCES = [
     ("cz_antikport", "flohmarkt", "https://www.antikport.cz/kalendar/", ""),
     ("cz_ceskotvori", "craft", "https://ceskotvori.cz/akce", ""),
     ("cz_hobby", "flohmarkt", "https://www.hobbyvystaviste.cz/inpage/sberatelske-burzy-blesi-trhy-795/", ""),
+    ("cz_zberatelom", "flohmarkt", "https://www.zberatelom.sk/najblizsie-udalosti/", ""),
+    ("cz_stankar", "fair", "https://stankar.cz/vypis-akci/", ""),
+    ("cz_stankar", "farmers", "https://stankar.cz/mec-category/farmarske-trhy/", ""),
+    ("cz_kudyznudy", "craft", "https://www.kudyznudy.cz/kalendar-akci/lidova-remesla-a-trhy", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/praha", "Praha"),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/stredocesky", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/jihocesky", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/jihomoravsky", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/plzensky", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/moravskoslezsky", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/olomoucky", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/liberecky", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/kralovehradecky", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/pardubicky", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/ustecky", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/karlovarsky", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/vysocina", ""),
+    ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/zlinsky", ""),
 ]
 
-# Источники по Словакии (коллекционерские бурзы, блошиные рынки, ярмарки и рынки)
+# Источники по Словакии (агрегаторы рынков, коллекционерские бурзы, блошиные рынки, городские афиши и ярмарки)
 SK_SOURCES = [
+    ("sk_trhovka", "flohmarkt", "https://trhovka.sk/trhy", ""),
+    ("sk_antikmedia", "flohmarkt", "https://antikmedia.sk/terminy/", ""),
     ("sk_zberatelom", "flohmarkt", "https://www.zberatelom.sk/najblizsie-udalosti/", ""),
     ("sk_burzoblsak", "flohmarkt", "https://burzoblsak.sk/", "Bratislava"),
+    ("sk_citylife", "flohmarkt", "https://www.citylife.sk/akcie/burza-blsak", "Bratislava"),
+    ("sk_citylife", "farmers", "https://www.citylife.sk/akcie/trh-gastro", "Bratislava"),
     ("sk_staratrznica", "farmers", "https://staratrznica.sk/sk/program", "Bratislava"),
+    ("sk_gopresov", "fair", "https://www.gopresov.sk/podujatia/kalendar-podujati/", "Prešov"),
     ("sk_folklorfest", "fair", "https://www.folklorfest.sk/jarmoky-trhy-a-hody/", ""),
+    ("sk_folklorfest", "fair", "https://www.folklorfest.sk/slavnosti-a-festivaly/", ""),
 ]
 
 # Проверенные крупные сезонные ярмарки Чехии и Словакии (прошедшие даты отсекаются автоматически)
@@ -245,6 +269,23 @@ CZ_CITY_COORDS = {
     "hustopeče": (48.9408, 16.7376),
     "holašovice": (48.9692, 14.2725),
     "kytlice": (50.8110, 14.5346),
+    "čelákovice": (50.1604, 14.7501),
+    "celakovice": (50.1604, 14.7501),
+    "milovice": (50.2261, 14.8886),
+    "mnichovo hradiště": (50.5269, 14.9713),
+    "benátky nad jizerou": (50.2906, 14.8235),
+    "dobříš": (49.7810, 14.1676),
+    "vlašim": (49.7064, 14.8986),
+    "židlochovice": (49.0369, 16.6186),
+    "ivančice": (49.1025, 16.3775),
+    "vidnava": (50.3711, 17.1856),
+    "rosice": (49.1806, 16.3878),
+    "hořovice": (49.8364, 13.9022),
+    "černošice": (49.9589, 14.3192),
+    "klášterec nad ohří": (50.3847, 13.1714),
+    "světlá nad sázavou": (49.6681, 15.4042),
+    "nové město na moravě": (49.5614, 16.0742),
+    "velké meziříčí": (49.3553, 16.0122),
 }
 
 CZ_CITY_CANONICAL = {
@@ -486,6 +527,19 @@ SK_CITY_COORDS = {
     "trenčianske teplice": (48.9106, 18.1669),
     "námestovo": (49.4079, 19.4803),
     "trstená": (49.3610, 19.6125),
+    "červený kameň": (48.3917, 17.3347),
+    "cerveny kamen": (48.3917, 17.3347),
+    "čičmany": (48.9564, 18.5161),
+    "cicmany": (48.9564, 18.5161),
+    "liptovský hrádok": (49.0394, 19.7236),
+    "krupina": (48.3528, 19.0672),
+    "turčianske teplice": (48.8647, 18.8603),
+    "nová baňa": (48.4231, 18.6403),
+    "tornaľa": (48.4239, 20.3269),
+    "veľké kapušany": (48.5542, 22.0750),
+    "kráľovský chlmec": (48.4231, 21.9772),
+    "šahy": (48.0744, 18.9497),
+    "žarnovica": (48.4814, 18.7158),
 }
 
 SK_CITY_CANONICAL = {
