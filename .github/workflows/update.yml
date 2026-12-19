@@ -30,13 +30,13 @@ jobs:
       - name: Run scraper
         run: python scraper.py
 
-      - name: Validate events.json
+      - name: Validate data shards
         run: |
           if [ -f check_events.py ]; then
             if [ -f /tmp/prev_events.json ]; then
-              python check_events.py events.json /tmp/prev_events.json
+              python check_events.py data /tmp/prev_events.json
             else
-              python check_events.py events.json
+              python check_events.py data
             fi
           fi
 
@@ -45,6 +45,9 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add events.json
+          if [ -d data ]; then
+            git add data
+          fi
           for f in geo_cache.json discovered_sources.json osm_markets_cache.json; do
             if [ -f "$f" ]; then
               git add "$f"
