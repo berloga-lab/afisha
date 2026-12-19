@@ -124,14 +124,8 @@ MANUAL_NL_EVENTS = [
 BE_SOURCES = [
     # Барахолки и броканты (Фландрия + Брюссель + Валлония)
     ("be_market", "flohmarkt", "https://www.rommelmarkten.be/", ""),
-    ("be_market", "flohmarkt", "https://www.rommelmarkten.be/antwerpen/", ""),
-    ("be_market", "flohmarkt", "https://www.rommelmarkten.be/limburg/", ""),
-    ("be_market", "flohmarkt", "https://www.rommelmarkten.be/oost-vlaanderen/", ""),
-    ("be_market", "flohmarkt", "https://www.rommelmarkten.be/west-vlaanderen/", ""),
-    ("be_market", "flohmarkt", "https://www.rommelmarkten.be/vlaams-brabant/", ""),
     ("be_market", "flohmarkt", "https://www.brocantes.be/", ""),
     ("be_market", "flohmarkt", "https://www.brocantes.be/fr/agenda/province/Toute_la_Belgique/Tous_les_evenements", ""),
-    ("be_market", "flohmarkt", "https://www.brocante-belgium.be/rommelmarkt-kalender.php", ""),
     ("be_market_strict", "flohmarkt", "https://www.quefaire.be/brocantes/", ""),
     # Сезонные и ремесленные рынки Бельгии
     ("be_market", "christmas", "https://www.kerstmarkten.net/belgie/", ""),
@@ -141,9 +135,8 @@ BE_SOURCES = [
 
 # Источники по Люксембургу (столица, Эш-сюр-Альзетт и окрестности)
 LU_SOURCES = [
-    ("lu_market_strict", "fair", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/marches-et-brocantes", "Luxembourg"),
-    ("lu_market_strict", "farmers", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/marches-et-brocantes/marches-de-la-ville", "Luxembourg"),
-    ("lu_market", "christmas", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-evenements/winterlights/marches-de-noel", "Luxembourg"),
+    # Информационные страницы vdl.lu не содержат структурированных карточек дат —
+    # рынки и ярмарки столицы Люксембурга ведутся в MANUAL_BE_LU_EVENTS, be_lu_weekly и OSM.
     ("lu_market", "christmas", "https://www.kerstmarkten.net/luxemburg/", ""),
     ("lu_market_strict", "fair", "https://agenda.esch.lu/", "Esch-sur-Alzette"),
 ]
@@ -608,6 +601,8 @@ BE_CITY_COORDS = {
     "beveren": (51.2133, 4.2569),
     "temse": (51.1258, 4.2139),
     "deinze": (50.9833, 3.5275),
+    "merelbeke": (50.9947, 3.7458),
+    "lebbeke": (51.0006, 4.1286),
     "eeklo": (51.1850, 3.5656),
     "geraardsbergen": (50.7728, 3.8825),
     "ninove": (50.8386, 4.0219),

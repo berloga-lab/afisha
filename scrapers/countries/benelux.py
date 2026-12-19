@@ -447,7 +447,7 @@ def _collect_be_or_lu(target_cc: str, today: date, max_date: date, source_stats:
             "LU",
             "lu_sources",
             LU_SOURCES,
-            ("vdl.lu", "agenda.esch.lu"),
+            ("agenda.esch.lu",),
             ("marche", "markt", "brocante", "noel", "winterlights", "floh", "chrescht"),
         ),)
 
