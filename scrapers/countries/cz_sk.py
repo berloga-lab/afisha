@@ -17,6 +17,7 @@ from scrapers.core import (
     http_get,
     is_spam,
     jsonld_event_url,
+    load_existing_sharded_events,
     parse_date_span,
     parse_time,
     register_country,
@@ -343,6 +344,34 @@ def _is_bad_cz_sk_title(title: str) -> bool:
     return False
 
 
+_CZ_SK_KRAJ_ONLY_RE = re.compile(
+    r"^(?:(?:hlavní\s+město\s+)?praha|(?:středočeský|jihočeský|plzeňský|karlovarský|ústecký|"
+    r"liberecký|královéhradecký|pardubický|jihomoravský|olomoucký|zlínský|moravskoslezský|"
+    r"bratislavský|trnavský|trenčiansky|nitriansky|žilinský|banskobystrický|prešovský|košický)"
+    r"(?:\s+kraj)?|kraj\s+vysočina|vysočina|česká\s+republika|slovensko)$",
+    re.I,
+)
+
+
+def _is_city_or_kraj_label(text: str, country: str) -> bool:
+    """Проверяет, является ли строка просто названием города или края (а не заголовком события)."""
+    s = re.sub(r"\s+", " ", (text or "")).strip(" *|/:;-·,")
+    if not s:
+        return True
+    low = s.lower()
+    if _CZ_SK_KRAJ_ONLY_RE.fullmatch(low):
+        return True
+    coords_map = CZ_CITY_COORDS if country == "CZ" else SK_CITY_COORDS
+    if low in coords_map:
+        return True
+    # Город с индексом или районом ("Praha 1", "Brno-střed", "460 01 Liberec")
+    s_no_psc = re.sub(r"^\d{3}\s?\d{2}\s+", "", low)
+    s_no_num = re.sub(r"\s+\d{1,2}$", "", s_no_psc).strip()
+    if s_no_num in coords_map:
+        return True
+    return False
+
+
 def _strip_glued_cz_description(t: str) -> str:
     """Убирает приклеившийся первый абзац описания на ceskotvori.cz (напр. 'Berounské trhy Berounské trhy proběhnou...')."""
     if not t:
@@ -394,26 +423,31 @@ def _clean_cz_sk_card_title(raw_title: str, city: str, source_domain: str = "") 
     t = re.sub(r"\s*[–—-]\s*\d{1,2}\.\s*\d{1,2}\.(?:\s*20\d{2})?\s*$", "", t).strip(" ,–—-")
     if source_domain == "ceskotvori.cz" or len(t) > 55:
         t = _strip_glued_cz_description(t)
+    if len(t) > 140:
+        t = t[:140].rsplit(" ", 1)[0].strip(" ,.-–—")
     if city and t.lower() in ("vánoční trhy", "vianočné trhy", "adventní trhy", "adventné trhy", "jarmark", "jarmok", "trh", "trhy"):
         t = f"{t} {city}"
     return t
 
 
-def _extract_tag_headline(tag, ref_year: int = 2026, source_domain: str = "") -> str:
+def _extract_tag_headline(tag, ref_year: int = 2026, source_domain: str = "", country: str = "CZ") -> str:
     """Безопасно берёт заголовок тега: если внутри <a> есть <h3>/<h4>/<strong>, берёт его;
-    иначе перебирает строки (пропуская даты и короткие бейджи) и при необходимости откатывается на полный текст."""
+    иначе перебирает строки (пропуская даты, бейджи и одиночные названия городов/краёв) и при необходимости откатывается на полный текст."""
     full_txt = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip()
     if tag.name == "a":
         for inner_h in tag.find_all(["h1", "h2", "h3", "h4", "strong"]):
             h_txt = _clean_cz_sk_card_title(re.sub(r"\s+", " ", inner_h.get_text(" ", strip=True)).strip(), "", source_domain)
-            if not _is_bad_cz_sk_title(h_txt) and not (parse_date_span(h_txt, ref_year)[0] and len(h_txt) < 42):
-                return h_txt
+            if _is_bad_cz_sk_title(h_txt) or _is_city_or_kraj_label(h_txt, country):
+                continue
+            if parse_date_span(h_txt, ref_year)[0] and len(h_txt) < 42:
+                continue
+            return h_txt
         lines = [re.sub(r"\s+", " ", ln).strip() for ln in tag.get_text("\n", strip=True).splitlines() if ln.strip()]
         for ln in lines:
-            if len(ln) < 4 or re.fullmatch(r"(?:po|út|ut|st|čt|ct|pá|pa|so|ne|\d{1,2}\.?|trh|jarmark|jarmok|akce|festival|burza|trhy)", ln, re.I):
+            if len(ln) < 4 or re.fullmatch(r"(?:po|út|ut|st|čt|ct|pá|pa|so|ne|\d{1,2}\.?|trh|jarmark|jarmok|akce|festival|burza|trhy|vánoce|vianoce|advent)", ln, re.I):
                 continue
             cleaned_ln = _clean_cz_sk_card_title(ln, "", source_domain)
-            if _is_bad_cz_sk_title(cleaned_ln):
+            if _is_bad_cz_sk_title(cleaned_ln) or _is_city_or_kraj_label(cleaned_ln, country):
                 continue
             if parse_date_span(cleaned_ln, ref_year)[0] and len(cleaned_ln) < 42:
                 continue
@@ -1026,11 +1060,11 @@ def parse_cz_sk_generic(
         if source_domain == "citylife.sk" and ev_u_cand.rstrip("/") == page_url.rstrip("/"):
             continue
 
-        # Сначала извлекаем заголовок: приоритет у тегов h1-h4, затем strong/a (без склейки с <p>)
+        # Сначала извлекаем заголовок: приоритет у тегов h1-h4, затем strong/a (пропуская одиночные города и края)
         raw_title = ""
         for tag in block.find_all(["h1", "h2", "h3", "h4"]) + block.find_all(["strong", "a"]):
-            cand = _clean_cz_sk_card_title(_extract_tag_headline(tag, ref_year, source_domain), "", source_domain)
-            if _is_bad_cz_sk_title(cand):
+            cand = _clean_cz_sk_card_title(_extract_tag_headline(tag, ref_year, source_domain, country), "", source_domain)
+            if _is_bad_cz_sk_title(cand) or _is_city_or_kraj_label(cand, country):
                 continue
             if parse_date_span(cand, ref_year)[0] and len(cand) < 42:
                 continue
@@ -1040,7 +1074,7 @@ def parse_cz_sk_generic(
         if not raw_title:
             for ln in [x.strip() for x in raw_ml.splitlines() if x.strip()]:
                 cand = _clean_cz_sk_card_title(ln, "", source_domain)
-                if _is_bad_cz_sk_title(cand):
+                if _is_bad_cz_sk_title(cand) or _is_city_or_kraj_label(cand, country):
                     continue
                 if parse_date_span(cand, ref_year)[0] and len(cand) < 42:
                     continue
@@ -1148,6 +1182,8 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
     sources = CZ_SOURCES if target_cc == "CZ" else SK_SOURCES
     stat_key = "cz_sources" if target_cc == "CZ" else "sk_sources"
     st = source_stats.setdefault(stat_key, {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+    succeeded_domains: set[str] = set()
+    failed_domains: set[str] = set()
 
     for mode, def_cat, url, fallback_city in sources:
         urls_to_fetch = _antikport_month_urls(url, today) if mode == "cz_antikport" else [url]
@@ -1197,6 +1233,7 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
                         items = parse_cz_sk_generic(
                             soup, def_cat, domain, target_cc, fetch_url, fallback_city=fallback_city, strict_market=False
                         )
+                    succeeded_domains.add(domain)
                     st["raw_found"] += len(items)
                     raw_items.extend(items)
                     print(f"[ok]   {target_cc.lower()}_market ({fetch_url}) -> найдено {len(items)}")
@@ -1208,10 +1245,62 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
                             if ep not in urls_to_fetch:
                                 urls_to_fetch.append(ep)
                 else:
+                    failed_domains.add(urlparse(fetch_url).netloc.lower().removeprefix("www."))
                     print(f"[skip] {target_cc.lower()}_market ({fetch_url}) -> HTTP {resp.status_code}")
             except Exception as exc:
+                failed_domains.add(urlparse(fetch_url).netloc.lower().removeprefix("www."))
                 print(f"[err]  {target_cc.lower()}_market ({fetch_url}) -> {exc}")
             time.sleep(0.2)
+
+    # Если какой-то источник не ответил по сети (таймаут/обрыв), сохраняем его ещё актуальные
+    # будущие события из предыдущей базы вместо обнуления
+    truly_failed = failed_domains - succeeded_domains
+    if truly_failed:
+        try:
+            prev_events = load_existing_sharded_events()
+            kept_by_src: dict[str, int] = {}
+            for pev in prev_events:
+                if (pev.get("country") or "DE").upper() != target_cc:
+                    continue
+                psrc = (pev.get("source") or "").lower().removeprefix("www.")
+                if psrc not in truly_failed:
+                    continue
+                if pev.get("weekly") or pev.get("spots") or pev.get("dk") == "xmas_city":
+                    continue
+                try:
+                    p_start = date.fromisoformat(str(pev.get("date", ""))[:10])
+                    p_end = date.fromisoformat(str(pev.get("endDate") or pev.get("date", ""))[:10])
+                except ValueError:
+                    continue
+                if p_end < today or p_start > max_date:
+                    continue
+                p_u = str(pev.get("u") or "").strip()
+                if p_u and not p_u.startswith(("http://", "https://")):
+                    p_u = "https://" + p_u
+                item = {
+                    "title": pev.get("title") or "",
+                    "city": pev.get("city") or "",
+                    "country": target_cc,
+                    "plz": "",
+                    "venue": pev.get("venue") or pev.get("city") or "",
+                    "date": p_start,
+                    "end_date": p_end,
+                    "time": pev.get("time") or "",
+                    "indoor": bool(pev.get("indoor")),
+                    "category": pev.get("category") or "flohmarkt",
+                    "description": pev.get("description") or "",
+                    "source": psrc,
+                    "url": p_u,
+                    "raw_text": pev.get("title") or "",
+                }
+                if pev.get("lat") is not None and pev.get("lng") is not None:
+                    item["preset_coords"] = (float(pev["lat"]), float(pev["lng"]))
+                raw_items.append(item)
+                kept_by_src[psrc] = kept_by_src.get(psrc, 0) + 1
+            for k_src, k_cnt in sorted(kept_by_src.items()):
+                print(f"[keep] {target_cc.lower()}_market ({k_src}) -> сохранено {k_cnt} актуальных событий из прошлой базы")
+        except Exception as exc:
+            print(f"[warn] Не удалось подхватить кэш для {sorted(truly_failed)}: {exc}")
 
     # Проверенные сезонные события (рождественские ярмарки 2026/2027)
     for m_cc, m_city, m_title, m_venue, m_cat, m_indoor, m_time, m_start, m_end, m_src, m_url in MANUAL_CZ_SK_EVENTS:
