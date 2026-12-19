@@ -9111,5 +9111,23 @@
   "DE|90559|burgthann": [
     49.33873,
     11.32897
+  ],
+  "BE|9280|lebbeke flandre-orientale": [
+    50.9925,
+    4.11897
+  ],
+  "BE|8380|zeebrugge contactpersoon": null,
+  "BE|9820|merelbeke contactpersoon": null,
+  "st|BE|doorniksesteenweg 216|8500|kortrijk": [
+    50.80634,
+    3.27739
+  ],
+  "st|BE|mechelsesteenweg 255b|1800|vilvoorde": [
+    50.94776,
+    4.44656
+  ],
+  "st|BE|diksmuidsesteenweg 400|8800|roeselare": [
+    50.95239,
+    3.10277
   ]
 }
