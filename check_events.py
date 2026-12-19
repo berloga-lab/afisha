@@ -101,7 +101,7 @@ CANCELLED_WORD_RE = re.compile(
     re.I,
 )
 TRUNCATED_TITLE_RE = re.compile(
-    r"(?:\.{2,}|…|\s+(?:und|oder|mit|neben|seit|am|in|im|an|auf|für|von|à|ne)|\s+[Ss]traße\s+des)$",
+    r"(?:\.{2,}|…|\s+(?:und|oder|mit|neben|nähe|Nähe|seit|am|in|im|an|auf|für|von|dem|den|à|ne)|\s+[Ss]traße\s+des)$",
 )
 
 # 1. Базовая проверка объёма и кодировки
@@ -122,6 +122,8 @@ for grp, st in health.items():
     raw = st.get("raw_found", 0)
     if tot > 0 and raw == 0:
         warn(f"source_health[{grp}]: 0 событий (ok {ok}/{tot})")
+    elif grp == "osm_overpass" and ok < tot:
+        warn(f"source_health[osm_overpass]: не все регионы ответили (ok {ok}/{tot}, raw {raw})")
     elif tot >= 5 and ok / tot < 0.65:
         warn(f"source_health[{grp}]: много ошибок HTTP (ok {ok}/{tot}, raw {raw})")
 

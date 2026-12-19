@@ -1906,6 +1906,88 @@ def _is_bare_aggregator_url(u: str) -> bool:
     host = parsed.netloc.lower().removeprefix("www.")
     return host in _BARE_AGGREGATOR_HOSTS and not parsed.path.strip("/")
 
+
+# Облегчённые контуры границ Бенилюкса для мгновенной и точной привязки OSM-точек без тяжёлого area-запроса Overpass
+_COUNTRY_POLYGONS = {
+    "LU": [
+        (50.183, 6.025), (50.130, 6.138), (50.015, 6.140), (49.930, 6.235),
+        (49.875, 6.320), (49.812, 6.445), (49.718, 6.531), (49.610, 6.425),
+        (49.540, 6.375), (49.470, 6.368), (49.500, 6.250), (49.480, 6.090),
+        (49.448, 6.030), (49.480, 5.950), (49.518, 5.885), (49.546, 5.818),
+        (49.635, 5.890), (49.750, 5.830), (49.880, 5.740), (50.020, 5.850),
+        (50.110, 5.910),
+    ],
+    "BE": [
+        (51.365, 3.350), (51.230, 3.700), (51.240, 4.100), (51.380, 4.250),
+        (51.460, 4.440), (51.450, 4.820), (51.340, 5.100), (51.300, 5.380),
+        (51.250, 5.580), (51.180, 5.770), (51.100, 5.820), (50.970, 5.730),
+        (50.875, 5.660), (50.765, 5.690), (50.765, 5.830), (50.755, 6.021),
+        (50.700, 6.130), (50.610, 6.170), (50.480, 6.220), (50.400, 6.390),
+        (50.250, 6.260), (50.130, 6.138), (50.183, 6.025), (50.110, 5.910),
+        (50.020, 5.850), (49.880, 5.740), (49.750, 5.830), (49.635, 5.890),
+        (49.546, 5.818), (49.495, 5.470), (49.700, 5.050), (50.000, 4.400),
+        (50.320, 3.800), (50.550, 3.250), (50.750, 2.750), (51.080, 2.540),
+        (51.350, 2.900),
+    ],
+    "NL": [
+        (53.550, 4.700), (53.550, 6.950), (53.330, 6.990), (53.235, 7.210),
+        (53.180, 7.210), (53.005, 7.215), (52.870, 7.090), (52.630, 7.055),
+        (52.470, 6.700), (52.440, 6.950), (52.380, 7.065), (52.270, 7.040),
+        (52.170, 6.900), (52.080, 6.720), (51.965, 6.810), (51.890, 6.620),
+        (51.870, 6.400), (51.880, 6.230), (51.855, 6.120), (51.815, 5.960),
+        (51.710, 6.020), (51.550, 6.150), (51.440, 6.210), (51.350, 6.220),
+        (51.190, 6.110), (51.135, 6.160), (51.100, 6.080), (51.060, 5.950),
+        (50.940, 6.030), (50.868, 6.085), (50.810, 6.035), (50.755, 6.021),
+        (50.765, 5.830), (50.765, 5.690), (50.875, 5.660), (50.970, 5.730),
+        (51.100, 5.820), (51.180, 5.770), (51.250, 5.580), (51.300, 5.380),
+        (51.340, 5.100), (51.450, 4.820), (51.460, 4.440), (51.380, 4.250),
+        (51.240, 4.100), (51.230, 3.700), (51.345, 3.360), (51.550, 3.200),
+        (52.500, 3.800),
+    ],
+}
+
+
+def _point_in_poly(lat: float, lng: float, poly: list[tuple[float, float]]) -> bool:
+    inside = False
+    n = len(poly)
+    j = n - 1
+    for i in range(n):
+        yi, xi = poly[i]
+        yj, xj = poly[j]
+        if ((yi > lat) != (yj > lat)) and (lng < (xj - xi) * (lat - yi) / (yj - yi + 1e-12) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) -> str:
+    tag_cc = str(tags.get("addr:country", "")).strip().upper()
+    if tag_cc in COUNTRY_CONFIG:
+        return tag_cc
+    plz_raw = str(tags.get("addr:postcode", "")).strip().upper()
+    web_raw = str(tags.get("website") or tags.get("contact:website") or "").lower()
+    if re.fullmatch(r"\d{4}\s?[A-Z]{2}", plz_raw):
+        return "NL"
+    if plz_raw.startswith("L-"):
+        return "LU"
+    if re.search(r"\.nl(?:/|$)", web_raw):
+        return "NL"
+    if re.search(r"\.lu(?:/|$)", web_raw):
+        return "LU"
+    if re.search(r"\.be(?:/|$)", web_raw):
+        return "BE"
+    if re.search(r"\.de(?:/|$)", web_raw):
+        return "DE"
+    for cc_poly in ("LU", "BE", "NL"):
+        if _point_in_poly(lat, lng, _COUNTRY_POLYGONS[cc_poly]):
+            return cc_poly
+    if re.fullmatch(r"\d{5}", plz_raw) and is_valid_de_plz(plz_raw):
+        return "DE"
+    de_b = COUNTRY_CONFIG["DE"]["bounds"]
+    if de_b[0] <= lat <= de_b[1] and de_b[2] <= lng <= de_b[3]:
+        return "DE"
+    return fallback_cc
+
 NRW_PLZ3_COORDS = {
     "320": (52.11, 8.67), "321": (52.09, 8.75), "322": (52.20, 8.59),
     "323": (52.31, 8.62), "324": (52.29, 8.91), "325": (52.20, 8.80),
@@ -2160,7 +2242,8 @@ HARD_SPAM_KEYWORDS = (
     "animation festival", "trouwbeleving",
     "annuler", "learn to skate", "groepsschaatslessen", "schaatslessen",
     "sleepover", "superjump", "mindful christmas", "christmas challenge",
-    "atelier carte",
+    "atelier carte", "singles in", "kaffeetrinken", "wedding experience",
+    "valentine special", "lovebee",
 )
 
 # Слова, которые считаются спамом ТОЛЬКО если в заголовке нет явного названия ярмарки/рынка
@@ -3031,8 +3114,7 @@ TITLE_TAIL_JUNK_RE = re.compile(
     r"jeder\s+stand\s+pauschal.*|"
     r"jeden\s+(?:samstag|sonntag|freitag|donnerstag|mittwoch|dienstag|montag)\b.*|"
     r"sonntag\s+oder\s+feiertag\b.*|"
-    r"samstag\s+den\s+\d.*|"
-    r"sonntag\s+den\s+\d.*|"
+    r"(?:samstag|sonntag|freitag|donnerstag|mittwoch|dienstag|montag),?\s+(?:(?:den|dem)\s+)?\d.*|"
     r"lfm\s*\d+\s*€.*|"
     r"beginn\s*\d{1,2}[:.]\d{2}.*|"
     r"von\s+\d{1,2}\s*[-–]\s*\d{1,2}\s*uhr.*|"
@@ -3116,18 +3198,20 @@ def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "", de
     if "(" in t and t.count("(") > t.count(")"):
         t = re.sub(r"\s*\([^)]*$", "", t).strip(" *|/:;-·!,")
 
-    for _ in range(3):
+    t = re.sub(r"(?<!\bStr)(?<!\bNr)\.$", "", t).strip()
+
+    for _ in range(4):
         t_clean = re.sub(
-            r"\s+(?:und|oder|mit|in|im|am|an|auf|für|von|neben|nähe|seit|bei|zu|zum|zur|des|der|die|das|"
+            r"\s+(?:und|oder|mit|in|im|am|an|auf|für|von|neben|nähe|Nähe|seit|bei|zu|zum|zur|des|der|die|das|dem|den|"
+            r"Samstag|Sonntag|Freitag|Donnerstag|Mittwoch|Dienstag|Montag|"
             r"kleinem|großem|großer|grosser|van|de|du|en|et|à|au|ne)$",
             "",
             t,
         ).strip(" *|/:;-·!,(")
+        t_clean = re.sub(r"(?<!\bStr)(?<!\bNr)\.$", "", t_clean).strip()
         if t_clean == t:
             break
         t = t_clean
-
-    t = re.sub(r"(?<!\bStr)(?<!\bNr)\.$", "", t).strip()
     t = normalize_all_caps_title(t)
 
     if CHAIN_STORE_ONLY_RE.fullmatch(t):
@@ -4990,16 +5074,16 @@ NL_JUNK_TITLE_RE = re.compile(
     r"kerststallenroutes\b.*|heel\s+veel\s+aanbod\b.*|mode\s+bewonderen\b.*|markeer\s+zondag\b.*|"
     r"borgen\s+in\s+groningen\b.*|vreeswijk\s*-\s*nieuwegein|\(?achter\s+hotel\b.*|"
     r"modelspoorclub\s+de|.*\bhoudt\s+op\s+\d+.*|"
-    r"bekijk\s+de\b.*|gratis\s+parkeren|de\s+oude|ontdek\s+de\s+mooiste\b.*|"
+    r"bekijk\s+de\b.*|gratis\s+parkeren|de\s+oude|ontdek\s+de\s+mooiste\b.*|zeker\s+een\s+bezoekje\s+waard|"
     r"(?:drenthe|overijssel|gelderland|limburg|utrecht|groningen|friesland|flevoland|zeeland|noord-holland|zuid-holland|noord-brabant)|"
     r"[a-z0-9\-]+\.(?:nl|de|com|eu))$",
     re.I,
 )
 
 NL_SENTENCE_TITLE_RE = re.compile(
-    r"^(?:in\s+het\s+|op\s+de\s+|beleef\s+de\s+|maar\s+liefst\s+|van\s+catwalk\s+|"
+    r"^(?:in\s+het\s+|in\s+de\s+aanloop\s+|op\s+de\s+|beleef\s+de\s+|maar\s+liefst\s+|van\s+catwalk\s+|"
     r"de\s+kerstmarkten\s+in\s+|de\s+nostalgische\s+.*brengt\s+|kom\s+gezellig\s+|"
-    r"ontdek\s+|geniet\s+van\s+|rondom\s+de\s+)",
+    r"ontdek\s+|geniet\s+van\s+|rondom\s+de\s+|drie\s+hallen\s+gevuld\s+)",
     re.I,
 )
 
@@ -5049,7 +5133,7 @@ def is_bad_nl_title(title: str) -> bool:
         return True
     if re.match(r"^(?:van\s+|bekijk\s+\d+)", t, re.I):
         return True
-    if "?" in t or (len(t) > 72 and (". " in t or "!" in t or " vindt " in t.lower() or re.search(r"\b(?:is\s+één|is\s+een|zijn\s+er|vindt\s+plaats|m²|m2)\b", t, re.I))):
+    if "?" in t or (len(t) > 72 and (". " in t or "!" in t or " vindt " in t.lower() or re.search(r"\b(?:is\s+één|is\s+een|zijn\s+er|vindt\s+plaats|m²|m2|gevuld\s+met|kramen\s+vol|verandert\s+de|paradijs\s+voor)\b", t, re.I))):
         return True
     if re.search(
         r"\b(?:parkeerticket|parkeer\s+je\s+auto|arriva|boek\s+je\s+verblijf|"
@@ -5378,7 +5462,11 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
             "category": cat,
             "description": "",
             "source": source_domain,
-            "url": event_link(block, base_u) or ("" if _is_bare_aggregator_url(base_u) else base_u),
+            "url": (
+                (lambda _u: base_u if ("donevents.nl/product/" in _u.lower() and city.lower().split()[0] not in _u.lower()) else _u)(
+                    event_link(block, base_u) or ("" if _is_bare_aggregator_url(base_u) else base_u)
+                )
+            ),
             "raw_text": text[:400],
         })
 
@@ -6666,7 +6754,7 @@ def fetch_overpass_weekly_markets(today: date, days_ahead: int = 28) -> tuple[li
             c_date = date.fromisoformat(str(c_data.get("fetched_date", ""))[:10])
             c_regs = c_data.get("regions")
             if (
-                c_data.get("schema") == 2
+                c_data.get("schema") == 3
                 and (today - c_date).days < 7
                 and isinstance(c_regs, dict)
                 and all(rk in c_regs for rk, _, _ in regions)
@@ -6687,9 +6775,8 @@ def fetch_overpass_weekly_markets(today: date, days_ahead: int = 28) -> tuple[li
             stat["total_urls"] += 1
             query = (
                 f"[out:json][timeout:45];"
-                f'area["ISO3166-1"="{cc}"]["admin_level"="2"]->.a;'
-                f'(node["amenity"="marketplace"]["opening_hours"](area.a)({bbox});'
-                f'way["amenity"="marketplace"]["opening_hours"](area.a)({bbox}););'
+                f'(node["amenity"="marketplace"]["opening_hours"]({bbox});'
+                f'way["amenity"="marketplace"]["opening_hours"]({bbox}););'
                 f"out center tags;"
             )
             fetched_ok = False
@@ -6735,7 +6822,7 @@ def fetch_overpass_weekly_markets(today: date, days_ahead: int = 28) -> tuple[li
         if any(regions_data.values()):
             try:
                 with open(OSM_MARKETS_CACHE_FILE, "w", encoding="utf-8") as f:
-                    json.dump({"schema": 2, "fetched_date": today.isoformat(), "regions": regions_data}, f, ensure_ascii=False)
+                    json.dump({"schema": 3, "fetched_date": today.isoformat(), "regions": regions_data}, f, ensure_ascii=False)
             except Exception as exc:
                 print(f"[warn] Не удалось сохранить {OSM_MARKETS_CACHE_FILE}: {exc}")
 
@@ -6753,23 +6840,10 @@ def fetch_overpass_weekly_markets(today: date, days_ahead: int = 28) -> tuple[li
                 continue
             lat, lng = float(lat), float(lng)
 
-            tag_cc = str(tags.get("addr:country", "")).strip().upper()
-            plz_raw = str(tags.get("addr:postcode", "")).strip().upper()
-            web_raw = str(tags.get("website") or tags.get("contact:website") or "").lower()
-            if tag_cc in COUNTRY_CONFIG:
-                cc = tag_cc
-            elif re.fullmatch(r"\d{4}\s?[A-Z]{2}", plz_raw):
-                cc = "NL"
-            elif plz_raw.startswith("L-"):
-                cc = "LU"
-            elif region_cc == "DE" and re.search(r"\.nl(?:/|$)", web_raw):
-                cc = "NL"
-            elif region_cc == "LU" and re.search(r"\.de(?:/|$)", web_raw):
-                cc = "DE"
-            else:
-                cc = region_cc
-
-            cc_bounds = COUNTRY_CONFIG.get(cc, COUNTRY_CONFIG["DE"])["bounds"]
+            cc = _detect_osm_country(lat, lng, tags, region_cc)
+            if cc not in COUNTRY_CONFIG:
+                continue
+            cc_bounds = COUNTRY_CONFIG[cc]["bounds"]
             if not (cc_bounds[0] <= lat <= cc_bounds[1] and cc_bounds[2] <= lng <= cc_bounds[3]):
                 continue
 
