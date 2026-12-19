@@ -19,25 +19,44 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install requests beautifulsoup4
+        run: pip install -r requirements.txt
 
-      - name: Backup previous events.json
+      - name: Backup previous data
         run: |
+          if [ -d data ]; then
+            rm -rf /tmp/prev_data
+            cp -r data /tmp/prev_data
+          fi
           if [ -f events.json ]; then
             cp events.json /tmp/prev_events.json
           fi
 
       - name: Run scraper
-        run: python scraper.py
-
-      - name: Validate data shards
+        id: scrape
+        continue-on-error: true
         run: |
-          if [ -f check_events.py ]; then
-            if [ -f /tmp/prev_events.json ]; then
-              python check_events.py data /tmp/prev_events.json
-            else
-              python check_events.py data
-            fi
+          set -o pipefail
+          python scraper.py 2>&1 | tee /tmp/scraper.log
+
+      - name: Notify if scraper crashed
+        if: steps.scrape.outcome == 'failure'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python check_events.py --scraper-failed /tmp/scraper.log --notify
+
+      - name: Validate data shards and notify
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -d /tmp/prev_data ]; then
+            python check_events.py data /tmp/prev_data --rollback --notify
+          elif [ -f /tmp/prev_events.json ]; then
+            python check_events.py data /tmp/prev_events.json --notify
+          else
+            python check_events.py data --notify
           fi
 
       - name: Commit and push updates
