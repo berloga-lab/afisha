@@ -84,6 +84,14 @@ _SK_CITY_PATTERNS = [
     if len(k) >= 4
 ]
 
+# Названия словацких краёв и округов — вырезаем перед поиском города в общем тексте карточки,
+# чтобы "Prešovský kraj" или "okres Košice-okolie" не перебивали настоящий населённый пункт
+_SK_KRAJ_OKRES_RE = re.compile(
+    r"\b(?:prešovsk[ýé]|košick[ýé]|nitriansk[ýé]|bratislavsk[ýé]|trnavsk[ýé]|trenčiansk[ýé]|"
+    r"žilinsk[ýé]|banskobystrick[ýé])\s+kraj\w*|\bokres(?:e|u)?\s+[A-ZÁČĎÉÍĽĹŇÓÔŘŠŤÚŮÝŽ][\w\-áäčďéíĺľňóôŕšťúýž]+(?:\s*-\s*okolie)?",
+    re.I,
+)
+
 # PSČ в Чехии и Словакии: 5 цифр (19000 или 190 00, 949 01)
 CZ_SK_PSC_CITY_RE = re.compile(
     r"\b([0-9]{3}\s?[0-9]{2})\s+([A-ZÁČĎÉĚÍĽĹŇÓÔŘŠŤÚŮÝŽ][A-Za-zÁČĎÉĚÍĽĹŇÓÔŘŠŤÚŮÝŽáčďéěíľĺňóôřšťúůýž\- ]{2,36})"
@@ -117,12 +125,21 @@ _SK_MARKET_STRICT_RE = re.compile(
     re.I,
 )
 
-# Нерыночные культурные события, которые отсекаем на общих городских афишах (gopresov, citylife, folklorfest)
+# Нерыночные культурные и развлекательные события, которые отсекаем на общих афишах (gopresov, citylife, folklorfest)
 _CZ_SK_NON_MARKET_EVENT_RE = re.compile(
     r"(?:divadeln[éí]|\bdivadlo\b|predstaveni|stand-?up|\bkino\b|koncert|\bkapel[ao]|"
     r"výstav[ay]|vystav[ay]|galéri[ae]|sal[oó]n|ikony\s+sv\.|boney\s+m|rozprávk[ay]|"
     r"betlehem\s+v\s+divadl|vianočné\s+pocity|malý\s+mikuláš|přednášk|prednášk|beseda|"
-    r"filmov[ýáé]|premiéra|muzikál|opera\b|balet\b|symfonick|filharmón)",
+    r"filmov[ýáé]|premiéra|muzikál|opera\b|balet\b|symfonick|filharmón|"
+    r"zábav[ay]|zabav[ay]|\bples\b|párty|\bparty\b|diskoték|silvestr|silvester)",
+    re.I,
+)
+
+# Глаголы начала чешского описания, приклеивающиеся к заголовку на ceskotvori.cz
+_CZ_DESC_START_RE = re.compile(
+    r"\s+(?:proběhnou|proběhne|poběží|spojují|spojuje|propojují|propojuje|zaplňují|zaplňuje|"
+    r"začnou|začne|přinese|přinesou|jsou\s+adventní|jsou\s+hlavním|jsou\s+pro\s+sezonu|"
+    r"je\s+komorní|je\s+předvánoční|sdružují|doprovázejí|se\s+v\s+roce|v\s+roce\s+20\d{2})\b.*$",
     re.I,
 )
 
@@ -195,6 +212,7 @@ def find_known_cz_city(text: str) -> str:
         ("hranicích", "Hranice"),
         ("chebské", "Cheb"),
         ("rakovnický", "Rakovník"),
+        ("královédvorsk", "Dvůr Králové nad Labem"),
     )
     for form, canon in decl_map:
         if form in low:
@@ -205,27 +223,28 @@ def find_known_cz_city(text: str) -> str:
 def find_known_sk_city(text: str) -> str:
     if not text:
         return ""
+    # Сначала ищем точные названия городов (более длинные и специфичные идут первыми)
     for k, pat in _SK_CITY_PATTERNS:
         m = pat.search(text)
         if m:
             return SK_CITY_CANONICAL.get(k, m.group(0)[0].upper() + m.group(0)[1:])
     low = text.lower()
+    # Только предложные падежи конкретных городов (БЕЗ краевых прилагательных вроде prešovsk / nitriansk)
     decl_map = (
+        ("vranove nad topľou", "Vranov nad Topľou"),
+        ("novom meste nad váhom", "Nové Mesto nad Váhom"),
+        ("banskej bystrici", "Banská Bystrica"),
         ("bratislave", "Bratislava"),
-        ("bratislavsk", "Bratislava"),
         ("košiciach", "Košice"),
         ("kosiciach", "Košice"),
         ("žiline", "Žilina"),
         ("ziline", "Žilina"),
         ("nitre", "Nitra"),
-        ("nitriansk", "Nitra"),
         ("trnave", "Trnava"),
         ("trenčíne", "Trenčín"),
         ("trencine", "Trenčín"),
         ("prešove", "Prešov"),
         ("presove", "Prešov"),
-        ("prešovsk", "Prešov"),
-        ("banskej bystrici", "Banská Bystrica"),
         ("poprade", "Poprad"),
         ("zvolene", "Zvolen"),
         ("martine", "Martin"),
@@ -233,13 +252,32 @@ def find_known_sk_city(text: str) -> str:
         ("komárne", "Komárno"),
         ("michalovciach", "Michalovce"),
         ("senci", "Senec"),
-        ("vranove nad topľou", "Vranov nad Topľou"),
-        ("novom meste nad váhom", "Nové Mesto nad Váhom"),
+        ("budimíre", "Budimír"),
+        ("budimire", "Budimír"),
+        ("bardejove", "Bardejov"),
+        ("sabinove", "Sabinov"),
+        ("humennom", "Humenné"),
+        ("kežmarku", "Kežmarok"),
+        ("levoči", "Levoča"),
+        ("trebišove", "Trebišov"),
+        ("stropkove", "Stropkov"),
+        ("svidníku", "Svidník"),
     )
     for form, canon in decl_map:
         if form in low:
             return canon
     return ""
+
+
+def _find_city_in_url_slug(url: str, country: str) -> str:
+    """Извлекает точный населённый пункт из URL-слага (напр. trhovka.sk/trhy/1026-burza-starozitnosti-budimir -> Budimír)."""
+    if not url:
+        return ""
+    path = urlparse(url).path
+    slug_words = re.sub(r"[^a-zA-Z0-9]+", " ", path).strip()
+    if not slug_words:
+        return ""
+    return find_known_cz_city(slug_words) if country == "CZ" else find_known_sk_city(slug_words)
 
 
 def clean_cz_sk_city(raw_city: str, country: str) -> str:
@@ -305,8 +343,39 @@ def _is_bad_cz_sk_title(title: str) -> bool:
     return False
 
 
+def _strip_glued_cz_description(t: str) -> str:
+    """Убирает приклеившийся первый абзац описания на ceskotvori.cz (напр. 'Berounské trhy Berounské trhy proběhnou...')."""
+    if not t:
+        return t
+    # 1. Если заголовок продублирован ("X Y X Y proběhnou...") — отрезаем со второго вхождения
+    words = t.split()
+    if len(words) >= 6:
+        for n in (4, 3, 2):
+            prefix = " ".join(words[:n]).lower()
+            rest = " ".join(words[n:])
+            pos = rest.lower().find(prefix)
+            if pos == 0 or (0 < pos <= 25 and rest[pos - 1] == " "):
+                cand = " ".join(words[:n] + rest[:pos].split()).strip(" ,.-–—")
+                if len(cand) >= 8:
+                    return cand
+    # 2. Отрезаем хвост, начиная с чешского описательного глагола
+    m = _CZ_DESC_START_RE.search(t)
+    if m and m.start() >= 10:
+        head = t[:m.start()].strip(" ,.-–—")
+        # Убираем висящий предлог/обрывок в конце ("v Domažlicích", "na náměstí", "Vánoce v")
+        head = re.sub(r"\s+(?:v|ve|na|od|do|s|se|a|i|u|pro|při|který|která|kde)\s*$", "", head, flags=re.I).strip(" ,.-–—")
+        if len(head) >= 8:
+            return head
+    # 3. Если в заголовке склеены два предложения через точку ("... v Blansku. Nabízejí...")
+    if len(t) > 60 and ". " in t:
+        first_s = t.split(". ", 1)[0].strip(" ,.-–—")
+        if len(first_s) >= 10:
+            return first_s
+    return t
+
+
 def _clean_cz_sk_card_title(raw_title: str, city: str, source_domain: str = "") -> str:
-    """Вычищает встроенные даты, префиксы дней недели ('Pá 27 11. Trh ') и хвосты ('· Most, ... dílny se teprve hlásí')."""
+    """Вычищает встроенные даты, префиксы дней недели ('Pá 27 11. Trh '), хвосты и склеенное описание."""
     t = re.sub(r"\s+", " ", (raw_title or "")).strip(" *|/:;-·")
     t = _CESKOTVORI_PREFIX_RE.sub("", t).strip(" *|/:;-·")
     t = re.sub(r"\s+dílny\s+se\s+teprve\s+hlásí.*$", "", t, flags=re.I).strip(" *|/:;-·")
@@ -323,9 +392,26 @@ def _clean_cz_sk_card_title(raw_title: str, city: str, source_domain: str = "") 
     t = re.sub(r"\s*(?:Predĺžené\s+otváracie\s+hodiny|Vstup\s+voľný|Vstup\s+zdarma).*$", "", t, flags=re.I).strip(" ,–—-")
     t = re.sub(r"\s+(?:(?:PO|UT|ST|ŠT|PI|SO|NE)(?:/(?:PO|UT|ST|ŠT|PI|SO|NE))*\s+)?\d{1,2}:\d{2}\s*[–—-]\s*\d{1,2}:\d{2}.*$", "", t, flags=re.I).strip(" ,–—-")
     t = re.sub(r"\s*[–—-]\s*\d{1,2}\.\s*\d{1,2}\.(?:\s*20\d{2})?\s*$", "", t).strip(" ,–—-")
+    if source_domain == "ceskotvori.cz" or len(t) > 55:
+        t = _strip_glued_cz_description(t)
     if city and t.lower() in ("vánoční trhy", "vianočné trhy", "adventní trhy", "adventné trhy", "jarmark", "jarmok", "trh", "trhy"):
         t = f"{t} {city}"
     return t
+
+
+def _extract_tag_headline(tag) -> str:
+    """Безопасно берёт только заголовок тега (если внутри <a> лежат <h3> и <p>, не склеивает их в одну строку)."""
+    if tag.name == "a":
+        inner_h = tag.find(["h1", "h2", "h3", "h4", "strong"])
+        if inner_h is not None:
+            h_txt = re.sub(r"\s+", " ", inner_h.get_text(" ", strip=True)).strip()
+            if len(h_txt) >= 4:
+                return h_txt
+        lines = [re.sub(r"\s+", " ", ln).strip() for ln in tag.get_text("\n", strip=True).splitlines() if ln.strip()]
+        for ln in lines:
+            if len(ln) >= 4 and not re.fullmatch(r"(?:po|út|ut|st|čt|ct|pá|pa|so|ne|\d{1,2}\.?|trh|jarmark|akce)", ln, re.I):
+                return ln
+    return re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip()
 
 
 def _looks_like_address(cand: str, addr_raw: str) -> bool:
@@ -340,6 +426,39 @@ def _looks_like_address(cand: str, addr_raw: str) -> bool:
     if "gps:" in c.lower():
         return True
     return False
+
+
+def _parse_burzavhradci_cz(soup: BeautifulSoup, page_url: str, ref_year: int) -> list[dict]:
+    """Парсер дат коллекционерской бурзы в Градце-Кралове (burzavhradci.cz)."""
+    results = []
+    seen = set()
+    full_text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
+    for d_s, m_s, y_s in re.findall(r"(?<!\d)(\d{1,2})\.\s*(\d{1,2})\.\s*(20\d{2})(?!\d)", full_text):
+        try:
+            ev_d = date(int(y_s), int(m_s), int(d_s))
+        except ValueError:
+            continue
+        key = ev_d.isoformat()
+        if key in seen:
+            continue
+        seen.add(key)
+        results.append({
+            "title": "Setkání sběratelů — Burza Hradec Králové",
+            "city": "Hradec Králové",
+            "country": "CZ",
+            "plz": "50002",
+            "venue": "Kulturní dům Střelnice, Střelecká 45/2, 500 02 Hradec Králové",
+            "date": ev_d,
+            "end_date": ev_d,
+            "time": "08:00 – 12:00",
+            "indoor": True,
+            "category": "flohmarkt",
+            "description": "",
+            "source": "burzavhradci.cz",
+            "url": page_url,
+            "raw_text": "Setkání sběratelů v Hradci Králové — Burza",
+        })
+    return results
 
 
 def _parse_antikport_cz(soup: BeautifulSoup, page_url: str, ref_year: int) -> list[dict]:
@@ -475,7 +594,7 @@ def _parse_mapafarem_cz(soup: BeautifulSoup, page_url: str, ref_year: int, fallb
 
         raw_title = ""
         for tag in block.find_all(["h2", "h3", "h4", "strong", "a"]):
-            cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
+            cand = _extract_tag_headline(tag).strip(" *|/:;-·")
             cand = _MAPAFAREM_DATE_RE.sub("", cand).strip(" *|/:;-·.")
             if _is_bad_cz_sk_title(cand) or len(cand) < 5:
                 continue
@@ -559,8 +678,8 @@ def _parse_stankar_cz(soup: BeautifulSoup, default_cat: str, page_url: str, ref_
             continue
 
         raw_title = ""
-        for tag in block.find_all(["h1", "h2", "h3", "h4", "a"]):
-            cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
+        for tag in block.find_all(["h1", "h2", "h3", "h4"]) + block.find_all(["a"]):
+            cand = _extract_tag_headline(tag).strip(" *|/:;-·")
             if _is_bad_cz_sk_title(cand) or cand.lower() == city.lower():
                 continue
             if _MEC_DATE_RE.fullmatch(cand):
@@ -675,7 +794,7 @@ def _parse_zberatelom_sk(soup: BeautifulSoup, page_url: str, ref_year: int, targ
             continue
 
         city = clean_cz_sk_city(
-            (find_known_sk_city(text) if country == "SK" else find_known_cz_city(text))
+            (find_known_sk_city(_SK_KRAJ_OKRES_RE.sub(" ", text)) if country == "SK" else find_known_cz_city(text))
             or (m_psc.group(2) if m_psc else ""),
             country,
         )
@@ -790,6 +909,7 @@ def parse_cz_sk_generic(
     ref_year = datetime.now(TZ).year
     find_city_fn = find_known_cz_city if country == "CZ" else find_known_sk_city
 
+    # 1. JSON-LD Event (если есть на странице)
     for script_tag in soup.find_all("script", type="application/ld+json"):
         try:
             raw_json = script_tag.string or script_tag.get_text()
@@ -820,11 +940,20 @@ def parse_cz_sk_generic(
                 city_cand = str(addr_obj.get("addressLocality", "")).strip() if isinstance(addr_obj, dict) else ""
                 plz_cand = re.sub(r"\s+", "", str(addr_obj.get("postalCode", ""))) if isinstance(addr_obj, dict) else ""
                 street_str = str(addr_obj.get("streetAddress", "")).strip() if isinstance(addr_obj, dict) else str(addr_obj)
+                ev_url_ld = jsonld_event_url(node, page_url)
 
                 detected_cc = _detect_cz_or_sk(f"{city_cand} {street_str} {combined}", plz_cand, country)
                 if detected_cc != country:
                     continue
-                city = clean_cz_sk_city(city_cand or find_city_fn(f"{loc_name} {combined}") or fallback_city, country)
+                clean_comb = _SK_KRAJ_OKRES_RE.sub(" ", f"{loc_name} {combined}") if country == "SK" else f"{loc_name} {combined}"
+                city = clean_cz_sk_city(
+                    find_city_fn(raw_title)
+                    or city_cand
+                    or _find_city_in_url_slug(ev_url_ld, country)
+                    or find_city_fn(clean_comb)
+                    or fallback_city,
+                    country,
+                )
                 if not city:
                     continue
                 cat = classify_category(combined, "" if strict_market else default_cat, title=raw_title) or default_cat
@@ -848,12 +977,13 @@ def parse_cz_sk_generic(
                         "category": cat,
                         "description": "",
                         "source": source_domain,
-                        "url": jsonld_event_url(node, page_url),
+                        "url": ev_url_ld,
                         "raw_text": combined[:400],
                     })
         except Exception:
             continue
 
+    # 2. HTML-карточки, строки таблиц и элементы списков
     for block in soup.find_all(["article", "li", "tr", "div", "p"]):
         raw_ml = block.get_text("\n", strip=True)
         text = re.sub(r"\s+", " ", raw_ml).strip()
@@ -885,14 +1015,15 @@ def parse_cz_sk_generic(
         if detected_cc != country:
             continue
 
-        city = clean_cz_sk_city(plz_city or find_city_fn(text) or fallback_city, country)
-        if not city:
+        ev_u_cand = event_link(block, page_url) or ("" if _is_bare_aggregator_url(page_url) else page_url)
+        if source_domain == "citylife.sk" and ev_u_cand.rstrip("/") == page_url.rstrip("/"):
             continue
 
+        # Сначала извлекаем заголовок: приоритет у тегов h1-h4, затем strong/a (без склейки с <p>)
         raw_title = ""
-        for tag in block.find_all(["h1", "h2", "h3", "h4", "strong", "a"]):
-            cand = _clean_cz_sk_card_title(tag.get_text(" ", strip=True), "", source_domain)
-            if _is_bad_cz_sk_title(cand) or cand.lower() == city.lower():
+        for tag in block.find_all(["h1", "h2", "h3", "h4"]) + block.find_all(["strong", "a"]):
+            cand = _clean_cz_sk_card_title(_extract_tag_headline(tag), "", source_domain)
+            if _is_bad_cz_sk_title(cand):
                 continue
             if parse_date_span(cand, ref_year)[0] and len(cand) < 42:
                 continue
@@ -902,22 +1033,33 @@ def parse_cz_sk_generic(
         if not raw_title:
             for ln in [x.strip() for x in raw_ml.splitlines() if x.strip()]:
                 cand = _clean_cz_sk_card_title(ln, "", source_domain)
-                if _is_bad_cz_sk_title(cand) or cand.lower() == city.lower():
+                if _is_bad_cz_sk_title(cand):
                     continue
                 if parse_date_span(cand, ref_year)[0] and len(cand) < 42:
                     continue
                 raw_title = cand
                 break
 
+        # Определяем город по приоритету: заголовок -> URL-слаг (trhovka.sk/trhy/...-budimir) -> PSČ -> текст без "kraj/okres" -> fallback
+        text_no_region = _SK_KRAJ_OKRES_RE.sub(" ", text) if country == "SK" else text
+        slug_city = _find_city_in_url_slug(ev_u_cand, country) if source_domain in ("trhovka.sk", "folklorfest.sk", "ceskotvori.cz") else ""
+        city = clean_cz_sk_city(
+            find_city_fn(raw_title)
+            or slug_city
+            or plz_city
+            or find_city_fn(text_no_region)
+            or fallback_city,
+            country,
+        )
+        if not city:
+            continue
+
         raw_title = _clean_cz_sk_card_title(raw_title, city, source_domain)
-        if not raw_title or _is_bad_cz_sk_title(raw_title):
+        if not raw_title or _is_bad_cz_sk_title(raw_title) or raw_title.lower() == city.lower():
             continue
         if strict_market and (_CZ_SK_NON_MARKET_EVENT_RE.search(raw_title) or not _SK_MARKET_STRICT_RE.search(f"{raw_title} {text}")):
             continue
 
-        ev_u_cand = event_link(block, page_url) or ("" if _is_bare_aggregator_url(page_url) else page_url)
-        if source_domain == "citylife.sk" and ev_u_cand.rstrip("/") == page_url.rstrip("/"):
-            continue
         if raw_title.lower() in ("jarmark", "jarmok", "trh", "trhy"):
             if "vanocni" in ev_u_cand.lower():
                 raw_title = f"Vánoční jarmark {city}"
@@ -969,6 +1111,29 @@ def _antikport_month_urls(base_url: str, today: date) -> list[str]:
     return urls
 
 
+def _find_pagination_urls(soup: BeautifulSoup, page_url: str, max_extra: int = 3) -> list[str]:
+    """Находит реальные ссылки пагинации (?page=2, ?strana=2, /page/2/) на странице агрегатора."""
+    base_host = urlparse(page_url).netloc.lower()
+    found = []
+    seen = {page_url.rstrip("/")}
+    for a in soup.find_all("a", href=True):
+        href = str(a.get("href") or "").strip()
+        if not href or href.startswith(("#", "javascript:")):
+            continue
+        if not re.search(r"(?:[?&](?:page|strana|p)=[2-5]\b|/page/[2-5]/?$|/strana/[2-5]/?$)", href, re.I):
+            continue
+        full = urljoin(page_url, href)
+        if urlparse(full).netloc.lower() != base_host:
+            continue
+        norm = full.rstrip("/")
+        if norm not in seen:
+            seen.add(norm)
+            found.append(full)
+        if len(found) >= max_extra:
+            break
+    return found
+
+
 def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats: dict) -> list[dict]:
     """Собирает сырые события для Чехии (CZ) или Словакии (SK)."""
     raw_items: list[dict] = []
@@ -979,7 +1144,11 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
 
     for mode, def_cat, url, fallback_city in sources:
         urls_to_fetch = _antikport_month_urls(url, today) if mode == "cz_antikport" else [url]
-        for fetch_url in urls_to_fetch:
+        idx = 0
+        paginated = False
+        while idx < len(urls_to_fetch):
+            fetch_url = urls_to_fetch[idx]
+            idx += 1
             st["total_urls"] += 1
             try:
                 resp = http_get(fetch_url, timeout=18)
@@ -989,6 +1158,8 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
                     soup = BeautifulSoup(resp.text, "html.parser")
                     if mode == "cz_antikport":
                         items = _parse_antikport_cz(soup, fetch_url, ref_year)
+                    elif mode == "cz_burzavhradci":
+                        items = _parse_burzavhradci_cz(soup, fetch_url, ref_year)
                     elif mode == "cz_mapafarem":
                         items = _parse_mapafarem_cz(soup, fetch_url, ref_year, fallback_city=fallback_city)
                     elif mode == "cz_stankar":
@@ -1010,6 +1181,13 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
                     st["raw_found"] += len(items)
                     raw_items.extend(items)
                     print(f"[ok]   {target_cc.lower()}_market ({fetch_url}) -> найдено {len(items)}")
+                    # Безопасная динамическая пагинация для trhovka.sk и folklorfest.sk (только по реальным ссылкам)
+                    if not paginated and mode in ("sk_trhovka", "sk_folklorfest"):
+                        paginated = True
+                        extra_pages = _find_pagination_urls(soup, fetch_url, max_extra=3)
+                        for ep in extra_pages:
+                            if ep not in urls_to_fetch:
+                                urls_to_fetch.append(ep)
                 else:
                     print(f"[skip] {target_cc.lower()}_market ({fetch_url}) -> HTTP {resp.status_code}")
             except Exception as exc:
