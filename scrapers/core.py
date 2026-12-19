@@ -292,10 +292,15 @@ def _point_in_poly(lat: float, lng: float, poly: list[tuple[float, float]]) -> b
 
 def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) -> str:
     tag_cc = str(tags.get("addr:country", "")).strip().upper()
-    if tag_cc in COUNTRY_CONFIG:
-        return tag_cc
+    if tag_cc:
+        return tag_cc if tag_cc in COUNTRY_CONFIG else ""
     plz_raw = str(tags.get("addr:postcode", "")).strip().upper()
     web_raw = str(tags.get("website") or tags.get("contact:website") or "").lower()
+    # Отсекаем явные соседние страны, которые ещё не подключены (PL, HU, AT, UA)
+    if re.fullmatch(r"\d{2}-\d{3}", plz_raw):
+        return ""
+    if re.search(r"\.(?:pl|hu|at|ua)(?:/|$)", web_raw):
+        return ""
     if re.fullmatch(r"\d{4}\s?[A-Z]{2}", plz_raw):
         return "NL"
     if plz_raw.startswith("L-"):
@@ -312,16 +317,19 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
         return "SK"
     if re.search(r"\.de(?:/|$)", web_raw):
         return "DE"
+    # Саксонские индексы (01xxx–09xxx западнее 16.5° в.д.) — Германия, а не Чехия
+    if re.fullmatch(r"0\d{4}", plz_raw) and lng < 16.5:
+        return "DE"
     poly_order = [c for c in ("LU", "BE", "NL", "CZ", "SK") if c in _COUNTRY_POLYGONS] + [
         c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CZ", "SK")
     ]
     for cc_poly in poly_order:
         if _point_in_poly(lat, lng, _COUNTRY_POLYGONS[cc_poly]):
             return cc_poly
-    if fallback_cc in COUNTRY_CONFIG and fallback_cc != "DE":
-        fb_b = COUNTRY_CONFIG[fallback_cc]["bounds"]
-        if fb_b[0] <= lat <= fb_b[1] and fb_b[2] <= lng <= fb_b[3]:
-            return fallback_cc
+    # Если точка из прямоугольника страны с полигоном (CZ/SK/NL/BE/LU) не попала ни в один полигон —
+    # это соседняя страна за границей (Польша, Венгрия, Австрия и т.д.), отбрасываем её
+    if fallback_cc in _COUNTRY_POLYGONS:
+        return ""
     if re.fullmatch(r"\d{5}", plz_raw) and is_valid_de_plz(plz_raw):
         return "DE"
     de_b = COUNTRY_CONFIG["DE"]["bounds"]
@@ -433,8 +441,8 @@ CHRISTMAS_KEYWORDS = (
     "marché de noël", "marche de noel", "marchés de noël", "village de noël", "village de noel",
     "plaisirs d'hiver", "winterpret", "winterland", "winterlights", "wintergloed",
     "gentse winterfeesten", "chrëschtmaart", "chreschtmaart", "wantermaart", "niklosmaart",
-    "vánoční", "vanocni", "vianočné", "vianocne", "vianočný", "vianocny",
-    "vánoce", "vanoce", "vianoce", "adventní", "adventni", "adventné", "adventne",
+    "vánoc", "vanoc", "vánočn", "vanocn", "vianoc", "vianočn", "vianocn",
+    "adventní", "adventni", "adventné", "adventne",
     "mikulášsk", "mikulassk", "svařák", "punč",
     "christmas", "x-mas", "xmas", "рождествен", "новогодн",
 )
@@ -2564,14 +2572,11 @@ def merge_city_christmas_markets(events: list[dict]) -> list[dict]:
                     sp_obj["u"] = entry["u"]
                 spots_payload.append(sp_obj)
 
-            if country == "NL":
-                city_title = f"Kerstmarkten {city_disp}"
-            elif country == "LU":
-                city_title = f"Marchés de Noël {city_disp}"
-            elif country == "BE":
+            if country == "BE":
                 city_title = f"Marchés de Noël {city_disp}" if city_disp in ("Liège", "Namur", "Charleroi", "Mons", "Durbuy", "Tournai") else f"Kerstmarkten {city_disp}"
             else:
-                city_title = f"Weihnachtsmärkte {city_disp}"
+                x_pref = COUNTRY_CONFIG.get(country, {}).get("xmas_city_prefix", "Weihnachtsmärkte")
+                city_title = f"{x_pref} {city_disp}"
             cid_raw = f"xmas-city|{country}|{city_disp.lower()}|{cl['s'].year}|{cl['s'].month}"
             ev_id = "ev-" + hashlib.md5(cid_raw.encode("utf-8")).hexdigest()[:12]
 
@@ -3745,8 +3750,15 @@ def fetch_overpass_weekly_markets(
                 city = clean_nl_city(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
             elif cc == "BE":
                 city = clean_be_city(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
-            else:
+            elif cc == "LU":
                 city = clean_lu_city(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
+            else:
+                if raw_city:
+                    c_map = COUNTRY_CONFIG.get(cc, {}).get("canonical_cities") or {}
+                    c_tmp = re.sub(r"\s+\d{1,2}$", "", raw_city).strip(" ,.-|/:;")
+                    city = c_map.get(c_tmp.lower(), c_tmp[:38])
+                else:
+                    city = _nearest_city_for_coords(lat, lng, cc)
             if not city:
                 continue
 
