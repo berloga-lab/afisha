@@ -1866,12 +1866,46 @@ def parse_betep(soup: BeautifulSoup, default_cat: str) -> list[dict]:
     return results
 
 
-def fetch_source(source_type: str, default_cat: str, url: str) -> tuple[list[dict], bool]:
+def _has_next_page(soup: BeautifulSoup, next_page: int) -> bool:
+    """Проверяет, есть ли на странице реальная ссылка на следующую страницу пагинации (page=2, 3, ...)."""
+    link_next = soup.find("link", rel="next")
+    if link_next and link_next.get("href"):
+        return True
+    pat_num = re.compile(rf"(?:[?&](?:page|seite|p)={next_page}(?:\D|$)|/page/{next_page}(?:\D|$))", re.I)
+    pat_any_page = re.compile(r"(?:[?&](?:page|seite|p)=\d+|/page/\d+)", re.I)
+    for a in soup.find_all("a", href=True):
+        href = (a.get("href") or "").strip()
+        if not href or href.startswith(("#", "javascript:", "mailto:")):
+            continue
+        cls = a.get("class") or []
+        if isinstance(cls, str):
+            cls = cls.split()
+        if any("disabled" in c.lower() for c in cls) or str(a.get("aria-disabled", "")).lower() == "true":
+            continue
+        if pat_num.search(href):
+            return True
+        rel = a.get("rel") or []
+        if isinstance(rel, str):
+            rel = rel.split()
+        if any(r.lower() == "next" for r in rel):
+            return True
+        txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).lower()
+        if txt in ("weiter", "nächste", "nächste seite", "›", "»", "→", ">") and pat_any_page.search(href):
+            return True
+    return False
+
+
+def _fetch_source_page(
+    source_type: str,
+    default_cat: str,
+    url: str,
+    next_page: int | None = None,
+) -> tuple[list[dict], bool, bool]:
     try:
         resp = http_get(url, timeout=20)
         if resp.status_code != 200:
             print(f"[skip] {source_type} ({url}) -> HTTP {resp.status_code}")
-            return [], False
+            return [], False, False
         soup = BeautifulSoup(resp.text, "html.parser")
         if source_type == "marktcom":
             items = parse_marktcom(soup, default_cat)
@@ -1936,11 +1970,17 @@ def fetch_source(source_type: str, default_cat: str, url: str) -> tuple[list[dic
             items = parse_krencky(soup, default_cat)
         else:
             items = parse_mft(soup, default_cat)
+        has_next = _has_next_page(soup, next_page) if next_page is not None else False
         print(f"[ok]   {source_type} ({url}) -> найдено {len(items)}")
-        return items, True
+        return items, True, has_next
     except Exception as exc:
         print(f"[err]  {source_type} ({url}) -> {exc}")
-        return [], False
+        return [], False, False
+
+
+def fetch_source(source_type: str, default_cat: str, url: str) -> tuple[list[dict], bool]:
+    items, ok, _ = _fetch_source_page(source_type, default_cat, url, next_page=None)
+    return items, ok
 
 
 def scrape_paginated_plz(
@@ -1955,7 +1995,8 @@ def scrape_paginated_plz(
     st = source_stats.setdefault(source_type, {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
     for page in range(1, max_pages + 1):
         url = url_builder(page)
-        fetched, ok = fetch_source(source_type, default_cat, url)
+        need_next = (page + 1) if page < max_pages else None
+        fetched, ok, has_next = _fetch_source_page(source_type, default_cat, url, next_page=need_next)
         st["total_urls"] += 1
         if ok:
             st["ok_urls"] += 1
@@ -1964,6 +2005,8 @@ def scrape_paginated_plz(
         time.sleep(0.2)
 
         if not ok or not fetched:
+            break
+        if page < max_pages and not has_next:
             break
         if default_cat != "flohmarkt" and len(fetched) < 8:
             break
@@ -2175,13 +2218,6 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
         ]),
         ("mft", "craft", [
             lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kunsthandwerkermarkt/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kunsthandwerkermarkt/plz-gebiet/{z}?page={p}",
-            lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kreativmarkt/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kreativmarkt/plz-gebiet/{z}?page={p}",
-        ]),
-        ("marktcom", "kids", [
-            lambda p, z: f"https://www.marktcom.de/kinderflohmaerkte/plz?q%5Bevent_plz_start%5D={z}" if p == 1 else f"https://www.marktcom.de/kinderflohmaerkte/plz?page={p}&q%5Bevent_plz_start%5D={z}",
-        ]),
-        ("marktcom", "craft", [
-            lambda p, z: f"https://www.marktcom.de/kunsthandwerkermaerkte/plz?q%5Bevent_plz_start%5D={z}" if p == 1 else f"https://www.marktcom.de/kunsthandwerkermaerkte/plz?page={p}&q%5Bevent_plz_start%5D={z}",
         ]),
     ]
     active_extra_feeds = []
