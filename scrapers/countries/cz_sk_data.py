@@ -6,6 +6,7 @@ CZ_SOURCES = [
     ("cz_ceskotvori", "craft", "https://ceskotvori.cz/akce", ""),
     ("cz_hobby", "flohmarkt", "https://www.hobbyvystaviste.cz/inpage/sberatelske-burzy-blesi-trhy-795/", ""),
     ("cz_zberatelom", "flohmarkt", "https://www.zberatelom.sk/najblizsie-udalosti/", ""),
+    ("cz_burzavhradci", "flohmarkt", "http://www.burzavhradci.cz/", "Hradec Králové"),
     ("cz_stankar", "fair", "https://stankar.cz/vypis-akci/", ""),
     ("cz_stankar", "farmers", "https://stankar.cz/mec-category/farmarske-trhy/", ""),
     ("cz_kudyznudy", "craft", "https://www.kudyznudy.cz/kalendar-akci/lidova-remesla-a-trhy", ""),
@@ -36,7 +37,7 @@ SK_SOURCES = [
     ("sk_staratrznica", "farmers", "https://staratrznica.sk/sk/program", "Bratislava"),
     ("sk_gopresov", "fair", "https://www.gopresov.sk/podujatia/kalendar-podujati/", "Prešov"),
     ("sk_folklorfest", "fair", "https://www.folklorfest.sk/jarmoky-trhy-a-hody/", ""),
-    ("sk_folklorfest", "fair", "https://www.folklorfest.sk/slavnosti-a-festivaly/", ""),
+    ("sk_folklorfest_strict", "fair", "https://www.folklorfest.sk/slavnosti-a-festivaly/", ""),
 ]
 
 # Проверенные крупные сезонные ярмарки Чехии и Словакии (прошедшие даты отсекаются автоматически)

@@ -95,7 +95,8 @@ CZ_SK_JUNK_TITLE_RE = re.compile(
     r"více\s+informací|viac\s+informácií|detail|mapa|filtr|hledat|hľadať|domov|domů|program|"
     r"cena\s+zlata|cena\s+striebra|kalendář|kalendár|chystáme|dnes|zajtra|všetky\s+udalosti|"
     r"přidat\s+trh|přidat\s+akci|vybrat\s+město|mimo\s+sezónu|termín\s*neznáme|termín\s+nevyhlášen|"
-    r"všechny\s+trhy|trhy\s+v\s+určitý\s+den|pravidelný\s+termín|potvrzeno\s+na\s+webu.*)$",
+    r"všechny\s+trhy|trhy\s+v\s+určitý\s+den|pravidelný\s+termín|potvrzeno\s+na\s+webu.*|"
+    r"dnes\s+je\b.*|dnes:|dnešní\b.*|osn\s+deň\b.*)$",
     re.I,
 )
 
@@ -106,9 +107,22 @@ _CZ_SK_FAKE_CITIES = {
     "slovensko", "česko", "česká republika", "slovenská republika", "program",
 }
 
+# Строгий фильтр только на реальные рынки, ярмарки и барахолки (БЕЗ голых "vianočn"/"advent" — иначе лезут концерты и театр)
 _SK_MARKET_STRICT_RE = re.compile(
-    r"(?:trh|tržnic|burz|blš[áa]k|blš[íi]|jarmok|jarmark|starožitn|vianočn|vánočn|advent|"
-    r"street\s*food|remesel|řemesl|dizajn|hand\s*made|bazar|bazár|farmář|farmár|bleš[íi]|bleš[áa]k)",
+    r"(?:\btrh[yůa]?\b|\btrhovisk|\btržnic[ae]|\bburz[ay]|blš[áa]k|blš[íi]|bleš[íi]|bleš[áa]k|"
+    r"jarmok|jarmark|jarmek|starožitn|bazar|bazár|farmářsk|farmársk|remeseln\w*\s+trh|"
+    r"vianočn\w*\s+(?:trh|jarmok|jarmek|dedin|mestečk)|vánočn\w*\s+(?:trh|jarmark|městečk)|"
+    r"adventn\w*\s+(?:trh|jarmok|jarmark)|street\s*food\s*(?:festival|market|park)|"
+    r"dizajn\s*market|mint\s*market|swap\b)",
+    re.I,
+)
+
+# Нерыночные культурные события, которые отсекаем на общих городских афишах (gopresov, citylife, folklorfest)
+_CZ_SK_NON_MARKET_EVENT_RE = re.compile(
+    r"(?:divadeln[éí]|\bdivadlo\b|predstaveni|stand-?up|\bkino\b|koncert|\bkapel[ao]|"
+    r"výstav[ay]|vystav[ay]|galéri[ae]|sal[oó]n|ikony\s+sv\.|boney\s+m|rozprávk[ay]|"
+    r"betlehem\s+v\s+divadl|vianočné\s+pocity|malý\s+mikuláš|přednášk|prednášk|beseda|"
+    r"filmov[ýáé]|premiéra|muzikál|opera\b|balet\b|symfonick|filharmón)",
     re.I,
 )
 
@@ -129,7 +143,16 @@ _MEC_DATE_RE = re.compile(
 
 _CZ_SK_WEEKDAY_DATE_RE = re.compile(
     r"^(?:pondělí|úterý|středa|čtvrtek|pátek|sobota|neděle|"
-    r"pondelok|utorok|streda|štvrtok|piatok|nedeľa|dnes|zajtra|zítra)\s+\d{1,2}\.",
+    r"pondelok|utorok|streda|štvrtok|piatok|nedeľa|"
+    r"po|út|ut|st|čt|ct|št|pá|pa|pi|so|ne|dnes|zajtra|zítra)\s+\d{1,2}\.",
+    re.I,
+)
+_DATE_LEADING_TITLE_RE = re.compile(
+    r"^(?:(?:po|út|ut|st|čt|ct|št|pá|pa|pi|so|ne)\s+)?\d{1,2}\.\s*\d{1,2}\.\s*(?:20\d{2})?\s*(?:[–—/-]|$)",
+    re.I,
+)
+_CESKOTVORI_PREFIX_RE = re.compile(
+    r"^(?:po|út|ut|st|čt|ct|pá|pa|so|ne)\s+\d{1,2}\s+\d{1,2}\.\s*(?:trh|jarmark|festival|slavnost|akce|burza|trhy)?\s+",
     re.I,
 )
 _CZ_SK_URL_ONLY_RE = re.compile(r"^(?:https?://|www\.)\S+$|^[\w.-]+\.(?:cz|sk|com|eu)$", re.I)
@@ -138,6 +161,10 @@ _CZ_SK_URL_ONLY_RE = re.compile(r"^(?:https?://|www\.)\S+$|^[\w.-]+\.(?:cz|sk|co
 def find_known_cz_city(text: str) -> str:
     if not text:
         return ""
+    for k, pat in _CZ_CITY_PATTERNS:
+        m = pat.search(text)
+        if m:
+            return CZ_CITY_CANONICAL.get(k, m.group(0)[0].upper() + m.group(0)[1:])
     low = text.lower()
     decl_map = (
         ("praze", "Praha"),
@@ -150,7 +177,7 @@ def find_known_cz_city(text: str) -> str:
         ("liberci", "Liberec"),
         ("budějovicích", "České Budějovice"),
         ("pardubicích", "Pardubice"),
-        ("králové", "Hradec Králové"),
+        ("hradci králové", "Hradec Králové"),
         ("zlíně", "Zlín"),
         ("zline", "Zlín"),
         ("jihlavě", "Jihlava"),
@@ -164,20 +191,24 @@ def find_known_cz_city(text: str) -> str:
         ("dobříšské", "Dobříš"),
         ("znojemské", "Znojmo"),
         ("sobotecký", "Sobotka"),
+        ("přerově", "Přerov"),
+        ("hranicích", "Hranice"),
+        ("chebské", "Cheb"),
+        ("rakovnický", "Rakovník"),
     )
     for form, canon in decl_map:
         if form in low:
             return canon
-    for k, pat in _CZ_CITY_PATTERNS:
-        m = pat.search(text)
-        if m:
-            return CZ_CITY_CANONICAL.get(k, m.group(0)[0].upper() + m.group(0)[1:])
     return ""
 
 
 def find_known_sk_city(text: str) -> str:
     if not text:
         return ""
+    for k, pat in _SK_CITY_PATTERNS:
+        m = pat.search(text)
+        if m:
+            return SK_CITY_CANONICAL.get(k, m.group(0)[0].upper() + m.group(0)[1:])
     low = text.lower()
     decl_map = (
         ("bratislave", "Bratislava"),
@@ -201,14 +232,13 @@ def find_known_sk_city(text: str) -> str:
         ("piešťanoch", "Piešťany"),
         ("komárne", "Komárno"),
         ("michalovciach", "Michalovce"),
+        ("senci", "Senec"),
+        ("vranove nad topľou", "Vranov nad Topľou"),
+        ("novom meste nad váhom", "Nové Mesto nad Váhom"),
     )
     for form, canon in decl_map:
         if form in low:
             return canon
-    for k, pat in _SK_CITY_PATTERNS:
-        m = pat.search(text)
-        if m:
-            return SK_CITY_CANONICAL.get(k, m.group(0)[0].upper() + m.group(0)[1:])
     return ""
 
 
@@ -264,7 +294,9 @@ def _is_bad_cz_sk_title(title: str) -> bool:
         return True
     if _CZ_SK_URL_ONLY_RE.fullmatch(t):
         return True
-    if _CZ_SK_WEEKDAY_DATE_RE.match(t) and len(t) < 42:
+    if _DATE_LEADING_TITLE_RE.match(t):
+        return True
+    if _CZ_SK_WEEKDAY_DATE_RE.match(t) and len(t) < 55:
         return True
     if re.fullmatch(r"[\d\s.,:\-–/]+", t):
         return True
@@ -273,14 +305,39 @@ def _is_bad_cz_sk_title(title: str) -> bool:
     return False
 
 
+def _clean_cz_sk_card_title(raw_title: str, city: str, source_domain: str = "") -> str:
+    """Вычищает встроенные даты, префиксы дней недели ('Pá 27 11. Trh ') и хвосты ('· Most, ... dílny se teprve hlásí')."""
+    t = re.sub(r"\s+", " ", (raw_title or "")).strip(" *|/:;-·")
+    t = _CESKOTVORI_PREFIX_RE.sub("", t).strip(" *|/:;-·")
+    t = re.sub(r"\s+dílny\s+se\s+teprve\s+hlásí.*$", "", t, flags=re.I).strip(" *|/:;-·")
+    if "·" in t:
+        t = t.split("·", 1)[0].strip(" *|/:;-·")
+    t = re.sub(r",?\s*\d{1,2}\.\s*(?:\d{1,2}\.\s*)?(?:20\d{2}\s*)?[–—-]\s*\d{1,2}\.\s*\d{1,2}\.(?:\s*20\d{2})?.*$", "", t).strip(" ,–—-·")
+    t = re.sub(r",?\s*\d{1,2}\.\s*\d{1,2}\.\s*20\d{2}\s*$", "", t).strip(" ,–—-·")
+    t = re.sub(
+        r"^(?:(?:dnes|zajtra|zítra)\s+)?\d{1,2}\.\s*(?:[–—-]\s*\d{1,2}\.\s*)?[A-Za-zÁČĎÉĚÍĽĹŇÓÔŘŠŤÚŮÝŽáčďéěíľĺňóôřšťúůýž]+(?:\s+20\d{2})?\s+",
+        "",
+        t,
+        flags=re.I,
+    ).strip(" ,–—-")
+    t = re.sub(r"\s*(?:Predĺžené\s+otváracie\s+hodiny|Vstup\s+voľný|Vstup\s+zdarma).*$", "", t, flags=re.I).strip(" ,–—-")
+    t = re.sub(r"\s+(?:(?:PO|UT|ST|ŠT|PI|SO|NE)(?:/(?:PO|UT|ST|ŠT|PI|SO|NE))*\s+)?\d{1,2}:\d{2}\s*[–—-]\s*\d{1,2}:\d{2}.*$", "", t, flags=re.I).strip(" ,–—-")
+    t = re.sub(r"\s*[–—-]\s*\d{1,2}\.\s*\d{1,2}\.(?:\s*20\d{2})?\s*$", "", t).strip(" ,–—-")
+    if city and t.lower() in ("vánoční trhy", "vianočné trhy", "adventní trhy", "adventné trhy", "jarmark", "jarmok", "trh", "trhy"):
+        t = f"{t} {city}"
+    return t
+
+
 def _looks_like_address(cand: str, addr_raw: str) -> bool:
-    """Проверяет, что строка является почтовым адресом, а не названием ярмарки/барахолки."""
+    """Проверяет, что строка является почтовым адресом или описанием проезда, а не названием ярмарки/барахолки."""
     c = (cand or "").strip()
     if not c:
         return True
     if addr_raw and (c.lower() == addr_raw.lower() or c.lower() in addr_raw.lower() or addr_raw.lower() in c.lower()):
         return True
     if CZ_SK_PSC_CITY_RE.search(c) or re.search(r"\b\d{3}\s?\d{2}\b", c):
+        return True
+    if "gps:" in c.lower():
         return True
     return False
 
@@ -308,6 +365,10 @@ def _parse_antikport_cz(soup: BeautifulSoup, page_url: str, ref_year: int) -> li
 
         m_addr = re.search(r"Adresa:\s*(.+?)(?:Upřesnění adresy:|Zobrazit více|Zobrazit v mapě|$)", text)
         addr_raw = m_addr.group(1).strip(" ,;-") if m_addr else ""
+        m_hint = re.search(r"Upřesnění adresy:\s*(.+?)(?:Zobrazit více|Zobrazit v mapě|$)", text)
+        hint_raw = m_hint.group(1).strip(" ,;-") if m_hint else ""
+        hint_clean = re.sub(r"\.?\s*GPS\s*:.*$", "", hint_raw, flags=re.I).strip(" ,;.-")
+
         plz = ""
         city_cand = ""
         m_psc = CZ_SK_PSC_CITY_RE.search(addr_raw)
@@ -323,31 +384,16 @@ def _parse_antikport_cz(soup: BeautifulSoup, page_url: str, ref_year: int) -> li
             continue
 
         raw_title = ""
-        for tag in block.find_all(["h1", "h2", "h3", "h4", "strong", "a"]):
+        for tag in block.find_all(["h1", "h2", "h3", "h4"]):
             cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
-            if _is_bad_cz_sk_title(cand) or cand.lower() == city.lower():
+            if _is_bad_cz_sk_title(cand) or cand.lower() == city.lower() or _looks_like_address(cand, addr_raw):
                 continue
-            if _looks_like_address(cand, addr_raw):
+            if hint_raw and (cand.lower() == hint_raw.lower() or cand.lower() in hint_raw.lower()):
                 continue
-            if parse_date_span(cand, ref_year)[0] and len(cand) < 42:
-                continue
-            raw_title = cand
-            break
-        if not raw_title:
-            before_datum = text.split("Datum:", 1)[0].strip(" *|/:;-·")
-            before_datum = re.sub(
-                r"^(?:pondělí|úterý|středa|čtvrtek|pátek|sobota|neděle)\s+\d{1,2}\.\s*\S+\s*20\d{2}\s*",
-                "",
-                before_datum,
-                flags=re.I,
-            ).strip(" *|/:;-·")
-            if (
-                before_datum
-                and not _is_bad_cz_sk_title(before_datum)
-                and not _looks_like_address(before_datum, addr_raw)
-                and before_datum.lower() != city.lower()
-            ):
-                raw_title = before_datum
+            if _SK_MARKET_STRICT_RE.search(cand):
+                raw_title = cand
+                break
+
         if not raw_title:
             low_t = text.lower()
             if "sběratel" in low_t or "burza" in low_t or "starožitn" in low_t:
@@ -357,12 +403,18 @@ def _parse_antikport_cz(soup: BeautifulSoup, page_url: str, ref_year: int) -> li
 
         cat = classify_category(f"{raw_title} {text}", "flohmarkt", title=raw_title) or "flohmarkt"
         title = sanitize_title(raw_title, city, default_prefix="Bleší trh")
-        venue = re.sub(r"\s*\(okres:[^)]*\)", "", addr_raw).strip(" ,;-")[:120] or city
+        addr_clean = re.sub(r"\s*\(okres:[^)]*\)", "", addr_raw).strip(" ,;-")
+        if hint_clean and len(hint_clean) <= 55 and hint_clean.lower() not in addr_clean.lower():
+            venue = f"{hint_clean}, {addr_clean}" if addr_clean else f"{hint_clean}, {city}"
+        else:
+            venue = addr_clean or city
+        venue = venue[:120]
+
         ev_u = event_link(block, page_url) or page_url
         if "maps.google" in ev_u or "mapy.cz" in ev_u:
             ev_u = page_url
 
-        key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
+        key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", venue.lower())[:26])
         if key in seen:
             continue
         seen.add(key)
@@ -388,12 +440,13 @@ def _parse_antikport_cz(soup: BeautifulSoup, page_url: str, ref_year: int) -> li
 def _parse_mapafarem_cz(soup: BeautifulSoup, page_url: str, ref_year: int, fallback_city: str = "") -> list[dict]:
     """Парсер региональных страниц фермерских рынков mapafarem.cz/trhy/kraj/..."""
     results = []
-    seen = set()
+    seen_keys = set()
+    seen_urls = set()
     today_d = datetime.now(TZ).date()
 
-    for block in soup.find_all(["li", "article", "div", "a"]):
+    for block in soup.find_all(["li", "article", "div"]):
         text = re.sub(r"\s+", " ", block.get_text(" ", strip=True)).strip()
-        if len(text) < 18 or len(text) > 420:
+        if len(text) < 22 or len(text) > 420:
             continue
         if block.name == "div" and (len(block.find_all("li")) > 1 or len(block.find_all("article")) > 1):
             continue
@@ -416,31 +469,38 @@ def _parse_mapafarem_cz(soup: BeautifulSoup, page_url: str, ref_year: int, fallb
         except ValueError:
             continue
 
+        city = clean_cz_sk_city(find_known_cz_city(text) or fallback_city, "CZ")
+        if not city:
+            continue
+
         raw_title = ""
         for tag in block.find_all(["h2", "h3", "h4", "strong", "a"]):
             cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
             cand = _MAPAFAREM_DATE_RE.sub("", cand).strip(" *|/:;-·.")
-            if not _is_bad_cz_sk_title(cand) and len(cand) >= 5:
-                raw_title = cand
-                break
+            if _is_bad_cz_sk_title(cand) or len(cand) < 5:
+                continue
+            if cand.lower() == city.lower() or cand.lower() in CZ_CITY_COORDS:
+                continue
+            raw_title = cand
+            break
         if not raw_title:
             after = text[m_dt.end():].strip(" .,-–—")
             cand = re.split(r"\.|\b(?:Každý|Každou|Každé|Pondělí|Úterý|Středa|Čtvrtek|Pátek|Sobota|Neděle|Celoročně|Sezóna)\b", after)[0].strip(" ,.-")
-            if not _is_bad_cz_sk_title(cand):
+            if not _is_bad_cz_sk_title(cand) and cand.lower() != city.lower() and cand.lower() not in CZ_CITY_COORDS:
                 raw_title = cand
-        if not raw_title or _is_bad_cz_sk_title(raw_title):
-            continue
-
-        city = clean_cz_sk_city(find_known_cz_city(f"{raw_title} {text}") or fallback_city, "CZ")
-        if not city:
-            continue
+        if not raw_title:
+            raw_title = f"Farmářské trhy {city}"
 
         title = sanitize_title(raw_title, city, default_prefix="Farmářské trhy")
+        if title.lower() == city.lower() or title.lower() in CZ_CITY_COORDS:
+            title = f"Farmářské trhy {city}"
         ev_u = event_link(block, page_url) or page_url
+        url_key = (ev_u, start_d.isoformat())
         key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-        if key in seen:
+        if key in seen_keys or (ev_u != page_url and url_key in seen_urls):
             continue
-        seen.add(key)
+        seen_keys.add(key)
+        seen_urls.add(url_key)
         results.append({
             "title": title,
             "city": city,
@@ -507,6 +567,7 @@ def _parse_stankar_cz(soup: BeautifulSoup, default_cat: str, page_url: str, ref_
                 continue
             raw_title = cand
             break
+        raw_title = _clean_cz_sk_card_title(raw_title, city, "stankar.cz")
         if not raw_title or _is_bad_cz_sk_title(raw_title):
             continue
 
@@ -634,12 +695,23 @@ def _parse_zberatelom_sk(soup: BeautifulSoup, page_url: str, ref_year: int, targ
 
         raw_title = re.sub(r"[\U00010000-\U0010ffff]+", "", raw_title).strip(" ,–—-")
         raw_title = re.sub(r",?\s*\d{1,2}\.\s*(?:[–—-]\s*\d{1,2}\.\s*)?\d{1,2}\.\s*20\d{2}\s*$", "", raw_title).strip(" ,–—-")
+        raw_title = re.sub(r",\s*(?:CZ|SK)\s*$", "", raw_title).strip(" ,–—-")
+        if country == "CZ":
+            raw_title = re.sub(r"\bBlšie\s+trhy\b", "Bleší trhy", raw_title, flags=re.I)
+            raw_title = re.sub(r"\bSobotné\s+blšie\s+trhy\b", "Sobotní bleší trhy", raw_title, flags=re.I)
+            raw_title = re.sub(r"\bKarlove\s+Vary\b", "Karlovy Vary", raw_title, flags=re.I)
+        venue_from_title = ""
+        if " – " in raw_title and len(raw_title) > 36:
+            t_head, t_tail = raw_title.split(" – ", 1)
+            if len(t_head) >= 10:
+                raw_title = t_head.strip(" ,–—-")
+                venue_from_title = t_tail.strip(" ,–—-")
+
         cat = classify_category(text, "flohmarkt", title=raw_title) or "flohmarkt"
         title = sanitize_title(raw_title, city, default_prefix="Blší trh" if country == "SK" else "Bleší trh")
-        venue = re.sub(r"[\U00010000-\U0010ffff]+", "", text)
-        venue = re.sub(r",?\s*(?:CZ|SK)?,?\s*\d{1,2}\.\s*(?:[–—-]\s*\d{1,2}\.\s*)?\d{1,2}\.\s*20\d{2}.*$", "", venue).strip(" ,–—-")
-        if len(venue) > 110 or venue.lower() == title.lower() or title.lower() in venue.lower():
-            venue = city
+        venue = venue_from_title or city
+        if venue != city and city.lower() not in venue.lower():
+            venue = f"{venue}, {city}"
 
         key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
         if key in seen:
@@ -728,12 +800,12 @@ def parse_cz_sk_generic(
             for node in nodes:
                 if not isinstance(node, dict) or "Event" not in str(node.get("@type", "")):
                     continue
-                raw_title = re.sub(r"\s+", " ", str(node.get("name", ""))).strip()
+                raw_title = _clean_cz_sk_card_title(str(node.get("name", "")), "", source_domain)
                 desc = re.sub(r"\s+", " ", str(node.get("description", ""))).strip()
                 combined = f"{raw_title} {desc}"
                 if _is_bad_cz_sk_title(raw_title) or is_spam(combined):
                     continue
-                if strict_market and not _SK_MARKET_STRICT_RE.search(combined):
+                if strict_market and (_CZ_SK_NON_MARKET_EVENT_RE.search(combined) or not _SK_MARKET_STRICT_RE.search(combined)):
                     continue
                 try:
                     start_d = date.fromisoformat(str(node.get("startDate", ""))[:10])
@@ -756,7 +828,7 @@ def parse_cz_sk_generic(
                 if not city:
                     continue
                 cat = classify_category(combined, "" if strict_market else default_cat, title=raw_title) or default_cat
-                title = sanitize_title(raw_title, city)
+                title = sanitize_title(_clean_cz_sk_card_title(raw_title, city, source_domain), city)
                 venue_parts = [p for p in (loc_name, street_str, f"{plz_cand} {city}".strip()) if p]
                 venue = ", ".join(dict.fromkeys(venue_parts))[:120]
 
@@ -793,7 +865,9 @@ def parse_cz_sk_generic(
             continue
         if is_spam(text):
             continue
-        if strict_market and not _SK_MARKET_STRICT_RE.search(text):
+        if strict_market and (_CZ_SK_NON_MARKET_EVENT_RE.search(text) or not _SK_MARKET_STRICT_RE.search(text)):
+            continue
+        if source_domain == "citylife.sk" and ("dnes je" in text.lower() or "osn deň" in text.lower()):
             continue
 
         start_d, end_d = parse_date_span(text, ref_year, max_span_days=120)
@@ -817,39 +891,33 @@ def parse_cz_sk_generic(
 
         raw_title = ""
         for tag in block.find_all(["h1", "h2", "h3", "h4", "strong", "a"]):
-            cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
+            cand = _clean_cz_sk_card_title(tag.get_text(" ", strip=True), "", source_domain)
             if _is_bad_cz_sk_title(cand) or cand.lower() == city.lower():
                 continue
-            if parse_date_span(cand, ref_year)[0] and len(cand) < 28:
+            if parse_date_span(cand, ref_year)[0] and len(cand) < 42:
                 continue
             raw_title = cand
             break
 
         if not raw_title:
             for ln in [x.strip() for x in raw_ml.splitlines() if x.strip()]:
-                if _is_bad_cz_sk_title(ln) or ln.lower() == city.lower():
+                cand = _clean_cz_sk_card_title(ln, "", source_domain)
+                if _is_bad_cz_sk_title(cand) or cand.lower() == city.lower():
                     continue
-                if parse_date_span(ln, ref_year)[0] and len(ln) < 28:
+                if parse_date_span(cand, ref_year)[0] and len(cand) < 42:
                     continue
-                raw_title = ln
+                raw_title = cand
                 break
 
+        raw_title = _clean_cz_sk_card_title(raw_title, city, source_domain)
         if not raw_title or _is_bad_cz_sk_title(raw_title):
             continue
-
-        raw_title = re.sub(
-            r"^(?:(?:dnes|zajtra|zítra)\s+)?\d{1,2}\.\s*(?:[–—-]\s*\d{1,2}\.\s*)?[A-Za-zÁČĎÉĚÍĽĹŇÓÔŘŠŤÚŮÝŽáčďéěíľĺňóôřšťúůýž]+(?:\s+20\d{2})?\s+",
-            "",
-            raw_title,
-            flags=re.I,
-        ).strip(" ,–—-")
-        raw_title = re.sub(r"\s*(?:Predĺžené\s+otváracie\s+hodiny|Vstup\s+voľný|Vstup\s+zdarma).*$", "", raw_title, flags=re.I).strip(" ,–—-")
-        raw_title = re.sub(r"\s+(?:(?:PO|UT|ST|ŠT|PI|SO|NE)(?:/(?:PO|UT|ST|ŠT|PI|SO|NE))*\s+)?\d{1,2}:\d{2}\s*[–—-]\s*\d{1,2}:\d{2}.*$", "", raw_title, flags=re.I).strip(" ,–—-")
-        raw_title = re.sub(r"\s*[–—-]\s*\d{1,2}\.\s*\d{1,2}\.(?:\s*20\d{2})?\s*$", "", raw_title).strip(" ,–—-")
-        if _is_bad_cz_sk_title(raw_title):
+        if strict_market and (_CZ_SK_NON_MARKET_EVENT_RE.search(raw_title) or not _SK_MARKET_STRICT_RE.search(f"{raw_title} {text}")):
             continue
 
         ev_u_cand = event_link(block, page_url) or ("" if _is_bare_aggregator_url(page_url) else page_url)
+        if source_domain == "citylife.sk" and ev_u_cand.rstrip("/") == page_url.rstrip("/"):
+            continue
         if raw_title.lower() in ("jarmark", "jarmok", "trh", "trhy"):
             if "vanocni" in ev_u_cand.lower():
                 raw_title = f"Vánoční jarmark {city}"
@@ -931,7 +999,7 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
                         items = _parse_antikmedia_sk(soup, fetch_url, ref_year)
                     elif mode == "sk_burzoblsak":
                         items = _parse_burzoblsak_sk(soup, fetch_url, ref_year)
-                    elif mode in ("sk_staratrznica", "sk_gopresov"):
+                    elif mode in ("sk_staratrznica", "sk_gopresov", "sk_folklorfest_strict"):
                         items = parse_cz_sk_generic(
                             soup, def_cat, domain, "SK", fetch_url, fallback_city=fallback_city, strict_market=True
                         )
