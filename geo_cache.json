@@ -9057,5 +9057,22 @@
     49.45374,
     10.06996
   ],
-  "st|DE|auböckplatz 5|48231|warendorf": null
+  "st|DE|auböckplatz 5|48231|warendorf": null,
+  "st|DE|kolonnenstraße 62|10827|berlin": [
+    52.48657,
+    13.35927
+  ],
+  "st|DE|auf dem alexanderplatz 23|10178|berlin": null,
+  "st|DE|wilkestraße 1|13347|berlin": [
+    52.58839,
+    13.27474
+  ],
+  "st|DE|maurienstraße 19|22305|hamburg": [
+    53.58583,
+    10.04483
+  ],
+  "st|DE|krohnskamp 31|22301|hamburg": [
+    53.58569,
+    10.00507
+  ]
 }
