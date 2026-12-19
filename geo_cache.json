@@ -9002,5 +9002,60 @@
   "st|DE|bismarckstraße 18|72574|bad urach": [
     48.49227,
     9.39697
-  ]
+  ],
+  "BE|9820|merelbeke flandre-orientale": [
+    50.97438,
+    3.74075
+  ],
+  "BE|7090|braine-le-comte": [
+    50.61617,
+    4.14245
+  ],
+  "st|BE|antwerpseweg 69|2440|geel": [
+    51.14912,
+    4.96215
+  ],
+  "st|DE|fichtestraße 1|03046|cottbus": [
+    51.76418,
+    14.29574
+  ],
+  "DE|23570|travemünde": [
+    53.94583,
+    10.87736
+  ],
+  "DE|25541|brunsbüttel": [
+    53.90536,
+    9.12295
+  ],
+  "DE|25554|brunsbüttel": [
+    53.89725,
+    9.13954
+  ],
+  "DE|30938|burgwedel ot fuhrberg": null,
+  "st|DE|flurweg 11|32457|porta": [
+    52.26162,
+    8.9
+  ],
+  "DE|72213|altensteig": [
+    48.59618,
+    8.60175
+  ],
+  "st|DE|fürstenfeld 12|82256|fürstenfeldbruck": [
+    48.17033,
+    11.2468
+  ],
+  "DE|84307|eggenfelden : schellenbruckplatz": null,
+  "st|DE|am falbenholzweg 15|91126|schwabach": [
+    49.32357,
+    11.05244
+  ],
+  "DE|97816|lohr": [
+    50.02631,
+    9.56371
+  ],
+  "DE|97993|creglingen": [
+    49.45374,
+    10.06996
+  ],
+  "st|DE|auböckplatz 5|48231|warendorf": null
 }
