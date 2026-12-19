@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Автоматическая приёмка events.json. Запускать в GitHub Actions после scraper.py:
-    python check_events.py [events.json] [prev_events.json]
+"""Автоматическая приёмка базы MarktRadar (events.json или папка шардов data/).
+Запускать в GitHub Actions после scraper.py:
+    python check_events.py [data/ | events.json] [prev_events.json]
 Код возврата 1 — есть критические проблемы (workflow стоит остановить до коммита)."""
 import collections
 import json
+import os
 import re
 import sys
 from datetime import date
 from urllib.parse import urlparse
 
-path = sys.argv[1] if len(sys.argv) > 1 else "events.json"
+target = sys.argv[1] if len(sys.argv) > 1 else ("data" if os.path.isdir("data") and os.path.exists("data/manifest.json") else "events.json")
 prev_path = sys.argv[2] if len(sys.argv) > 2 else None
-data = json.load(open(path, encoding="utf-8"))
-ev = data.get("events", [])
 today = date.today().isoformat()
 errors, warns = [], []
 
@@ -25,7 +25,40 @@ def warn(msg):
     warns.append(msg)
 
 
-# Новые страны (CZ, SK, PL, AT, FR, CH и т.д.) добавляются сюда одной строкой
+def load_target(path_or_dir: str) -> tuple[dict, list[dict]]:
+    if os.path.isdir(path_or_dir):
+        manifest_path = os.path.join(path_or_dir, "manifest.json")
+        if not os.path.exists(manifest_path):
+            err(f"не найден {manifest_path}")
+            return {}, []
+        manifest = json.load(open(manifest_path, encoding="utf-8"))
+        countries = manifest.get("countries") or {}
+        if not countries:
+            err("в manifest.json пустой список countries")
+            return manifest, []
+        all_ev = []
+        for cc, meta in countries.items():
+            shard_file = meta.get("file", "")
+            if not shard_file or not os.path.exists(shard_file):
+                err(f"отсутствует файл шарда для {cc}: {shard_file!r}")
+                continue
+            sdata = json.load(open(shard_file, encoding="utf-8"))
+            sevs = sdata.get("events", [])
+            if len(sevs) != meta.get("count"):
+                err(f"шард {cc}: в manifest count={meta.get('count')}, а в файле {len(sevs)}")
+            wrong_cc = [e for e in sevs if (e.get("country") or "DE").upper() != cc.upper()]
+            if wrong_cc:
+                err(f"шард {cc}: найдены чужие страны ({len(wrong_cc)} шт.)")
+            all_ev.extend(sevs)
+        if manifest.get("total") != len(all_ev):
+            err(f"manifest total={manifest.get('total')} не совпадает с суммой шардов {len(all_ev)}")
+        return manifest, all_ev
+    data = json.load(open(path_or_dir, encoding="utf-8"))
+    return data, data.get("events", [])
+
+
+data, ev = load_target(target)
+
 COUNTRY_BOUNDS = {
     "DE": (47.20, 55.10, 5.80, 15.10),
     "NL": (50.70, 53.70, 3.20, 7.30),
@@ -63,7 +96,6 @@ SHARED_URL_ALLOW_PREFIXES = (
     "www.bb-evenementen.nl/",
 )
 
-# Голые домены-агрегаторы, которые не должны попадать в поле u вместо ссылки на карточку
 BARE_AGGREGATOR_HOSTS = {
     "meine-flohmarkt-termine.de",
     "krencky24.de",
@@ -104,7 +136,6 @@ TRUNCATED_TITLE_RE = re.compile(
     r"(?:\.{2,}|…|\s+(?:und|oder|mit|neben|nähe|Nähe|seit|am|in|im|an|auf|für|von|dem|den|à|ne)|\s+[Ss]traße\s+des)$",
 )
 
-# 1. Базовая проверка объёма и кодировки
 if len(ev) < 3000:
     err(f"слишком мало событий: {len(ev)}")
 
@@ -112,7 +143,6 @@ dump_str = json.dumps(ev, ensure_ascii=False)
 if re.search(r"Ã[¤¶¼Ÿ©¨ª¡³º]|â€[œž™“”–—]|Â[©®°±²³´µ¶·¸¹º»¼½¾]|ï»¿|\ufffd", dump_str):
     err("артефакты кодировки (mojibake)")
 
-# 2. Здоровье парсеров (source_health)
 health = data.get("source_health") or {}
 for grp, st in health.items():
     if grp == "discovered_sites" or not isinstance(st, dict):
@@ -127,12 +157,10 @@ for grp, st in health.items():
     elif tot >= 5 and ok / tot < 0.65:
         warn(f"source_health[{grp}]: много ошибок HTTP (ok {ok}/{tot}, raw {raw})")
 
-# 3. Дубли ID
 ids = collections.Counter(e["id"] for e in ev)
 if any(v > 1 for v in ids.values()):
     err("дубли id")
 
-# 4. Координаты и пограничный пересорт стран
 bad_geo = []
 border_mismatch = []
 for e in ev:
@@ -157,14 +185,12 @@ if bad_geo:
 if border_mismatch:
     warn(f"подозрительная страна на границе: {len(border_mismatch)} (напр. {border_mismatch[0].get('country')}/{border_mismatch[0].get('city')} — {border_mismatch[0].get('u')})")
 
-# 5. Даты
 if any(e.get("endDate") and e["endDate"] < e["date"] for e in ev):
     err("endDate раньше date")
 past = [e for e in ev if (e.get("endDate") or e["date"]) < today]
 if past:
     warn(f"прошедших событий: {len(past)}")
 
-# 6. Города: грязь, двоеточия, ALL CAPS, разнобой регистра
 dirty_cities = [
     e for e in ev
     if len(e.get("city", "")) > 38
@@ -188,7 +214,6 @@ case_conflicts = [sorted(v) for v in city_cases.values() if len(v) > 1]
 if case_conflicts:
     warn(f"разный регистр одного города ({len(case_conflicts)} пар, напр. {case_conflicts[0]})")
 
-# 7. Заголовки: мусор, отмены, обрывки
 junk_titles = [e for e in ev if JUNK_TITLES_RE.match((e.get("title") or "").strip())]
 if len(junk_titles) > 10:
     err(f"мусорные заголовки интерфейса: {len(junk_titles)} (напр. {junk_titles[0]['title']!r})")
@@ -203,7 +228,6 @@ trunc_titles = [e for e in ev if TRUNCATED_TITLE_RE.search((e.get("title") or ""
 if trunc_titles:
     warn(f"обрезанные заголовки: {len(trunc_titles)} (напр. {trunc_titles[0]['title']!r})")
 
-# 8. Время (с защитой от пустого ev)
 if ev:
     times = collections.Counter(e.get("time", "") for e in ev)
     top_t, top_n = times.most_common(1)[0]
@@ -212,7 +236,6 @@ if ev:
     if any(str(e.get("time", "")).startswith("с ") for e in ev):
         err("русское «с» в поле time")
 
-# 9. Ссылки: без шума от weekly/OSM, зато с контролем голых доменов агрегаторов
 urls = collections.Counter(
     e["u"] for e in ev
     if e.get("u") and not e.get("weekly") and e.get("source") != "openstreetmap.org"
@@ -239,7 +262,6 @@ for e in ev:
 if bare_agg:
     warn(f"ссылка ведёт на главную агрегатора вместо карточки: {len(bare_agg)} шт. (напр. {bare_agg[0][1]})")
 
-# 10. Дрейф координат у повторяющихся событий
 by_rec = collections.defaultdict(set)
 for e in ev:
     if e.get("spots") or e.get("weekly"):
@@ -256,10 +278,9 @@ drifted = sum(1 for pts in by_rec.values() if len(pts) > 1)
 if drifted:
     warn(f"повторяющиеся события с разными координатами: {drifted} групп")
 
-# 11. Сравнение с предыдущим запуском
 by_src = collections.Counter(e.get("source", "") for e in ev)
-if prev_path:
-    prev_ev = json.load(open(prev_path, encoding="utf-8")).get("events", [])
+if prev_path and os.path.exists(prev_path):
+    _, prev_ev = load_target(prev_path)
     if len(prev_ev) >= 3000 and len(ev) < 0.7 * len(prev_ev):
         err(f"резкое падение общей базы: {len(prev_ev)} -> {len(ev)} (>30%)")
     prev_src = collections.Counter(e.get("source", "") for e in prev_ev)
@@ -270,7 +291,8 @@ if prev_path:
 
 by_cc = collections.Counter((e.get("country") or "DE").upper() for e in ev)
 cc_summary = " | ".join(f"{cc} {by_cc[cc]}" for cc in sorted(by_cc.keys()))
-print(f"events: {len(ev)} | {cc_summary}")
+mode_tag = "shards" if os.path.isdir(target) else "legacy"
+print(f"[{mode_tag}] events: {len(ev)} | {cc_summary}")
 for w in warns:
     print("WARN ", w)
 for e_ in errors:

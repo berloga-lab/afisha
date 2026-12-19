@@ -2315,7 +2315,121 @@
       return out;
     }
 
+    const shardCache = {
+      manifest: null,
+      byCountry: {},
+      loaded: new Set(),
+      inflight: new Map(),
+      useShards: false,
+    };
+
+    function distToCountryBoundsKm(lat, lng, bounds) {
+      if (!Array.isArray(bounds) || bounds.length < 4) return 0;
+      const [latMin, latMax, lngMin, lngMax] = bounds;
+      const cLat = Math.max(latMin, Math.min(latMax, lat));
+      const cLng = Math.max(lngMin, Math.min(lngMax, lng));
+      return haversineKm(lat, lng, cLat, cLng);
+    }
+
+    function getRequiredCountryCodes() {
+      if (!shardCache.manifest || !shardCache.manifest.countries) return [];
+      const countriesMap = shardCache.manifest.countries;
+      const allCodes = Object.keys(countriesMap);
+      if (state.countryFilter && state.countryFilter !== 'all') {
+        const cc = state.countryFilter.toUpperCase();
+        return countriesMap[cc] ? [cc] : allCodes;
+      }
+      if (Number(state.radiusKm) === 999) {
+        return allCodes;
+      }
+      const airRadiusKm = (Number(state.radiusKm) / ROAD_FACTOR) + 35;
+      const needed = allCodes.filter((cc) => {
+        const meta = countriesMap[cc];
+        return distToCountryBoundsKm(state.center.lat, state.center.lng, meta && meta.bounds) <= airRadiusKm;
+      });
+      return needed.length ? needed : allCodes;
+    }
+
+    function rebuildEventsFromShards() {
+      const merged = [];
+      const seen = new Set();
+      for (const cc of Object.keys(shardCache.byCountry)) {
+        for (const ev of shardCache.byCountry[cc]) {
+          if (ev && ev.id && !seen.has(ev.id)) {
+            seen.add(ev.id);
+            merged.push(ev);
+          }
+        }
+      }
+      state.events = merged;
+    }
+
+    async function fetchCountryShard(cc) {
+      if (shardCache.loaded.has(cc)) return false;
+      if (shardCache.inflight.has(cc)) return shardCache.inflight.get(cc);
+      const meta = shardCache.manifest && shardCache.manifest.countries && shardCache.manifest.countries[cc];
+      if (!meta || !meta.file) return false;
+      const p = (async () => {
+        try {
+          const res = await fetch(`./${meta.file}?t=${encodeURIComponent(shardCache.manifest.updated_at || Date.now())}`, { cache: 'no-store' });
+          if (res.ok) {
+            const cdata = await res.json();
+            if (Array.isArray(cdata.events)) {
+              shardCache.byCountry[cc] = cdata.events;
+              shardCache.loaded.add(cc);
+              return true;
+            }
+          }
+        } catch (err) {
+          console.error(`Ошибка загрузки шарда ${cc}:`, err);
+        } finally {
+          shardCache.inflight.delete(cc);
+        }
+        return false;
+      })();
+      shardCache.inflight.set(cc, p);
+      return p;
+    }
+
+    async function ensureRequiredCountriesLoaded(renderAfter = true) {
+      if (!shardCache.useShards || !shardCache.manifest) return false;
+      const needed = getRequiredCountryCodes().filter((cc) => !shardCache.loaded.has(cc));
+      if (!needed.length) return false;
+      const results = await Promise.all(needed.map((cc) => fetchCountryShard(cc)));
+      if (results.some(Boolean)) {
+        rebuildEventsFromShards();
+        reconcileSavedAndCustom();
+        if (renderAfter) renderAll();
+        return true;
+      }
+      return false;
+    }
+
     async function loadEventsData() {
+      // 1. Основной режим: шардированные файлы по странам (data/manifest.json + data/<cc>.json)
+      try {
+        const mRes = await fetch(`./data/manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (mRes.ok) {
+          const manifest = await mRes.json();
+          if (manifest && manifest.countries && Object.keys(manifest.countries).length > 0) {
+            shardCache.manifest = manifest;
+            shardCache.useShards = true;
+            if (manifest.updated_at) {
+              state.updatedAtRaw = manifest.updated_at;
+            }
+            await ensureRequiredCountriesLoaded(false);
+            if (state.events.length > 0) {
+              reconcileSavedAndCustom();
+              renderAll();
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('Переход на резервный events.json:', err);
+      }
+
+      // 2. Резервный режим: классический монолитный events.json
       try {
         const res = await fetch(`./events.json?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
@@ -2993,12 +3107,14 @@
         state.radiusAutoExpanded = false;
         state.visibleLimit = 60;
         input.value = localMatch.name;
+        await ensureRequiredCountriesLoaded(false);
         renderAll();
         return;
       }
 
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=de,nl,be,lu&q=${encodeURIComponent(query)}`);
+        const activeCcList = shardCache.manifest && shardCache.manifest.countries ? Object.keys(shardCache.manifest.countries).map((c) => c.toLowerCase()).join(',') : 'de,nl,be,lu';
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=${activeCcList}&q=${encodeURIComponent(query)}`);
         const data = await res.json();
         if (data && data.length > 0) {
           const settlementTypes = new Set(['city', 'town', 'village', 'municipality', 'borough', 'suburb', 'hamlet']);
@@ -3008,6 +3124,7 @@
           state.radiusAutoExpanded = false;
           state.visibleLimit = 60;
           input.value = shortName;
+          await ensureRequiredCountriesLoaded(false);
           renderAll();
           return;
         }
@@ -3030,6 +3147,7 @@
           };
           state.radiusAutoExpanded = false;
           document.getElementById('cityInput').value = t('myLocationName');
+          ensureRequiredCountriesLoaded(true);
           renderAll();
         },
         () => showToast(t('geoError'))
@@ -3057,7 +3175,10 @@
         state.radiusAutoExpanded = false;
         syncRadiusUI();
         cancelAnimationFrame(radiusRaf);
-        radiusRaf = requestAnimationFrame(renderAll);
+        radiusRaf = requestAnimationFrame(() => {
+          ensureRequiredCountriesLoaded(true);
+          renderAll();
+        });
       };
       const radiusRangeEl = document.getElementById('radiusRange');
       radiusRangeEl.addEventListener('input', handleRadiusSlider);
@@ -3088,6 +3209,7 @@
           state.radiusKm = 35;
           state.radiusAutoExpanded = false;
         }
+        ensureRequiredCountriesLoaded(true);
         renderAll();
       });
 
@@ -3112,13 +3234,15 @@
         state.radiusKm = Number(btn.dataset.radius);
         state.visibleLimit = 60;
         state.radiusAutoExpanded = false;
+        ensureRequiredCountriesLoaded(true);
         renderAll();
       });
 
-      document.getElementById('countrySelect').addEventListener('change', (e) => {
+      document.getElementById('countrySelect').addEventListener('change', async (e) => {
         const nextCountry = e.target.value || 'all';
         state.countryFilter = nextCountry;
         state.visibleLimit = 60;
+        await ensureRequiredCountriesLoaded(false);
         if (nextCountry === 'all') {
           state.radiusAutoExpanded = false;
         } else if (state.radiusKm !== 999) {
