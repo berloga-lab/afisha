@@ -111,6 +111,12 @@ SHARED_URL_ALLOW_PREFIXES = (
     "www.kudyznudy.cz/",
     "www.visitbratislava.com/",
     "www.visitkosice.org/",
+    "www.mapafarem.cz/",
+    "stankar.cz/",
+    "trhovka.sk/",
+    "antikmedia.sk/",
+    "www.citylife.sk/",
+    "www.gopresov.sk/",
 )
 
 BARE_AGGREGATOR_HOSTS = {
