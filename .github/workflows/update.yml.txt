@@ -1,0 +1,109 @@
+name: Update MarktRadar
+
+on:
+  schedule:
+    - cron: '0 6 * * 1,3,6'
+  workflow_dispatch: {}
+
+concurrency:
+  group: update-marktradar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Backup previous data
+        run: |
+          if [ -d data ]; then
+            rm -rf /tmp/prev_data
+            cp -r data /tmp/prev_data
+          fi
+          if [ -f events.json ]; then
+            cp events.json /tmp/prev_events.json
+          fi
+          if [ -f discovered_sources.json ]; then
+            cp discovered_sources.json /tmp/prev_discovered_sources.json
+          fi
+
+      - name: Run scraper
+        id: scrape
+        continue-on-error: true
+        run: |
+          set +e
+          set -o pipefail
+          START_TS=$(date +%s)
+          python scraper.py 2>&1 | tee /tmp/scraper.log
+          EXIT_CODE=$?
+          END_TS=$(date +%s)
+          echo "SCRAPE_DURATION=$((END_TS - START_TS))" >> "$GITHUB_ENV"
+          exit $EXIT_CODE
+
+      - name: Notify if scraper crashed
+        if: steps.scrape.outcome == 'failure'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python check_events.py --scraper-failed /tmp/scraper.log --duration "${SCRAPE_DURATION:-0}" --notify
+
+      - name: Validate data shards and notify
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          DISC_ARGS="--discovered discovered_sources.json"
+          if [ -f /tmp/prev_discovered_sources.json ]; then
+            DISC_ARGS="$DISC_ARGS --prev-discovered /tmp/prev_discovered_sources.json"
+          fi
+          if [ -d /tmp/prev_data ]; then
+            python check_events.py data /tmp/prev_data --rollback --notify --duration "${SCRAPE_DURATION:-0}" $DISC_ARGS
+          elif [ -f /tmp/prev_events.json ]; then
+            python check_events.py data /tmp/prev_events.json --notify --duration "${SCRAPE_DURATION:-0}" $DISC_ARGS
+          else
+            python check_events.py data --notify --duration "${SCRAPE_DURATION:-0}" $DISC_ARGS
+          fi
+
+      - name: Commit and push updates
+        id: push
+        run: |
+          set -o pipefail
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          if [ -f events.json ]; then
+            git add events.json
+          fi
+          if [ -d data ]; then
+            git add data
+          fi
+          for f in geo_cache.json discovered_sources.json osm_markets_cache.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update events" 2>&1 | tee /tmp/push.log
+            git pull --rebase --autostash 2>&1 | tee -a /tmp/push.log
+            git push 2>&1 | tee -a /tmp/push.log
+          fi
+
+      - name: Notify if push failed
+        if: failure() && steps.push.outcome == 'failure'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python check_events.py --push-failed /tmp/push.log --notify
