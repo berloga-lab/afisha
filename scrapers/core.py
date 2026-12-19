@@ -145,7 +145,7 @@ KNOWN_DOMAINS = {
     "plaisirsdhiver.be", "visitantwerpen.be", "gentsewinterfeesten.be", "visitbruges.be", "villagedenoel.be",
     "winterland.be", "leuvensekerstmarkt.be", "visitoostende.be", "namur.be", "durbuy.be", "visitmons.be", "charleroi.be",
     "vdl.lu", "visitluxembourg.com", "esch.lu", "differdange.lu",
-    "antikport.cz", "ceskotvori.cz", "hobbyvystaviste.cz", "blesitrhy.cz", "antiktrhy.cz",
+    "antikport.cz", "ceskotvori.cz", "hobbyvystaviste.cz", "burzavhradci.cz", "blesitrhy.cz", "antiktrhy.cz",
     "farmarsketrziste.cz", "trhyjirak.cz", "kudyznudy.cz", "prague.eu", "brnenskevanoce.cz", "brno.cz",
     "zberatelom.sk", "burzoblsak.sk", "staratrznica.sk", "folklorfest.sk",
     "mapafarem.cz", "stankar.cz", "trhovka.sk", "antikmedia.sk", "citylife.sk", "gopresov.sk", "expocenter.sk",
@@ -3549,16 +3549,19 @@ def parse_ical_events(ics_text: str, city: str, plz: str, source_domain: str, pa
 _OSM_DOW_MAP = {"mo": 0, "tu": 1, "we": 2, "th": 3, "fr": 4, "sa": 5, "su": 6}
 
 
-def parse_osm_opening_hours(oh: str) -> list[tuple[int, str]]:
+def parse_osm_opening_hours(oh: str, collapse_daily: bool = False) -> list[tuple[int, str]]:
     """Разбирает стандартное расписание OSM opening_hours (напр. 'Tu,Fr 07:00-13:00; Sa 08:00-14:00')
-    в список кортежей (weekday_0mon, 'HH:MM – HH:MM')."""
+    в список кортежей (weekday_0mon, 'HH:MM – HH:MM').
+    При collapse_daily=True (для CZ/SK, где городские рынки работают 5–6 дней в неделю)
+    сворачивает длинное расписание до главного рыночного дня (суббота, иначе пятница/первый день)."""
     if not oh:
         return []
     oh_clean = oh.strip()
     if oh_clean.lower() in ("24/7", "unknown", "closed", "off"):
         return []
     out: dict[int, str] = {}
-    for rule in oh_clean.split(";"):
+    raw_rules = re.split(r";|(?<=\d:\d\d)\s*,\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su)\b)", oh_clean, flags=re.I)
+    for rule in raw_rules:
         rule = rule.strip()
         if not rule or re.search(r"\b(?:off|closed|ph\s+off)\b", rule, re.I):
             continue
@@ -3591,7 +3594,14 @@ def parse_osm_opening_hours(oh: str) -> list[tuple[int, str]]:
             elif chunk in _OSM_DOW_MAP:
                 out[_OSM_DOW_MAP[chunk]] = time_fmt
 
-    if not out or len(out) > 4:
+    if not out:
+        return []
+    if len(out) > 4:
+        if not collapse_daily:
+            return []
+        for pref_dw in (5, 4, 3, 2, 1, 0, 6):
+            if pref_dw in out:
+                return [(pref_dw, out[pref_dw])]
         return []
     return sorted(out.items())
 
@@ -3748,7 +3758,7 @@ def fetch_overpass_weekly_markets(
             if not (cc_bounds[0] <= lat <= cc_bounds[1] and cc_bounds[2] <= lng <= cc_bounds[3]):
                 continue
 
-            schedule = parse_osm_opening_hours(tags.get("opening_hours", ""))
+            schedule = parse_osm_opening_hours(tags.get("opening_hours", ""), collapse_daily=(cc in ("CZ", "SK")))
             if not schedule:
                 continue
 
