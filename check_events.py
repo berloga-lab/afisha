@@ -26,7 +26,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date
 from urllib.parse import urlparse
 
 COUNTRY_BOUNDS = {
@@ -431,13 +431,13 @@ def build_telegram_report(
 ) -> str:
     """Формирует компактное HTML-сообщение для Telegram."""
     if status == "error":
-        header = "🚨 <b>MarktRadar: СБОЙ — публикация остановлена</b>"
+        header = "🔴 <b>MarktRadar: СБОЙ — публикация остановлена</b>"
     elif status == "rollback":
-        header = "⚠️ <b>MarktRadar: частичный откат шардов</b>"
+        header = "🟡 <b>MarktRadar: частичный откат шардов (не критично, глянь лог)</b>"
     elif status == "warn":
-        header = "⚠️ <b>MarktRadar: обновлено с предупреждениями</b>"
+        header = "🟡 <b>MarktRadar: обновлено с предупреждениями (не критично)</b>"
     else:
-        header = "✅ <b>MarktRadar: сборка прошла штатно</b>"
+        header = "🟢 <b>MarktRadar: всё ок</b>"
 
     lines = [
         header,
@@ -496,7 +496,7 @@ def handle_scraper_failed(log_path: str, notify: bool) -> int:
         except OSError as exc:
             tail = f"(не удалось прочитать лог: {exc})"
     msg_lines = [
-        "🚨 <b>MarktRadar: scraper.py аварийно завершился</b>",
+        "🔴 <b>MarktRadar: scraper.py аварийно завершился</b>",
         "Данные на сайте <b>не изменены</b>.",
     ]
     if tail:
@@ -533,7 +533,7 @@ def main() -> int:
     parser.add_argument(
         "--notify",
         action="store_true",
-        help="Отправлять сводку в Telegram при ошибках, откатах, предупреждениях или по субботам/ручному запуску",
+        help="Отправлять сводку в Telegram при каждом запуске (🟢 / 🟡 / 🔴)",
     )
     parser.add_argument(
         "--always-notify",
@@ -679,7 +679,7 @@ def main() -> int:
     )
     shared = [
         (u, n) for u, n in urls.items()
-        if n > 3 and not any(u.startswith(pref) for pref in SHARED_URL_ALLOW_PREFIXES)
+        if n > 10 and not any(u.startswith(pref) for pref in SHARED_URL_ALLOW_PREFIXES)
     ]
     if shared:
         shared.sort(key=lambda x: -x[1])
@@ -751,11 +751,7 @@ def main() -> int:
     else:
         status = "ok"
 
-    is_saturday = datetime.now(timezone.utc).weekday() == 5
-    is_manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-    should_notify = args.always_notify or (
-        args.notify and (status != "ok" or is_saturday or is_manual)
-    )
+    should_notify = bool(args.notify or args.always_notify)
     if should_notify:
         msg = build_telegram_report(
             status=status,
