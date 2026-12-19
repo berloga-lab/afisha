@@ -9074,5 +9074,34 @@
   "st|DE|krohnskamp 31|22301|hamburg": [
     53.58569,
     10.00507
+  ],
+  "DE|17268|boitzenburger land": null,
+  "DE|53424|remagen": [
+    50.59381,
+    7.20531
+  ],
+  "st|DE|albrechtstraße 17|06712|zeitz": [
+    51.05224,
+    12.12663
+  ],
+  "DE|06217|merseburg": [
+    51.34564,
+    11.97424
+  ],
+  "st|DE|werderdammstraße 1b|14669|ketzin/havel": [
+    52.46851,
+    12.87481
+  ],
+  "DE|30938|burgwedel": [
+    52.53619,
+    9.88863
+  ],
+  "st|DE|rademachersweg 7|45894|gelsenkirchen": [
+    51.5864,
+    7.0508
+  ],
+  "st|DE|burrmeister-allee 1|45657|recklinghausen": [
+    51.62242,
+    7.18762
   ]
 }
