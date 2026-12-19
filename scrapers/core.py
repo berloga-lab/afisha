@@ -3758,8 +3758,41 @@ def fetch_overpass_weekly_markets(
             if not (cc_bounds[0] <= lat <= cc_bounds[1] and cc_bounds[2] <= lng <= cc_bounds[3]):
                 continue
 
-            schedule = parse_osm_opening_hours(tags.get("opening_hours", ""), collapse_daily=(cc in ("CZ", "SK")))
+            raw_oh = tags.get("opening_hours", "")
+            schedule_strict = parse_osm_opening_hours(raw_oh, collapse_daily=False)
+            is_collapsed_daily = False
+            if schedule_strict:
+                schedule = schedule_strict
+            elif cc in ("CZ", "SK"):
+                schedule = parse_osm_opening_hours(raw_oh, collapse_daily=True)
+                is_collapsed_daily = bool(schedule)
+            else:
+                schedule = []
             if not schedule:
+                continue
+
+            raw_name_chk = str(tags.get("name") or "").strip()
+            web_chk = str(tags.get("website") or tags.get("contact:website") or "").strip()
+            osm_chk_blob = f"{raw_name_chk} {web_chk} {tags.get('addr:city', '')}"
+            # Отсекаем ошибочно размеченные в OSM магазины/копицентры/ТЦ (напр. Faxcopy, Drogerie DM, OC Kvartet) и венгерский Эстергом
+            if re.search(
+                r"\b(?:faxcopy|drogeri[ae]|dm|obchodn[íi]\s+d[ůu]m|oc\s+\w+|shopping|supermarket|"
+                r"lidl|kaufland|tesco|billa|albert|penny|vinamo|esztergom\w*|piac)\b",
+                osm_chk_blob,
+                re.I,
+            ):
+                continue
+            if tags.get("shop") and not re.search(
+                r"(?:trh|tržnic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár)",
+                raw_name_chk,
+                re.I,
+            ):
+                continue
+            if is_collapsed_daily and raw_name_chk and not re.search(
+                r"(?:trh|tržnic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár)",
+                raw_name_chk,
+                re.I,
+            ):
                 continue
 
             raw_city = str(tags.get("addr:city") or tags.get("addr:town") or tags.get("addr:village") or "").strip()
