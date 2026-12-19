@@ -399,19 +399,26 @@ def _clean_cz_sk_card_title(raw_title: str, city: str, source_domain: str = "") 
     return t
 
 
-def _extract_tag_headline(tag) -> str:
-    """Безопасно берёт только заголовок тега (если внутри <a> лежат <h3> и <p>, не склеивает их в одну строку)."""
+def _extract_tag_headline(tag, ref_year: int = 2026, source_domain: str = "") -> str:
+    """Безопасно берёт заголовок тега: если внутри <a> есть <h3>/<h4>/<strong>, берёт его;
+    иначе перебирает строки (пропуская даты и короткие бейджи) и при необходимости откатывается на полный текст."""
+    full_txt = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip()
     if tag.name == "a":
-        inner_h = tag.find(["h1", "h2", "h3", "h4", "strong"])
-        if inner_h is not None:
-            h_txt = re.sub(r"\s+", " ", inner_h.get_text(" ", strip=True)).strip()
-            if len(h_txt) >= 4:
+        for inner_h in tag.find_all(["h1", "h2", "h3", "h4", "strong"]):
+            h_txt = _clean_cz_sk_card_title(re.sub(r"\s+", " ", inner_h.get_text(" ", strip=True)).strip(), "", source_domain)
+            if not _is_bad_cz_sk_title(h_txt) and not (parse_date_span(h_txt, ref_year)[0] and len(h_txt) < 42):
                 return h_txt
         lines = [re.sub(r"\s+", " ", ln).strip() for ln in tag.get_text("\n", strip=True).splitlines() if ln.strip()]
         for ln in lines:
-            if len(ln) >= 4 and not re.fullmatch(r"(?:po|út|ut|st|čt|ct|pá|pa|so|ne|\d{1,2}\.?|trh|jarmark|akce)", ln, re.I):
-                return ln
-    return re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip()
+            if len(ln) < 4 or re.fullmatch(r"(?:po|út|ut|st|čt|ct|pá|pa|so|ne|\d{1,2}\.?|trh|jarmark|jarmok|akce|festival|burza|trhy)", ln, re.I):
+                continue
+            cleaned_ln = _clean_cz_sk_card_title(ln, "", source_domain)
+            if _is_bad_cz_sk_title(cleaned_ln):
+                continue
+            if parse_date_span(cleaned_ln, ref_year)[0] and len(cleaned_ln) < 42:
+                continue
+            return cleaned_ln
+    return full_txt
 
 
 def _looks_like_address(cand: str, addr_raw: str) -> bool:
@@ -1022,7 +1029,7 @@ def parse_cz_sk_generic(
         # Сначала извлекаем заголовок: приоритет у тегов h1-h4, затем strong/a (без склейки с <p>)
         raw_title = ""
         for tag in block.find_all(["h1", "h2", "h3", "h4"]) + block.find_all(["strong", "a"]):
-            cand = _clean_cz_sk_card_title(_extract_tag_headline(tag), "", source_domain)
+            cand = _clean_cz_sk_card_title(_extract_tag_headline(tag, ref_year, source_domain), "", source_domain)
             if _is_bad_cz_sk_title(cand):
                 continue
             if parse_date_span(cand, ref_year)[0] and len(cand) < 42:
@@ -1151,8 +1158,20 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
             idx += 1
             st["total_urls"] += 1
             try:
-                resp = http_get(fetch_url, timeout=18)
-                if resp.status_code == 200:
+                resp = None
+                for _attempt in range(2):
+                    try:
+                        resp = http_get(fetch_url, timeout=22)
+                        if resp.status_code in (429, 500, 502, 503, 504) and _attempt == 0:
+                            time.sleep(1.5)
+                            continue
+                        break
+                    except Exception:
+                        if _attempt == 0:
+                            time.sleep(1.5)
+                            continue
+                        raise
+                if resp is not None and resp.status_code == 200:
                     st["ok_urls"] += 1
                     domain = urlparse(fetch_url).netloc.lower().removeprefix("www.")
                     soup = BeautifulSoup(resp.text, "html.parser")
