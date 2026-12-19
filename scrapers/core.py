@@ -9,6 +9,7 @@ import json
 import math
 import os
 import re
+import socket
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -19,6 +20,15 @@ from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
+
+# Принудительно используем IPv4: на раннерах GitHub Actions IPv6 часто не маршрутизируется,
+# из-за чего чешские/словацкие сайты с AAAA-записями (trhovka.sk, ceskotvori.cz, burzavhradci.cz, antikmedia.sk)
+# падают с "[Errno 101] Network is unreachable" или виснут по ConnectTimeoutError.
+try:
+    import urllib3.util.connection as _urllib3_cn
+    _urllib3_cn.allowed_gai_family = lambda: socket.AF_INET
+except Exception:
+    pass
 
 from scrapers.countries.de_data import (
     ALL_DE_PLZ_PREFIXES,
