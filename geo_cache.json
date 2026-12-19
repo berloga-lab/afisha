@@ -9147,5 +9147,30 @@
   "DE|66687|wadern": [
     49.54114,
     6.88587
+  ],
+  "st|DE|mühlenweg 2|55758|niederwörresbach": [
+    49.76843,
+    7.33804
+  ],
+  "st|DE|kipp-straße 23|55232|alzey": [
+    49.74612,
+    8.13815
+  ],
+  "st|DE|seestraße 40|66687|wadern": [
+    49.52269,
+    6.8632
+  ],
+  "st|DE|milchstrasse 3|71560|sulzbach an der murr": [
+    49.00383,
+    9.5042
+  ],
+  "DE|71717|beilsteim": null,
+  "st|DE|am sportpark 3|76287|rheinstetten": [
+    48.96696,
+    8.29634
+  ],
+  "st|DE|laufamholzstraße 40|90482|nürnberg": [
+    49.46096,
+    11.13801
   ]
 }
