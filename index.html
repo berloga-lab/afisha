@@ -740,7 +740,7 @@
   </div>
 
   <script>
-    const ROAD_FACTOR = 1.3;
+    const ROAD_FACTOR = 1.1;
 
     const I18N = {
       ru: {
@@ -806,6 +806,8 @@
         viewMap: 'На карте',
         mapCount: 'На карте: {n}',
         emptyState: 'По выбранным фильтрам событий не найдено',
+        expandRadiusHint: 'Рядом немного событий — расширить радиус?',
+        expandRadiusEmpty: 'Попробовать расширить радиус:',
         showMoreBtn: 'Показать ещё ({shown} из {total})',
         badgeFlohmarkt: 'Барахолка',
         badgeKids: 'Детский рынок',
@@ -900,6 +902,8 @@
         viewMap: 'На карті',
         mapCount: 'На карті: {n}',
         emptyState: 'За вибраними фільтрами подій не знайдено',
+        expandRadiusHint: 'Поруч небагато подій — розширити радіус?',
+        expandRadiusEmpty: 'Спробувати розширити радіус:',
         showMoreBtn: 'Показати ще ({shown} з {total})',
         badgeFlohmarkt: 'Барахолка',
         badgeKids: 'Дитячий ринок',
@@ -994,6 +998,8 @@
         viewMap: 'Karte',
         mapCount: 'Auf der Karte: {n}',
         emptyState: 'Keine Veranstaltungen gefunden',
+        expandRadiusHint: 'Wenige Treffer in der Nähe — Radius erweitern?',
+        expandRadiusEmpty: 'Größeren Radius ausprobieren:',
         showMoreBtn: 'Mehr anzeigen ({shown} von {total})',
         badgeFlohmarkt: 'Flohmarkt',
         badgeKids: 'Kinderbasar',
@@ -1088,6 +1094,8 @@
         viewMap: 'Kaart',
         mapCount: 'Op de kaart: {n}',
         emptyState: 'Geen evenementen gevonden',
+        expandRadiusHint: 'Weinig resultaten in de buurt — straal vergroten?',
+        expandRadiusEmpty: 'Probeer een grotere straal:',
         showMoreBtn: 'Meer tonen ({shown} van {total})',
         badgeFlohmarkt: 'Rommelmarkt',
         badgeKids: 'Kinderbeurs',
@@ -1182,6 +1190,8 @@
         viewMap: 'Carte',
         mapCount: 'Sur la carte : {n}',
         emptyState: 'Aucun événement trouvé pour ces filtres',
+        expandRadiusHint: 'Peu de résultats à proximité — élargir le rayon ?',
+        expandRadiusEmpty: 'Essayer un rayon plus large :',
         showMoreBtn: 'Afficher plus ({shown} sur {total})',
         badgeFlohmarkt: 'Brocante',
         badgeKids: 'Bourse enfants',
@@ -1276,6 +1286,8 @@
         viewMap: 'Map',
         mapCount: 'On map: {n}',
         emptyState: 'No events found for selected filters',
+        expandRadiusHint: 'Few events nearby — expand radius?',
+        expandRadiusEmpty: 'Try a larger radius:',
         showMoreBtn: 'Show more ({shown} of {total})',
         badgeFlohmarkt: 'Flea market',
         badgeKids: 'Kids market',
@@ -1370,6 +1382,8 @@
         viewMap: 'Na mapě',
         mapCount: 'Na mapě: {n}',
         emptyState: 'Pro vybrané filtry nebyly nalezeny žádné akce',
+        expandRadiusHint: 'V okolí je málo akcí — rozšířit okruh?',
+        expandRadiusEmpty: 'Zkusit větší okruh:',
         showMoreBtn: 'Zobrazit další ({shown} z {total})',
         badgeFlohmarkt: 'Bleší trh',
         badgeKids: 'Dětský bazar',
@@ -1464,6 +1478,8 @@
         viewMap: 'Na mape',
         mapCount: 'Na mape: {n}',
         emptyState: 'Pre vybrané filtre neboli nájdené žiadne podujatia',
+        expandRadiusHint: 'V okolí je málo podujatí — rozšíriť okruh?',
+        expandRadiusEmpty: 'Skúsiť väčší okruh:',
         showMoreBtn: 'Zobraziť ďalšie ({shown} z {total})',
         badgeFlohmarkt: 'Blší trh',
         badgeKids: 'Detský bazár',
@@ -2840,18 +2856,23 @@
       if (state.category === 'saved') {
         filtered = withMeta;
       } else {
-        filtered = withMeta.filter((ev) => {
+        const baseFiltered = withMeta.filter((ev) => {
           if (ev.endIso < todayIso) return false;
           const evCountry = (ev.country || 'DE').toUpperCase();
           if (state.countryFilter !== 'all' && evCountry !== state.countryFilter) return false;
           if (state.radiusKm !== 999 && ev.distKm > state.radiusKm) return false;
-          if (state.category === 'all' && ev.weekly) return false;
           if (state.category !== 'all' && ev.category !== state.category) return false;
           if (!matchesDatePeriod(ev)) return false;
           if (!matchesDayFilter(ev)) return false;
           if (state.indoorOnly && !ev.indoor) return false;
           return true;
         });
+        if (state.category === 'all') {
+          const nonWeekly = baseFiltered.filter((ev) => !ev.weekly);
+          filtered = nonWeekly.length >= 12 ? nonWeekly : baseFiltered;
+        } else {
+          filtered = baseFiltered;
+        }
       }
 
       if (skipSort) {
@@ -3152,7 +3173,7 @@
       const groups = new Map();
       const out = [];
       events.forEach((ev) => {
-        if (isCityXmasGroup(ev) || ev.weekly) { out.push(ev); return; }
+        if (isCityXmasGroup(ev)) { out.push(ev); return; }
         const key = [
           String(ev.country || 'DE').toUpperCase(),
           ev.category,
@@ -3211,6 +3232,29 @@
       catCountsTimer = setTimeout(refreshCategoryCounts, 150);
     }
 
+    function buildQuickExpandHtml(currentCount) {
+      if (state.category === 'saved' || state.radiusKm >= 999 || currentCount >= 6) return '';
+      const candidates = [60, 100, 999].filter((r) => r > state.radiusKm);
+      if (!candidates.length) return '';
+      const prevRadius = state.radiusKm;
+      const btns = [];
+      try {
+        candidates.forEach((r) => {
+          state.radiusKm = r;
+          const cnt = groupRecurringEvents(getFilteredEvents(true)).length;
+          if (cnt > currentCount) {
+            const label = r === 999 ? t('allRegion') : `${r} ${t('kmUnit')}`;
+            btns.push(`<button type="button" data-quick-radius="${r}" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-orange-500/20 text-orange-300 border border-slate-700 hover:border-orange-500/70 text-xs sm:text-sm font-extrabold transition">${escapeHtml(label)} (${cnt})</button>`);
+          }
+        });
+      } finally {
+        state.radiusKm = prevRadius;
+      }
+      if (!btns.length) return '';
+      const hint = currentCount === 0 ? t('expandRadiusEmpty') : t('expandRadiusHint');
+      return `<div class="mr-glass-card rounded-2xl border border-slate-800 p-4 text-center space-y-2.5"><p class="text-xs sm:text-sm text-slate-300 font-semibold">${escapeHtml(hint)}</p><div class="flex flex-wrap justify-center gap-2">${btns.join('')}</div></div>`;
+    }
+
     function renderAll() {
       const events = getFilteredEvents();
       const cards = groupRecurringEvents(events);
@@ -3219,8 +3263,9 @@
       scheduleCategoryCounts();
 
       const listEl = document.getElementById('listView');
+      const quickExpandHtml = buildQuickExpandHtml(cards.length);
       if (cards.length === 0) {
-        listEl.innerHTML = `<div class="bg-slate-900 rounded-2xl border border-slate-800 p-8 text-center text-sm text-slate-400">${escapeHtml(t('emptyState'))}</div>`;
+        listEl.innerHTML = `<div class="bg-slate-900 rounded-2xl border border-slate-800 p-8 text-center text-sm text-slate-400">${escapeHtml(t('emptyState'))}</div>${quickExpandHtml}`;
       } else {
         const visibleEvents = cards.slice(0, state.visibleLimit);
         const cardsHtml = visibleEvents.map((ev) => {
@@ -3305,7 +3350,7 @@
                 .replace('{total}', String(cards.length))
             )}</button>`
           : '';
-        listEl.innerHTML = cardsHtml + showMoreHtml;
+        listEl.innerHTML = cardsHtml + showMoreHtml + quickExpandHtml;
       }
 
       if (state.viewMode === 'map') {
@@ -3686,6 +3731,15 @@
       });
 
       document.getElementById('listView').addEventListener('click', (e) => {
+        const qRadBtn = e.target.closest('[data-quick-radius]');
+        if (qRadBtn) {
+          state.radiusKm = Number(qRadBtn.dataset.quickRadius);
+          state.visibleLimit = 60;
+          state.radiusAutoExpanded = false;
+          ensureRequiredCountriesLoaded(true);
+          renderAll();
+          return;
+        }
         if (e.target.closest('#btnShowMoreEvents')) {
           state.visibleLimit += 60;
           renderAll();
