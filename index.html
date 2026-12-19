@@ -3024,7 +3024,7 @@
       savedBadgeEl.classList.toggle('hidden', savedN === 0);
       const listCount = (state.cardCount != null) ? state.cardCount : filteredCount;
       document.getElementById('countListBtn').textContent = listCount;
-      document.getElementById('countMapBtn').textContent = filteredCount;
+      document.getElementById('countMapBtn').textContent = listCount;
       const applyCntEl = document.getElementById('applyFiltersCount');
       if (applyCntEl) applyCntEl.textContent = listCount;
 
@@ -3309,7 +3309,7 @@
       }
 
       if (state.viewMode === 'map') {
-        updateMap(events);
+        updateMap(cards);
       }
     }
 
@@ -3403,6 +3403,7 @@
               </div>
               <div class="text-sm font-extrabold leading-snug">${escapeHtml(titleText)}</div>
               <div class="text-xs font-semibold text-slate-700">${ICON_CAL} ${escapeHtml(formattedDate)}</div>
+              ${ev._moreDates && ev._moreDates.length ? `<div class="text-[11px] leading-snug text-slate-600"><span class="font-bold text-orange-700">${escapeHtml(t('moreDates'))}:</span> ${escapeHtml(ev._moreDates.slice(0, 6).join(' · '))}${ev._moreDates.length > 6 ? ' …' : ''}</div>` : ''}
               <div class="text-xs text-slate-600">📍 ${escapeHtml(locationLine)}</div>
               ${popupSpotsHtml}
               <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="block text-center py-2 px-2.5 rounded-lg bg-slate-900 text-white text-xs font-bold no-underline">${escapeHtml(t('btnRoute'))}</a>
@@ -3524,12 +3525,12 @@
 
       document.getElementById('btnToggleFilters').addEventListener('click', () => {
         state.filtersOpen = !state.filtersOpen;
-        updateControlsUI(getFilteredEvents().length);
+        updateControlsUI(state.cardCount != null ? state.cardCount : groupRecurringEvents(getFilteredEvents()).length);
       });
 
       document.getElementById('btnApplyFilters').addEventListener('click', () => {
         state.filtersOpen = false;
-        updateControlsUI(getFilteredEvents().length);
+        updateControlsUI(state.cardCount != null ? state.cardCount : groupRecurringEvents(getFilteredEvents()).length);
         const sw = document.querySelector('.mr-view-switcher');
         if (sw) sw.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
