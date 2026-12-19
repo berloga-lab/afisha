@@ -72,6 +72,11 @@ def http_get(url: str, timeout: int = 18, headers: dict = None, params: dict = N
     return resp
 
 
+def http_post(url: str, data=None, timeout: int = 45, headers: dict = None):
+    sess = get_http_session()
+    return sess.post(url, data=data, headers=headers, timeout=timeout)
+
+
 def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
     r = 6371.0
     dlat = math.radians(lat2 - lat1)
@@ -95,6 +100,25 @@ NRW_PLZ_PREFIXES = [
     "32", "33", "57", "49",
 ]
 NRW_PLZ_SET = set(NRW_PLZ_PREFIXES)
+
+# Крупные агломерации и миллионники Германии — повышенная глубина пагинации наравне с NRW
+MAJOR_DE_PLZ_SET = {
+    "10", "12", "13", "14",  # Berlin & Umland
+    "20", "22",              # Hamburg
+    "80", "81",              # München
+    "60", "70", "04", "01",  # Frankfurt, Stuttgart, Leipzig, Dresden
+}
+
+# Районы Берлина, которые в агрегаторах иногда попадают в поле city отдельно от Berlin
+BERLIN_DISTRICTS = {
+    "schöneberg", "schoeneberg", "charlottenburg", "spandau", "steglitz",
+    "zehlendorf", "dahlem", "kreuzberg", "neukölln", "neukoelln", "tempelhof",
+    "pankow", "prenzlauer berg", "köpenick", "koepenick", "treptow",
+    "lichtenberg", "marzahn", "hellersdorf", "reinickendorf", "wedding",
+    "mitte", "friedrichshain", "weißensee", "weissensee", "wilmersdorf",
+    "tiergarten", "moabit", "lichterfelde", "wannsee", "tegel", "friedenau",
+    "marienfelde", "mariendorf", "britz", "rudow", "adlershof", "karlshorst",
+}
 
 # Неиспользуемые 2-значные индексы Германии
 INVALID_DE_PLZ2 = {"00", "05", "11", "43", "62"}
@@ -124,6 +148,12 @@ REGIONAL_SOURCES = [
     ]),
     ("datteln-erleben.de", [
         ("christmas", "https://www.datteln-erleben.de/artikel/weihnachtsmaerkte-2026-im-vest", True, True),
+    ]),
+    ("berlin.de", [
+        ("christmas", "https://www.berlin.de/weihnachtsmarkt/", True, True),
+    ]),
+    ("visitberlin.de", [
+        ("christmas", "https://www.visitberlin.de/de/weihnachtsmaerkte-berlin", True, True),
     ]),
 ]
 
@@ -406,6 +436,7 @@ KNOWN_DOMAINS = {
     "sendenhorst.de", "telgte.de", "everswinkel.de", "drensteinfurt.de",
     "datteln.de", "greven.net", "greven-marketing.de", "castrop-rauxel.de", "dorsten.de",
     "muensterland.com", "nrw-tourismus.de", "alle-weihnachtsmaerkte.de", "regiofreizeit.de", "datteln-erleben.de",
+    "berlin.de", "visitberlin.de",
     "meukisleuk.nl", "vlooienmarktenkalender.nl", "rommelmarkten.nl",
     "dagjeweg.nl", "kerstmarkten.net",
     "kerststadvalkenburg.nl", "visitzuidlimburg.nl", "snuffelmarkt.nl",
@@ -838,6 +869,45 @@ CITY_COORDS = {
     "eberswalde": (52.8331, 13.8228),
     "neuruppin": (52.9222, 12.8003),
     "königs wusterhausen": (52.2994, 13.6250),
+    "werder (havel)": (52.3781, 12.9350),
+    "werder": (52.3781, 12.9350),
+    "teltow": (52.4025, 13.2636),
+    "kleinmachnow": (52.4036, 13.2208),
+    "stahnsdorf": (52.3886, 13.2144),
+    "ludwigsfelde": (52.3017, 13.2606),
+    "luckenwalde": (52.0889, 13.1711),
+    "beelitz": (52.2333, 12.9764),
+    "strausberg": (52.5808, 13.8814),
+    "fürstenwalde": (52.3578, 14.0636),
+    "bad saarow": (52.2925, 14.0636),
+    "erkner": (52.4239, 13.7506),
+    "hennigsdorf": (52.6378, 13.2036),
+    "hohen neuendorf": (52.6733, 13.2819),
+    "velten": (52.6889, 13.1806),
+    "nauen": (52.6056, 12.8764),
+    "rathenow": (52.6053, 12.3361),
+    "wandlitz": (52.7539, 13.4556),
+    "schwedt": (53.0631, 14.2831),
+    "prenzlau": (53.3144, 13.8633),
+    "templin": (53.1206, 13.5019),
+    "angermünde": (53.0189, 13.9989),
+    "senftenberg": (51.5244, 14.0067),
+    "lübben": (51.9411, 13.8964),
+    "lübbenau": (51.8686, 13.9686),
+    "zossen": (52.2167, 13.4489),
+    "wildau": (52.3239, 13.6339),
+    "zeuthen": (52.3497, 13.6317),
+    "schönefeld": (52.3883, 13.5044),
+    "rüdersdorf": (52.4731, 13.7881),
+    "altlandsberg": (52.5644, 13.7267),
+    "löwenberger land": (52.8936, 13.1517),
+    "liebenberg": (52.8949, 13.2574),
+    "kyritz": (52.9433, 12.3983),
+    "perleberg": (53.0764, 11.8628),
+    "zeitz": (51.0478, 12.1383),
+    "alsfeld": (50.7511, 9.2711),
+    "obernburg": (49.8403, 9.1464),
+    "wehr": (47.6286, 7.9036),
     "dresden": (51.0504, 13.7373),
     "leipzig": (51.3397, 12.3731),
     "chemnitz": (50.8278, 12.9214),
@@ -2246,6 +2316,8 @@ NL_DASH_RANGE_RE = re.compile(
 DATE_RANGE_SHORT_RE = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.?\s*(?:[–—-]|\bbis\b)\s*(\d{1,2})\.(\d{1,2})\.?(?:\s*(20\d{2}))?\b", re.I)
 TIME_RE = re.compile(r"(?<!\d\.)\b([0-2]?\d[:.][0-5]\d)(?!\.\d)\s*(?:[-–—]|bis|до)\s*([0-2]?\d[:.][0-5]\d)(?!\.\d)\b", re.I)
 TIME_UHR_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*Uhr\s*(?:[-–—]|bis)\s*(\d{1,2})(?::(\d{2}))?\s*Uhr\b", re.I)
+TIME_SHORT_UHR_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*[-–—]\s*(\d{1,2})(?::(\d{2}))?\s*Uhr\b", re.I)
+BEGINN_ENDE_TIME_RE = re.compile(r"\bbeginn\s*(\d{1,2})[:.](\d{2})\s*[/\-–—\s]+ende\s*(\d{1,2})[:.](\d{2})\b", re.I)
 SINGLE_TIME_UHR_RE = re.compile(r"\b(?:ab\s+)?(\d{1,2})[:.](\d{2})\s*Uhr\b|\b(?:ab\s+)(\d{1,2})\s*Uhr\b", re.I)
 BARE_TIME_LINE_RE = re.compile(r"^\s*(?:ab\s+|von\s+)?(\d{1,2})[:.](\d{2})(?:\s*(?:[-–—]|bis)\s*(\d{1,2})[:.](\d{2}))?(?:\s*Uhr)?[.,]?\s*$", re.I)
 PLZ_CITY_RE = re.compile(r"\b(\d{5})[\s,\-–]+([A-ZÄÖÜ][A-Za-zÄÖÜäöüß\-/() ]{1,45})")
@@ -2797,11 +2869,110 @@ def short_city_label(city: str) -> str:
     return re.sub(r"\s+", " ", s).strip(" ,.-")
 
 
+# True = полностью удалять карточки с одиночным названием торговой сети (KAUFLAND, HORNBACH и т.п.)
+# False = дополнять префиксом мероприятия и городом ("Trödelmarkt Kaufland Bergkamen"), чтобы не терять реальные рынки
+DROP_BARE_CHAIN_TITLES = False
+
+HARD_DROP_TITLE_RE = re.compile(
+    r"^(?:brocantes?|google|de\s+loods|xxl-editie\b.*|trödelmarkt|troedelmarkt|flohmarkt|"
+    r"veranstaltung\s+bearbeiten\b.*|accueil|recherche|connexion)$",
+    re.I,
+)
+
+CHAIN_STORE_ONLY_RE = re.compile(
+    r"^(?:kaufland|hornbach|media\s*markt|toom(?:\s+baumarkt)?|möbel\s+höffner|moebel\s+hoeffner|"
+    r"möbel\s+roller|moebel\s+roller|möbel\s+ostermann|marktkauf|globus(?:\s+baumarkt)?|"
+    r"obi|bauhaus|hagebaumarkt|real|edeka(?:\s+center)?|ikea|poco)$",
+    re.I,
+)
+
+KEEP_ABBR_CANON = {
+    "xxl": "XXL", "xl": "XL", "dj": "DJ", "cd": "CD", "lp": "LP", "dvd": "DVD",
+    "plz": "PLZ", "wc": "WC", "e-center": "E-Center", "ikea": "IKEA", "obi": "OBI",
+    "poco": "POCO", "edeka": "EDEKA", "hit": "HIT", "abb": "ABB", "pfw": "PFW",
+    "adac": "ADAC", "drk": "DRK", "tsv": "TSV", "vfl": "VfL", "mec": "MEC",
+    "vip": "VIP", "nrw": "NRW", "ksm": "KSM", "sms": "SMS", "tsge": "TSGE",
+    "brk": "BRK", "ge": "GE", "a6": "A6", "s&m": "S&M", "ü60": "Ü60",
+}
+
+LOWER_PARTICLES = {
+    "in", "im", "am", "an", "auf", "der", "die", "das", "den", "dem", "des",
+    "und", "oder", "mit", "für", "fuer", "von", "vom", "zu", "zum", "zur",
+    "bei", "beim", "vor", "über", "unter", "neben", "nach", "aus", "um",
+    "op", "de", "het", "van", "en", "bij", "te", "aan", "met", "voor",
+    "le", "la", "les", "du", "et", "à", "au", "aux", "sur", "par",
+}
+
+TITLE_TAIL_JUNK_RE = re.compile(
+    r"(?:\s*[/|\-–—,:!]+\s*|\s+)(?:"
+    r"findet\s+(?:jeden\s+\w+\s+)?(?:st|stat|statt).*|"
+    r"findet\s+jeden\s+\w+.*|"
+    r"ohne\s+anmeldung.*|"
+    r"ohne\s+termin.*|"
+    r"einfach\s+vorbeikommen.*|"
+    r"aussteller\s+bitte.*|"
+    r"veranstaltung\s+bearbeiten.*|"
+    r"es\s+wird\s+mild.*|"
+    r"bleibt\s+hoffentlich.*|"
+    r"jeder\s+stand\s+pauschal.*|"
+    r"jeden\s+(?:samstag|sonntag|freitag|donnerstag|mittwoch|dienstag|montag)\b.*|"
+    r"sonntag\s+oder\s+feiertag\b.*|"
+    r"samstag\s+den\s+\d.*|"
+    r"sonntag\s+den\s+\d.*|"
+    r"lfm\s*\d+\s*€.*|"
+    r"beginn\s*\d{1,2}[:.]\d{2}.*|"
+    r"von\s+\d{1,2}\s*[-–]\s*\d{1,2}\s*uhr.*|"
+    r"\d{1,2}\s*[-–]\s*\d{1,2}\s*uhr.*"
+    r")$",
+    re.I,
+)
+
+
+def normalize_all_caps_title(text: str) -> str:
+    """Переводит ALL CAPS заголовки в читаемый регистр, сохраняя короткие аббревиатуры и ß."""
+    if not text:
+        return text
+    letters = [c for c in text if c.isalpha()]
+    if len(letters) < 6:
+        return text
+    upper_count = sum(1 for c in letters if c.isupper() or c == "ß")
+    if upper_count / len(letters) < 0.72:
+        return text
+
+    def _cap_word(w: str, is_first: bool) -> str:
+        low = w.lower()
+        if low in KEEP_ABBR_CANON:
+            return KEEP_ABBR_CANON[low]
+        if not is_first and low in LOWER_PARTICLES:
+            return low
+        if "-" in w:
+            parts = w.split("-")
+            return "-".join(_cap_word(p, is_first and idx == 0) for idx, p in enumerate(parts))
+        return low[0].upper() + low[1:] if low else low
+
+    tokens = text.split()
+    out = []
+    for idx, tok in enumerate(tokens):
+        m = re.match(r"^([^\wÄÖÜäöüß]*)(.*?)([^\wÄÖÜäöüß]*)$", tok)
+        if not m or not m.group(2):
+            out.append(tok)
+            continue
+        pref, core, suff = m.group(1), m.group(2), m.group(3)
+        out.append(pref + _cap_word(core, is_first=(idx == 0)) + suff)
+    return " ".join(out)
+
+
 def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "", default_prefix: str = "Trödelmarkt") -> str:
     city_short = short_city_label(fallback_city)
     t = html.unescape(raw_title or "").replace("\u00ad", "")
+    t = re.sub(r"[♥💛🎄⭐✨]+", " ", t)
     t = re.sub(r"\s*\[\s*mehr\s*\]\s*", " ", t, flags=re.I)
     t = JUNK_BETEP_RE.sub("", t)
+    t = re.sub(r"(?<=\w)_(?=\w)", " ", t)
+    t = re.sub(r"\s*//\s*", " – ", t)
+    t = re.sub(r"\bE-\s+Center\b", "E-Center", t, flags=re.I)
+    t = re.sub(r"^Auch\s+202\d[!:\s,-]*", "", t, flags=re.I)
+    t = re.sub(r"^(\S+(?:\s+\S+)?)\s+\1\b[,:\s-]*", r"\1 ", t, flags=re.I)
     t = re.sub(
         r"([a-zäöüß])(Weihnachtsmarkt|Flohmarkt|Trödelmarkt|Jahrmarkt|Stadtfest|Wintermarkt|Nikolausmarkt)",
         r"\1 \2",
@@ -2809,7 +2980,39 @@ def sanitize_title(raw_title: str, fallback_city: str, street_hint: str = "", de
     )
     t = re.sub(r"\bHaltern\s+Am\s+See\b", "Haltern am See", t, flags=re.I)
     t = re.sub(r"\s+", " ", t).strip(" *|/:;-·")
+
+    for _ in range(3):
+        t_next = TITLE_TAIL_JUNK_RE.sub("", t).strip(" *|/:;-·!,")
+        if t_next == t:
+            break
+        t = t_next
+
+    t = re.sub(r"[\s,/\-–—]+\d{1,2}\.\d{1,2}\.(?:20\d{2})?(?:\s+\d{1,2}\s*[-–]\s*\d{0,2})?\.{0,3}$", "", t).strip(" *|/:;-·!,")
+    t = re.sub(r"[\s,/\-–—]+\d{1,2}\.?\s*(?:Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b.*$", "", t, flags=re.I).strip(" *|/:;-·!,")
+    t = re.sub(r"[\s,/\-–—]+\d{1,2}-\d{1,2}-(?:\d{2,4})?\.{0,3}$", "", t).strip(" *|/:;-·!,")
+
+    if re.search(r"(?:\.{2,}|…)\s*$", t):
+        t = re.sub(r"(?:\s+\S*|\S*)(?:\.{2,}|…)\s*$", "", t).strip(" *|/:;-·!,(")
+        t = re.sub(
+            r"\s+(?:und|oder|mit|in|im|am|an|auf|für|von|neben|nähe|kleinem|großem|großer|grosser|van|de|du|en|et)$",
+            "",
+            t,
+            flags=re.I,
+        ).strip(" *|/:;-·!,(")
+
     t = re.sub(r"(?<!\bStr)(?<!\bNr)\.$", "", t).strip()
+    t = normalize_all_caps_title(t)
+
+    if CHAIN_STORE_ONLY_RE.fullmatch(t):
+        if DROP_BARE_CHAIN_TITLES:
+            return ""
+        store_disp = KEEP_ABBR_CANON.get(t.lower(), t.title())
+        return f"{default_prefix} {store_disp} {city_short}".strip()[:120]
+
+    if t.lower() in ("trödelmarkt", "troedelmarkt", "flohmarkt", "hallentrödelmarkt", "hallenflohmarkt"):
+        extra = street_hint or city_short
+        if extra:
+            return f"{t} {extra}".strip()[:120]
 
     if not t or BAD_TITLE_RE.fullmatch(t) or len(t) < 3:
         if street_hint:
@@ -3312,6 +3515,67 @@ def _distinctive_tokens(title: str, city: str) -> set[str]:
     return out
 
 
+def _venue_precision_score(ev: dict) -> int:
+    venue = ev.get("venue") or ""
+    st = extract_clean_street(venue, city=ev.get("city", ""))
+    if st and re.search(r"\d", st):
+        return 3
+    if st or extract_landmark(venue):
+        return 2
+    if re.search(r"\b\d{4,5}\b", venue):
+        return 1
+    return 0
+
+
+def _coord_quality_key(ev: dict) -> tuple:
+    """Чем меньше кортеж — тем надёжнее координаты записи в группе."""
+    country = (ev.get("country") or "DE").upper()
+    city_low = (ev.get("city") or "").strip().lower()
+    coord_dict = {"NL": NL_CITY_COORDS, "BE": BE_CITY_COORDS, "LU": LU_CITY_COORDS}.get(country, CITY_COORDS)
+    center = coord_dict.get(city_low) or coord_dict.get(normalize_de_ascii(city_low))
+
+    dist_tier = 1
+    if center and ev.get("lat") is not None and ev.get("lng") is not None:
+        d_km = haversine_km(float(ev["lat"]), float(ev["lng"]), center[0], center[1])
+        if 0.45 <= d_km <= 18.0:
+            dist_tier = 0
+        elif d_km > 18.0:
+            dist_tier = 2
+
+    return (
+        dist_tier,
+        -_venue_precision_score(ev),
+        0 if ev.get("source") == "openstreetmap.org" else 1,
+        -len(ev.get("venue") or ""),
+    )
+
+
+def align_group_coordinates(events: list[dict]) -> list[dict]:
+    """Приводит все события одной группы (country, city, title, venue) к единым каноническим координатам."""
+    from collections import defaultdict
+
+    groups: dict[tuple[str, str, str, str], list[dict]] = defaultdict(list)
+    for ev in events:
+        key = (
+            (ev.get("country") or "DE").upper(),
+            (ev.get("city") or "").strip().lower(),
+            re.sub(r"\W+", "", (ev.get("title") or "").lower()),
+            re.sub(r"\W+", "", (ev.get("venue") or "").lower()),
+        )
+        groups[key].append(ev)
+
+    for grp in groups.values():
+        if len(grp) < 2:
+            continue
+        best = min(grp, key=_coord_quality_key)
+        canon_lat, canon_lng = best["lat"], best["lng"]
+        for ev in grp:
+            ev["lat"] = canon_lat
+            ev["lng"] = canon_lng
+
+    return events
+
+
 def _merge_event_into(prev: dict, ev: dict) -> None:
     p_start = date.fromisoformat(prev["date"])
     p_end = date.fromisoformat(prev.get("endDate") or prev["date"])
@@ -3353,10 +3617,21 @@ def _merge_event_into(prev: dict, ev: dict) -> None:
     if (p_de_in_nl and not c_de_in_nl) or (p_gen and not c_gen) or (not c_gen and not c_de_in_nl and len(c_title) > len(p_title) and len(c_title) <= 68):
         prev["title"] = c_title
 
+    if not prev.get("time") and ev.get("time"):
+        prev["time"] = ev["time"]
+
     prev_v = prev.get("venue", "")
     curr_v = ev.get("venue", "")
-    if len(curr_v) > len(prev_v) or (re.search(r"\b\d{5}\b", curr_v) and not re.search(r"\b\d{5}\b", prev_v)):
+    prev_prec = _venue_precision_score(prev)
+    curr_prec = _venue_precision_score(ev)
+    if curr_prec > prev_prec or (
+        curr_prec == prev_prec
+        and (len(curr_v) > len(prev_v) or (re.search(r"\b\d{5}\b", curr_v) and not re.search(r"\b\d{5}\b", prev_v)))
+    ):
         prev["venue"] = curr_v
+    if _coord_quality_key(ev) < _coord_quality_key(prev):
+        prev["lat"] = ev["lat"]
+        prev["lng"] = ev["lng"]
 
     if ev.get("indoor") and not prev.get("indoor"):
         prev["indoor"] = True
@@ -3449,16 +3724,50 @@ def deduplicate_and_merge_events(events: list[dict]) -> list[dict]:
 
             same_source = (prev.get("source") or "") == (ev.get("source") or "")
             date_nested = c_start == p_start or (c_start >= p_start and c_end <= p_end) or (p_start >= c_start and p_end <= c_end)
+            same_exact_dates = (c_start == p_start and c_end == p_end)
+
+            p_st = extract_clean_street(f"{prev.get('venue', '')} {p_title}", city=prev.get("city", ""))
+            c_st = extract_clean_street(f"{ev.get('venue', '')} {c_title}", city=ev.get("city", ""))
+            same_exact_street = bool(
+                p_st and c_st and re.search(r"\d", p_st)
+                and re.sub(r"\W+", "", p_st.lower().replace("straße", "str").replace("strasse", "str"))
+                == re.sub(r"\W+", "", c_st.lower().replace("straße", "str").replace("strasse", "str"))
+            )
+
+            p_lm = (
+                re.sub(r"\W+", "", extract_landmark(f"{p_title} {prev.get('venue', '')}").lower())
+                .replace("ruhruniversität", "ruhruni")
+                .replace("ruhruniversitaet", "ruhruni")
+            )
+            c_lm = (
+                re.sub(r"\W+", "", extract_landmark(f"{c_title} {ev.get('venue', '')}").lower())
+                .replace("ruhruniversität", "ruhruni")
+                .replace("ruhruniversitaet", "ruhruni")
+            )
+            same_landmark = bool(p_lm and c_lm and p_lm == c_lm)
+
+            m_p_plz = re.search(r"\b(\d{5})\b", prev.get("venue") or "")
+            m_c_plz = re.search(r"\b(\d{5})\b", ev.get("venue") or "")
+            same_plz = bool(m_p_plz and m_c_plz and m_p_plz.group(1) == m_c_plz.group(1))
+
             should_merge = False
-            if not same_source and p_gen and c_gen and date_nested:
+            if same_exact_dates and same_exact_street:
+                should_merge = True
+            elif same_exact_dates and same_landmark:
+                should_merge = True
+            elif not same_source and p_gen and c_gen and date_nested:
+                should_merge = True
+            elif not same_source and same_exact_dates and same_plz and (p_gen ^ c_gen) and prev.get("indoor") == ev.get("indoor"):
                 should_merge = True
             elif not same_source and p_toks and c_toks and (p_toks & c_toks):
                 should_merge = True
             elif (
                 ev.get("country") == "NL"
-                and ev.get("category") == "christmas"
-                and (c_start == p_start and c_end == p_end)
-                and (ev.get("source") == "das-andere-holland.de" or prev.get("source") == "das-andere-holland.de")
+                and same_exact_dates
+                and (
+                    (ev.get("category") == "christmas" and (ev.get("source") == "das-andere-holland.de" or prev.get("source") == "das-andere-holland.de"))
+                    or (ev.get("category") == "flohmarkt" and p_gen and c_gen)
+                )
             ):
                 should_merge = True
 
@@ -3501,6 +3810,7 @@ _XMAS_CITY_ALIASES = {
     "bad münster am stein": "Bad Kreuznach",
     "bad muenster am stein": "Bad Kreuznach",
     "bad münster am stein-ebernburg": "Bad Kreuznach",
+    "liebenberg": "Löwenberger Land",
 }
 
 _XMAS_SPOT_STOPWORDS = {
@@ -3608,14 +3918,32 @@ def _xmas_spot_tokens(ev: dict, city: str) -> set[str]:
 
 def _clean_xmas_spot_name(ev: dict, city: str) -> str:
     t = (ev.get("title") or "").replace("*", "").strip()
-    t = re.sub(r"\s*\.{2,}$", "", t).strip()
     t = re.sub(r"\b202\d\b", "", t).strip(" ,.-–—·|:")
-    t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"(?:\.{2,}|…)+", " ", t)
+    t = re.sub(r"\s+", " ", t).strip(" ,.-–—·|:")
     if city:
         esc = re.escape(city)
-        t2 = re.sub(rf"(?:\s+(?:in|zu|von))?\s+{esc}$", "", t, flags=re.I).strip(" ,.-–—·|:")
-        if len(t2) >= 10:
+        t2 = re.sub(
+            rf"(?:\s+(?:in|zu|von|van|op|bij|te|de|du|des|à|en))?\s+{esc}(?:\s*,\s*(?:België|Belgique|Nederland))?$",
+            "",
+            t,
+            flags=re.I,
+        ).strip(" ,.-–—·|:")
+        if len(t2) >= 6:
             t = t2
+        if city.lower() == "brussel":
+            t = re.sub(r"(?:\s+(?:à|de|en))?\s+Bruxelles$", "", t, flags=re.I).strip(" ,.-–—·|:")
+    for _ in range(2):
+        t_next = re.sub(
+            r"\s+(?:van|in|zu|von|op|bij|te|de|du|des|à|en|am|an|im|auf|und|et|[A-Za-z])$",
+            "",
+            t,
+            flags=re.I,
+        ).strip(" ,.-–—·|:")
+        if t_next == t:
+            break
+        t = t_next
+    t = normalize_all_caps_title(t)
     venue = (ev.get("venue") or "").strip()
     place = ""
     if venue:
@@ -3758,8 +4086,16 @@ def merge_city_christmas_markets(events: list[dict]) -> list[dict]:
                     matched_entry["u"] = _pick_better_event_url(matched_entry["u"], ev.get("u", ""))
                     continue
 
+                clean_sp = _clean_xmas_spot_name(ev, city_disp)
+                if (
+                    len(clean_sp) < 4
+                    or BAD_TITLE_RE.fullmatch(clean_sp)
+                    or HARD_DROP_TITLE_RE.fullmatch(clean_sp)
+                    or clean_sp.lower() in (city_disp.lower(), f"{city_disp.lower()}, belgië", f"{city_disp.lower()}, belgique")
+                ):
+                    continue
                 spot_entries.append({
-                    "n": _clean_xmas_spot_name(ev, city_disp),
+                    "n": clean_sp,
                     "u": ev.get("u", ""),
                     "toks": toks,
                     "ev": ev,
@@ -4426,13 +4762,20 @@ def parse_time(text: str, default_time: str = "") -> str:
                 return f"{h1:02d}:{m1:02d} – {h2:02d}:{m2:02d}"
         except ValueError:
             pass
-    m_uhr = TIME_UHR_RE.search(text)
+    m_uhr = TIME_UHR_RE.search(text or "")
     if m_uhr:
         h1, min1 = int(m_uhr.group(1)), m_uhr.group(2) or "00"
         h2, min2 = int(m_uhr.group(3)), m_uhr.group(4) or "00"
         if 5 <= h1 <= 23 and 6 <= h2 <= 23 and (h2 > h1 or (h2 == h1 and int(min2) > int(min1))):
             return f"{h1:02d}:{min1} – {h2:02d}:{min2}"
-    m_single = SINGLE_TIME_UHR_RE.search(text)
+    for pat_t in (TIME_SHORT_UHR_RE, BEGINN_ENDE_TIME_RE):
+        m_t = pat_t.search(text or "")
+        if m_t:
+            h1, min1 = int(m_t.group(1)), m_t.group(2) or "00"
+            h2, min2 = int(m_t.group(3)), m_t.group(4) or "00"
+            if 5 <= h1 <= 23 and 6 <= h2 <= 23 and (h2 > h1 or (h2 == h1 and int(min2) > int(min1))):
+                return f"{h1:02d}:{min1} – {h2:02d}:{min2}"
+    m_single = SINGLE_TIME_UHR_RE.search(text or "")
     if m_single:
         if m_single.group(1):
             h1, m1 = int(m_single.group(1)), int(m_single.group(2))
@@ -4549,7 +4892,7 @@ def is_bad_nl_title(title: str) -> bool:
     t = re.sub(r"^[\W_]+|[\W_]+$", "", re.sub(r"\s+", " ", t)).strip()
     if len(t) < 4:
         return True
-    if NL_JUNK_TITLE_RE.fullmatch(t) or BAD_TITLE_RE.fullmatch(t):
+    if HARD_DROP_TITLE_RE.fullmatch(t) or NL_JUNK_TITLE_RE.fullmatch(t) or BAD_TITLE_RE.fullmatch(t):
         return True
     if re.fullmatch(r"\(?\d{1,2}e\s+[eé]dition\)?", t, re.I):
         return True
@@ -6151,26 +6494,38 @@ def _nearest_city_for_coords(lat: float, lng: float, country: str) -> str:
 
 def fetch_overpass_weekly_markets(today: date, days_ahead: int = 28) -> tuple[list[dict], dict]:
     """Собирает регулярные еженедельные рынки (amenity=marketplace + opening_hours) из OpenStreetMap Overpass API
-    с недельным кэшированием в osm_markets_cache.json и мягким fallback при недоступности сервера."""
+    через POST, с таймаутом 45 сек, ретраями и недельным кэшированием в osm_markets_cache.json."""
     stat = {"ok_urls": 0, "total_urls": 0, "raw_found": 0}
     regions = [
-        ("DE", "50.30,5.86,52.53,9.46"),
-        ("NL", "50.75,3.35,53.55,7.22"),
-        ("BE", "49.49,2.54,51.51,6.41"),
-        ("LU", "49.44,5.73,50.19,6.53"),
+        ("DE_NRW", "DE", "50.30,5.86,52.53,9.46"),
+        ("DE_BERLIN", "DE", "51.90,12.40,53.15,14.55"),
+        ("DE_HAMBURG", "DE", "53.20,9.40,53.95,10.80"),
+        ("DE_MUNICH", "DE", "47.75,10.85,48.55,12.25"),
+        ("DE_RHINEMAIN", "DE", "49.70,7.80,50.45,9.15"),
+        ("NL", "NL", "50.75,3.35,53.55,7.22"),
+        ("BE", "BE", "49.49,2.54,51.51,6.41"),
+        ("LU", "LU", "49.44,5.73,50.19,6.53"),
     ]
     endpoints = (
+        "https://overpass.private.coffee/api/interpreter",
         "https://overpass-api.de/api/interpreter",
-        "https://overpass.kumi.systems/api/interpreter",
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     )
 
     cached_elements = None
     if os.path.exists(OSM_MARKETS_CACHE_FILE):
         try:
-            c_data = json.load(open(OSM_MARKETS_CACHE_FILE, "r", encoding="utf-8"))
+            with open(OSM_MARKETS_CACHE_FILE, "r", encoding="utf-8") as f:
+                c_data = json.load(f)
             c_date = date.fromisoformat(str(c_data.get("fetched_date", ""))[:10])
-            if (today - c_date).days < 7 and isinstance(c_data.get("regions"), dict):
-                cached_elements = c_data["regions"]
+            c_regs = c_data.get("regions")
+            if (
+                (today - c_date).days < 7
+                and isinstance(c_regs, dict)
+                and all(rk in c_regs for rk, _, _ in regions)
+                and any(c_regs.values())
+            ):
+                cached_elements = c_regs
                 print(f"[ok]   osm_overpass: использован свежий кэш от {c_date.isoformat()}")
         except Exception:
             cached_elements = None
@@ -6179,40 +6534,54 @@ def fetch_overpass_weekly_markets(today: date, days_ahead: int = 28) -> tuple[li
     if cached_elements is not None:
         regions_data = cached_elements
         stat["total_urls"] = len(regions)
-        stat["ok_urls"] = sum(1 for cc, _ in regions if regions_data.get(cc))
+        stat["ok_urls"] = sum(1 for rk, _, _ in regions if regions_data.get(rk))
     else:
-        for cc, bbox in regions:
+        for rk, cc, bbox in regions:
             stat["total_urls"] += 1
             query = (
-                f"[out:json][timeout:25];"
+                f"[out:json][timeout:45];"
                 f"(node[\"amenity\"=\"marketplace\"][\"opening_hours\"]({bbox});"
                 f"way[\"amenity\"=\"marketplace\"][\"opening_hours\"]({bbox}););"
                 f"out center tags;"
             )
             fetched_ok = False
             for ep in endpoints:
-                try:
-                    resp = http_get(
-                        ep,
-                        params={"data": query},
-                        headers={"User-Agent": "MarktRadar-Bot/1.8 (berloga-lab)"},
-                        timeout=30,
-                    )
-                    if resp.status_code == 200:
-                        js = resp.json()
-                        els = js.get("elements", []) if isinstance(js, dict) else []
-                        regions_data[cc] = els
-                        stat["ok_urls"] += 1
-                        fetched_ok = True
-                        print(f"[ok]   osm_overpass ({cc}) -> получено {len(els)} рынков")
+                for attempt in range(2):
+                    try:
+                        resp = http_post(
+                            ep,
+                            data={"data": query},
+                            headers={
+                                "User-Agent": "MarktRadar-Bot/1.9 (berloga-lab)",
+                                "Accept": "application/json",
+                            },
+                            timeout=50,
+                        )
+                        if resp.status_code == 200:
+                            js = resp.json()
+                            els = js.get("elements", []) if isinstance(js, dict) else []
+                            regions_data[rk] = els
+                            stat["ok_urls"] += 1
+                            fetched_ok = True
+                            print(f"[ok]   osm_overpass ({rk} @ {urlparse(ep).netloc}) -> получено {len(els)} рынков")
+                            break
+                        if resp.status_code in (429, 502, 503, 504) and attempt == 0:
+                            print(f"[retry] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> HTTP {resp.status_code}")
+                            time.sleep(3.0)
+                            continue
+                        print(f"[skip] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> HTTP {resp.status_code}")
                         break
-                    else:
-                        print(f"[skip] osm_overpass ({cc} @ {ep}) -> HTTP {resp.status_code}")
-                except Exception as exc:
-                    print(f"[err]  osm_overpass ({cc} @ {ep}) -> {exc}")
-                time.sleep(1.0)
+                    except Exception as exc:
+                        if attempt == 0:
+                            print(f"[retry] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> {exc}")
+                            time.sleep(3.0)
+                            continue
+                        print(f"[err]  osm_overpass ({rk} @ {urlparse(ep).netloc}) -> {exc}")
+                if fetched_ok:
+                    break
+                time.sleep(1.2)
             if not fetched_ok:
-                regions_data[cc] = []
+                regions_data[rk] = []
             time.sleep(1.5)
 
         if any(regions_data.values()):
@@ -6231,7 +6600,8 @@ def fetch_overpass_weekly_markets(today: date, days_ahead: int = 28) -> tuple[li
         "LU": "Marché hebdomadaire",
     }
 
-    for region_cc, elements in regions_data.items():
+    for region_key, elements in regions_data.items():
+        region_cc = region_key.split("_", 1)[0]
         for el in elements or []:
             tags = el.get("tags") or {}
             lat = el.get("lat") or (el.get("center") or {}).get("lat")
@@ -7706,10 +8076,11 @@ def main():
         zone_items = []
         local_stats = {}
         is_nrw = plz2 in NRW_PLZ_SET
+        is_major = plz2 in MAJOR_DE_PLZ_SET
         if plz2 in ("48", "59"):
             pages_limit = 6
             xmas_pages = 2
-        elif is_nrw:
+        elif is_nrw or is_major:
             pages_limit = 3
             xmas_pages = 2
         else:
@@ -7903,6 +8274,16 @@ def main():
         city = item["city"].strip()
         if not city:
             continue
+        if not item.get("title") or HARD_DROP_TITLE_RE.fullmatch(item["title"].strip()):
+            continue
+        if not item.get("time"):
+            item["time"] = parse_time(f"{item.get('title', '')} {item.get('raw_text', '')}")
+
+        # Приводим районы Берлина (например, 10827 Schöneberg) к Berlin
+        if country == "DE" and city.lower() in BERLIN_DISTRICTS and (not plz or plz[:2] in ("10", "12", "13", "14")):
+            if city.lower() not in (item.get("venue") or "").lower():
+                item["venue"] = f"{city}, {item.get('venue', '')}".strip(", ")
+            city = "Berlin"
         # Отсекаем ошибочно распарсенные рождественские/адвент-ярмарки с датой старта в феврале–августе
         if (
             item["category"] == "christmas"
@@ -8002,6 +8383,7 @@ def main():
         normalized.append(ev_obj)
 
     normalized = deduplicate_and_merge_events(normalized)
+    normalized = align_group_coordinates(normalized)
     normalized = merge_city_christmas_markets(normalized)
 
     if geocoder.dirty:
