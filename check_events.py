@@ -94,6 +94,23 @@ SHARED_URL_ALLOW_PREFIXES = (
     "www.billerbeck.de/",
     "www.kerstmarkten.net/",
     "www.bb-evenementen.nl/",
+    "www.antikport.cz/",
+    "www.zberatelom.sk/",
+    "burzoblsak.sk/",
+    "staratrznica.sk/",
+    "www.hobbyvystaviste.cz/",
+    "ceskotvori.cz/",
+    "www.folklorfest.sk/",
+    "www.blesitrhy.cz/",
+    "www.antiktrhy.cz/",
+    "www.farmarsketrziste.cz/",
+    "www.trhyjirak.cz/",
+    "www.brno.cz/",
+    "www.prague.eu/",
+    "www.brnenskevanoce.cz/",
+    "www.kudyznudy.cz/",
+    "www.visitbratislava.com/",
+    "www.visitkosice.org/",
 )
 
 BARE_AGGREGATOR_HOSTS = {
