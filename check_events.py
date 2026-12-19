@@ -26,8 +26,12 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date
+from datetime import date, datetime
 from urllib.parse import urlparse
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # pragma: no cover
+    ZoneInfo = None
 
 COUNTRY_BOUNDS = {
     "DE": (47.20, 55.10, 5.80, 15.10),
@@ -419,6 +423,41 @@ def format_delta(cur: int, prev: int | None) -> str:
     return " (0)"
 
 
+def berlin_today() -> date:
+    """Возвращает текущую дату по немецкому времени (Europe/Berlin)."""
+    if ZoneInfo is not None:
+        try:
+            return datetime.now(ZoneInfo("Europe/Berlin")).date()
+        except Exception:
+            pass
+    return date.today()
+
+
+def format_duration(seconds: int | None) -> str:
+    """Форматирует длительность работы скрапера в компактный вид."""
+    if seconds is None or seconds <= 0:
+        return ""
+    total_sec = int(seconds)
+    hours, rem = divmod(total_sec, 3600)
+    mins, secs = divmod(rem, 60)
+    if hours:
+        return f"{hours} ч {mins:02d} мин"
+    if mins:
+        return f"{mins} мин {secs:02d} сек"
+    return f"{secs} сек"
+
+
+def _read_log_tail(log_path: str, max_lines: int = 15) -> str:
+    if not log_path or not os.path.exists(log_path):
+        return ""
+    try:
+        with open(log_path, encoding="utf-8", errors="replace") as f:
+            log_lines = f.read().splitlines()
+        return "\n".join(log_lines[-max_lines:])
+    except OSError as exc:
+        return f"(не удалось прочитать лог: {exc})"
+
+
 def build_telegram_report(
     status: str,
     total: int,
@@ -428,6 +467,7 @@ def build_telegram_report(
     rolled_back: list[tuple[str, str]],
     errors: list[str],
     warns: list[str],
+    duration_sec: int | None = None,
 ) -> str:
     """Формирует компактное HTML-сообщение для Telegram."""
     if status == "error":
@@ -439,9 +479,11 @@ def build_telegram_report(
     else:
         header = "🟢 <b>MarktRadar: всё ок</b>"
 
+    dur_str = format_duration(duration_sec)
+    dur_part = f" · ⏱ {html.escape(dur_str)}" if dur_str else ""
     lines = [
         header,
-        f"База: <b>{total}</b>{html.escape(format_delta(total, prev_total))}",
+        f"База: <b>{total}</b>{html.escape(format_delta(total, prev_total))}{dur_part}",
     ]
 
     cc_parts = []
@@ -486,18 +528,15 @@ def build_telegram_report(
     return "\n".join(lines)
 
 
-def handle_scraper_failed(log_path: str, notify: bool) -> int:
-    tail = ""
-    if log_path and os.path.exists(log_path):
-        try:
-            with open(log_path, encoding="utf-8", errors="replace") as f:
-                log_lines = f.read().splitlines()
-            tail = "\n".join(log_lines[-15:])
-        except OSError as exc:
-            tail = f"(не удалось прочитать лог: {exc})"
+def handle_scraper_failed(log_path: str, notify: bool, duration_sec: int | None = None) -> int:
+    tail = _read_log_tail(log_path)
+    dur_str = format_duration(duration_sec)
+    status_line = "Данные на сайте <b>не изменены</b>."
+    if dur_str:
+        status_line += f" (⏱ {html.escape(dur_str)})"
     msg_lines = [
         "🔴 <b>MarktRadar: scraper.py аварийно завершился</b>",
-        "Данные на сайте <b>не изменены</b>.",
+        status_line,
     ]
     if tail:
         msg_lines.append("")
@@ -510,6 +549,273 @@ def handle_scraper_failed(log_path: str, notify: bool) -> int:
         send_telegram("\n".join(msg_lines))
     return 1
 
+
+def handle_push_failed(log_path: str, notify: bool) -> int:
+    tail = _read_log_tail(log_path)
+    msg_lines = [
+        "🔴 <b>MarktRadar: ошибка отправки в GitHub (git push)</b>",
+        "Скрапер и проверка прошли, но сохранить обновления в репозиторий не удалось — на сайте осталась прошлая версия.",
+    ]
+    if tail:
+        msg_lines.append("")
+        msg_lines.append(f"<pre>{html.escape(tail[-1800:])}</pre>")
+    run_url = gh_run_url()
+    if run_url:
+        msg_lines.append(f'<a href="{html.escape(run_url)}">Открыть лог GitHub Actions</a>')
+    print("ERROR git push завершился ошибкой.")
+    if notify:
+        send_telegram("\n".join(msg_lines))
+    return 1
+
+
+
+SKIP_CANDIDATE_STATUSES = {
+    "added",
+    "integrated",
+    "ignored",
+    "rejected",
+    "disabled",
+    "blacklisted",
+    "skip",
+    "skipped",
+}
+
+
+def normalize_host(value: str) -> str:
+    """Извлекает нормализованный домен (без www. и порта) из URL или имени хоста."""
+    raw = (value or "").strip()
+    if not raw:
+        return ""
+    if "://" not in raw:
+        raw = "https://" + raw
+    try:
+        parsed = urlparse(raw)
+        host = (parsed.netloc or "").lower().split("@")[-1].split(":")[0]
+        if host.startswith("www."):
+            host = host[4:]
+        return host
+    except Exception:
+        return ""
+
+
+def normalize_url(value: str, fallback_host: str = "") -> str:
+    """Приводит ссылку кандидата к валидному https:// URL для кликабельной ссылки в Telegram."""
+    raw = (value or "").strip()
+    if raw:
+        if raw.startswith(("http://", "https://")):
+            return raw
+        return "https://" + raw.lstrip("/")
+    if fallback_host:
+        return f"https://{fallback_host}"
+    return ""
+
+
+def _to_float(val) -> float:
+    if isinstance(val, bool) or val is None:
+        return 0.0
+    if isinstance(val, (int, float)):
+        return float(val)
+    if isinstance(val, str):
+        m = re.search(r"-?\d+(?:[.,]\d+)?", val)
+        if m:
+            try:
+                return float(m.group(0).replace(",", "."))
+            except ValueError:
+                return 0.0
+    return 0.0
+
+
+def collect_db_domains(events: list[dict]) -> set[str]:
+    """Собирает все домены, которые уже присутствуют в актуальной базе событий."""
+    domains: set[str] = set()
+    for e in events:
+        for field in ("source", "u"):
+            h = normalize_host(str(e.get(field) or ""))
+            if h:
+                domains.add(h)
+    return domains
+
+
+def load_discovered_candidates(path: str) -> list[dict]:
+    """Загружает кандидатов из discovered_sources.json в едином нормализованном формате."""
+    if not path or not os.path.exists(path):
+        return []
+    try:
+        with open(path, encoding="utf-8") as f:
+            raw = json.load(f)
+    except Exception as exc:
+        print(f"[discovered] Не удалось прочитать {path}: {exc}")
+        return []
+
+    items = raw.get("candidates") if isinstance(raw, dict) else raw
+    if isinstance(items, dict):
+        expanded = []
+        for k, v in items.items():
+            if isinstance(v, dict):
+                entry = dict(v)
+                entry.setdefault("url", k)
+                expanded.append(entry)
+            else:
+                expanded.append({"url": k})
+        items = expanded
+    if not isinstance(items, list):
+        return []
+
+    by_host: dict[str, dict] = {}
+    for item in items:
+        if isinstance(item, str):
+            raw_url = item.strip()
+            host = normalize_host(raw_url)
+            if not host:
+                continue
+            cand = {
+                "host": host,
+                "url": normalize_url(raw_url, host),
+                "country": "",
+                "title": "",
+                "score": 0.0,
+                "events": 0.0,
+                "dates": 0.0,
+                "has_struct": 0,
+            }
+        elif isinstance(item, dict):
+            status = str(item.get("status") or item.get("state") or "").strip().lower()
+            if status in SKIP_CANDIDATE_STATUSES:
+                continue
+            raw_url = ""
+            for k in ("url", "link", "site", "href", "u", "domain", "host"):
+                if item.get(k):
+                    raw_url = str(item[k]).strip()
+                    break
+            host = normalize_host(str(item.get("domain") or item.get("host") or raw_url))
+            if not host:
+                continue
+            country = str(item.get("country") or item.get("cc") or "").strip().upper()
+            title = str(item.get("title") or item.get("name") or "").strip()
+            score = max(
+                _to_float(item.get("score")),
+                _to_float(item.get("rating")),
+                _to_float(item.get("priority")),
+            )
+            events_cnt = max(
+                _to_float(item.get("events_found")),
+                _to_float(item.get("events")),
+                _to_float(item.get("count")),
+                _to_float(item.get("raw_found")),
+            )
+            dates_cnt = max(
+                _to_float(item.get("dates_found")),
+                _to_float(item.get("future_dates")),
+                _to_float(item.get("matches")),
+                _to_float(item.get("hits")),
+            )
+            has_struct = int(
+                any(
+                    bool(item.get(k))
+                    for k in ("has_jsonld", "jsonld", "has_ical", "ical", "structured", "has_dates")
+                )
+            )
+            cand = {
+                "host": host,
+                "url": normalize_url(raw_url, host),
+                "country": country,
+                "title": title,
+                "score": score,
+                "events": events_cnt,
+                "dates": dates_cnt,
+                "has_struct": has_struct,
+            }
+        else:
+            continue
+
+        prev = by_host.get(cand["host"])
+        if prev is None or candidate_rank_key(cand) > candidate_rank_key(prev):
+            by_host[cand["host"]] = cand
+
+    return list(by_host.values())
+
+
+def candidate_rank_key(c: dict) -> tuple:
+    """Ключ качества кандидата для сортировки лучших (чем выше, тем лучше)."""
+    return (
+        c.get("score", 0.0),
+        c.get("events", 0.0),
+        c.get("dates", 0.0),
+        c.get("has_struct", 0),
+        1 if c.get("country") else 0,
+    )
+
+
+def format_candidate_line(c: dict, prefix: str = "•") -> str:
+    host = html.escape(c["host"])
+    url = html.escape(c["url"], quote=True)
+    meta: list[str] = []
+    if c.get("country"):
+        meta.append(html.escape(c["country"]))
+    if c.get("score", 0) > 0:
+        sc = c["score"]
+        meta.append(f"score {int(sc) if sc == int(sc) else round(sc, 1)}")
+    if c.get("events", 0) > 0:
+        meta.append(f"{int(c['events'])} соб.")
+    elif c.get("dates", 0) > 0:
+        meta.append(f"{int(c['dates'])} дат")
+    elif c.get("title") and c["title"].lower() != c["host"].lower():
+        short_title = c["title"][:42].rstrip() + ("…" if len(c["title"]) > 42 else "")
+        meta.append(html.escape(short_title))
+    suffix = f" — {' · '.join(meta)}" if meta else ""
+    return f'{prefix} <a href="{url}">{host}</a>{suffix}'
+
+
+def build_discovered_report(
+    unadded: list[dict],
+    new_unadded: list[dict],
+    is_saturday: bool,
+    top_n: int = 10,
+) -> str:
+    """Формирует отдельное сообщение Telegram по найденным сайтам, которых ещё нет в базе."""
+    if not new_unadded and not (is_saturday and unadded):
+        return ""
+
+    new_sorted = sorted(new_unadded, key=lambda c: (candidate_rank_key(c), c["host"]), reverse=True)
+    top_sorted = sorted(unadded, key=lambda c: (candidate_rank_key(c), c["host"]), reverse=True)
+
+    new_hosts = {c["host"] for c in new_sorted}
+    has_extra_backlog = is_saturday and any(c["host"] not in new_hosts for c in top_sorted)
+
+    lines: list[str] = []
+    if new_sorted and has_extra_backlog:
+        lines.append("🔎 <b>MarktRadar: сайты-кандидаты (нет в базе)</b>")
+        lines.append("")
+        lines.append(f"<b>Новые за этот прогон (+{len(new_sorted)}):</b>")
+        for c in new_sorted[:15]:
+            lines.append(format_candidate_line(c, "•"))
+        if len(new_sorted) > 15:
+            lines.append(f"• …и ещё {len(new_sorted) - 15}")
+
+        shown_top = top_sorted[:top_n]
+        lines.append("")
+        lines.append(f"<b>⭐ Субботний топ — лучшие недобавленные ({len(shown_top)} из {len(top_sorted)}):</b>")
+        for idx, c in enumerate(shown_top, 1):
+            lines.append(format_candidate_line(c, f"{idx}."))
+    elif new_sorted:
+        lines.append(f"🔎 <b>MarktRadar: найдены новые сайты (+{len(new_sorted)})</b>")
+        lines.append("<i>Этих доменов ещё нет в базе:</i>")
+        lines.append("")
+        for c in new_sorted[:20]:
+            lines.append(format_candidate_line(c, "•"))
+        if len(new_sorted) > 20:
+            lines.append(f"• …и ещё {len(new_sorted) - 20}")
+    else:
+        shown_top = top_sorted[:top_n]
+        lines.append("⭐ <b>MarktRadar: лучшие недобавленные сайты (субботний топ)</b>")
+        lines.append(f"<i>Этих доменов ещё нет в базе (показано {len(shown_top)} из {len(top_sorted)}):</i>")
+        lines.append("")
+        for idx, c in enumerate(shown_top, 1):
+            lines.append(format_candidate_line(c, f"{idx}."))
+        if len(top_sorted) > len(shown_top):
+            lines.append(f"…и ещё {len(top_sorted) - len(shown_top)} в <code>discovered_sources.json</code>")
+
+    return "\n".join(lines)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Проверка и защита базы MarktRadar")
@@ -547,16 +853,56 @@ def main() -> int:
         help="Отправить алерт о падении scraper.py с хвостом лога и выйти с кодом 1",
     )
     parser.add_argument(
+        "--push-failed",
+        metavar="LOG_FILE",
+        default=None,
+        help="Отправить алерт о сбое git push с хвостом лога и выйти с кодом 1",
+    )
+    parser.add_argument(
+        "--duration",
+        type=int,
+        default=None,
+        help="Длительность работы скрапера в секундах (по умолчанию берётся из SCRAPE_DURATION)",
+    )
+    parser.add_argument(
+        "--discovered",
+        default="discovered_sources.json",
+        help="Путь к текущему discovered_sources.json",
+    )
+    parser.add_argument(
+        "--prev-discovered",
+        default=None,
+        help="Путь к прошлому бэкапу discovered_sources.json (/tmp/prev_discovered_sources.json)",
+    )
+    parser.add_argument(
+        "--top-discovered",
+        type=int,
+        default=10,
+        help="Сколько лучших недобавленных сайтов слать в субботнем дайджесте",
+    )
+    parser.add_argument(
         "--today",
         default=None,
         help="Переопределить сегодняшнюю дату YYYY-MM-DD (для тестов)",
     )
     args = parser.parse_args()
 
-    if args.scraper_failed is not None:
-        return handle_scraper_failed(args.scraper_failed, args.notify or args.always_notify)
+    duration_sec = args.duration
+    if duration_sec is None:
+        env_dur = (os.environ.get("SCRAPE_DURATION") or "").strip()
+        if env_dur.isdigit():
+            duration_sec = int(env_dur)
 
-    today = args.today or date.today().isoformat()
+    if args.scraper_failed is not None:
+        return handle_scraper_failed(
+            args.scraper_failed,
+            args.notify or args.always_notify,
+            duration_sec=duration_sec,
+        )
+    if args.push_failed is not None:
+        return handle_push_failed(args.push_failed, args.notify or args.always_notify)
+
+    today = args.today or berlin_today().isoformat()
     errors: list[str] = []
     warns: list[str] = []
     rolled_back: list[tuple[str, str]] = []
@@ -762,8 +1108,33 @@ def main() -> int:
             rolled_back=rolled_back,
             errors=errors,
             warns=warns,
+            duration_sec=duration_sec,
         )
         send_telegram(msg)
+
+        db_domains = collect_db_domains(ev)
+        cur_cands = load_discovered_candidates(args.discovered)
+        unadded = [c for c in cur_cands if c["host"] not in db_domains]
+        prev_hosts = (
+            {c["host"] for c in load_discovered_candidates(args.prev_discovered)}
+            if args.prev_discovered and os.path.exists(args.prev_discovered)
+            else set()
+        )
+        new_unadded = [c for c in unadded if c["host"] not in prev_hosts]
+        try:
+            is_saturday = date.fromisoformat(today).weekday() == 5
+        except ValueError:
+            is_saturday = berlin_today().weekday() == 5
+        disc_msg = build_discovered_report(
+            unadded=unadded,
+            new_unadded=new_unadded,
+            is_saturday=is_saturday,
+            top_n=args.top_discovered,
+        )
+        if disc_msg:
+            send_telegram(disc_msg)
+        else:
+            print(f"[discovered] к отправке ничего нет (всего недобавленных: {len(unadded)}, новых: {len(new_unadded)})")
 
     return 1 if errors else 0
 
