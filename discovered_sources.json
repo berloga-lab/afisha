@@ -1,18 +1,5 @@
 {
-  "updated_at": "2026-12-19 19:09 CET",
+  "updated_at": "2026-12-19 20:06 CET",
   "note": "Новые сайты с ярмарками и барахолками (DE/NL/BE/LU/CZ/SK), найденные автоматически",
-  "candidates": [
-    {
-      "domain": "burzavhradci.cz",
-      "country": "CZ",
-      "url": "http://www.burzavhradci.cz/",
-      "page_title": "Setkání sběratelů v Hradci Králové - Burza v Hradci Králové",
-      "future_dates_found": 2,
-      "plz_addresses_found": 0,
-      "query": "seed:www.hobbyvystaviste.cz",
-      "first_seen": "2026-12-19",
-      "last_checked": "2026-12-19",
-      "status": "ready_to_add"
-    }
-  ]
+  "candidates": []
 }
