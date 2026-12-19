@@ -145,6 +145,10 @@ KNOWN_DOMAINS = {
     "plaisirsdhiver.be", "visitantwerpen.be", "gentsewinterfeesten.be", "visitbruges.be", "villagedenoel.be",
     "winterland.be", "leuvensekerstmarkt.be", "visitoostende.be", "namur.be", "durbuy.be", "visitmons.be", "charleroi.be",
     "vdl.lu", "visitluxembourg.com", "esch.lu", "differdange.lu",
+    "antikport.cz", "ceskotvori.cz", "hobbyvystaviste.cz", "blesitrhy.cz", "antiktrhy.cz",
+    "farmarsketrziste.cz", "trhyjirak.cz", "kudyznudy.cz", "prague.eu", "brnenskevanoce.cz", "brno.cz",
+    "zberatelom.sk", "burzoblsak.sk", "staratrznica.sk", "folklorfest.sk",
+    "visitbratislava.com", "visitkosice.org", "presov.sk", "banskabystrica.sk", "zilina.sk", "trnava.sk", "nitra.sk",
     "facebook.com", "instagram.com", "youtube.com", "youtu.be", "wikipedia.org",
     "amazon.de", "amazon.nl", "amazon.com", "ebay.de", "kleinanzeigen.de",
     "google.com", "google.de", "google.nl", "goo.gl", "maps.app.goo.gl",
@@ -302,11 +306,22 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
         return "LU"
     if re.search(r"\.be(?:/|$)", web_raw):
         return "BE"
+    if re.search(r"\.cz(?:/|$)", web_raw):
+        return "CZ"
+    if re.search(r"\.sk(?:/|$)", web_raw):
+        return "SK"
     if re.search(r"\.de(?:/|$)", web_raw):
         return "DE"
-    for cc_poly in ("LU", "BE", "NL"):
+    poly_order = [c for c in ("LU", "BE", "NL", "CZ", "SK") if c in _COUNTRY_POLYGONS] + [
+        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CZ", "SK")
+    ]
+    for cc_poly in poly_order:
         if _point_in_poly(lat, lng, _COUNTRY_POLYGONS[cc_poly]):
             return cc_poly
+    if fallback_cc in COUNTRY_CONFIG and fallback_cc != "DE":
+        fb_b = COUNTRY_CONFIG[fallback_cc]["bounds"]
+        if fb_b[0] <= lat <= fb_b[1] and fb_b[2] <= lng <= fb_b[3]:
+            return fallback_cc
     if re.fullmatch(r"\d{5}", plz_raw) and is_valid_de_plz(plz_raw):
         return "DE"
     de_b = COUNTRY_CONFIG["DE"]["bounds"]
@@ -318,6 +333,7 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
 HARD_SPAM_KEYWORDS = (
     "abgesagt", "winterpause", "fällt aus", "ausverkauft", "verschoben",
     "geannuleerd", "afgelast", "vervalt", "annulé", "annulée", "reporté",
+    "zrušeno", "zruseno", "zrušené", "zrušený", "odloženo", "odložené", "vyprodáno", "vypredané",
     "urlaub", "weihnachtsurlaub", "betriebsferien", "geschlossen", "ruhetag",
     "kein flohmarkt", "kein trödel",
     "ü60", "seniorentreff", "schrottwichteln",
@@ -417,6 +433,9 @@ CHRISTMAS_KEYWORDS = (
     "marché de noël", "marche de noel", "marchés de noël", "village de noël", "village de noel",
     "plaisirs d'hiver", "winterpret", "winterland", "winterlights", "wintergloed",
     "gentse winterfeesten", "chrëschtmaart", "chreschtmaart", "wantermaart", "niklosmaart",
+    "vánoční", "vanocni", "vianočné", "vianocne", "vianočný", "vianocny",
+    "vánoce", "vanoce", "vianoce", "adventní", "adventni", "adventné", "adventne",
+    "mikulášsk", "mikulassk", "svařák", "punč",
     "christmas", "x-mas", "xmas", "рождествен", "новогодн",
 )
 
@@ -434,6 +453,8 @@ FAIR_KEYWORDS = (
     "foodfestival", "bierfestival", "whiskyfest", "tea festival",
     "chocolade festival", "festival markt", "japanse markt",
     "fête foraine", "fete foraine", "kermesse", "ducasse", "schueberfouer", "oktavmäertchen",
+    "jarmark", "jarmok", "jarmarky", "jarmoky", "pouť", "pout", "hody", "slavnosti",
+    "vinobraní", "vinobranie", "dožínky", "dožinky", "trh-piac-markt",
     "design gipfel", "designfestival", "designmarkt", "kreativmarkt",
 )
 
@@ -456,6 +477,10 @@ FLOHMARKT_KEYWORDS = (
     "miniaturenbeurs", "spellenbeurs", "lucifersbeurs",
     "vide-grenier", "vide-greniers", "vide grenier", "vide-dressing", "vide dressing",
     "marché aux puces", "marche aux puces", "floumaart", "antiquités", "antiquites", "bouquinistes",
+    "bleší", "blesi", "blešák", "blesak", "blší", "blsi", "blšák", "blsak", "burzoblšák", "burzoblsak",
+    "starožitnosti", "starozitnosti", "starožitnícke", "starozitnicke", "starožitností",
+    "burza", "burzy", "sběratel", "sberatel", "zberateľ", "zberatel", "prodej z kufru", "všehotrhy",
+    "výměnná schůzka", "antiktrhy", "antik trhy", "bazárek", "bazár", "bazar",
 )
 
 STRICT_FLOH_TITLE_WORDS = (
@@ -467,6 +492,8 @@ STRICT_FLOH_TITLE_WORDS = (
     "neuzelbeurs", "boekenbeurs", "platenmarkt", "platenbeurs", "vinylmarkt",
     "kledingbeurs", "carbootsale", "bazaar", "ij-hallen",
     "vide-grenier", "vide-greniers", "vide grenier", "vide-dressing", "marché aux puces", "marche aux puces", "floumaart",
+    "bleší", "blesi", "blešák", "blesak", "blší", "blsi", "blšák", "blsak", "burzoblšák", "burzoblsak",
+    "starožitnosti", "starozitnosti", "starožitnícke", "burza", "sběratel", "zberateľ", "prodej z kufru",
 )
 
 KIDS_KEYWORDS = (
@@ -482,6 +509,7 @@ KIDS_KEYWORDS = (
     "kinderkledingbeurs", "kinderkledingmarkt", "kinderbeurs", "kinderrommelmarkt",
     "kindervlooienmarkt", "babybeurs", "speelgoedbeurs", "speelgoedmarkt", "tweedehandsbeurs gezinsbond",
     "bourse aux jouets", "bourse puériculture", "bourse puericulture", "puériculture", "vêtements enfants",
+    "dětský bazárek", "dětská burza", "dětský blešák", "detská burza", "detský bazár", "pro děti", "pre deti",
     "детск",
 )
 
@@ -493,6 +521,7 @@ FARMERS_WEEKLY_KEYWORDS = (
     "wochenmarkt", "frischemarkt", "weekmarkt", "warenmarkt",
     "wöchentlicher", "wöchentliche", "wöchentlich", "wekelijkse", "wekelijks",
     "marché hebdomadaire", "marche hebdomadaire", "wochenmaart", "marché matinal",
+    "trhovisko", "tržnice", "tržnica", "zelný trh", "farmářský trh", "farmárske trhy",
 )
 
 FARMERS_KEYWORDS = (
@@ -506,6 +535,7 @@ FARMERS_KEYWORDS = (
     "marché fermier", "marche fermier", "marché du terroir", "marche du terroir",
     "marché bio", "marche bio", "marché hebdomadaire", "marche hebdomadaire",
     "producteurs locaux", "bauerenmaart", "wochenmaart",
+    "farmářsk", "farmarsk", "farmársk", "trhovisko", "tržnice", "tržnica", "zelný trh", "trh-piac-markt",
     "фермер",
 )
 
@@ -521,6 +551,7 @@ CRAFT_KEYWORDS = (
     "manufakturmarkt", "geschenkemarkt", "kunstkaufhaus", "stoffmarkt", "nähmarkt",
     "marché artisanal", "marche artisanal", "marché d'artisans", "marché des créateurs",
     "marche des createurs", "ambachtenmarkt", "kunstambacht", "marché potier", "handwierk",
+    "řemesln", "remesln", "remeseln", "hrnčířsk", "hrncirsk", "keramick", "rukoděln", "arttrh", "dizajn trh",
     "ремесл",
 )
 
@@ -656,6 +687,32 @@ GERMAN_MONTHS = {
     "octobre": 10,
     "novembre": 11,
     "décembre": 12, "decembre": 12, "déc": 12,
+    # Чешские названия месяцев (именительный + родительный падеж + ASCII)
+    "leden": 1, "ledna": 1,
+    "únor": 2, "února": 2, "unor": 2, "unora": 2,
+    "březen": 3, "března": 3, "brezen": 3, "brezna": 3,
+    "duben": 4, "dubna": 4,
+    "květen": 5, "května": 5, "kveten": 5, "kvetna": 5,
+    "červen": 6, "června": 6, "cerven": 6, "cervna": 6,
+    "červenec": 7, "července": 7, "cervenec": 7, "cervence": 7,
+    "srpen": 8, "srpna": 8,
+    "září": 9, "zari": 9,
+    "říjen": 10, "října": 10, "rijen": 10, "rijna": 10,
+    "listopad": 11, "listopadu": 11,
+    "prosinec": 12, "prosince": 12,
+    # Словацкие названия месяцев (именительный + родительный падеж + ASCII)
+    "január": 1, "januára": 1, "januara": 1,
+    "február": 2, "februára": 2, "februara": 2,
+    "marec": 3, "marca": 3,
+    "apríl": 4, "apríla": 4, "aprila": 4,
+    "máj": 5, "mája": 5, "maj": 5, "maja": 5,
+    "jún": 6, "júna": 6, "juna": 6,
+    "júl": 7, "júla": 7, "jula": 7,
+    "augusta": 8,
+    "septembra": 9,
+    "október": 10, "októbra": 10, "oktobra": 10,
+    "novembra": 11,
+    "decembra": 12,
 }
 
 NL_WEEKDAY_RE = re.compile(
@@ -680,11 +737,11 @@ NL_VANDAAG_UNTIL_RE = re.compile(
     re.I,
 )
 NL_CROSS_MONTH_RANGE_RE = re.compile(
-    r"\b(\d{1,2})(?:er|\.)?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*(20\d{2}))?\s*(?:t/m|tot\s+en\s+met|tot|bis|au|jusqu['’]au|[–—-])\s*(\d{1,2})(?:er|\.)?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*(20\d{2}))?\b",
+    r"\b(\d{1,2})(?:er|\.)?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*(20\d{2}))?\s*(?:t/m|tot\s+en\s+met|tot|bis|au|jusqu['’]au|do|[–—-])\s*(\d{1,2})(?:er|\.)?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*(20\d{2}))?\b",
     re.I,
 )
 NL_SAME_MONTH_RANGE_RE = re.compile(
-    r"\b(\d{1,2})(?:er|\.)?\s*(?:t/m|tot\s+en\s+met|tot|bis|au|et|en|und|\+|[–—-])\s*(\d{1,2})(?:er|\.)?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*['’]?(20\d{2}|\d{2}))?\b",
+    r"\b(\d{1,2})(?:er|\.)?\s*(?:t/m|tot\s+en\s+met|tot|bis|au|et|en|und|do|a|\+|[–—-])\s*(\d{1,2})(?:er|\.)?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*['’]?(20\d{2}|\d{2}))?\b",
     re.I,
 )
 NL_PLZ_CITY_RE = re.compile(r"\b(\d{4}\s?[A-Z]{2})[\s,\-–]+([A-Z][A-Za-zÀ-ÿ\-/() ']{1,42})")
@@ -2813,6 +2870,11 @@ class Geocoder:
             p_digits = re.sub(r"\D+", "", plz)
             if len(p_digits) == 4 and p_digits[0] in LU_PLZ1_COORDS:
                 return LU_PLZ1_COORDS[p_digits[0]]
+        cfg_plz = COUNTRY_CONFIG.get(country, {}).get("plz_coords")
+        if cfg_plz and plz:
+            p_digits = re.sub(r"\D+", "", plz)
+            if len(p_digits) >= 2 and p_digits[:2] in cfg_plz:
+                return cfg_plz[p_digits[:2]]
 
         return None
 
