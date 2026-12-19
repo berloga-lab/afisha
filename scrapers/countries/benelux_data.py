@@ -129,25 +129,21 @@ BE_SOURCES = [
     ("be_market", "flohmarkt", "https://www.rommelmarkten.be/oost-vlaanderen/", ""),
     ("be_market", "flohmarkt", "https://www.rommelmarkten.be/west-vlaanderen/", ""),
     ("be_market", "flohmarkt", "https://www.rommelmarkten.be/vlaams-brabant/", ""),
-    ("be_market", "flohmarkt", "https://www.rommelmarkten.be/brussel/", "Brussel"),
-    ("be_market", "flohmarkt", "https://www.rommelmarkt.be/", ""),
     ("be_market", "flohmarkt", "https://www.brocantes.be/", ""),
+    ("be_market", "flohmarkt", "https://www.brocantes.be/fr/agenda/province/Toute_la_Belgique/Tous_les_evenements", ""),
+    ("be_market", "flohmarkt", "https://www.brocante-belgium.be/rommelmarkt-kalender.php", ""),
     ("be_market_strict", "flohmarkt", "https://www.quefaire.be/brocantes/", ""),
-    # Сезонные, ремесленные и фермерские рынки Бельгии
+    # Сезонные и ремесленные рынки Бельгии
     ("be_market", "christmas", "https://www.kerstmarkten.net/belgie/", ""),
     ("be_market_strict", "christmas", "https://www.quefaire.be/marches-de-noel/", ""),
     ("be_market_strict", "craft", "https://www.quefaire.be/marches-artisanaux/", ""),
-    ("be_market_strict", "flohmarkt", "https://www.uitinvlaanderen.be/agenda/q/rommelmarkt", ""),
-    ("be_market_strict", "christmas", "https://www.uitinvlaanderen.be/agenda/q/kerstmarkt", ""),
-    ("be_market_strict", "farmers", "https://www.uitinvlaanderen.be/agenda/q/boerenmarkt", ""),
-    ("be_market_strict", "craft", "https://www.uitinvlaanderen.be/agenda/q/ambachtenmarkt", ""),
 ]
 
 # Источники по Люксембургу (столица, Эш-сюр-Альзетт и окрестности)
 LU_SOURCES = [
-    ("lu_market_strict", "fair", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches", "Luxembourg"),
-    ("lu_market_strict", "farmers", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/marches-de-la-ville", "Luxembourg"),
-    ("lu_market", "christmas", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/winterlights", "Luxembourg"),
+    ("lu_market_strict", "fair", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/marches-et-brocantes", "Luxembourg"),
+    ("lu_market_strict", "farmers", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/marches-et-brocantes/marches-de-la-ville", "Luxembourg"),
+    ("lu_market", "christmas", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-evenements/winterlights/marches-de-noel", "Luxembourg"),
     ("lu_market", "christmas", "https://www.kerstmarkten.net/luxemburg/", ""),
     ("lu_market_strict", "fair", "https://agenda.esch.lu/", "Esch-sur-Alzette"),
 ]
@@ -169,9 +165,9 @@ MANUAL_BE_LU_EVENTS = [
     ("BE", "Mons", "Mons Cœur en Neige", "Grand-Place, Mons", "christmas", False, "11:00 – 21:00", "2026-12-05", "2027-01-03", "visitmons.be", "https://www.visitmons.be/"),
     ("BE", "Charleroi", "Village de Noël de Charleroi", "Place de la Digue, Charleroi", "christmas", False, "12:00 – 22:00", "2026-11-27", "2027-01-03", "charleroi.be", "https://www.charleroi.be/"),
     # Люксембург
-    ("LU", "Luxembourg", "Lëtzebuerger Chrëschtmaart", "Place d'Armes, Luxembourg", "christmas", False, "11:00 – 21:00", "2026-11-20", "2027-01-03", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/winterlights"),
-    ("LU", "Luxembourg", "Wantermaart — Place de la Constitution", "Place de la Constitution, Luxembourg", "christmas", False, "11:00 – 21:00", "2026-11-20", "2027-01-03", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/winterlights"),
-    ("LU", "Luxembourg", "Niklosmaart — Place de Paris", "Place de Paris, Luxembourg", "christmas", False, "11:00 – 21:00", "2026-11-20", "2027-01-03", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/winterlights"),
+    ("LU", "Luxembourg", "Lëtzebuerger Chrëschtmaart", "Place d'Armes, Luxembourg", "christmas", False, "11:00 – 21:00", "2026-11-20", "2027-01-03", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-evenements/winterlights/marches-de-noel"),
+    ("LU", "Luxembourg", "Wantermaart — Place de la Constitution", "Place de la Constitution, Luxembourg", "christmas", False, "11:00 – 21:00", "2026-11-20", "2027-01-03", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-evenements/winterlights/marches-de-noel"),
+    ("LU", "Luxembourg", "Niklosmaart — Place de Paris", "Place de Paris, Luxembourg", "christmas", False, "11:00 – 21:00", "2026-11-20", "2027-01-03", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-evenements/winterlights/marches-de-noel"),
     ("LU", "Esch-sur-Alzette", "Escher Chrëschtmaart", "Place de l'Hôtel de Ville, Esch-sur-Alzette", "christmas", False, "12:00 – 20:00", "2026-11-20", "2026-12-22", "esch.lu", "https://agenda.esch.lu/"),
     ("LU", "Differdange", "Marché de Noël de Differdange", "Place du Marché, Differdange", "christmas", False, "12:00 – 20:00", "2026-12-04", "2026-12-20", "differdange.lu", "https://differdange.lu/"),
 ]

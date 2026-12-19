@@ -439,7 +439,7 @@ def _collect_be_or_lu(target_cc: str, today: date, max_date: date, source_stats:
             "BE",
             "be_sources",
             BE_SOURCES,
-            ("rommelmarkten.be", "rommelmarkt.be", "brocantes.be", "quefaire.be"),
+            ("rommelmarkten.be", "brocantes.be", "quefaire.be"),
             ("rommelmarkt", "brocantes/", "marches-de-noel", "marches-artisanaux", "kerstmarkt", "antwerpen", "gent", "brugge", "brussel"),
         ),)
     else:
@@ -517,9 +517,9 @@ def _collect_be_or_lu(target_cc: str, today: date, max_date: date, source_stats:
         })
 
     be_lu_weekly = [
-        ("LU", "Luxembourg", "Stater Maart (Marché hebdomadaire)", "Place Guillaume II (Knuedler), Luxembourg", "farmers", 2, "07:30 – 14:00", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/marches-de-la-ville"),
-        ("LU", "Luxembourg", "Stater Maart (Marché hebdomadaire)", "Place Guillaume II (Knuedler), Luxembourg", "farmers", 5, "07:30 – 14:00", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/marches-de-la-ville"),
-        ("LU", "Luxembourg", "Floumaart — Brocante Place d'Armes", "Place d'Armes, Luxembourg", "flohmarkt", 5, "08:00 – 18:00", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches/marches-de-la-ville"),
+        ("LU", "Luxembourg", "Stater Maart (Marché hebdomadaire)", "Place Guillaume II (Knuedler), Luxembourg", "farmers", 2, "07:30 – 14:00", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/marches-et-brocantes/marches-de-la-ville"),
+        ("LU", "Luxembourg", "Stater Maart (Marché hebdomadaire)", "Place Guillaume II (Knuedler), Luxembourg", "farmers", 5, "07:30 – 14:00", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/marches-et-brocantes/marches-de-la-ville"),
+        ("LU", "Luxembourg", "Floumaart — Brocante Place d'Armes", "Place d'Armes, Luxembourg", "flohmarkt", 5, "08:00 – 18:00", "vdl.lu", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/marches-et-brocantes/marches-de-la-ville"),
         ("LU", "Esch-sur-Alzette", "Marché hebdomadaire d'Esch-sur-Alzette", "Place de l'Hôtel de Ville, Esch-sur-Alzette", "farmers", 1, "07:30 – 13:00", "esch.lu", "https://agenda.esch.lu/"),
         ("LU", "Esch-sur-Alzette", "Marché hebdomadaire d'Esch-sur-Alzette", "Place de l'Hôtel de Ville, Esch-sur-Alzette", "farmers", 4, "07:30 – 13:00", "esch.lu", "https://agenda.esch.lu/"),
         ("LU", "Dudelange", "Marché hebdomadaire de Dudelange", "Place de l'Hôtel de Ville, Dudelange", "farmers", 3, "08:00 – 12:30", "dudelange.lu", "https://www.dudelange.lu/"),
