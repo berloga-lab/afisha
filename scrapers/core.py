@@ -203,6 +203,9 @@ KNOWN_DOMAINS = {
     "zberatelom.sk", "burzoblsak.sk", "staratrznica.sk", "folklorfest.sk",
     "mapafarem.cz", "stankar.cz", "trhovka.sk", "antikmedia.sk", "citylife.sk", "gopresov.sk", "expocenter.sk",
     "visitbratislava.com", "visitkosice.org", "presov.sk", "banskabystrica.sk", "zilina.sk", "trnava.sk", "nitra.sk",
+    "flohmarkt.at", "trovas.ch", "thevintagemarketguide.com", "pikitup.ch", "fleafind.ch", "flohmarkttermine.ch",
+    "gutesvombauernhof.at", "niederoesterreich.at", "austria.info", "wien.info", "salzburg.info", "innsbruck.info", "graztourismus.at",
+    "baslerwienachtsdorf.ch", "myswitzerland.com", "zuerich.com", "basel.com", "bern.com", "geneve.com", "montreuxnoel.com", "bo-noel.ch",
     "facebook.com", "instagram.com", "youtube.com", "youtu.be", "wikipedia.org",
     "amazon.de", "amazon.nl", "amazon.com", "ebay.de", "kleinanzeigen.de",
     "google.com", "google.de", "google.nl", "goo.gl", "maps.app.goo.gl",
@@ -350,15 +353,19 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
         return tag_cc if tag_cc in COUNTRY_CONFIG else ""
     plz_raw = str(tags.get("addr:postcode", "")).strip().upper()
     web_raw = str(tags.get("website") or tags.get("contact:website") or "").lower()
-    # Отсекаем явные соседние страны, которые ещё не подключены (PL, HU, AT, UA)
+    # Отсекаем явные соседние страны, которые ещё не подключены (PL, HU, UA)
     if re.fullmatch(r"\d{2}-\d{3}", plz_raw):
         return ""
-    if re.search(r"\.(?:pl|hu|at|ua)(?:/|$)", web_raw):
+    if re.search(r"\.(?:pl|hu|ua)(?:/|$)", web_raw):
         return ""
     if re.fullmatch(r"\d{4}\s?[A-Z]{2}", plz_raw):
         return "NL"
     if plz_raw.startswith("L-"):
         return "LU"
+    if plz_raw.startswith(("A-", "AT-")):
+        return "AT" if "AT" in COUNTRY_CONFIG else ""
+    if plz_raw.startswith("CH-"):
+        return "CH" if "CH" in COUNTRY_CONFIG else ""
     if re.search(r"\.nl(?:/|$)", web_raw):
         return "NL"
     if re.search(r"\.lu(?:/|$)", web_raw):
@@ -369,13 +376,17 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
         return "CZ"
     if re.search(r"\.sk(?:/|$)", web_raw):
         return "SK"
+    if re.search(r"\.at(?:/|$)", web_raw):
+        return "AT" if "AT" in COUNTRY_CONFIG else ""
+    if re.search(r"\.ch(?:/|$)", web_raw):
+        return "CH" if "CH" in COUNTRY_CONFIG else ""
     if re.search(r"\.de(?:/|$)", web_raw):
         return "DE"
     # Саксонские индексы (01xxx–09xxx западнее 16.5° в.д.) — Германия, а не Чехия
     if re.fullmatch(r"0\d{4}", plz_raw) and lng < 16.5:
         return "DE"
-    poly_order = [c for c in ("LU", "BE", "NL", "CZ", "SK") if c in _COUNTRY_POLYGONS] + [
-        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CZ", "SK")
+    poly_order = [c for c in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK") if c in _COUNTRY_POLYGONS] + [
+        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK")
     ]
     for cc_poly in poly_order:
         if _point_in_poly(lat, lng, _COUNTRY_POLYGONS[cc_poly]):
@@ -498,6 +509,7 @@ CHRISTMAS_KEYWORDS = (
     "vánoc", "vanoc", "vánočn", "vanocn", "vianoc", "vianočn", "vianocn",
     "adventní", "adventni", "adventné", "adventne",
     "mikulášsk", "mikulassk", "svařák", "punč",
+    "wienachtsdorf", "wiehnachtsmärt", "christkindlimärt", "chlausmärt", "adventmarkt", "märlimarkt", "noël au quai", "bô noël",
     "christmas", "x-mas", "xmas", "рождествен", "новогодн",
 )
 
@@ -542,6 +554,7 @@ FLOHMARKT_KEYWORDS = (
     "bleší", "blesi", "blešák", "blesak", "blší", "blsi", "blšák", "blsak", "burzoblšák", "burzoblsak",
     "starožitnosti", "starozitnosti", "starožitnícke", "starozitnicke", "starožitností",
     "burza", "burzy", "sběratel", "sberatel", "zberateľ", "zberatel", "prodej z kufru", "všehotrhy",
+    "flohmi", "flohmärt", "flohmäärt", "brocki", "mercatino", "mercatini", "trödlermarkt", "pfarrflohmarkt",
     "výměnná schůzka", "antiktrhy", "antik trhy", "bazárek", "bazár", "bazar",
 )
 
@@ -555,6 +568,7 @@ STRICT_FLOH_TITLE_WORDS = (
     "kledingbeurs", "carbootsale", "bazaar", "ij-hallen",
     "vide-grenier", "vide-greniers", "vide grenier", "vide-dressing", "marché aux puces", "marche aux puces", "floumaart",
     "bleší", "blesi", "blešák", "blesak", "blší", "blsi", "blšák", "blsak", "burzoblšák", "burzoblsak",
+    "flohmi", "flohmärt", "mercatino", "trödlermarkt", "pfarrflohmarkt",
     "starožitnosti", "starozitnosti", "starožitnícke", "burza", "sběratel", "zberateľ", "prodej z kufru",
 )
 
@@ -721,9 +735,14 @@ JUNK_BETEP_RE = re.compile(
 )
 
 GERMAN_MONTHS = {
-    "januar": 1, "februar": 2, "märz": 3, "maerz": 3, "april": 4,
+    "januar": 1, "jänner": 1, "jaenner": 1, "jän": 1, "jaen": 1,
+    "februar": 2, "märz": 3, "maerz": 3, "april": 4,
     "mai": 5, "juni": 6, "juli": 7, "august": 8,
     "september": 9, "oktober": 10, "november": 11, "dezember": 12,
+    # Итальянские названия месяцев (Тичино / CH)
+    "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4,
+    "maggio": 5, "giugno": 6, "luglio": 7, "agosto": 8,
+    "settembre": 9, "ottobre": 10, "dicembre": 12,
     # Нидерландские названия и сокращения месяцев
     "januari": 1, "jan": 1,
     "februari": 2, "feb": 2,
@@ -1731,6 +1750,8 @@ def extract_real_url(href: str) -> str:
 
 
 SEED_CRAWL_PAGES = [
+    ("AT", "https://www.flohmarkt.at/flohmaerkte/wien"),
+    ("CH", "https://trovas.ch/?title=flohmarkttermine"),
     ("CZ", "https://www.antikport.cz/kalendar/"),
     ("CZ", "https://ceskotvori.cz/akce"),
     ("CZ", "https://www.hobbyvystaviste.cz/inpage/sberatelske-burzy-blesi-trhy-795/"),
