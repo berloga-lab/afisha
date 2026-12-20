@@ -206,6 +206,7 @@ KNOWN_DOMAINS = {
     "flohmarkt.at", "trovas.ch", "thevintagemarketguide.com", "pikitup.ch", "fleafind.ch", "flohmarkttermine.ch",
     "gutesvombauernhof.at", "niederoesterreich.at", "austria.info", "wien.info", "salzburg.info", "innsbruck.info", "graztourismus.at",
     "baslerwienachtsdorf.ch", "myswitzerland.com", "zuerich.com", "basel.com", "bern.com", "geneve.com", "montreuxnoel.com", "bo-noel.ch",
+    "vide-greniers.org", "jds.fr", "noel.alsace", "marches-de-noel.org", "paris.fr", "strasbourg.eu", "tourisme-colmar.com", "tourisme-metz.com", "destination-nancy.com", "reims-tourisme.com", "lilletourism.com", "lyon-france.com", "annecy-ville.fr", "bordeaux-tourisme.com", "toulouse-tourisme.com", "marseille-tourisme.com", "nicetourisme.com", "levoyageanantes.fr", "tourisme-rennes.com", "dijon.fr", "rouen.fr", "tours-tourisme.fr", "montbeliard.fr", "arras.fr", "amiens-tourisme.com",
     "facebook.com", "instagram.com", "youtube.com", "youtu.be", "wikipedia.org",
     "amazon.de", "amazon.nl", "amazon.com", "ebay.de", "kleinanzeigen.de",
     "google.com", "google.de", "google.nl", "goo.gl", "maps.app.goo.gl",
@@ -281,6 +282,8 @@ _BARE_AGGREGATOR_HOSTS = {
     "rommelmarkten.be",
     "quefaire.be",
     "rodi.nl",
+    "vide-greniers.org",
+    "brocabrac.fr",
     "bartsboekje.com",
     "yourlittleblackbook.me",
 }
@@ -366,6 +369,8 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
         return "AT" if "AT" in COUNTRY_CONFIG else ""
     if plz_raw.startswith("CH-"):
         return "CH" if "CH" in COUNTRY_CONFIG else ""
+    if plz_raw.startswith(("F-", "FR-")):
+        return "FR" if "FR" in COUNTRY_CONFIG else ""
     if re.search(r"\.nl(?:/|$)", web_raw):
         return "NL"
     if re.search(r"\.lu(?:/|$)", web_raw):
@@ -380,13 +385,15 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
         return "AT" if "AT" in COUNTRY_CONFIG else ""
     if re.search(r"\.ch(?:/|$)", web_raw):
         return "CH" if "CH" in COUNTRY_CONFIG else ""
+    if re.search(r"\.fr(?:/|$)", web_raw):
+        return "FR" if "FR" in COUNTRY_CONFIG else ""
     if re.search(r"\.de(?:/|$)", web_raw):
         return "DE"
     # Саксонские индексы (01xxx–09xxx западнее 16.5° в.д.) — Германия, а не Чехия
     if re.fullmatch(r"0\d{4}", plz_raw) and lng < 16.5:
         return "DE"
-    poly_order = [c for c in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK") if c in _COUNTRY_POLYGONS] + [
-        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK")
+    poly_order = [c for c in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "FR") if c in _COUNTRY_POLYGONS] + [
+        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "FR")
     ]
     for cc_poly in poly_order:
         if _point_in_poly(lat, lng, _COUNTRY_POLYGONS[cc_poly]):
@@ -1140,7 +1147,7 @@ _DE_CITY_LOWER = {
     "am", "an", "im", "in", "ob", "bei", "vor", "vorm", "der", "die", "den",
     "dem", "des", "und", "unter", "über", "auf", "von", "vom", "zum", "zur",
     "a.d.", "i.d.", "v.d.", "b.",
-    "de", "du", "le", "la", "les", "sur", "aux", "en",
+    "de", "du", "des", "le", "la", "les", "lès", "sur", "sous", "aux", "au", "en", "et",
 }
 
 
@@ -1751,6 +1758,8 @@ def extract_real_url(href: str) -> str:
 
 
 SEED_CRAWL_PAGES = [
+    ("FR", "https://brocabrac.fr/67/"),
+    ("FR", "https://vide-greniers.org/67-Bas-Rhin"),
     ("AT", "https://www.flohmarkt.at/flohmaerkte/wien"),
     ("AT", "https://www.flohmarkt.at/flohmaerkte/steiermark"),
     ("CH", "https://www.fleafind.ch/de/flohmarkt-kalender-schweiz"),
@@ -2399,6 +2408,7 @@ _XMAS_SPOT_STOPWORDS = {
     "jahre", "jahren", "weihnachtliches", "weihnachtlicher", "weihnachtliche",
     "traditionelle", "traditioneller", "traditionelles", "ältester", "älteste",
     "special", "crefelder", "leidse", "eislaufbahn", "eisbahn",
+    "marché", "marche", "marchés", "marches", "noël", "noel", "village", "chalets", "féerie", "hiver", "alsace",
 }
 
 
@@ -2415,6 +2425,9 @@ def _canonical_xmas_city(ev: dict) -> str:
         return BE_CITY_CANONICAL.get(city.lower(), city)
     if country == "LU":
         return LU_CITY_CANONICAL.get(city.lower(), city)
+    if country in ("FR", "AT", "CH", "CZ", "SK"):
+        c_map = COUNTRY_CONFIG.get(country, {}).get("canonical_cities") or {}
+        return c_map.get(city.lower(), city)
 
     if " - " in city:
         base = city.split(" - ", 1)[0].strip()
@@ -3759,7 +3772,7 @@ def _nearest_city_for_coords(lat: float, lng: float, country: str) -> str:
         return ""
     if country == "NL":
         return NL_CANONICAL_CITY_CASE.get(best_name, best_name.title())
-    if country in ("DE", "AT", "CH"):
+    if country in ("DE", "AT", "CH", "FR"):
         canon_map = COUNTRY_CONFIG.get(country, {}).get("canonical_cities") or {}
         return canon_map.get(best_name, _format_de_city_name(best_name))
     canon_map = COUNTRY_CONFIG.get(country, {}).get("canonical_cities") or {}
@@ -3993,10 +4006,11 @@ def fetch_overpass_weekly_markets(
                 city = clean_be_city(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
             elif cc == "LU":
                 city = clean_lu_city(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
-            elif cc in ("AT", "CH"):
+            elif cc in ("AT", "CH", "FR"):
                 if raw_city:
                     c_map = COUNTRY_CONFIG.get(cc, {}).get("canonical_cities") or {}
                     c_tmp = re.sub(r"\s+\d{1,2}$", "", raw_city).strip(" ,.-|/:;")
+                    c_tmp = re.sub(r"\s+(?:cedex|arrondissement).*$", "", c_tmp, flags=re.I).strip(" ,.-|/:;")
                     city = c_map.get(c_tmp.lower(), _format_de_city_name(c_tmp[:38]))
                 else:
                     city = _nearest_city_for_coords(lat, lng, cc)
