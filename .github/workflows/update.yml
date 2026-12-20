@@ -17,9 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
@@ -37,6 +37,9 @@ jobs:
           fi
           if [ -f discovered_sources.json ]; then
             cp discovered_sources.json /tmp/prev_discovered_sources.json
+          fi
+          if [ -f stats_history.json ]; then
+            cp stats_history.json /tmp/prev_stats_history.json
           fi
 
       - name: Run scraper
@@ -65,7 +68,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          DISC_ARGS="--discovered discovered_sources.json"
+          DISC_ARGS="--discovered discovered_sources.json --history stats_history.json"
           if [ -f /tmp/prev_discovered_sources.json ]; then
             DISC_ARGS="$DISC_ARGS --prev-discovered /tmp/prev_discovered_sources.json"
           fi
@@ -89,7 +92,7 @@ jobs:
           if [ -d data ]; then
             git add data
           fi
-          for f in geo_cache.json discovered_sources.json osm_markets_cache.json; do
+          for f in geo_cache.json discovered_sources.json osm_markets_cache.json stats_history.json; do
             if [ -f "$f" ]; then
               git add "$f"
             fi
