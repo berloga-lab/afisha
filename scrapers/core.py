@@ -77,6 +77,29 @@ HEADERS = {
 }
 
 _THREAD_LOCAL = threading.local()
+_HOST_RATE_LOCK = threading.Lock()
+_HOST_LAST_REQ: dict[str, float] = {}
+# Минимальный интервал между запросами к одному хосту (общий для всех потоков),
+# чтобы многопоточный обход не вызывал HTTP 429 Too Many Requests.
+_HOST_MIN_INTERVAL = {
+    "meine-flohmarkt-termine.de": 0.65,
+    "marktcom.de": 0.25,
+    "krencky24.de": 0.25,
+}
+
+
+def _throttle_host(url: str) -> None:
+    host = urlparse(url).netloc.lower().removeprefix("www.")
+    min_gap = _HOST_MIN_INTERVAL.get(host, 0.0)
+    if min_gap <= 0:
+        return
+    with _HOST_RATE_LOCK:
+        now = time.monotonic()
+        wait = min_gap - (now - _HOST_LAST_REQ.get(host, 0.0))
+        if wait > 0:
+            time.sleep(wait)
+            now = time.monotonic()
+        _HOST_LAST_REQ[host] = now
 
 
 def get_http_session() -> requests.Session:
@@ -91,9 +114,29 @@ def get_http_session() -> requests.Session:
     return sess
 
 
-def http_get(url: str, timeout: int = 18, headers: dict = None, params: dict = None):
+def http_get(url: str, timeout: int = 18, headers: dict = None, params: dict = None, retries: int = 2):
     sess = get_http_session()
-    resp = sess.get(url, headers=headers, params=params, timeout=timeout)
+    resp = None
+    for attempt in range(retries + 1):
+        _throttle_host(url)
+        cur_timeout = timeout + (7 if attempt > 0 else 0)
+        try:
+            resp = sess.get(url, headers=headers, params=params, timeout=cur_timeout)
+        except requests.exceptions.Timeout:
+            if attempt < 1:
+                time.sleep(1.5)
+                continue
+            raise
+        if resp.status_code in (429, 502, 503, 504) and attempt < retries:
+            retry_after = (resp.headers.get("Retry-After") or "").strip()
+            if retry_after.isdigit():
+                sleep_s = max(1.0, min(8.0, float(retry_after)))
+            else:
+                sleep_s = 2.5 * (attempt + 1)
+            time.sleep(sleep_s)
+            continue
+        break
+
     ctype = (resp.headers.get("Content-Type") or "").lower()
     if (
         ("text/" in ctype or "html" in ctype or "xml" in ctype or not ctype)
@@ -154,7 +197,7 @@ KNOWN_DOMAINS = {
     "rommelmarkten.be", "rommelmarkt.be", "brocantes.be", "brocabrac.fr", "quefaire.be", "uitinvlaanderen.be",
     "plaisirsdhiver.be", "visitantwerpen.be", "gentsewinterfeesten.be", "visitbruges.be", "villagedenoel.be",
     "winterland.be", "leuvensekerstmarkt.be", "visitoostende.be", "namur.be", "durbuy.be", "visitmons.be", "charleroi.be",
-    "vdl.lu", "visitluxembourg.com", "esch.lu", "differdange.lu",
+    "vdl.lu", "visitluxembourg.com", "esch.lu", "differdange.lu", "sitraka.lu",
     "antikport.cz", "ceskotvori.cz", "hobbyvystaviste.cz", "burzavhradci.cz", "blesitrhy.cz", "antiktrhy.cz",
     "farmarsketrziste.cz", "trhyjirak.cz", "kudyznudy.cz", "prague.eu", "brnenskevanoce.cz", "brno.cz",
     "zberatelom.sk", "burzoblsak.sk", "staratrznica.sk", "folklorfest.sk",
