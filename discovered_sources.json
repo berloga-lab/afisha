@@ -1,5 +1,48 @@
 {
-  "updated_at": "2026-12-20 17:40 CET",
-  "note": "Новые сайты с ярмарками и барахолками (DE/NL/BE/LU/CZ/SK), найденные автоматически",
-  "candidates": []
+  "updated_at": "2026-12-20 19:33 CET",
+  "note": "Новые сайты с ярмарками и барахолками (Европа), найденные автоматически",
+  "candidates": [
+    {
+      "domain": "voorjaarsmarkten.nl",
+      "country": "NL",
+      "url": "https://voorjaarsmarkten.nl/",
+      "page_title": "Voorjaarsmarkten en vrijmarkten | Voorjaarsmarkten",
+      "future_dates_found": 80,
+      "recurring_hints_found": 0,
+      "season_hints_found": 0,
+      "plz_addresses_found": 80,
+      "query": "seed:www.rommelmarkten.nl",
+      "first_seen": "2026-12-20",
+      "last_checked": "2026-12-20",
+      "status": "ready_to_add"
+    },
+    {
+      "domain": "muntenmarkt.nl",
+      "country": "NL",
+      "url": "https://muntenmarkt.nl/",
+      "page_title": "De agenda voor munten en postzegels | Muntenmarkt",
+      "future_dates_found": 80,
+      "recurring_hints_found": 0,
+      "season_hints_found": 0,
+      "plz_addresses_found": 79,
+      "query": "seed:www.rommelmarkten.nl",
+      "first_seen": "2026-12-20",
+      "last_checked": "2026-12-20",
+      "status": "ready_to_add"
+    },
+    {
+      "domain": "nedelni-trhy.cz",
+      "country": "CZ",
+      "url": "http://www.nedelni-trhy.cz/",
+      "page_title": "Nedělní trhy severu Čech",
+      "future_dates_found": 0,
+      "recurring_hints_found": 1,
+      "season_hints_found": 0,
+      "plz_addresses_found": 2,
+      "query": "seed:www.hobbyvystaviste.cz",
+      "first_seen": "2026-12-20",
+      "last_checked": "2026-12-20",
+      "status": "ready_to_add"
+    }
+  ]
 }

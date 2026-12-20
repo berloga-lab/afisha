@@ -9490,5 +9490,546 @@
   "st|AT|mauttorpromenade 7|5400|hallein": [
     47.6848,
     13.09348
+  ],
+  "st|DE|rathausplatz 2|27749|delmenhorst": [
+    53.04836,
+    8.6285
+  ],
+  "st|AT|bergheim fischachstraße 39|5101|bergheim": [
+    47.84865,
+    13.0301
+  ],
+  "st|AT|seekirchen wallerseestraße 57|5201|seekirchen am wallersee": [
+    47.89764,
+    13.12485
+  ],
+  "st|AT|kleßheim mielestraße 1|5071|wals-siezenheim": null,
+  "st|AT|kleingmainersaal morzgerstraße 27|5020|salzburg": null,
+  "st|AT|lamprechtshausen schulstraße 1a|5112|lamprechtshausen": null,
+  "st|AT|center andechsstraße 85|6020|innsbruck": [
+    47.26487,
+    11.42743
+  ],
+  "st|AT|untere gänsbachgasse 9|6370|kitzbühel": [
+    47.44844,
+    12.3905
+  ],
+  "st|AT|innsbruck zeughausgasse 1|6020|innsbruck": [
+    47.27011,
+    11.40727
+  ],
+  "st|AT|radetzkystraße 47|6020|innsbruck": [
+    47.27058,
+    11.42425
+  ],
+  "st|AT|klagenfurt völkermarkterstraße 274|9020|klagenfurt": null,
+  "st|AT|villach moritschstraße 2|9500|villach": [
+    46.6119,
+    13.84735
+  ],
+  "st|AT|am wörthersee siriusstraße 18|9020|klagenfurt": null,
+  "st|AT|bludenz pulverturmstraße 6|6700|bludenz": null,
+  "st|AT|feldkirch bürgergasse 3|6800|feldkirch": null,
+  "st|AT|schlins burgweg 6|6824|schlins": null,
+  "st|AT|dornbirn hatlerstraße 7|6850|dornbirn": null,
+  "st|AT|schlins burgweg 8|6824|schlins": null,
+  "st|AT|reichenfeldgasse 10|6800|feldkirch": [
+    47.23453,
+    9.59443
+  ],
+  "st|AT|schweiz bergstraße 31b|8890|flums in": null,
+  "st|AT|wienerbergstraße 27a|1100|wien": [
+    48.16938,
+    16.34696
+  ],
+  "st|AT|landwehrstraße 6|1110|wien": [
+    48.16896,
+    16.47279
+  ],
+  "st|AT|hietzinger hauptstrasse 22|1130|wien": [
+    48.18676,
+    16.30063
+  ],
+  "st|AT|angererstrasse 14|1210|wien": [
+    48.25863,
+    16.40185
+  ],
+  "st|AT|gewerbeparkstrasse 4|1220|wien": [
+    48.24712,
+    16.46313
+  ],
+  "st|AT|gewerbeparkstrasse 13|1220|wien": [
+    48.24511,
+    16.46297
+  ],
+  "st|AT|autokinostrasse 2|2301|groß-enzersdorf": [
+    48.20375,
+    16.53919
+  ],
+  "st|AT|schärf-straße 5|3100|st. pölten": [
+    48.22324,
+    15.63848
+  ],
+  "st|AT|industriestraße 1|3200|ober-grafendorf": [
+    48.14381,
+    15.54508
+  ],
+  "st|AT|rathausplatz 25|3400|klosterneuburg": [
+    48.30494,
+    16.32637
+  ],
+  "FR|67600|baldenheim": [
+    48.23822,
+    7.53809
+  ],
+  "FR|67250|soultz-sous-forêts": [
+    48.95406,
+    7.8613
+  ],
+  "FR|67000|chiner dans le bas-rhin": null,
+  "FR|68140|munster": [
+    48.03965,
+    7.13235
+  ],
+  "FR|68320|muntzenheim": [
+    48.10088,
+    7.49267
+  ],
+  "FR|68230|turckheim": [
+    48.08641,
+    7.27815
+  ],
+  "FR|68000|chiner dans le haut-rhin": null,
+  "FR|57170|château-salins": [
+    48.82729,
+    6.51501
+  ],
+  "FR|57190|florange": [
+    49.32805,
+    6.12307
+  ],
+  "FR|57970|yutz": [
+    49.35891,
+    6.19473
+  ],
+  "FR|57525|talange": [
+    49.23461,
+    6.1719
+  ],
+  "FR|57790|hattigny": [
+    48.63103,
+    6.96523
+  ],
+  "FR|57970|illange": null,
+  "FR|57380|faulquemont": [
+    49.01647,
+    6.59179
+  ],
+  "FR|57400|dolving": [
+    48.77542,
+    7.02087
+  ],
+  "FR|54190|bréhain-la-ville": [
+    49.45282,
+    5.8956
+  ],
+  "FR|54700|pont-à-mousson": [
+    48.90835,
+    6.05862
+  ],
+  "FR|54980|batilly": [
+    49.17673,
+    5.96963
+  ],
+  "FR|54530|pagny-sur-moselle": [
+    48.98429,
+    5.99133
+  ],
+  "FR|54710|ludres": [
+    48.61326,
+    6.18929
+  ],
+  "FR|51160|aÿ-champagne": [
+    49.0561,
+    4.00563
+  ],
+  "FR|51110|isles-sur-suippe": [
+    49.35486,
+    4.1992
+  ],
+  "FR|51530|mardeuil": [
+    49.05301,
+    3.93089
+  ],
+  "FR|51800|sainte-menehould": [
+    49.09042,
+    4.89676
+  ],
+  "FR|51700|mareuil-le-port": [
+    49.08184,
+    3.74599
+  ],
+  "FR|51360|prunay": [
+    49.19648,
+    4.18286
+  ],
+  "FR|51530|saint-martin-d'ablois": [
+    49.01262,
+    3.86742
+  ],
+  "FR|51520|saint-martin-sur-le-pré": [
+    48.9828,
+    4.361
+  ],
+  "FR|51520|recy": [
+    48.98945,
+    4.31544
+  ],
+  "FR|51500|taissy": [
+    49.21403,
+    4.0937
+  ],
+  "FR|51510|compertrix": [
+    48.93956,
+    4.3467
+  ],
+  "FR|51430|bezannes": [
+    49.23005,
+    3.99013
+  ],
+  "FR|51210|montmirail": [
+    48.86626,
+    3.59447
+  ],
+  "FR|51700|dormans": [
+    49.07457,
+    3.63837
+  ],
+  "FR|51150|ambonnay": [
+    49.07729,
+    4.17239
+  ],
+  "FR|51240|la chaussée-sur-marne": [
+    48.83497,
+    4.51985
+  ],
+  "FR|51000|chiner dans la marne": null,
+  "FR|59129|avesnes-les-aubert": [
+    50.19123,
+    3.3771
+  ],
+  "FR|59630|cappelle-brouck": [
+    50.90186,
+    2.223
+  ],
+  "FR|59540|caudry": [
+    50.12548,
+    3.43199
+  ],
+  "FR|59680|cerfontaine": [
+    50.25988,
+    4.02493
+  ],
+  "FR|59560|comines": [
+    50.74894,
+    3.00645
+  ],
+  "FR|59210|coudekerque-branche": [
+    51.01784,
+    2.3949
+  ],
+  "FR|59187|dechy": [
+    50.35003,
+    3.13028
+  ],
+  "FR|59220|denain": [
+    50.33151,
+    3.40401
+  ],
+  "FR|59282|douchy-les-mines": [
+    50.29224,
+    3.3868
+  ],
+  "FR|59553|esquerchin": [
+    50.38215,
+    3.02421
+  ],
+  "FR|59750|feignies": [
+    50.29497,
+    3.90917
+  ],
+  "FR|59128|flers-en-escrebieux": [
+    50.40147,
+    3.05103
+  ],
+  "FR|59970|fresnes-sur-escaut": [
+    50.43243,
+    3.57563
+  ],
+  "FR|59273|fretin": [
+    50.56565,
+    3.13509
+  ],
+  "FR|59144|gommegnies": null,
+  "FR|59820|gravelines": [
+    50.98912,
+    2.14775
+  ],
+  "FR|59570|la longueville": [
+    50.2871,
+    3.85619
+  ],
+  "FR|59660|merville": [
+    50.6441,
+    2.61301
+  ],
+  "FR|59131|rousies": [
+    50.27151,
+    3.99911
+  ],
+  "FR|59125|trith-saint-léger": [
+    50.33072,
+    3.48588
+  ],
+  "FR|59150|wattrelos": [
+    50.70555,
+    3.2167
+  ],
+  "FR|59000|chiner dans le nord": null,
+  "FR|62120|aire-sur-la-lys": [
+    50.63588,
+    2.36801
+  ],
+  "FR|62510|arques": [
+    50.74086,
+    2.31976
+  ],
+  "FR|62610|balinghem": [
+    50.86066,
+    1.94351
+  ],
+  "FR|62450|bapaume": [
+    50.10528,
+    2.85121
+  ],
+  "FR|62620|barlin": [
+    50.45684,
+    2.61748
+  ],
+  "FR|62700|bruay-la-buissière": [
+    50.48971,
+    2.55229
+  ],
+  "FR|62176|camiers": [
+    50.56414,
+    1.61246
+  ],
+  "FR|62220|carvin": [
+    50.4894,
+    2.94866
+  ],
+  "FR|62260|cauchy-à-la-tour": null,
+  "FR|62320|drocourt": [
+    50.3969,
+    2.92704
+  ],
+  "FR|62141|évin-malmaison": [
+    50.43507,
+    3.03035
+  ],
+  "FR|62110|hénin-beaumont": [
+    50.40926,
+    2.95922
+  ],
+  "FR|62128|hénin-sur-cojeul": null,
+  "FR|62480|le portel": [
+    50.71116,
+    1.57555
+  ],
+  "FR|62790|leforest": [
+    50.4401,
+    3.05845
+  ],
+  "FR|62800|liévin": [
+    50.42429,
+    2.77284
+  ],
+  "FR|62190|lillers": [
+    50.56299,
+    2.47811
+  ],
+  "FR|62540|marles-les-mines": [
+    50.50679,
+    2.50217
+  ],
+  "FR|62152|neufchâtel-hardelot": [
+    50.61829,
+    1.6257
+  ],
+  "FR|62290|nœux-les-mines": [
+    50.47493,
+    2.66273
+  ],
+  "FR|62215|oye-plage": [
+    50.98218,
+    2.03974
+  ],
+  "FR|62880|pont-à-vendin": null,
+  "FR|62980|vermelles": [
+    50.48753,
+    2.75174
+  ],
+  "FR|62930|wimereux": [
+    50.78008,
+    1.6145
+  ],
+  "FR|62410|wingles": [
+    50.48807,
+    2.84708
+  ],
+  "FR|78200|mantes-la-jolie": [
+    48.96585,
+    1.64701
+  ],
+  "FR|78160|marly-le-roi": [
+    48.865,
+    2.09142
+  ],
+  "FR|78410|aubergenville": [
+    48.95854,
+    1.84584
+  ],
+  "FR|78570|andrésy": [
+    48.97968,
+    2.04393
+  ],
+  "FR|78660|ablis": [
+    48.51953,
+    1.84066
+  ],
+  "FR|78520|follainville-dennemont": [
+    49.01899,
+    1.69289
+  ],
+  "FR|78980|bréval": [
+    48.94475,
+    1.53318
+  ],
+  "FR|78930|guerville": [
+    48.93935,
+    1.72743
+  ],
+  "FR|78400|chatou": [
+    48.89638,
+    2.15356
+  ],
+  "FR|78114|magny-les-hameaux": [
+    48.74102,
+    2.05214
+  ],
+  "FR|92350|le plessis-robinson": [
+    48.78025,
+    2.25979
+  ],
+  "FR|92320|châtillon": [
+    48.80364,
+    2.28835
+  ],
+  "FR|93150|le blanc-mesnil": [
+    48.93953,
+    2.46102
+  ],
+  "FR|93190|livry-gargan": [
+    48.91998,
+    2.53557
+  ],
+  "FR|93370|montfermeil": [
+    48.89805,
+    2.56656
+  ],
+  "FR|93340|le raincy": [
+    48.89676,
+    2.51955
+  ],
+  "FR|93700|drancy": [
+    48.92346,
+    2.44455
+  ],
+  "FR|93330|neuilly-sur-marne": [
+    48.86276,
+    2.54
+  ],
+  "FR|93250|villemomble": [
+    48.8846,
+    2.50925
+  ],
+  "FR|93470|coubron": [
+    48.91765,
+    2.57633
+  ],
+  "FR|93270|sevran": [
+    48.93871,
+    2.53065
+  ],
+  "FR|93320|les pavillons-sous-bois": [
+    48.90832,
+    2.50334
+  ],
+  "FR|93220|gagny": [
+    48.88174,
+    2.5457
+  ],
+  "FR|94160|saint-mandé": [
+    48.84092,
+    2.41885
+  ],
+  "FR|94550|chevilly-larue": [
+    48.76691,
+    2.35294
+  ],
+  "FR|94150|rungis": [
+    48.74969,
+    2.35257
+  ],
+  "FR|94370|sucy-en-brie": [
+    48.76568,
+    2.53315
+  ],
+  "FR|94000|chiner dans le val-de-marne": null,
+  "FR|69420|condrieu": [
+    45.46243,
+    4.76762
+  ],
+  "FR|69480|morancé": null,
+  "FR|69610|haute-rivoire": null,
+  "FR|69720|saint-bonnet-de-mure": [
+    45.70223,
+    5.02239
+  ],
+  "FR|69560|saint-romain-en-gal": [
+    45.52967,
+    4.83047
+  ],
+  "FR|69620|bagnols": [
+    45.49871,
+    2.63195
+  ],
+  "FR|69000|chiner dans le rhône": null,
+  "FR|74390|châtel": [
+    46.24888,
+    6.81691
+  ],
+  "FR|74000|chiner en haute-savoie": null,
+  "FR|38300|bourgoin-jallieu": [
+    45.58487,
+    5.274
+  ],
+  "FR|38690|châbons": [
+    45.44308,
+    5.40178
+  ],
+  "FR|38350|la mure": [
+    44.90384,
+    5.7872
   ]
 }
