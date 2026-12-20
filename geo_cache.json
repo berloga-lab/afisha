@@ -9421,5 +9421,74 @@
   "CH|6023|rothenburg": [
     47.09813,
     8.26803
+  ],
+  "DE|08228|rodewisch": [
+    50.53626,
+    12.41848
+  ],
+  "st|DE|gutenbergstrasse 7|24558|henstedt": [
+    53.80143,
+    9.98183
+  ],
+  "st|DE|gärtnerstrasse 150|25469|halstenbek": [
+    53.62844,
+    9.86698
+  ],
+  "st|DE|brambauerstraße 277|44536|lünen": [
+    51.59964,
+    7.45378
+  ],
+  "st|DE|domplatz 15|48143|münster": [
+    51.9626,
+    7.62559
+  ],
+  "st|DE|nordstraße 3|82383|hohenpeißenberg": [
+    47.80593,
+    10.9971
+  ],
+  "DE|94405|landau a.d.isar": [
+    48.65808,
+    12.71574
+  ],
+  "st|AT|hollabrunn aumühlgasse 10||hollabrunn": null,
+  "st|AT|obergrafendorf industriestraße 1|3200|ober-grafendorf": null,
+  "AT|3153|eschenau steubach": null,
+  "st|AT|harland endergasse 13|3104|st. pölten": null,
+  "st|AT|kottingbrunn handelsweg 10|2542|kottingbrunn handelsweg": null,
+  "st|AT|altlengbach hinterbergstraße 4|3033|altlengbach hinterbergstraße": null,
+  "st|AT|gaming ötscherlandstraße 48|3292|gaming ötscherlandstraße": null,
+  "st|AT|ansfelden ikeaplatz 4|4053|ansfelden": null,
+  "st|AT|wels messeplatz 1|4600|wels": null,
+  "st|AT|museumsplatz 1|4662|steyrermühl": null,
+  "st|AT|garsten sandstraße 8|4451|garsten": null,
+  "st|AT|untergrünburg uferstraße 14|4594|untergrünburg": null,
+  "st|AT|mauerkirchen spitzgasse 28|5270|mauerkirchen": null,
+  "st|AT|am innbach erlenweg 2|4633|kematen am innbach erlenweg": null,
+  "st|AT|pasching industriepark 20|4061|pasching": null,
+  "st|AT|hafnerstraße 4|4470|enns": [
+    48.21817,
+    14.47651
+  ],
+  "st|AT|regau schörflingerstraße 14|4844|regau schörflingerstraße": null,
+  "st|AT|alte poststraße 470|8055|graz": [
+    47.03104,
+    15.43043
+  ],
+  "st|AT|lieboch kinoplatz 1|8501|lieboch kinoplatz": [
+    46.95685,
+    15.34753
+  ],
+  "st|AT|knittelfeld kärntnerstraße 71|8720|knittelfeld": null,
+  "st|AT|lebring grazerstraße 2|8403|lebring grazerstraße": null,
+  "st|AT|rottenmann hauptstraße 93a|8786|rottenmann hauptstraße": null,
+  "st|AT|gleisdorf neugasse 111|8200|gleisdorf": null,
+  "st|AT|kitzladen föhrenstraße 55|7410|loipersdorf / kitzladen föhrenstraße": null,
+  "st|AT|münchner bundesstraße 116|5020|salzburg": [
+    47.82961,
+    13.00399
+  ],
+  "st|AT|mauttorpromenade 7|5400|hallein": [
+    47.6848,
+    13.09348
   ]
 }
