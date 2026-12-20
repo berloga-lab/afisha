@@ -9189,5 +9189,237 @@
   "BE|6210|les bons villers": [
     50.53342,
     4.44044
+  ],
+  "st|DE|baumgarten 2|48565|burgsteinfurt": [
+    52.14395,
+    7.33725
+  ],
+  "st|DE|espenpark 30|90559|burgthann": [
+    49.31698,
+    11.3406
+  ],
+  "st|AT|wien wienerbergstraße 27|1100|wien": null,
+  "st|AT|wien landwehrstraße 6|1110|wien": null,
+  "st|AT|hietzinger hauptstraße 22|1130|wien": [
+    48.18718,
+    16.30036
+  ],
+  "st|AT|enzersdorf autokinostraße 2|1220|groß-enzersdorf": null,
+  "st|AT|olympiaplatz 2|1020|wien": [
+    48.20952,
+    16.42298
+  ],
+  "st|AT|wien gewerbeparkstraße 4|1220|wien": null,
+  "st|AT|wien gewerbeparkstraße 13|1220|wien": null,
+  "st|AT|gewerbeparkstraße 10|1220|wien": [
+    48.24585,
+    16.46215
+  ],
+  "st|AT|gewerbeparkstraße 12|1220|wien": [
+    48.2454,
+    16.46152
+  ],
+  "st|AT|wien spengergasse 24|1050|wien": null,
+  "st|AT|simmeringer hauptstraße 343|1110|wien": [
+    48.15469,
+    16.44327
+  ],
+  "st|AT|liesing terramaregasse 17|1230|wien": null,
+  "st|AT|wien neulinggasse 10|1030|wien": null,
+  "st|AT|wien mommsengasse 19|1040|wien": null,
+  "st|AT|hanna arendtplatz 2|1220|wien": null,
+  "st|AT|wien geblergasse 44|1170|wien": null,
+  "st|AT|wien hormayrgasse 32|1170|wien": null,
+  "st|AT|wien margaretenstraße 38|1040|wien": null,
+  "st|AT|wien nikolsdorfergasse 3|1050|wien": null,
+  "st|AT|wien rotenlöwengasse 11|1090|wien": null,
+  "st|AT|wien bürgerspitalgasse 4|1060|wien": null,
+  "st|AT|klosterneuburg rathausplatz 25|3400|klosterneuburg": null,
+  "st|AT|edisongasse 3|2130|mistelbach": [
+    48.56273,
+    16.57934
+  ],
+  "st|AT|pölten wienerstraße 57|3100|st. pölten": null,
+  "st|AT|tulln hauptplatz 12|3430|tulln an der donau": null,
+  "AT|3485|grunddorf": [
+    48.4108,
+    15.72202
+  ],
+  "st|AT|thaya thayapark 37|2136|laa / thaya thayapark": null,
+  "AT|2136|laa": [
+    48.72507,
+    16.40141
+  ],
+  "st|AT|untere bachgasse 9|2340|mödling": [
+    48.08552,
+    16.2994
+  ],
+  "st|AT|wöllersdorf industriestraße 7|2752|wöllersdorf industriestraße": null,
+  "AT|2752|wöllersdorf industriestraße": null,
+  "AT|2641|schottwien schottwien": [
+    47.64276,
+    15.86342
+  ],
+  "AT|2542|kottingbrunn handelsweg": null,
+  "AT|3033|altlengbach hinterbergstraße": null,
+  "AT|3292|gaming ötscherlandstraße": null,
+  "AT|3003|gablitz lintnerplatz": null,
+  "AT|2512|tribuswinkel kirchenplatz": null,
+  "AT|4633|kematen am innbach erlenweg": null,
+  "AT|4844|regau schörflingerstraße": null,
+  "AT|8472|vogau": [
+    46.72061,
+    15.62723
+  ],
+  "AT|8501|lieboch kinoplatz": null,
+  "AT|8403|lebring grazerstraße": null,
+  "AT|8786|rottenmann hauptstraße": null,
+  "AT|7410|loipersdorf": [
+    47.33682,
+    16.0709
+  ],
+  "AT|6176|völs cytastraße": [
+    47.25617,
+    11.32589
+  ],
+  "AT|8890|flums in": null,
+  "AT|7033|pöttsching ödenburgerstr": null,
+  "AT|3100|st.pölten": [
+    48.19805,
+    15.62679
+  ],
+  "AT|8501|lieboch": [
+    46.97557,
+    15.33372
+  ],
+  "AT|6176|völs": [
+    47.25231,
+    11.32153
+  ],
+  "AT|2294|schloßhof": [
+    48.21223,
+    16.93538
+  ],
+  "AT|2651|reichenau an der rax": [
+    47.70765,
+    15.78523
+  ],
+  "AT|2544|leobersdorf": [
+    47.92644,
+    16.20949
+  ],
+  "AT|3423|st.andrä-wördern": [
+    48.33772,
+    16.20349
+  ],
+  "AT|2222|bad pirawarth": [
+    48.44641,
+    16.58961
+  ],
+  "AT|4411|christkindl": [
+    48.03821,
+    14.38776
+  ],
+  "AT|4273|unterweißenbach": [
+    48.45367,
+    14.79423
+  ],
+  "AT|8062|kumberg": [
+    47.16969,
+    15.544
+  ],
+  "AT|8240|friedberg": [
+    47.42932,
+    16.04568
+  ],
+  "AT|8163|fladnitz an der teichalm": [
+    47.30964,
+    15.45672
+  ],
+  "AT|8410|wildon": [
+    46.89101,
+    15.50523
+  ],
+  "AT|8793|trofaiach": [
+    47.45877,
+    14.97607
+  ],
+  "AT|5350|strobl": [
+    47.68602,
+    13.45255
+  ],
+  "AT|5611|großarl": [
+    47.2374,
+    13.2014
+  ],
+  "AT|5340|st. gilgen": [
+    47.77473,
+    13.36941
+  ],
+  "AT|5761|maria alm": [
+    47.41309,
+    12.94673
+  ],
+  "AT|5110|oberndorf": [
+    47.94652,
+    12.93847
+  ],
+  "AT|5612|hüttschlag": [
+    47.14496,
+    13.25792
+  ],
+  "AT|5532|filzmoos": [
+    47.45119,
+    13.51372
+  ],
+  "AT|5412|st. jakob in puch": null,
+  "AT|5082|st. leonhard bei grödig": null,
+  "AT|5323|ebenau": [
+    47.78138,
+    13.17843
+  ],
+  "AT|5582|st. michael im lungau": [
+    47.10645,
+    13.61288
+  ],
+  "AT|6215|achenkirch": [
+    47.52629,
+    11.70716
+  ],
+  "AT|6580|st. anton am arlberg": [
+    47.08234,
+    10.22199
+  ],
+  "AT|6353|going am wilden kaiser": [
+    47.52955,
+    12.3415
+  ],
+  "AT|6521|fließ": [
+    47.12178,
+    10.63743
+  ],
+  "AT|6235|reith": [
+    47.40046,
+    11.89155
+  ],
+  "CH|au": [
+    47.24679,
+    8.64365
+  ],
+  "CH|4552|derendingen": [
+    47.19376,
+    7.58802
+  ],
+  "CH|5013|niedergösgen": [
+    47.3725,
+    7.9896
+  ],
+  "CH|4950|huttwil": [
+    47.11219,
+    7.84921
+  ],
+  "CH|6023|rothenburg": [
+    47.09813,
+    8.26803
   ]
 }
