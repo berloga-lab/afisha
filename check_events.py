@@ -113,6 +113,32 @@ SHARED_URL_ALLOW_PREFIXES = (
     "www.montreuxnoel.com/",
     "bo-noel.ch/",
     "www.myswitzerland.com/",
+    "brocabrac.fr/",
+    "vide-greniers.org/",
+    "www.jds.fr/",
+    "jds.fr/",
+    "www.noel.alsace/",
+    "www.strasbourg.eu/",
+    "www.tourisme-colmar.com/",
+    "www.tourisme-metz.com/",
+    "www.destination-nancy.com/",
+    "www.reims-tourisme.com/",
+    "www.lilletourism.com/",
+    "www.paris.fr/",
+    "www.lyon-france.com/",
+    "www.annecy-ville.fr/",
+    "www.bordeaux-tourisme.com/",
+    "www.toulouse-tourisme.com/",
+    "www.marseille-tourisme.com/",
+    "www.nicetourisme.com/",
+    "www.levoyageanantes.fr/",
+    "www.tourisme-rennes.com/",
+    "www.dijon.fr/",
+    "www.rouen.fr/",
+    "www.tours-tourisme.fr/",
+    "www.montbeliard.fr/",
+    "www.arras.fr/",
+    "www.amiens-tourisme.com/",
 )
 
 BARE_AGGREGATOR_HOSTS = {
@@ -125,6 +151,8 @@ BARE_AGGREGATOR_HOSTS = {
     "rommelmarkten.be",
     "quefaire.be",
     "rodi.nl",
+    "vide-greniers.org",
+    "brocabrac.fr",
 }
 
 SEASONAL_XMAS_SOURCES = {

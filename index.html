@@ -278,6 +278,16 @@
           #530e17 82%,
           #380910 100%);
     }
+    body[data-country="FR"]::before {
+      background: linear-gradient(112deg,
+        #0c1d45 0%,
+        #132a5c 22%,
+        #283a5c 37%,
+        #444957 50%,
+        #53363f 64%,
+        #5f1b27 81%,
+        #49111b 100%);
+    }
 
     /* Матовое стекло: фон страны мягко просвечивает сквозь шапку, панель и карточки */
     .mr-glass-header {
@@ -951,6 +961,7 @@
         countrySK: '🇸🇰 Словакия',
         countryAT: '🇦🇹 Австрия',
         countryCH: '🇨🇭 Швейцария',
+        countryFR: '🇫🇷 Франция',
         periodAll: 'Все даты',
         periodToday: 'Сегодня',
         periodWeekend: 'Эти выходные',
@@ -1054,6 +1065,7 @@
         countrySK: '🇸🇰 Словаччина',
         countryAT: '🇦🇹 Австрія',
         countryCH: '🇨🇭 Швейцарія',
+        countryFR: '🇫🇷 Франція',
         periodAll: 'Всі дати',
         periodToday: 'Сьогодні',
         periodWeekend: 'Ці вихідні',
@@ -1157,6 +1169,7 @@
         countrySK: '🇸🇰 Slowakei',
         countryAT: '🇦🇹 Österreich',
         countryCH: '🇨🇭 Schweiz',
+        countryFR: '🇫🇷 Frankreich',
         periodAll: 'Alle Termine',
         periodToday: 'Heute',
         periodWeekend: 'Dieses WE',
@@ -1260,6 +1273,7 @@
         countrySK: '🇸🇰 Slowakije',
         countryAT: '🇦🇹 Oostenrijk',
         countryCH: '🇨🇭 Zwitserland',
+        countryFR: '🇫🇷 Frankrijk',
         periodAll: 'Alle data',
         periodToday: 'Vandaag',
         periodWeekend: 'Dit weekend',
@@ -1363,6 +1377,7 @@
         countrySK: '🇸🇰 Slovaquie',
         countryAT: '🇦🇹 Autriche',
         countryCH: '🇨🇭 Suisse',
+        countryFR: '🇫🇷 France',
         periodAll: 'Toutes dates',
         periodToday: "Aujourd'hui",
         periodWeekend: 'Ce week-end',
@@ -1466,6 +1481,7 @@
         countrySK: '🇸🇰 Slovakia',
         countryAT: '🇦🇹 Austria',
         countryCH: '🇨🇭 Switzerland',
+        countryFR: '🇫🇷 France',
         periodAll: 'All dates',
         periodToday: 'Today',
         periodWeekend: 'This weekend',
@@ -1569,6 +1585,7 @@
         countrySK: '🇸🇰 Slovensko',
         countryAT: '🇦🇹 Rakousko',
         countryCH: '🇨🇭 Švýcarsko',
+        countryFR: '🇫🇷 Francie',
         periodAll: 'Všechny termíny',
         periodToday: 'Dnes',
         periodWeekend: 'Tento víkend',
@@ -1672,6 +1689,7 @@
         countrySK: '🇸🇰 Slovensko',
         countryAT: '🇦🇹 Rakúsko',
         countryCH: '🇨🇭 Švajčiarsko',
+        countryFR: '🇫🇷 Francúzsko',
         periodAll: 'Všetky termíny',
         periodToday: 'Dnes',
         periodWeekend: 'Tento víkend',
@@ -1921,7 +1939,31 @@
       { name: 'Fribourg', aliases: ['fribourg', 'фрибур'], plz: '1700', lat: 46.8065, lng: 7.1620 },
       { name: 'Aarau', aliases: ['aarau', 'аарау'], plz: '5000', lat: 47.3925, lng: 8.0442 },
       { name: 'Zug', aliases: ['zug', 'цуг'], plz: '6300', lat: 47.1662, lng: 8.5155 },
-      { name: 'Sion', aliases: ['sion', 'sitten', 'сьон'], plz: '1950', lat: 46.2331, lng: 7.3606 }
+      { name: 'Sion', aliases: ['sion', 'sitten', 'сьон'], plz: '1950', lat: 46.2331, lng: 7.3606 },
+      { name: 'Paris', aliases: ['paris', 'париж'], plz: '75001', lat: 48.8566, lng: 2.3522 },
+      { name: 'Strasbourg', aliases: ['strasbourg', 'strassburg', 'straßburg', 'страсбург'], plz: '67000', lat: 48.5734, lng: 7.7521 },
+      { name: 'Colmar', aliases: ['colmar', 'kolmar', 'кольмар'], plz: '68000', lat: 48.0794, lng: 7.3585 },
+      { name: 'Mulhouse', aliases: ['mulhouse', 'mülhausen', 'мюлуз'], plz: '68100', lat: 47.7508, lng: 7.3359 },
+      { name: 'Metz', aliases: ['metz', 'мец', 'метц'], plz: '57000', lat: 49.1193, lng: 6.1757 },
+      { name: 'Nancy', aliases: ['nancy', 'нанси'], plz: '54000', lat: 48.6921, lng: 6.1844 },
+      { name: 'Reims', aliases: ['reims', 'реймс'], plz: '51100', lat: 49.2583, lng: 4.0317 },
+      { name: 'Lille', aliases: ['lille', 'rijsel', 'лилль', 'лілль'], plz: '59000', lat: 50.6292, lng: 3.0573 },
+      { name: 'Lyon', aliases: ['lyon', 'лион', 'ліон'], plz: '69001', lat: 45.7640, lng: 4.8357 },
+      { name: 'Marseille', aliases: ['marseille', 'марсель'], plz: '13001', lat: 43.2965, lng: 5.3698 },
+      { name: 'Nice', aliases: ['nice', 'nizza', 'ницца', 'ніцца'], plz: '06000', lat: 43.7102, lng: 7.2620 },
+      { name: 'Bordeaux', aliases: ['bordeaux', 'бордо'], plz: '33000', lat: 44.8378, lng: -0.5792 },
+      { name: 'Toulouse', aliases: ['toulouse', 'тулуза'], plz: '31000', lat: 43.6047, lng: 1.4442 },
+      { name: 'Nantes', aliases: ['nantes', 'нант'], plz: '44000', lat: 47.2184, lng: -1.5536 },
+      { name: 'Rennes', aliases: ['rennes', 'ренн'], plz: '35000', lat: 48.1173, lng: -1.6778 },
+      { name: 'Montpellier', aliases: ['montpellier', 'монпелье'], plz: '34000', lat: 43.6108, lng: 3.8767 },
+      { name: 'Dijon', aliases: ['dijon', 'дижон'], plz: '21000', lat: 47.3220, lng: 5.0415 },
+      { name: 'Rouen', aliases: ['rouen', 'руан'], plz: '76000', lat: 49.4432, lng: 1.0999 },
+      { name: 'Annecy', aliases: ['annecy', 'анси', 'аннеси'], plz: '74000', lat: 45.8992, lng: 6.1294 },
+      { name: 'Grenoble', aliases: ['grenoble', 'гренобль'], plz: '38000', lat: 45.1885, lng: 5.7245 },
+      { name: 'Avignon', aliases: ['avignon', 'авиньон'], plz: '84000', lat: 43.9493, lng: 4.8055 },
+      { name: 'Tours', aliases: ['tours', 'тур'], plz: '37000', lat: 47.3941, lng: 0.6848 },
+      { name: 'Besançon', aliases: ['besançon', 'besancon', 'безансон'], plz: '25000', lat: 47.2378, lng: 6.0241 },
+      { name: 'Valence', aliases: ['valence', 'bourg-lès-valence', 'валанс'], plz: '26000', lat: 44.9334, lng: 4.8924 }
     ];
 
     const STORAGE_KEY_SAVED = 'afisha_nrw_saved_v4';
@@ -1941,7 +1983,8 @@
       CZ: 'Czechia',
       SK: 'Slovakia',
       AT: 'Austria',
-      CH: 'Switzerland'
+      CH: 'Switzerland',
+      FR: 'France'
     };
 
     function detectDefaultLang() {
@@ -2566,7 +2609,7 @@
     }
 
     function parseLocationParts(ev) {
-      const COUNTRY_FLAGS = { DE: '🇩🇪', NL: '🇳🇱', BE: '🇧🇪', LU: '🇱🇺', CZ: '🇨🇿', SK: '🇸🇰', AT: '🇦🇹', CH: '🇨🇭' };
+      const COUNTRY_FLAGS = { DE: '🇩🇪', NL: '🇳🇱', BE: '🇧🇪', LU: '🇱🇺', CZ: '🇨🇿', SK: '🇸🇰', AT: '🇦🇹', CH: '🇨🇭', FR: '🇫🇷' };
       const flag = COUNTRY_FLAGS[(ev.country || 'DE').toUpperCase()] || '🇩🇪';
       const city = (ev.city || '').trim();
       let venue = (ev.venue || '').trim();
@@ -3728,7 +3771,7 @@
       syncRadiusUI();
 
       document.body.dataset.country = state.countryFilter;
-      const themeColors = { all: '#16181f', DE: '#060608', NL: '#53131f', BE: '#07080b', LU: '#591722', CZ: '#143363', SK: '#4b5260', AT: '#5d121d', CH: '#66121b' };
+      const themeColors = { all: '#16181f', DE: '#060608', NL: '#53131f', BE: '#07080b', LU: '#591722', CZ: '#143363', SK: '#4b5260', AT: '#5d121d', CH: '#66121b', FR: '#0c1d45' };
       const activeThemeColor = themeColors[state.countryFilter] || '#16181f';
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta && themeMeta.getAttribute('content') !== activeThemeColor) {
@@ -4178,7 +4221,7 @@
       const activeCcList =
         shardCache.manifest && shardCache.manifest.countries
           ? Object.keys(shardCache.manifest.countries).map((c) => c.toLowerCase()).join(',')
-          : 'de,nl,be,lu,cz,sk,at,ch';
+          : 'de,nl,be,lu,cz,sk,at,ch,fr';
       const data = await fetchJsonWithTimeout(
         `https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=${activeCcList}&q=${encodeURIComponent(query)}`,
         timeoutMs
@@ -4235,7 +4278,7 @@
         const { city, plz, lat, lng } = parsed;
         // Принимаем IP-координаты только в пределах европейского покрытия, чтобы VPN за океаном не давал пустой экран
         if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
-        if (lat < 44.5 || lat > 56.5 || lng < 1.5 || lng > 24.5) continue;
+        if (lat < 41.0 || lat > 57.5 || lng < -5.5 || lng > 25.0) continue;
 
         if (city) {
           const low = city.toLowerCase();
