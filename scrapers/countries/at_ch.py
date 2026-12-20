@@ -17,6 +17,7 @@ from scrapers.core import (
     GERMAN_MONTHS,
     TIME_RE,
     TZ,
+    _format_de_city_name,
     _is_bare_aggregator_url,
     build_clean_venue,
     classify_category,
@@ -155,7 +156,7 @@ def find_known_at_city(text: str) -> str:
     for k, pat in _AT_CITY_PATTERNS:
         m = pat.search(text)
         if m:
-            return AT_CITY_CANONICAL.get(k, m.group(0)[0].upper() + m.group(0)[1:])
+            return AT_CITY_CANONICAL.get(k, _format_de_city_name(m.group(0)))
     return ""
 
 
@@ -165,7 +166,7 @@ def find_known_ch_city(text: str) -> str:
     for k, pat in _CH_CITY_PATTERNS:
         m = pat.search(text)
         if m:
-            return CH_CITY_CANONICAL.get(k, m.group(0)[0].upper() + m.group(0)[1:])
+            return CH_CITY_CANONICAL.get(k, _format_de_city_name(m.group(0)))
     return ""
 
 
@@ -188,9 +189,9 @@ def clean_at_ch_city(raw_city: str, country: str) -> str:
     res = c[:36].strip(" ,.-|/:;*")
     if not res or len(res) < 2 or res.lower() in _AT_CH_FAKE_CITIES or re.search(r"\d{3,}", res):
         return ""
-    if res.isupper() and len(res) > 2:
-        res = res.title()
-    return canon.get(res.lower(), res)
+    if res.lower() in canon:
+        return canon[res.lower()]
+    return _format_de_city_name(res)
 
 
 def _is_bad_at_ch_title(title: str) -> bool:

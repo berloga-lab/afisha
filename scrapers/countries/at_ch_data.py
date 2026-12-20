@@ -68,7 +68,6 @@ AT_SOURCES = [
 
 # Живые источники по Швейцарии (CH):
 CH_SOURCES = [
-    ("ch_trovas", "flohmarkt", "https://trovas.ch/?title=flohmarkttermine", ""),
     ("ch_vintage", "flohmarkt", "https://thevintagemarketguide.com/maerkte", ""),
     ("ch_pikitup", "flohmarkt", "https://pikitup.ch/de/flohmarkt", ""),
     ("ch_fleafind", "flohmarkt", "https://www.fleafind.ch/de/flohmarkt-kalender-schweiz", ""),
