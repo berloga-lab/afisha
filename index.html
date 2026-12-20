@@ -262,14 +262,17 @@
       -webkit-backdrop-filter: blur(18px) saturate(130%);
       backdrop-filter: blur(18px) saturate(130%);
     }
-    .mr-glass-header select,
-    .mr-glass-header button {
-      background-color: rgba(255, 255, 255, 0.08) !important;
-      border-color: rgba(255, 255, 255, 0.14) !important;
+    .mr-glass-header .mr-header-btn {
+      background-color: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.16);
     }
-    .mr-glass-header select option {
-      background-color: #16181f;
-      color: #f8fafc;
+    .mr-glass-header .mr-header-btn:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .mr-glass-header .mr-header-btn.mr-picker-open {
+      background-color: rgba(249, 115, 22, 0.18);
+      border-color: rgba(249, 115, 22, 0.85);
     }
     .mr-cat-select {
       appearance: none;
@@ -510,9 +513,9 @@
 
   <!-- ШАПКА -->
   <header class="mr-glass-header sticky top-0 z-30 bg-slate-950/80 backdrop-blur border-b border-slate-800">
-    <div class="max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <img src="./icon-192.png" alt="MarktRadar" class="w-9 h-9 rounded-xl object-cover shrink-0 border border-orange-500/40" />
+    <div id="headerInner" class="relative max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <img src="./icon-192.png" alt="MarktRadar" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover shrink-0 border border-orange-500/40" />
         <div class="truncate">
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">
             MarktRadar
@@ -523,44 +526,49 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Выпадающий список языков -->
-        <select
-          id="langSelect"
+      <div id="langPickerWrap" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Табличный выбор языка -->
+        <button
+          id="langPickerBtn"
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="langMenu"
           aria-label="Language"
-          class="bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 focus:border-orange-500 rounded-xl px-2.5 py-2 text-xs font-extrabold outline-none transition cursor-pointer"
+          class="mr-header-btn mr-picker-trigger !w-auto rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-100 border outline-none cursor-pointer shrink-0"
         >
-          <option value="ru">🇷🇺 RU</option>
-          <option value="ua">🇺🇦 UA</option>
-          <option value="de">🇩🇪 DE</option>
-          <option value="nl">🇳🇱 NL</option>
-          <option value="fr">🇫🇷 FR</option>
-          <option value="cs">🇨🇿 CS</option>
-          <option value="sk">🇸🇰 SK</option>
-          <option value="en">🇬🇧 EN</option>
-        </select>
+          <span class="flex items-center gap-1.5">
+            <span id="langPickerIcon" class="text-base leading-none">🇷🇺</span>
+            <span id="langPickerCode">RU</span>
+          </span>
+          <svg class="mr-picker-chevron text-slate-300" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
 
+        <!-- Кнопка «Поделиться» (значок + подпись) -->
         <button
           id="btnShareApp"
           type="button"
           title="Поделиться"
-          class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-bold transition shrink-0 flex items-center gap-1.5"
+          class="mr-header-btn px-3 sm:px-3.5 py-2 rounded-xl text-slate-100 border text-xs sm:text-sm font-extrabold transition shrink-0 flex items-center gap-1.5"
         >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>
             <polyline points="16 6 12 2 8 6"/>
             <line x1="12" y1="2" x2="12" y2="15"/>
           </svg>
-          <span id="shareBtnText" class="hidden sm:inline">Поделиться</span>
+          <span id="shareBtnText">Поделиться</span>
         </button>
+      </div>
 
-        <button
-          id="btnOpenAddModal"
-          type="button"
-          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs font-bold transition shrink-0"
-        >
-          + Своё
-        </button>
+      <div
+        id="langMenu"
+        role="listbox"
+        aria-label="Language"
+        class="hidden mr-picker-panel absolute left-3.5 right-3.5 sm:left-auto sm:right-3.5 sm:w-80 top-full mt-2 z-50 rounded-2xl p-2.5"
+      >
+        <div id="langMenuList" class="grid grid-cols-2 gap-2"></div>
       </div>
     </div>
   </header>
@@ -861,47 +869,6 @@
     </footer>
 
   </main>
-
-  <!-- МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ -->
-  <div id="addModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="bg-slate-900 rounded-2xl max-w-md w-full border border-slate-800 p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h2 id="modalTitleLabel" class="text-base font-extrabold text-white">Добавить своё событие</h2>
-        <button type="button" id="btnCloseAddModal" class="text-slate-400 hover:text-white text-xl leading-none">✕</button>
-      </div>
-      <form id="addEventForm" class="space-y-3">
-        <div>
-          <label id="modalNameLabel" class="block text-xs font-bold text-slate-400 mb-1">Название *</label>
-          <input id="newTitle" type="text" required placeholder="Trödelmarkt Möbel Roller" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:border-orange-500" />
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label id="modalCatLabel" class="block text-xs font-bold text-slate-400 mb-1">Категория</label>
-            <select id="newCategory" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none">
-              <option value="flohmarkt">🛍️ Барахолки</option>
-              <option value="kids">🧸 Детские</option>
-              <option value="farmers">🧺 Фермерские</option>
-              <option value="craft">🎨 Ремесленники</option>
-              <option value="christmas">🎄 Рождество</option>
-              <option value="fair">🎪 Ярмарки</option>
-            </select>
-          </div>
-          <div>
-            <label id="modalCityLabel" class="block text-xs font-bold text-slate-400 mb-1">Город / PLZ *</label>
-            <input id="newCity" type="text" required placeholder="Senden / 48308" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:border-orange-500" />
-          </div>
-        </div>
-        <div>
-          <label id="modalAddrLabel" class="block text-xs font-bold text-slate-400 mb-1">Адрес площадки</label>
-          <input id="newAddress" type="text" placeholder="Bahnhofstraße 80, 48308 Senden" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:border-orange-500" />
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" id="btnCancelAdd" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Отмена</button>
-          <button type="submit" id="btnSubmitAdd" class="px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-extrabold">Сохранить</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- TOAST -->
   <div
@@ -1922,6 +1889,7 @@
       category: 'all',
       lastListCategory: 'all',
       countryFilter: 'all',
+      langMenuOpen: false,
       categoryMenuOpen: false,
       categoryShowAll: false,
       countryMenuOpen: false,
@@ -3242,6 +3210,46 @@
       return [...PRIORITY_COUNTRY_CODES, ...extras];
     }
 
+    const LANG_PICKER_ITEMS = [
+      { id: 'ru', flag: '🇷🇺', code: 'RU', name: 'Русский' },
+      { id: 'ua', flag: '🇺🇦', code: 'UA', name: 'Українська' },
+      { id: 'de', flag: '🇩🇪', code: 'DE', name: 'Deutsch' },
+      { id: 'nl', flag: '🇳🇱', code: 'NL', name: 'Nederlands' },
+      { id: 'fr', flag: '🇫🇷', code: 'FR', name: 'Français' },
+      { id: 'cs', flag: '🇨🇿', code: 'CS', name: 'Čeština' },
+      { id: 'sk', flag: '🇸🇰', code: 'SK', name: 'Slovenčina' },
+      { id: 'en', flag: '🇬🇧', code: 'EN', name: 'English' }
+    ];
+
+    function renderLangPickerUI() {
+      const btn = document.getElementById('langPickerBtn');
+      const iconEl = document.getElementById('langPickerIcon');
+      const codeEl = document.getElementById('langPickerCode');
+      const menuEl = document.getElementById('langMenu');
+      const listEl = document.getElementById('langMenuList');
+      if (!btn || !menuEl || !listEl) return;
+
+      const cur = LANG_PICKER_ITEMS.find((it) => it.id === state.lang) || LANG_PICKER_ITEMS[0];
+      btn.setAttribute('aria-expanded', String(state.langMenuOpen));
+      btn.classList.toggle('mr-picker-open', state.langMenuOpen);
+      if (iconEl) iconEl.textContent = cur.flag;
+      if (codeEl) codeEl.textContent = cur.code;
+
+      menuEl.classList.toggle('hidden', !state.langMenuOpen);
+      if (!state.langMenuOpen) return;
+
+      listEl.innerHTML = LANG_PICKER_ITEMS.map((it) => {
+        const isActive = state.lang === it.id;
+        return `
+          <button type="button" role="option" aria-selected="${isActive}" data-lang-pick="${it.id}" class="mr-picker-item ${isActive ? 'mr-picker-item-active' : ''}">
+            <span class="mr-picker-icon">${it.flag}</span>
+            <span class="mr-picker-label">${escapeHtml(it.name)}</span>
+            ${isActive ? PICKER_CHECK_SVG : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
     function renderCategoryPickerUI() {
       const btn = document.getElementById('categoryPickerBtn');
       const iconEl = document.getElementById('categoryPickerIcon');
@@ -3427,7 +3435,6 @@
       if (shareTxtEl) shareTxtEl.textContent = t('shareBtn');
       const shareBtnEl = document.getElementById('btnShareApp');
       if (shareBtnEl) shareBtnEl.title = t('shareBtn');
-      document.getElementById('btnOpenAddModal').textContent = t('addBtn');
       document.getElementById('cityInput').placeholder = t('cityPlaceholder');
       document.getElementById('btnApplyCity').textContent = t('findBtn');
       document.getElementById('btnLocateMe').title = t('locateTitle');
@@ -3466,36 +3473,8 @@
         btn.textContent = t(dayMap[btn.dataset.day]);
       });
 
-      document.getElementById('modalTitleLabel').textContent = t('modalTitle');
-      document.getElementById('modalNameLabel').textContent = t('modalName');
-      document.getElementById('modalCatLabel').textContent = t('modalCat');
-      document.getElementById('modalCityLabel').textContent = t('modalCity');
-      document.getElementById('modalAddrLabel').textContent = t('modalAddr');
-      document.getElementById('btnCancelAdd').textContent = t('modalCancel');
-      document.getElementById('btnSubmitAdd').textContent = t('modalSave');
-
-      const optLabels = {
-        saved: `📌 ${t('catAllOpt')}`,
-        all: `📌 ${t('catAllOpt')}`,
-        flohmarkt: `🛍️ ${t('catFlohmarkt')}`,
-        kids: `🧸 ${t('catKids')}`,
-        farmers: `🧺 ${t('catFarmers')}`,
-        craft: `🎨 ${t('catCraft')}`,
-        christmas: `🎄 ${t('catChristmas')}`,
-        fair: `🎪 ${t('catFair')}`
-      };
       renderCategoryPickerUI();
-      const newCatSel = document.getElementById('newCategory');
-      if (newCatSel) {
-        Array.from(newCatSel.options).forEach((opt) => {
-          if (optLabels[opt.value]) opt.textContent = optLabels[opt.value];
-        });
-      }
-
-      const langSel = document.getElementById('langSelect');
-      if (langSel && langSel.value !== state.lang) {
-        langSel.value = state.lang;
-      }
+      renderLangPickerUI();
     }
 
     function updateControlsUI(filteredCount) {
@@ -3983,10 +3962,28 @@
     }
 
     function bindEvents() {
-      document.getElementById('langSelect').addEventListener('change', (e) => {
-        const nextLang = e.target.value;
+      document.getElementById('langPickerBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.langMenuOpen = !state.langMenuOpen;
+        state.categoryMenuOpen = false;
+        state.countryMenuOpen = false;
+        renderLangPickerUI();
+        renderCategoryPickerUI();
+        renderCountryPickerUI();
+      });
+
+      document.getElementById('langMenu').addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+
+      document.getElementById('langMenuList').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const pickBtn = e.target.closest('[data-lang-pick]');
+        if (!pickBtn) return;
+        const nextLang = pickBtn.dataset.langPick;
         if (I18N[nextLang]) {
           state.lang = nextLang;
+          state.langMenuOpen = false;
           try {
             localStorage.setItem(STORAGE_KEY_LANG, nextLang);
           } catch {}
@@ -4019,6 +4016,7 @@
           state.countrySearchQuery = '';
         }
         state.categoryMenuOpen = false;
+        state.langMenuOpen = false;
         updateControlsUI(state.cardCount != null ? state.cardCount : groupRecurringEvents(getFilteredEvents()).length);
       });
 
@@ -4080,6 +4078,7 @@
         e.stopPropagation();
         state.countryMenuOpen = !state.countryMenuOpen;
         state.categoryMenuOpen = false;
+        state.langMenuOpen = false;
         if (state.countryMenuOpen) {
           const codes = getAvailableCountryCodes();
           if (state.countryFilter !== 'all' && codes.indexOf(state.countryFilter) >= PICKER_GRID_LIMIT) {
@@ -4088,6 +4087,7 @@
         } else {
           state.countrySearchQuery = '';
         }
+        renderLangPickerUI();
         renderCategoryPickerUI();
         renderCountryPickerUI();
       });
@@ -4180,6 +4180,8 @@
         e.stopPropagation();
         state.categoryMenuOpen = !state.categoryMenuOpen;
         state.countryMenuOpen = false;
+        state.langMenuOpen = false;
+        renderLangPickerUI();
         renderCategoryPickerUI();
         renderCountryPickerUI();
       });
@@ -4209,6 +4211,10 @@
 
       document.addEventListener('click', (e) => {
         let changed = false;
+        if (state.langMenuOpen && !e.target.closest('#langPickerBtn') && !e.target.closest('#langMenu')) {
+          state.langMenuOpen = false;
+          changed = true;
+        }
         if (state.categoryMenuOpen && !e.target.closest('#categoryTabs')) {
           state.categoryMenuOpen = false;
           changed = true;
@@ -4219,16 +4225,19 @@
           changed = true;
         }
         if (changed) {
+          renderLangPickerUI();
           renderCategoryPickerUI();
           renderCountryPickerUI();
         }
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && (state.categoryMenuOpen || state.countryMenuOpen)) {
+        if (e.key === 'Escape' && (state.langMenuOpen || state.categoryMenuOpen || state.countryMenuOpen)) {
+          state.langMenuOpen = false;
           state.categoryMenuOpen = false;
           state.countryMenuOpen = false;
           state.countrySearchQuery = '';
+          renderLangPickerUI();
           renderCategoryPickerUI();
           renderCountryPickerUI();
         }
@@ -4295,42 +4304,6 @@
         renderAll();
       });
 
-      const addModal = document.getElementById('addModal');
-      document.getElementById('btnOpenAddModal').addEventListener('click', () => addModal.classList.remove('hidden'));
-      document.getElementById('btnCloseAddModal').addEventListener('click', () => addModal.classList.add('hidden'));
-      document.getElementById('btnCancelAdd').addEventListener('click', () => addModal.classList.add('hidden'));
-
-      document.getElementById('addEventForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const cityRaw = document.getElementById('newCity').value.trim();
-        await applyCitySearch(cityRaw);
-        const todayIso = toIsoLocal(new Date());
-        const customEv = {
-          id: 'ev-custom-' + Date.now(),
-          country: (state.center.lat >= 49.42 && state.center.lat <= 50.20 && state.center.lng >= 5.72 && state.center.lng <= 6.55) ? 'LU' : (state.center.lat >= 49.45 && state.center.lat <= 51.45 && state.center.lng >= 2.50 && state.center.lng <= 6.05 && !(state.center.lat > 51.25 && state.center.lng > 4.60)) ? 'BE' : (state.center.lng < 6.0 && state.center.lat > 50.7) ? 'NL' : (state.center.lat >= 47.73 && state.center.lat <= 49.62 && state.center.lng >= 16.83 && state.center.lng <= 22.57) ? 'SK' : (state.center.lat >= 48.55 && state.center.lat <= 51.06 && state.center.lng >= 12.09 && state.center.lng <= 18.86) ? 'CZ' : 'DE',
-          title: document.getElementById('newTitle').value.trim(),
-          category: document.getElementById('newCategory').value,
-          city: state.center.name,
-          venue: document.getElementById('newAddress').value.trim(),
-          lat: state.center.lat,
-          lng: state.center.lng,
-          date: todayIso,
-          time: '11:00 – 17:00',
-          indoor: false,
-          description: '',
-          source: ''
-        };
-        state.events.unshift(customEv);
-        state.customEvents.unshift(serializeEventSnapshot(customEv));
-        saveCustomEvents();
-        state.savedIds.unshift(customEv.id);
-        state.savedItems[customEv.id] = serializeEventSnapshot(customEv);
-        saveSavedIds();
-        e.target.reset();
-        addModal.classList.add('hidden');
-        renderAll();
-        showToast(t('toastAdded'));
-      });
     }
 
     async function shareApp() {
