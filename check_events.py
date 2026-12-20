@@ -69,6 +69,8 @@ SHARED_URL_ALLOW_PREFIXES = (
     "www.billerbeck.de/",
     "www.kerstmarkten.net/",
     "www.bb-evenementen.nl/",
+    "voorjaarsmarkten.nl/",
+    "muntenmarkt.nl/",
     "www.antikport.cz/",
     "www.zberatelom.sk/",
     "burzoblsak.sk/",
