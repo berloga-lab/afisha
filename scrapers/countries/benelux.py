@@ -60,6 +60,17 @@ from scrapers.countries.benelux_data import (
     NL_SOURCES,
 )
 
+# Приграничные города и соседние страны, которые часто попадают в кросс-граничные афиши Люксембурга
+LU_FOREIGN_CITY_RE = re.compile(
+    r"\b(?:"
+    r"trier|saarlouis|saarbrücken|saarbruecken|merzig|bitburg|perl|konz|wittlich|prüm|pruem|daun|kaiserslautern|koblenz|"
+    r"metz|thionville|longwy|amnéville|amneville|nancy|yutz|audun-le-tiche|villerupt|hayange|forbach|sarreguemines|cattenom|sierck-les-bains|"
+    r"arlon|bastogne|virton|aubange|messancy|athus|martelange|habay|florenville|étalle|etalle|houffalize|"
+    r"deutschland|germany|allemagne|frankreich|france|belgien|belgium|belgique"
+    r")\b",
+    re.I,
+)
+
 
 def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, fallback_city: str = "", strict_market_filter: bool = False, page_url: str = "", country: str = "NL") -> list[dict]:
     """Универсальный парсер барахолок, ярмарок и рождественских рынков Бенилюкса (NL / BE / LU)."""
@@ -109,7 +120,7 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
                 raw_title = re.sub(r"\s+", " ", str(node.get("name", ""))).strip()
                 desc = re.sub(r"\s+", " ", str(node.get("description", ""))).strip()
                 combined = f"{raw_title} {desc}"
-                if len(raw_title) < 4 or is_spam(combined) or (country == "NL" and NL_FOREIGN_CITY_RE.search(raw_title)):
+                if len(raw_title) < 4 or is_spam(combined) or (country == "NL" and NL_FOREIGN_CITY_RE.search(raw_title)) or (country == "LU" and LU_FOREIGN_CITY_RE.search(combined)):
                     continue
 
                 start_raw = str(node.get("startDate", ""))[:10]
@@ -196,7 +207,10 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
             continue
         if block.name == "div" and (len(block.find_all("article")) > 1 or len(block.find_all("li")) > 2):
             continue
-        if is_spam(text) or "geannuleerd" in text.lower() or "afgelast" in text.lower():
+        low_text = text.lower()
+        if is_spam(text) or any(w in low_text for w in ("geannuleerd", "afgelast", "abgesagt", "annulé", "annulee", "entfällt")):
+            continue
+        if country == "LU" and LU_FOREIGN_CITY_RE.search(text):
             continue
 
         start_d, end_d = parse_date_span(text, ref_year, max_span_days=120)
@@ -325,7 +339,10 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
             "description": "",
             "source": source_domain,
             "url": (
-                (lambda _u: base_u if ("donevents.nl/product/" in _u.lower() and city.lower().split()[0] not in _u.lower()) else _u)(
+                (lambda _u: base_u if (
+                    ("donevents.nl/product/" in _u.lower() and city.lower().split()[0] not in _u.lower())
+                    or (country == "LU" and re.search(r"\.de(?:/|$)", _u.lower()))
+                ) else _u)(
                     event_link(block, base_u) or ("" if _is_bare_aggregator_url(base_u) else base_u)
                 )
             ),
@@ -447,8 +464,8 @@ def _collect_be_or_lu(target_cc: str, today: date, max_date: date, source_stats:
             "LU",
             "lu_sources",
             LU_SOURCES,
-            ("agenda.esch.lu",),
-            ("marche", "markt", "brocante", "noel", "winterlights", "floh", "chrescht"),
+            (),
+            (),
         ),)
 
     for b_country, b_stat_key, b_sources, b_sub_domains, b_sub_kw in b_configs:

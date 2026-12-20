@@ -133,12 +133,10 @@ BE_SOURCES = [
     ("be_market_strict", "craft", "https://www.quefaire.be/marches-artisanaux/", ""),
 ]
 
-# Источники по Люксембургу (столица, Эш-сюр-Альзетт и окрестности)
+# Источники по Люксембургу (круглогодичный календарь барахолок и брокантов;
+# еженедельные рынки и рождественские ярмарки столицы ведутся в MANUAL_BE_LU_EVENTS, be_lu_weekly и OSM)
 LU_SOURCES = [
-    # Информационные страницы vdl.lu не содержат структурированных карточек дат —
-    # рынки и ярмарки столицы Люксембурга ведутся в MANUAL_BE_LU_EVENTS, be_lu_weekly и OSM.
-    ("lu_market", "christmas", "https://www.kerstmarkten.net/luxemburg/", ""),
-    ("lu_market_strict", "fair", "https://agenda.esch.lu/", "Esch-sur-Alzette"),
+    ("lu_market", "flohmarkt", "https://sitraka.lu/de/events/flea-markets/", ""),
 ]
 
 # Проверенные крупные сезонные ярмарки по Бельгии и Люксембургу (прошедшие даты отсекаются автоматически)
@@ -838,6 +836,47 @@ LU_CITY_COORDS = {
     "useldange": (49.7694, 5.9822),
     "kehlen": (49.6683, 6.0358),
     "kopstal": (49.6644, 6.0731),
+    "consdorf": (49.7800, 6.3383),
+    "konsdorf": (49.7800, 6.3383),
+    "mondercange": (49.5328, 5.9875),
+    "monnerich": (49.5328, 5.9875),
+    "rodange": (49.5464, 5.8406),
+    "oberkorn": (49.5142, 5.8939),
+    "niederkorn": (49.5364, 5.8936),
+    "belvaux": (49.5106, 5.9250),
+    "soleuvre": (49.5222, 5.9367),
+    "roeser": (49.5367, 6.1464),
+    "frisange": (49.5150, 6.1889),
+    "contern": (49.5822, 6.2267),
+    "leudelange": (49.5683, 6.0650),
+    "betzdorf": (49.6875, 6.3494),
+    "mertert": (49.7022, 6.4794),
+    "mertzig": (49.8336, 6.0075),
+    "bissen": (49.7875, 6.0658),
+    "colmar-berg": (49.8117, 6.0964),
+    "lorentzweiler": (49.7014, 6.1422),
+    "lintgen": (49.7219, 6.1292),
+    "berdorf": (49.8206, 6.3489),
+    "rosport": (49.8053, 6.5042),
+    "hosingen": (50.0119, 6.0908),
+    "feulen": (49.8556, 6.0467),
+    "bettendorf": (49.8764, 6.2181),
+    "schuttrange": (49.6214, 6.2683),
+    "dalheim": (49.5414, 6.2603),
+    "dippach": (49.5869, 5.9839),
+    "howald": (49.5806, 6.1419),
+    "senningerberg": (49.6486, 6.2278),
+    "beckerich": (49.7311, 5.8872),
+    "koerich": (49.6700, 5.9503),
+    "kockelscheuer": (49.5647, 6.1072),
+    "bous": (49.5553, 6.3292),
+    "tandel": (49.8981, 6.1825),
+    "heffingen": (49.7694, 6.2400),
+    "bech": (49.7525, 6.3642),
+    "reisdorf": (49.8686, 6.2669),
+    "waldbillig": (49.7964, 6.2836),
+    "garnich": (49.6164, 5.9522),
+    "hobscheid": (49.6889, 5.9153),
 }
 
 LU_CITY_CANONICAL = {
@@ -864,6 +903,8 @@ LU_CITY_CANONICAL = {
     "schifflingen": "Schifflange",
     "rümelingen": "Rumelange",
     "walferdingen": "Walferdange",
+    "konsdorf": "Consdorf",
+    "monnerich": "Mondercange",
 }
 
 LU_PLZ1_COORDS = {
