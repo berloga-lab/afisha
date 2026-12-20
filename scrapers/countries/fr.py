@@ -88,7 +88,7 @@ FR_FOREIGN_RE = re.compile(
 )
 
 _FR_LOWER_WORDS = {
-    "de", "du", "des", "la", "le", "les", "lès", "les", "sur", "en", "sous",
+    "de", "du", "des", "la", "le", "les", "lès", "sur", "en", "sous",
     "aux", "au", "et", "à", "a", "d", "l",
 }
 _FR_AMBIGUOUS_CITIES = {"pau", "dax", "gap", "metz", "nice", "lens", "albi", "lyon", "toul", "dole", "laon", "sens"}
@@ -215,6 +215,23 @@ def _is_bad_fr_title(title: str) -> bool:
     return False
 
 
+def _is_bare_fr_city_or_arr(cand: str, city: str) -> bool:
+    """Возвращает True для голых названий города/округа вроде «Lyon 01», «Paris 15e», «Marseille 6»."""
+    s = html.unescape(cand or "").strip(" *|/:;-·")
+    s_no_dept = re.sub(r"\s*\((?:0[1-9]|[1-8]\d|9[0-5])\d{0,3}\)\s*$", "", s).strip()
+    if not s_no_dept:
+        return True
+    low = s_no_dept.lower()
+    city_low = (city or "").strip().lower()
+    if city_low and low == city_low:
+        return True
+    if city_low and re.fullmatch(rf"{re.escape(city_low)}\s+(?:0?[1-9]|1\d|20)(?:er|e|ème|eme)?", low):
+        return True
+    if re.fullmatch(r"(?:paris|lyon|marseille)\s+(?:0?[1-9]|1\d|20)(?:er|e|ème|eme)?", low):
+        return True
+    return False
+
+
 def _clean_fr_title(raw_title: str, city: str, def_prefix: str = "Brocante") -> str:
     t = html.unescape(raw_title or "").replace("\u00ad", "")
     t = re.sub(r"\s+", " ", t).strip(" *|/:;-·")
@@ -222,8 +239,9 @@ def _clean_fr_title(raw_title: str, city: str, def_prefix: str = "Brocante") -> 
     t = re.sub(r"\s+(?:de\s+)?\d{1,2}h\d{0,2}\s*(?:à|a|[-–])\s*\d{1,2}h\d{0,2}.*$", "", t, flags=re.I).strip(" ,.-|")
     t = re.sub(r"\s*\((?:0[1-9]|[1-8]\d|9[0-5])\d{0,3}\)\s*$", "", t).strip(" ,.-|")
     t = re.sub(r"\s+(?:Gratuit|Entrée\s+gratuite|Intérieur|Extérieur)$", "", t, flags=re.I).strip(" ,.-|")
-    if _is_bad_fr_title(t) or t.lower() == (city or "").lower():
-        t = f"{def_prefix} {city}".strip()
+    t = re.sub(r"\bde\s+noël\b", "de Noël", t)
+    if _is_bad_fr_title(t) or _is_bare_fr_city_or_arr(t, city):
+        t = f"{def_prefix} {t}".strip() if (t and not _is_bad_fr_title(t) and t.lower() != (city or "").lower()) else f"{def_prefix} {city}".strip()
     return sanitize_title(t, city, default_prefix=def_prefix)
 
 
@@ -382,7 +400,7 @@ def _parse_fr_listing(
         raw_title = ""
         for tag in block.find_all(["h2", "h3", "h4", "strong", "a"]):
             cand = html.unescape(re.sub(r"\s+", " ", tag.get_text(" ", strip=True))).strip(" *|/:;-·")
-            if _is_bad_fr_title(cand) or cand.lower() == city.lower():
+            if _is_bad_fr_title(cand) or _is_bare_fr_city_or_arr(cand, city):
                 continue
             if parse_date_span(cand, ref_year)[0] and len(cand) < 40:
                 continue
@@ -391,7 +409,7 @@ def _parse_fr_listing(
 
         if not raw_title:
             for ln in [x.strip() for x in raw_ml.splitlines() if x.strip()]:
-                if _is_bad_fr_title(ln) or ln.lower() == city.lower():
+                if _is_bad_fr_title(ln) or _is_bare_fr_city_or_arr(ln, city):
                     continue
                 if parse_date_span(ln, ref_year)[0] and len(ln) < 40:
                     continue

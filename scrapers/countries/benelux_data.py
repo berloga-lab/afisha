@@ -34,8 +34,6 @@ NL_SOURCES = [
     ("nl_market", "fair", "https://www.uitzinnig.nl/friesland/markten-en-fairs.aspx", ""),
     ("nl_market", "fair", "https://www.uitzinnig.nl/flevoland/markten-en-fairs.aspx", ""),
     ("nl_market", "fair", "https://www.uitzinnig.nl/zeeland/markten-en-fairs.aspx", ""),
-    ("nl_market", "farmers", "https://www.uitzinnig.nl/streekmarkten.aspx", ""),
-    ("nl_market", "craft", "https://www.uitzinnig.nl/kunstmarkten.aspx", ""),
     # Барахолки и организаторы NL
     # Страницы /provincie/... на rommelmarkten.nl отдают HTTP 404 (главная работает),
     # а mikado-markten.nl и org-buro-vitalis.nl не резолвятся по DNS.
@@ -43,7 +41,6 @@ NL_SOURCES = [
     ("nl_market", "flohmarkt", "https://www.vlooienmarktenkalender.nl/", ""),
     ("nl_market", "flohmarkt", "https://donevents.nl/marktkalender/", ""),
     ("nl_market", "flohmarkt", "https://www.animo-vlooienmarkten.nl/", ""),
-    ("nl_market", "flohmarkt", "https://snuffelmarkt.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.bb-evenementen.nl/", ""),
     # Общие агрегаторы NL (обрабатываются со строгим тематическим фильтром)
     ("nl_market_strict", "flohmarkt", "https://kraam-huren.nl/standplaats.html", ""),
@@ -53,6 +50,8 @@ NL_SOURCES = [
     ("nl_market_strict", "flohmarkt", "https://boekenmarkten.nl/", ""),
     ("nl_market_strict", "flohmarkt", "https://antiekmarkten.nl/", ""),
     ("nl_market_strict", "flohmarkt", "https://kofferbakmarkten.nl/", ""),
+    ("nl_market_strict", "fair", "https://voorjaarsmarkten.nl/", ""),
+    ("nl_market_strict", "flohmarkt", "https://muntenmarkt.nl/", ""),
 ]
 
 # Проверенные вручную события по Нидерландам (источники: iamsterdam.com, rodi.nl, bartsboekje.com, yourlittleblackbook.me).
@@ -329,7 +328,6 @@ NL_CITY_COORDS = {
     "best": (51.5083, 5.3917),
     "veldhoven": (51.4200, 5.4050),
     "valkenswaard": (51.3500, 5.4583),
-    "weert": (51.2517, 5.7069),
     "someren": (51.3847, 5.7125),
     "asten": (51.4031, 5.7472),
     "deurne": (51.4639, 5.7944),
