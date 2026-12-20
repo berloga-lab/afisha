@@ -364,7 +364,7 @@ def collect_nl(today: date, max_date: date, source_stats: dict) -> list[dict]:
         st_nl["total_urls"] += 1
         use_strict = nl_mode == "nl_market_strict"
         try:
-            resp = http_get(nl_url, timeout=18)
+            resp = http_get(nl_url, timeout=22)
             if resp.status_code == 200:
                 st_nl["ok_urls"] += 1
                 domain = urlparse(nl_url).netloc.lower().removeprefix("www.")
@@ -378,7 +378,7 @@ def collect_nl(today: date, max_date: date, source_stats: dict) -> list[dict]:
                     page_url=nl_url,
                 )
                 # Заходим на внутренние страницы событий только для сайтов, где список требует добора подстраниц
-                if any(k in domain for k in ("valkenburg", "rommelmarkten", "vlooienmarkten", "animo", "snuffelmarkt", "mikado", "vitalis", "bb-evenementen")):
+                if any(k in domain for k in ("valkenburg", "rommelmarkten", "vlooienmarkten", "animo", "snuffelmarkt", "bb-evenementen")):
                     sub_links = []
                     for a_tag in nl_soup.find_all("a", href=True):
                         href_s = a_tag["href"]

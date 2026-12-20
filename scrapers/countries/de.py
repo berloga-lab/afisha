@@ -1681,6 +1681,11 @@ def discover_municipal_calendar_urls(base_url: str) -> list[str]:
     """Если стандартные пути календаря на сайте города не сработали, ищем ссылку с главной страницы."""
     parsed = urlparse(base_url)
     root = f"{parsed.scheme}://{parsed.netloc}/"
+    bad_parts = (
+        "impressum", "datenschutz", "kontakt", "melden", "eintragen", "anmeld",
+        "login", "suche", ".pdf", "raeume", "räume", "raum", "stadthalle",
+        "wirtschaftskalender", "abfall", "muell", "müll", "sitzung", "ferien", "schulkalender",
+    )
     found = []
     try:
         r = http_get(root, timeout=12)
@@ -1691,10 +1696,11 @@ def discover_municipal_calendar_urls(base_url: str) -> list[str]:
             href = a["href"]
             txt = a.get_text(" ", strip=True).lower()
             low_h = href.lower()
-            if any(bad in low_h for bad in ("impressum", "datenschutz", "kontakt", "melden", "login", "suche", ".pdf")):
+            blob = f"{low_h} {txt}"
+            if any(bad in blob for bad in bad_parts):
                 continue
-            if "veranstaltung" in low_h or "veranstaltung" in txt or "kalender" in low_h:
-                full = urljoin(root, href)
+            if "veranstaltung" in low_h or "veranstaltung" in txt or "eventkalender" in low_h or "veranstaltungskalender" in low_h:
+                full = urljoin(root, href).split("#")[0]
                 if urlparse(full).netloc == parsed.netloc and full not in found:
                     found.append(full)
     except Exception:
@@ -1903,6 +1909,9 @@ def _fetch_source_page(
 ) -> tuple[list[dict], bool, bool]:
     try:
         resp = http_get(url, timeout=20)
+        if resp.status_code == 404 and source_type == "mft" and default_cat != "flohmarkt":
+            print(f"[empty] {source_type}/{default_cat} ({url}) -> нет событий (HTTP 404)")
+            return [], True, False
         if resp.status_code != 200:
             print(f"[skip] {source_type} ({url}) -> HTTP {resp.status_code}")
             return [], False, False
@@ -2135,9 +2144,11 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
     st_mun = source_stats.setdefault("municipal", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
     for m_city, m_plz, m_urls in MUNICIPAL_SOURCES:
         city_found_any = False
+        city_http_ok = False
         tried_urls = set()
 
         def try_municipal_url(target_url: str) -> int:
+            nonlocal city_http_ok
             if target_url in tried_urls:
                 return 0
             tried_urls.add(target_url)
@@ -2145,6 +2156,7 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
             try:
                 resp = http_get(target_url, timeout=15)
                 if resp.status_code == 200:
+                    city_http_ok = True
                     st_mun["ok_urls"] += 1
                     domain = urlparse(target_url).netloc.lower().removeprefix("www.")
                     ctype_m = (resp.headers.get("Content-Type") or "").lower()
@@ -2194,7 +2206,7 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
                 city_found_any = True
             time.sleep(0.2)
 
-        if not city_found_any and m_urls:
+        if not city_found_any and not city_http_ok and m_urls:
             auto_urls = discover_municipal_calendar_urls(m_urls[0])
             for a_url in auto_urls:
                 if try_municipal_url(a_url) > 0:

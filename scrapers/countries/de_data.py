@@ -100,16 +100,13 @@ MUNICIPAL_SOURCES = [
         "https://www.duelmen.de/veranstaltungen",
     ]),
     ("Lüdinghausen", "59348", [
-        "https://www.luedinghausen.de/veranstaltungen",
+        "https://www.luedinghausen.de/tourismus-freizeit/veranstaltungen.html",
     ]),
     ("Nottuln", "48301", [
         "https://www.nottuln.de/kultur-freizeit/veranstaltungskalender",
     ]),
     ("Billerbeck", "48727", [
         "https://www.billerbeck.de/veranstaltungen",
-    ]),
-    ("Havixbeck", "48329", [
-        "https://www.havixbeck.de/veranstaltungen",
     ]),
     ("Haltern am See", "45721", [
         "https://www.haltern-am-see.de/veranstaltungen",
@@ -119,21 +116,6 @@ MUNICIPAL_SOURCES = [
     ]),
     ("Warendorf", "48231", [
         "https://www.warendorf.de/veranstaltungen",
-    ]),
-    ("Ascheberg", "59387", [
-        "https://www.ascheberg.de/veranstaltungen",
-    ]),
-    ("Nordkirchen", "59394", [
-        "https://www.nordkirchen.de/veranstaltungen",
-    ]),
-    ("Olfen", "59399", [
-        "https://www.olfen.de/veranstaltungen",
-    ]),
-    ("Selm", "59379", [
-        "https://www.selm.de/veranstaltungen",
-    ]),
-    ("Sendenhorst", "48324", [
-        "https://www.sendenhorst.de/veranstaltungen",
     ]),
     ("Telgte", "48291", [
         "https://www.telgte.de/tourismus-kultur/veranstaltungen/",
@@ -156,6 +138,9 @@ MUNICIPAL_SOURCES = [
     ("Dorsten", "46282", [
         "https://www.dorsten.de/veranstaltungen",
     ]),
+    # Отключены до появления прямого HTML/iCal-фида:
+    # Ascheberg (/veranstaltungen — форма подачи заявок, календарь на JS),
+    # Havixbeck, Nordkirchen, Olfen, Selm, Sendenhorst (/veranstaltungen — HTTP 404 или JS-виджет).
 ]
 
 
