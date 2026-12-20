@@ -292,6 +292,141 @@
       background-color: #16181f;
       color: #f8fafc;
     }
+    .mr-picker-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      text-align: left;
+      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+    }
+    .mr-picker-trigger:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .mr-picker-trigger.mr-picker-open {
+      border-color: rgba(249, 115, 22, 0.85);
+      box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.35), 0 8px 24px rgba(0, 0, 0, 0.32);
+    }
+    .mr-picker-chevron {
+      transition: transform 180ms ease;
+      flex-shrink: 0;
+    }
+    .mr-picker-trigger.mr-picker-open .mr-picker-chevron {
+      transform: rotate(180deg);
+    }
+    .mr-picker-panel {
+      background-color: rgba(11, 14, 23, 0.94);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      backdrop-filter: blur(22px) saturate(135%);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+    .mr-picker-item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.7rem;
+      border-radius: 0.875rem;
+      background-color: rgba(255, 255, 255, 0.055);
+      border: 1.5px solid rgba(255, 255, 255, 0.11);
+      color: #e2e8f0;
+      text-align: left;
+      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+    }
+    .mr-picker-item:hover {
+      background-color: rgba(255, 255, 255, 0.095);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+    .mr-picker-item-active {
+      background-color: rgba(249, 115, 22, 0.19) !important;
+      border-color: rgba(249, 115, 22, 0.95) !important;
+      color: #fff7ed !important;
+      box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.35), 0 6px 18px rgba(249, 115, 22, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .mr-picker-icon {
+      font-size: 1.375rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .mr-picker-trigger-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .mr-picker-label {
+      font-size: 0.78rem;
+      line-height: 1.2;
+      font-weight: 700;
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      .mr-picker-label {
+        font-size: 0.85rem;
+      }
+    }
+    .mr-picker-count {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #94a3b8;
+      background-color: rgba(255, 255, 255, 0.08);
+      padding: 0.12rem 0.42rem;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .mr-picker-item-active .mr-picker-count {
+      color: #ffedd5;
+      background-color: rgba(249, 115, 22, 0.34);
+    }
+    .mr-picker-check {
+      color: #fb923c;
+      flex-shrink: 0;
+    }
+    .mr-picker-more {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.875rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fdba74;
+      background-color: rgba(249, 115, 22, 0.10);
+      border: 1px solid rgba(251, 146, 60, 0.34);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .mr-picker-more:hover {
+      background-color: rgba(249, 115, 22, 0.18);
+      border-color: rgba(251, 146, 60, 0.65);
+    }
+    .mr-picker-search {
+      width: 100%;
+      padding: 0.5rem 2rem 0.5rem 2.15rem;
+      border-radius: 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f8fafc;
+      background-color: rgba(6, 8, 14, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+    .mr-picker-search:focus {
+      border-color: rgba(249, 115, 22, 0.85);
+    }
+    .mr-picker-search::placeholder {
+      color: #94a3b8;
+    }
     .mr-view-switcher {
       background-color: rgba(12, 14, 20, 0.46);
       background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
@@ -432,36 +567,47 @@
 
   <main class="max-w-3xl w-full mx-auto px-3.5 py-3 flex-1 space-y-3">
 
-    <!-- КАТЕГОРИИ: ИЗБРАННОЕ + ВЫПАДАЮЩИЙ СПИСОК -->
-    <div id="categoryTabs" class="flex items-center gap-2">
+    <!-- КАТЕГОРИИ: ИЗБРАННОЕ + КОМПАКТНОЕ СЕТЧАТОЕ МЕНЮ -->
+    <div id="categoryTabs" class="relative z-20 flex items-center gap-2">
       <button id="btnSavedTab" type="button" data-cat="saved" aria-label="Поедем" class="cat-tab shrink-0 whitespace-nowrap py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition">
-        <span class="text-sm leading-none">⭐</span>
+        <span class="text-base leading-none">⭐</span>
         <span data-i18n="catSaved">Поедем</span>
         <span id="savedCountBadge" class="px-1.5 py-0.5 text-[10px] leading-none rounded-full bg-amber-400 text-slate-950 font-extrabold">0</span>
       </button>
-      <div class="relative min-w-0 flex-1">
-        <select
-          id="categorySelect"
+      <div id="categoryPickerWrap" class="min-w-0 flex-1">
+        <button
+          id="categoryPickerBtn"
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="categoryMenu"
           aria-label="Категория"
-          class="mr-cat-select w-full py-2.5 pl-3.5 pr-9 rounded-2xl text-xs sm:text-sm font-bold text-slate-100 border outline-none transition cursor-pointer truncate"
+          class="mr-cat-select mr-picker-trigger py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold text-slate-100 border outline-none cursor-pointer"
         >
-          <option value="saved" hidden>📌 Все категории</option>
-          <option value="all">📌 Все категории</option>
-          <option value="flohmarkt">🛍️ Барахолки</option>
-          <option value="kids">🧸 Детские</option>
-          <option value="farmers">🧺 Фермерские</option>
-          <option value="craft">🎨 Ремесленники</option>
-          <option value="christmas">🎄 Рождество</option>
-          <option value="fair">🎪 Ярмарки</option>
-        </select>
-        <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-300" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 9 12 15 18 9"/>
-        </svg>
+          <span class="flex items-center gap-2 min-w-0">
+            <span id="categoryPickerIcon" class="mr-picker-trigger-icon">📌</span>
+            <span id="categoryPickerText" class="truncate">Все категории</span>
+          </span>
+          <span class="flex items-center gap-1.5 shrink-0">
+            <span id="categoryPickerCount" class="hidden mr-picker-count"></span>
+            <svg class="mr-picker-chevron text-slate-300" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div
+        id="categoryMenu"
+        role="listbox"
+        aria-label="Категория"
+        class="hidden mr-picker-panel absolute left-0 right-0 top-full mt-2 z-40 rounded-2xl p-2.5 space-y-2"
+      >
+        <div id="categoryMenuList" class="space-y-2"></div>
       </div>
     </div>
 
     <!-- КОМПАКТНЫЙ БЛОК ПОИСКА, РАДИУСА И СВОРАЧИВАЕМЫХ ФИЛЬТРОВ -->
-    <section class="mr-glass-panel rounded-2xl border border-slate-800 p-3 space-y-2.5">
+    <section class="mr-glass-panel relative z-10 rounded-2xl border border-slate-800 p-3 space-y-2.5">
       <!-- Строка 1: Город -->
       <div class="flex items-center gap-1.5 w-full">
         <input
@@ -573,25 +719,51 @@
         </div>
 
         <!-- Группа: Страна -->
-        <div class="space-y-1.5 pt-2 border-t border-white/10">
+        <div id="countryPickerWrap" class="space-y-1.5 pt-2 border-t border-white/10">
           <div data-i18n="filterGroupCountry" class="text-[10px] font-bold uppercase tracking-wider text-slate-400/80 pl-0.5">Страна</div>
-          <div class="relative">
-            <select
-              id="countrySelect"
-              aria-label="Страна"
-              class="mr-cat-select w-full py-2 pl-3 pr-9 rounded-xl text-xs sm:text-sm font-bold text-slate-100 border outline-none transition cursor-pointer truncate"
-            >
-              <option value="all">🌍 Все страны</option>
-              <option value="DE">🇩🇪 Германия</option>
-              <option value="NL">🇳🇱 Нидерланды</option>
-              <option value="BE">🇧🇪 Бельгия</option>
-              <option value="LU">🇱🇺 Люксембург</option>
-              <option value="CZ">🇨🇿 Чехия</option>
-              <option value="SK">🇸🇰 Словакия</option>
-            </select>
-            <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-300" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button
+            id="countryPickerBtn"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="countryMenu"
+            aria-label="Страна"
+            class="mr-cat-select mr-picker-trigger py-2 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-100 border outline-none cursor-pointer"
+          >
+            <span class="flex items-center gap-2 min-w-0">
+              <span id="countryPickerIcon" class="mr-picker-trigger-icon">🌍</span>
+              <span id="countryPickerText" class="truncate">Все страны</span>
+            </span>
+            <svg class="mr-picker-chevron text-slate-300" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9"/>
             </svg>
+          </button>
+          <div
+            id="countryMenu"
+            role="listbox"
+            aria-label="Страна"
+            class="hidden mr-picker-panel rounded-2xl p-2.5 space-y-2 mt-2"
+          >
+            <div id="countrySearchWrap" class="hidden relative">
+              <svg class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input
+                id="countrySearchInput"
+                type="search"
+                autocomplete="off"
+                placeholder="Поиск страны..."
+                class="mr-picker-search"
+              />
+              <button
+                id="countrySearchClear"
+                type="button"
+                aria-label="Clear"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold px-1"
+              >✕</button>
+            </div>
+            <div id="countryMenuList" class="space-y-2"></div>
           </div>
         </div>
 
@@ -837,6 +1009,11 @@
         modalSave: 'Сохранить',
         toastAdded: 'Событие добавлено',
         months: ['', 'янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'],
+        moreCountries: 'Ещё страны',
+        moreCategories: 'Ещё категории',
+        collapseList: 'Свернуть',
+        searchCountryPlaceholder: 'Поиск страны...',
+        countryNotFound: 'Страна не найдена',
         weekdays: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
       },
       ua: {
@@ -933,6 +1110,11 @@
         modalSave: 'Зберегти',
         toastAdded: 'Подію додано',
         months: ['', 'січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'],
+        moreCountries: 'Ще країни',
+        moreCategories: 'Ще категорії',
+        collapseList: 'Згорнути',
+        searchCountryPlaceholder: 'Пошук країни...',
+        countryNotFound: 'Країну не знайдено',
         weekdays: ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
       },
       de: {
@@ -1029,6 +1211,11 @@
         modalSave: 'Speichern',
         toastAdded: 'Termin hinzugefügt',
         months: ['', 'Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+        moreCountries: 'Weitere Länder',
+        moreCategories: 'Weitere Kategorien',
+        collapseList: 'Weniger anzeigen',
+        searchCountryPlaceholder: 'Land suchen...',
+        countryNotFound: 'Kein Land gefunden',
         weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa']
       },
       nl: {
@@ -1125,6 +1312,11 @@
         modalSave: 'Opslaan',
         toastAdded: 'Evenement toegevoegd',
         months: ['', 'jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'],
+        moreCountries: 'Meer landen',
+        moreCategories: 'Meer categorieën',
+        collapseList: 'Minder tonen',
+        searchCountryPlaceholder: 'Land zoeken...',
+        countryNotFound: 'Geen land gevonden',
         weekdays: ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za']
       },
       fr: {
@@ -1221,6 +1413,11 @@
         modalSave: 'Enregistrer',
         toastAdded: 'Événement ajouté',
         months: ['', 'jan', 'fév', 'mar', 'avr', 'mai', 'juin', 'juil', 'août', 'sep', 'oct', 'nov', 'déc'],
+        moreCountries: 'Plus de pays',
+        moreCategories: 'Plus de catégories',
+        collapseList: 'Réduire',
+        searchCountryPlaceholder: 'Rechercher un pays...',
+        countryNotFound: 'Aucun pays trouvé',
         weekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam']
       },
       en: {
@@ -1317,6 +1514,11 @@
         modalSave: 'Save',
         toastAdded: 'Event added',
         months: ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        moreCountries: 'More countries',
+        moreCategories: 'More categories',
+        collapseList: 'Show less',
+        searchCountryPlaceholder: 'Search country...',
+        countryNotFound: 'No country found',
         weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
       },
       cs: {
@@ -1413,6 +1615,11 @@
         modalSave: 'Uložit',
         toastAdded: 'Akce přidána',
         months: ['', 'led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro'],
+        moreCountries: 'Další země',
+        moreCategories: 'Další kategorie',
+        collapseList: 'Sbalit',
+        searchCountryPlaceholder: 'Hledat zemi...',
+        countryNotFound: 'Země nenalezena',
         weekdays: ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So']
       },
       sk: {
@@ -1509,6 +1716,11 @@
         modalSave: 'Uložiť',
         toastAdded: 'Podujatie pridané',
         months: ['', 'jan', 'feb', 'mar', 'apr', 'máj', 'jún', 'júl', 'aug', 'sep', 'okt', 'nov', 'dec'],
+        moreCountries: 'Ďalšie krajiny',
+        moreCategories: 'Ďalšie kategórie',
+        collapseList: 'Zbaliť',
+        searchCountryPlaceholder: 'Hľadať krajinu...',
+        countryNotFound: 'Krajina sa nenašla',
         weekdays: ['Ne', 'Po', 'Ut', 'St', 'Št', 'Pi', 'So']
       }
     };
@@ -1710,6 +1922,11 @@
       category: 'all',
       lastListCategory: 'all',
       countryFilter: 'all',
+      categoryMenuOpen: false,
+      categoryShowAll: false,
+      countryMenuOpen: false,
+      countryShowAll: false,
+      countrySearchQuery: '',
       periodFilter: 'all',
       customDateFrom: '',
       customDateTo: '',
@@ -2932,6 +3149,277 @@
       });
     }
 
+    const PICKER_GRID_LIMIT = 6;
+    const PRIORITY_COUNTRY_CODES = ['DE', 'NL', 'BE', 'LU', 'CZ', 'SK'];
+    const EXTRA_COUNTRY_NAMES = {
+      PL: { ru: 'Польша', ua: 'Польща', de: 'Polen', nl: 'Polen', fr: 'Pologne', en: 'Poland', cs: 'Polsko', sk: 'Poľsko' },
+      AT: { ru: 'Австрия', ua: 'Австрія', de: 'Österreich', nl: 'Oostenrijk', fr: 'Autriche', en: 'Austria', cs: 'Rakousko', sk: 'Rakúsko' },
+      FR: { ru: 'Франция', ua: 'Франція', de: 'Frankreich', nl: 'Frankrijk', fr: 'France', en: 'France', cs: 'Francie', sk: 'Francúzsko' },
+      CH: { ru: 'Швейцария', ua: 'Швейцарія', de: 'Schweiz', nl: 'Zwitserland', fr: 'Suisse', en: 'Switzerland', cs: 'Švýcarsko', sk: 'Švajčiarsko' },
+      DK: { ru: 'Дания', ua: 'Данія', de: 'Dänemark', nl: 'Denemarken', fr: 'Danemark', en: 'Denmark', cs: 'Dánsko', sk: 'Dánsko' },
+      IT: { ru: 'Италия', ua: 'Італія', de: 'Italien', nl: 'Italië', fr: 'Italie', en: 'Italy', cs: 'Itálie', sk: 'Taliansko' },
+      ES: { ru: 'Испания', ua: 'Іспанія', de: 'Spanien', nl: 'Spanje', fr: 'Espagne', en: 'Spain', cs: 'Španělsko', sk: 'Španielsko' },
+      HU: { ru: 'Венгрия', ua: 'Угорщина', de: 'Ungarn', nl: 'Hongarije', fr: 'Hongrie', en: 'Hungary', cs: 'Maďarsko', sk: 'Maďarsko' },
+      SI: { ru: 'Словения', ua: 'Словенія', de: 'Slowenien', nl: 'Slovenië', fr: 'Slovénie', en: 'Slovenia', cs: 'Slovinsko', sk: 'Slovinsko' },
+      HR: { ru: 'Хорватия', ua: 'Хорватія', de: 'Kroatien', nl: 'Kroatië', fr: 'Croatie', en: 'Croatia', cs: 'Chorvatsko', sk: 'Chorvátsko' }
+    };
+    const CATEGORY_PICKER_ITEMS = [
+      { id: 'flohmarkt', icon: '🛍️', i18nKey: 'catFlohmarkt' },
+      { id: 'kids', icon: '🧸', i18nKey: 'catKids' },
+      { id: 'farmers', icon: '🧺', i18nKey: 'catFarmers' },
+      { id: 'craft', icon: '🎨', i18nKey: 'catCraft' },
+      { id: 'christmas', icon: '🎄', i18nKey: 'catChristmas' },
+      { id: 'fair', icon: '🎪', i18nKey: 'catFair' }
+    ];
+    const PICKER_CHECK_SVG = '<svg class="mr-picker-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    function isoToFlag(cc) {
+      const up = String(cc || '').toUpperCase();
+      if (!/^[A-Z]{2}$/.test(up)) return '🌍';
+      return String.fromCodePoint(0x1F1E6 + up.charCodeAt(0) - 65, 0x1F1E6 + up.charCodeAt(1) - 65);
+    }
+
+    function stripLeadingEmoji(str) {
+      return String(str || '').replace(/^[^A-Za-zА-Яа-яЁёІіЇїЄєÄÖÜäöüßÀ-ÿČčĎďĚěŇňŘřŠšŤťŮůŽžĽľŔŕ]+/, '').trim();
+    }
+
+    function getCountryDisplay(code) {
+      const cc = String(code || 'all');
+      if (cc === 'all') {
+        return { code: 'all', flag: '🌍', name: stripLeadingEmoji(t('countryAll')) || 'Все страны', searchBlob: '' };
+      }
+      const up = cc.toUpperCase();
+      const flag = isoToFlag(up);
+      const i18nKey = 'country' + up;
+      let name = '';
+      if (I18N[state.lang] && I18N[state.lang][i18nKey]) {
+        name = stripLeadingEmoji(I18N[state.lang][i18nKey]);
+      } else if (EXTRA_COUNTRY_NAMES[up] && EXTRA_COUNTRY_NAMES[up][state.lang]) {
+        name = EXTRA_COUNTRY_NAMES[up][state.lang];
+      } else if (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
+        try {
+          const loc = state.lang === 'ua' ? 'uk' : state.lang;
+          const dn = new Intl.DisplayNames([loc], { type: 'region' });
+          name = dn.of(up) || '';
+        } catch {}
+      }
+      if (!name) {
+        const meta = shardCache.manifest && shardCache.manifest.countries && shardCache.manifest.countries[up];
+        name = (meta && meta.name) ? meta.name : up;
+      }
+      const aliases = [up, name];
+      Object.keys(I18N).forEach((lng) => {
+        if (I18N[lng] && I18N[lng][i18nKey]) aliases.push(stripLeadingEmoji(I18N[lng][i18nKey]));
+      });
+      if (EXTRA_COUNTRY_NAMES[up]) {
+        Object.values(EXTRA_COUNTRY_NAMES[up]).forEach((v) => aliases.push(v));
+      }
+      const mMeta = shardCache.manifest && shardCache.manifest.countries && shardCache.manifest.countries[up];
+      if (mMeta && mMeta.name) aliases.push(mMeta.name);
+      return {
+        code: up,
+        flag,
+        name,
+        searchBlob: aliases.join(' ').toLowerCase()
+      };
+    }
+
+    function getAvailableCountryCodes() {
+      const seen = new Set(PRIORITY_COUNTRY_CODES);
+      const extras = [];
+      const addExtra = (raw) => {
+        const up = String(raw || '').trim().toUpperCase();
+        if (up && !seen.has(up)) {
+          seen.add(up);
+          extras.push(up);
+        }
+      };
+      if (shardCache.manifest && shardCache.manifest.countries) {
+        Object.keys(shardCache.manifest.countries).forEach(addExtra);
+      }
+      state.events.forEach((ev) => addExtra(ev.country || 'DE'));
+      extras.sort();
+      return [...PRIORITY_COUNTRY_CODES, ...extras];
+    }
+
+    function renderCategoryPickerUI() {
+      const btn = document.getElementById('categoryPickerBtn');
+      const iconEl = document.getElementById('categoryPickerIcon');
+      const textEl = document.getElementById('categoryPickerText');
+      const countEl = document.getElementById('categoryPickerCount');
+      const menuEl = document.getElementById('categoryMenu');
+      const listEl = document.getElementById('categoryMenuList');
+      if (!btn || !menuEl || !listEl) return;
+
+      const activeKey = state.category === 'saved' ? 'all' : state.category;
+      const activeItem = CATEGORY_PICKER_ITEMS.find((it) => it.id === activeKey);
+      const triggerIcon = activeItem ? activeItem.icon : '📌';
+      const triggerText = activeItem ? t(activeItem.i18nKey) : t('catAllOpt');
+      const triggerCnt = (catCounts && state.category !== 'saved' && catCounts[activeKey] != null) ? catCounts[activeKey] : null;
+
+      btn.setAttribute('aria-label', t('catSelectLabel'));
+      btn.setAttribute('aria-expanded', String(state.categoryMenuOpen));
+      btn.classList.toggle('mr-picker-open', state.categoryMenuOpen);
+      btn.classList.toggle('mr-cat-select-active', state.category !== 'all' && state.category !== 'saved');
+      btn.classList.toggle('mr-cat-select-muted', state.category === 'saved');
+
+      if (iconEl) iconEl.textContent = triggerIcon;
+      if (textEl) textEl.textContent = triggerText;
+      if (countEl) {
+        if (triggerCnt != null) {
+          countEl.textContent = String(triggerCnt);
+          countEl.classList.remove('hidden');
+        } else {
+          countEl.classList.add('hidden');
+        }
+      }
+
+      menuEl.setAttribute('aria-label', t('catSelectLabel'));
+      menuEl.classList.toggle('hidden', !state.categoryMenuOpen);
+      if (!state.categoryMenuOpen) return;
+
+      const allActive = state.category === 'all';
+      const allCnt = (catCounts && catCounts.all != null) ? `<span class="mr-picker-count">${catCounts.all}</span>` : '';
+      const allBtnHtml = `
+        <button type="button" role="option" aria-selected="${allActive}" data-cat-pick="all" class="mr-picker-item ${allActive ? 'mr-picker-item-active' : ''}">
+          <span class="mr-picker-icon">📌</span>
+          <span class="mr-picker-label">${escapeHtml(t('catAllOpt'))}</span>
+          ${allCnt}
+          ${allActive ? PICKER_CHECK_SVG : ''}
+        </button>
+      `;
+
+      const items = CATEGORY_PICKER_ITEMS;
+      const hasOverflow = items.length > PICKER_GRID_LIMIT;
+      const visibleItems = (hasOverflow && !state.categoryShowAll) ? items.slice(0, PICKER_GRID_LIMIT) : items;
+      const gridHtml = visibleItems.map((it) => {
+        const isActive = state.category === it.id;
+        const cntHtml = (catCounts && catCounts[it.id] != null) ? `<span class="mr-picker-count">${catCounts[it.id]}</span>` : '';
+        return `
+          <button type="button" role="option" aria-selected="${isActive}" data-cat-pick="${escapeHtml(it.id)}" class="mr-picker-item ${isActive ? 'mr-picker-item-active' : ''}">
+            <span class="mr-picker-icon">${it.icon}</span>
+            <span class="mr-picker-label">${escapeHtml(t(it.i18nKey))}</span>
+            ${cntHtml}
+            ${isActive ? PICKER_CHECK_SVG : ''}
+          </button>
+        `;
+      }).join('');
+
+      const hiddenCount = items.length - PICKER_GRID_LIMIT;
+      const moreBtnHtml = hasOverflow
+        ? `<button type="button" data-cat-more="1" class="mr-picker-more"><span>${escapeHtml(state.categoryShowAll ? t('collapseList') : `${t('moreCategories')} (+${hiddenCount})`)}</span><span>${state.categoryShowAll ? '▴' : '▾'}</span></button>`
+        : '';
+
+      listEl.innerHTML = `${allBtnHtml}<div class="grid grid-cols-2 gap-2">${gridHtml}</div>${moreBtnHtml}`;
+    }
+
+    function renderCountryPickerUI() {
+      const btn = document.getElementById('countryPickerBtn');
+      const iconEl = document.getElementById('countryPickerIcon');
+      const textEl = document.getElementById('countryPickerText');
+      const menuEl = document.getElementById('countryMenu');
+      const searchWrap = document.getElementById('countrySearchWrap');
+      const searchInput = document.getElementById('countrySearchInput');
+      const searchClear = document.getElementById('countrySearchClear');
+      const listEl = document.getElementById('countryMenuList');
+      if (!btn || !menuEl || !listEl) return;
+
+      const activeDisp = getCountryDisplay(state.countryFilter);
+      btn.setAttribute('aria-label', t('filterGroupCountry'));
+      btn.setAttribute('aria-expanded', String(state.countryMenuOpen));
+      btn.classList.toggle('mr-picker-open', state.countryMenuOpen);
+      btn.classList.toggle('mr-cat-select-active', state.countryFilter !== 'all');
+      if (iconEl) iconEl.textContent = activeDisp.flag;
+      if (textEl) textEl.textContent = activeDisp.name;
+
+      menuEl.setAttribute('aria-label', t('filterGroupCountry'));
+      menuEl.classList.toggle('hidden', !state.countryMenuOpen);
+      if (!state.countryMenuOpen) return;
+
+      const allCodes = getAvailableCountryCodes();
+      const allCountries = allCodes.map((cc) => getCountryDisplay(cc));
+      const isLargeList = allCountries.length > PICKER_GRID_LIMIT;
+      const rawQuery = String(state.countrySearchQuery || '').trim().toLowerCase();
+
+      if (searchWrap && searchInput) {
+        searchWrap.classList.toggle('hidden', !isLargeList);
+        searchInput.placeholder = t('searchCountryPlaceholder');
+        if (searchInput.value !== state.countrySearchQuery) {
+          searchInput.value = state.countrySearchQuery;
+        }
+        if (searchClear) {
+          searchClear.classList.toggle('hidden', !rawQuery);
+        }
+      }
+
+      const allDisp = getCountryDisplay('all');
+      const allActive = state.countryFilter === 'all';
+      const showAllTile = !rawQuery || allDisp.name.toLowerCase().includes(rawQuery);
+      const allBtnHtml = showAllTile ? `
+        <button type="button" role="option" aria-selected="${allActive}" data-country-pick="all" class="mr-picker-item ${allActive ? 'mr-picker-item-active' : ''}">
+          <span class="mr-picker-icon">${allDisp.flag}</span>
+          <span class="mr-picker-label">${escapeHtml(allDisp.name)}</span>
+          ${allActive ? PICKER_CHECK_SVG : ''}
+        </button>
+      ` : '';
+
+      let listToRender;
+      if (rawQuery) {
+        listToRender = allCountries.filter((c) => c.searchBlob.includes(rawQuery));
+      } else if (isLargeList && !state.countryShowAll) {
+        listToRender = allCountries.slice(0, PICKER_GRID_LIMIT);
+      } else {
+        listToRender = allCountries;
+      }
+
+      if (rawQuery && listToRender.length === 0 && !showAllTile) {
+        listEl.innerHTML = `<div class="py-3 text-center text-xs font-semibold text-slate-400">${escapeHtml(t('countryNotFound'))}</div>`;
+        return;
+      }
+
+      const gridHtml = listToRender.map((c) => {
+        const isActive = state.countryFilter === c.code;
+        return `
+          <button type="button" role="option" aria-selected="${isActive}" data-country-pick="${escapeHtml(c.code)}" class="mr-picker-item ${isActive ? 'mr-picker-item-active' : ''}">
+            <span class="mr-picker-icon">${c.flag}</span>
+            <span class="mr-picker-label">${escapeHtml(c.name)}</span>
+            ${isActive ? PICKER_CHECK_SVG : ''}
+          </button>
+        `;
+      }).join('');
+
+      const hiddenCount = allCountries.length - PICKER_GRID_LIMIT;
+      const moreBtnHtml = (isLargeList && !rawQuery)
+        ? `<button type="button" data-country-more="1" class="mr-picker-more"><span>🌐</span><span>${escapeHtml(state.countryShowAll ? t('collapseList') : `${t('moreCountries')} (+${hiddenCount})`)}</span><span>${state.countryShowAll ? '▴' : '▾'}</span></button>`
+        : '';
+
+      listEl.innerHTML = `${allBtnHtml}<div class="grid grid-cols-2 gap-2">${gridHtml}</div>${moreBtnHtml}`;
+    }
+
+    async function selectCountryFilter(nextCountry) {
+      const target = nextCountry || 'all';
+      state.countryFilter = target;
+      state.countryMenuOpen = false;
+      state.countrySearchQuery = '';
+      state.visibleLimit = 60;
+      await ensureRequiredCountriesLoaded(false);
+      if (target === 'all') {
+        state.radiusAutoExpanded = false;
+      } else if (state.radiusKm !== 999) {
+        const hasInRadius = state.events.some((ev) => {
+          if ((ev.country || 'DE').toUpperCase() !== target) return false;
+          const d = haversineKm(state.center.lat, state.center.lng, Number(ev.lat), Number(ev.lng)) * ROAD_FACTOR;
+          return d <= state.radiusKm;
+        });
+        if (!hasInRadius) {
+          state.radiusKm = 999;
+          state.radiusAutoExpanded = true;
+          showToast(t('toastAutoRadius'));
+        }
+      }
+      renderAll();
+    }
+
     function applyStaticTranslations() {
       document.documentElement.lang = state.lang === 'ua' ? 'uk' : state.lang;
       document.getElementById('subtitleLabel').textContent = t('subtitle');
@@ -2966,26 +3454,7 @@
       });
       syncRadiusUI();
 
-      const countryMap = { all: 'countryAll', DE: 'countryDE', NL: 'countryNL', BE: 'countryBE', LU: 'countryLU', CZ: 'countryCZ', SK: 'countrySK' };
-      const countrySel = document.getElementById('countrySelect');
-      if (countrySel) {
-        countrySel.setAttribute('aria-label', t('filterGroupCountry'));
-        const existingVals = new Set(Array.from(countrySel.options).map((o) => o.value));
-        const extraCodes = Array.from(new Set(
-          state.events
-            .map((ev) => String(ev.country || 'DE').toUpperCase())
-            .filter((cc) => cc && !existingVals.has(cc))
-        )).sort();
-        extraCodes.forEach((cc) => {
-          const opt = document.createElement('option');
-          opt.value = cc;
-          opt.textContent = cc;
-          countrySel.appendChild(opt);
-        });
-        Array.from(countrySel.options).forEach((opt) => {
-          if (countryMap[opt.value]) opt.textContent = t(countryMap[opt.value]);
-        });
-      }
+      renderCountryPickerUI();
 
       const periodMap = { all: 'periodAll', today: 'periodToday', weekend: 'periodWeekend', '7d': 'period7d', '30d': 'period30d' };
       document.querySelectorAll('.period-btn').forEach((btn) => {
@@ -3005,7 +3474,6 @@
       document.getElementById('btnCancelAdd').textContent = t('modalCancel');
       document.getElementById('btnSubmitAdd').textContent = t('modalSave');
 
-      const catSel = document.getElementById('categorySelect');
       const optLabels = {
         saved: `📌 ${t('catAllOpt')}`,
         all: `📌 ${t('catAllOpt')}`,
@@ -3016,13 +3484,7 @@
         christmas: `🎄 ${t('catChristmas')}`,
         fair: `🎪 ${t('catFair')}`
       };
-      if (catSel) {
-        catSel.setAttribute('aria-label', t('catSelectLabel'));
-        Array.from(catSel.options).forEach((opt) => {
-          if (optLabels[opt.value]) opt.textContent = optLabels[opt.value];
-        });
-        applyCategoryCountLabels();
-      }
+      renderCategoryPickerUI();
       const newCatSel = document.getElementById('newCategory');
       if (newCatSel) {
         Array.from(newCatSel.options).forEach((opt) => {
@@ -3057,13 +3519,7 @@
           : 'cat-tab shrink-0 whitespace-nowrap py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition bg-slate-900 text-slate-200 border-slate-800 hover:border-slate-600';
         savedBtn.setAttribute('aria-pressed', String(savedActive));
       }
-      const catSel = document.getElementById('categorySelect');
-      if (catSel) {
-        const targetVal = state.category === 'saved' ? 'saved' : state.category;
-        if (catSel.value !== targetVal) catSel.value = targetVal;
-        catSel.classList.toggle('mr-cat-select-active', state.category !== 'all' && state.category !== 'saved');
-        catSel.classList.toggle('mr-cat-select-muted', state.category === 'saved');
-      }
+      renderCategoryPickerUI();
 
       const activeExtraCount = getActiveExtraFilterCount();
       const filtersPanel = document.getElementById('advancedFiltersPanel');
@@ -3094,9 +3550,8 @@
         const names = [];
         const lbl = (sel) => { const b = document.querySelector(sel); return b ? b.textContent.replace(/\s+/g, ' ').trim() : ''; };
         if (state.countryFilter !== 'all') {
-          const cSel = document.getElementById('countrySelect');
-          const cOpt = cSel ? Array.from(cSel.options).find((o) => o.value === state.countryFilter) : null;
-          if (cOpt) names.push(cOpt.textContent.replace(/\s+/g, ' ').trim());
+          const cDisp = getCountryDisplay(state.countryFilter);
+          names.push(`${cDisp.flag} ${cDisp.name}`);
         }
         if (state.customDateFrom || state.customDateTo) names.push(`${state.customDateFrom || '…'} — ${state.customDateTo || '…'}`);
         else if (state.periodFilter !== 'all') names.push(lbl(`.period-btn[data-period="${state.periodFilter}"]`));
@@ -3117,11 +3572,7 @@
       }
       document.documentElement.style.backgroundColor = activeThemeColor;
 
-      const countrySel = document.getElementById('countrySelect');
-      if (countrySel) {
-        if (countrySel.value !== state.countryFilter) countrySel.value = state.countryFilter;
-        countrySel.classList.toggle('mr-cat-select-active', state.countryFilter !== 'all');
-      }
+      renderCountryPickerUI();
 
       document.querySelectorAll('.period-btn').forEach((btn) => {
         const active = btn.dataset.period === state.periodFilter;
@@ -3201,14 +3652,7 @@
     var catCountsTimer = null;
 
     function applyCategoryCountLabels() {
-      const sel = document.getElementById('categorySelect');
-      if (!sel || !catCounts) return;
-      Array.from(sel.options).forEach((o) => {
-        if (o.value === 'saved') return;
-        const base = o.textContent.replace(/\s*\(\d+\)$/, '');
-        const n = catCounts[o.value];
-        o.textContent = (n == null) ? base : `${base} (${n})`;
-      });
+      renderCategoryPickerUI();
     }
 
     function refreshCategoryCounts() {
@@ -3570,11 +4014,18 @@
 
       document.getElementById('btnToggleFilters').addEventListener('click', () => {
         state.filtersOpen = !state.filtersOpen;
+        if (!state.filtersOpen) {
+          state.countryMenuOpen = false;
+          state.countrySearchQuery = '';
+        }
+        state.categoryMenuOpen = false;
         updateControlsUI(state.cardCount != null ? state.cardCount : groupRecurringEvents(getFilteredEvents()).length);
       });
 
       document.getElementById('btnApplyFilters').addEventListener('click', () => {
         state.filtersOpen = false;
+        state.countryMenuOpen = false;
+        state.countrySearchQuery = '';
         updateControlsUI(state.cardCount != null ? state.cardCount : groupRecurringEvents(getFilteredEvents()).length);
         const sw = document.querySelector('.mr-view-switcher');
         if (sw) sw.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3582,6 +4033,9 @@
 
       document.getElementById('btnResetFilters').addEventListener('click', () => {
         state.countryFilter = 'all';
+        state.countryMenuOpen = false;
+        state.countryShowAll = false;
+        state.countrySearchQuery = '';
         state.periodFilter = 'all';
         state.customDateFrom = '';
         state.customDateTo = '';
@@ -3622,27 +4076,55 @@
         renderAll();
       });
 
-      document.getElementById('countrySelect').addEventListener('change', async (e) => {
-        const nextCountry = e.target.value || 'all';
-        state.countryFilter = nextCountry;
-        state.visibleLimit = 60;
-        await ensureRequiredCountriesLoaded(false);
-        if (nextCountry === 'all') {
-          state.radiusAutoExpanded = false;
-        } else if (state.radiusKm !== 999) {
-          const hasInRadius = state.events.some((ev) => {
-            if ((ev.country || 'DE').toUpperCase() !== nextCountry) return false;
-            const d = haversineKm(state.center.lat, state.center.lng, Number(ev.lat), Number(ev.lng)) * ROAD_FACTOR;
-            return d <= state.radiusKm;
-          });
-          if (!hasInRadius) {
-            state.radiusKm = 999;
-            state.radiusAutoExpanded = true;
-            showToast(t('toastAutoRadius'));
+      document.getElementById('countryPickerBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.countryMenuOpen = !state.countryMenuOpen;
+        state.categoryMenuOpen = false;
+        if (state.countryMenuOpen) {
+          const codes = getAvailableCountryCodes();
+          if (state.countryFilter !== 'all' && codes.indexOf(state.countryFilter) >= PICKER_GRID_LIMIT) {
+            state.countryShowAll = true;
           }
+        } else {
+          state.countrySearchQuery = '';
         }
-        renderAll();
+        renderCategoryPickerUI();
+        renderCountryPickerUI();
       });
+
+      document.getElementById('countryMenu').addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+
+      document.getElementById('countryMenuList').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const moreBtn = e.target.closest('[data-country-more]');
+        if (moreBtn) {
+          state.countryShowAll = !state.countryShowAll;
+          renderCountryPickerUI();
+          return;
+        }
+        const pickBtn = e.target.closest('[data-country-pick]');
+        if (!pickBtn) return;
+        selectCountryFilter(pickBtn.dataset.countryPick);
+      });
+
+      const countrySearchInput = document.getElementById('countrySearchInput');
+      const countrySearchClear = document.getElementById('countrySearchClear');
+      if (countrySearchInput) {
+        countrySearchInput.addEventListener('input', (e) => {
+          state.countrySearchQuery = e.target.value;
+          renderCountryPickerUI();
+        });
+      }
+      if (countrySearchClear) {
+        countrySearchClear.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.countrySearchQuery = '';
+          renderCountryPickerUI();
+          if (countrySearchInput) countrySearchInput.focus();
+        });
+      }
 
       document.getElementById('periodFilterButtons').addEventListener('click', (e) => {
         const btn = e.target.closest('.period-btn');
@@ -3683,6 +4165,7 @@
       dateToInput.addEventListener('change', applyCustomDateRange);
 
       document.getElementById('btnSavedTab').addEventListener('click', () => {
+        state.categoryMenuOpen = false;
         if (state.category === 'saved') {
           state.category = state.lastListCategory || 'all';
         } else {
@@ -3693,13 +4176,62 @@
         renderAll();
       });
 
-      document.getElementById('categorySelect').addEventListener('change', (e) => {
-        const nextCat = e.target.value;
-        if (!nextCat || nextCat === 'saved') return;
+      document.getElementById('categoryPickerBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.categoryMenuOpen = !state.categoryMenuOpen;
+        state.countryMenuOpen = false;
+        renderCategoryPickerUI();
+        renderCountryPickerUI();
+      });
+
+      document.getElementById('categoryMenu').addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+
+      document.getElementById('categoryMenuList').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const moreBtn = e.target.closest('[data-cat-more]');
+        if (moreBtn) {
+          state.categoryShowAll = !state.categoryShowAll;
+          renderCategoryPickerUI();
+          return;
+        }
+        const pickBtn = e.target.closest('[data-cat-pick]');
+        if (!pickBtn) return;
+        const nextCat = pickBtn.dataset.catPick;
+        if (!nextCat) return;
         state.category = nextCat;
         state.lastListCategory = nextCat;
+        state.categoryMenuOpen = false;
         state.visibleLimit = 60;
         renderAll();
+      });
+
+      document.addEventListener('click', (e) => {
+        let changed = false;
+        if (state.categoryMenuOpen && !e.target.closest('#categoryTabs')) {
+          state.categoryMenuOpen = false;
+          changed = true;
+        }
+        if (state.countryMenuOpen && !e.target.closest('#countryPickerWrap')) {
+          state.countryMenuOpen = false;
+          state.countrySearchQuery = '';
+          changed = true;
+        }
+        if (changed) {
+          renderCategoryPickerUI();
+          renderCountryPickerUI();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && (state.categoryMenuOpen || state.countryMenuOpen)) {
+          state.categoryMenuOpen = false;
+          state.countryMenuOpen = false;
+          state.countrySearchQuery = '';
+          renderCategoryPickerUI();
+          renderCountryPickerUI();
+        }
       });
 
       document.getElementById('regularFilters').addEventListener('click', (e) => {
