@@ -9172,5 +9172,17 @@
   "st|DE|laufamholzstraße 40|90482|nürnberg": [
     49.46096,
     11.13801
+  ],
+  "st|DE|kurpromenade 56|23743|grömitz": [
+    54.14432,
+    10.96134
+  ],
+  "st|DE|waltherstraße 49|51069|köln": [
+    50.98288,
+    7.07519
+  ],
+  "DE|84323|massing": [
+    48.40054,
+    12.61749
   ]
 }
