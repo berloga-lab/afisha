@@ -10483,5 +10483,113 @@
     49.27958,
     1.03967
   ],
-  "FR|76000|chiner en seine-maritime": null
+  "FR|76000|chiner en seine-maritime": null,
+  "st|AT|palmplatz 1|5280|braunau am inn": [
+    48.25784,
+    13.03616
+  ],
+  "st|AT|schlosshof 1|5310|mondsee": [
+    47.8568,
+    13.34999
+  ],
+  "st|AT|auf der hirschalm hinterberg 20|4273|unterweißenbach": null,
+  "st|AT|josef-platz 27|4600|wels": [
+    48.15861,
+    14.02124
+  ],
+  "st|AT|auböckplatz 5|4820|bad ischl": [
+    47.71126,
+    13.62333
+  ],
+  "st|AT|hammerfeldweg 200|8970|schladming": [
+    47.38958,
+    13.68745
+  ],
+  "st|AT|jahngasse 3|8010|graz": [
+    47.07768,
+    15.44011
+  ],
+  "st|AT|rennweg 6|8410|wildon": [
+    46.88939,
+    15.50649
+  ],
+  "st|AT|grottenhof 1|8430|leibnitz": [
+    46.79505,
+    15.52716
+  ],
+  "st|AT|rebenburggasse 2|8793|trofaiach": [
+    47.42479,
+    15.00822
+  ],
+  "st|AT|fürstenweg 37|5020|salzburg": [
+    47.76259,
+    13.06002
+  ],
+  "st|AT|getreidegasse 34|5020|salzburg": [
+    47.80015,
+    13.04157
+  ],
+  "st|AT|mönchsberg 34|5020|salzburg": [
+    47.79521,
+    13.0481
+  ],
+  "st|AT|pionierstraße 1||obertauern": [
+    47.24858,
+    13.5598
+  ],
+  "st|AT|marktfeld 1|5082|st. leonhard bei grödig": null,
+  "st|AT|brauhausstraße 9|5023|salzburg": [
+    47.81643,
+    13.10164
+  ],
+  "st|AT|oberer stadtplatz 6|6330|kufstein": [
+    47.58239,
+    12.17116
+  ],
+  "st|AT|seepromenade 27||pertisau": [
+    47.44241,
+    11.70215
+  ],
+  "st|AT|hungerburg höhenstrasse 145|6020|innsbruck": [
+    47.28617,
+    11.39901
+  ],
+  "st|AT|klosterstraße 43|6100|seefeld in tirol": [
+    47.32911,
+    11.18698
+  ],
+  "st|AT|seepromenade 23|6213|pertisau": [
+    47.44131,
+    11.70245
+  ],
+  "st|AT|sixenstraße 29|6215|achenkirch": [
+    47.5014,
+    11.70685
+  ],
+  "st|AT|am arlberg 29|6580|st. anton am arlberg": [
+    47.14291,
+    10.28988
+  ],
+  "st|AT|adventhuangart malserstrasse 54|6500|landeck": null,
+  "st|AT|ladenform marktgasse 20|6800|feldkirch": null,
+  "st|AT|martinsgasse 3b|6900|bregenz": [
+    47.50108,
+    9.74925
+  ],
+  "st|AT|taborstraße 3|8385|neuhaus am klausenbach": [
+    46.88266,
+    16.02957
+  ],
+  "st|AT|schubertallee 2|7202|bad sauerbrunn": [
+    47.77524,
+    16.32706
+  ],
+  "st|AT|conradplatz 1|7071|rust": [
+    47.80062,
+    16.67454
+  ],
+  "st|AT|eugen-straße 27||wien": [
+    48.19154,
+    16.38089
+  ]
 }
