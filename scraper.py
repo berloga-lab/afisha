@@ -94,14 +94,23 @@ def run_pipeline(
     if not is_partial:
         discovered_info = discover_new_market_sites(today)
         st_disc = source_stats.setdefault("discovered_sites", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+        seen_disc_domains: set[str] = set()
         for cand in discovered_info.get("candidates", [])[:6]:
             c_url = cand.get("url", "")
             c_dom = urlparse(c_url).netloc.lower().removeprefix("www.") if c_url else ""
-            if not c_url or any(c_dom == kd or c_dom.endswith("." + kd) for kd in KNOWN_DOMAINS):
+            if not c_url or not c_dom or c_dom in seen_disc_domains:
+                continue
+            if any(c_dom == kd or c_dom.endswith("." + kd) for kd in KNOWN_DOMAINS):
                 continue
             c_country = (cand.get("country") or "DE").upper()
             if c_country not in selected_set:
                 continue
+            # Не тратим запросы на регулярные сайты без конкретных дат (для них нужен отдельный парсер)
+            if cand.get("future_dates_found", 1) == 0 and cand.get("season_hints_found", 0) == 0:
+                print(f"[skip] discovered ({c_dom}) -> нет конкретных дат (только регулярное расписание)")
+                seen_disc_domains.add(c_dom)
+                continue
+            seen_disc_domains.add(c_dom)
             st_disc["total_urls"] += 1
             try:
                 r_c = http_get(c_url, timeout=12)

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Автоматическая приёмка базы MarktRadar (папка шардов data/ или events.json)
-с точечным откатом битых стран и отправкой сводки в Telegram.
+с точечным откатом битых стран, ведением истории stats_history.json
+и отправкой сводок в Telegram (текущая, еженедельная, ежемесячная).
 
 Примеры запуска в GitHub Actions после scraper.py:
-    python check_events.py data /tmp/prev_data --rollback --notify
+    python check_events.py data /tmp/prev_data --rollback --notify --history stats_history.json
     python check_events.py --scraper-failed /tmp/scraper.log --notify
 
 Переменные окружения для Telegram (GitHub Secrets):
@@ -26,7 +27,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from urllib.parse import urlparse
 try:
     from zoneinfo import ZoneInfo
@@ -164,6 +165,37 @@ SEASONAL_XMAS_SOURCES = {
     "regiofreizeit.de",
     "datteln-erleben.de",
     "nrw-tourismus.de",
+}
+
+SEASONAL_CALENDAR_SOURCES = {
+    "donevents.nl",
+    "najaarsmarkten.nl",
+    "voorjaarsmarkten.nl",
+}
+
+CATEGORY_LABELS_RU = {
+    "flohmarkt": "Барахолки",
+    "christmas": "Рождественские",
+    "farmers": "Фермерские",
+    "craft": "Ремесленные",
+    "kids": "Детские",
+    "antique": "Антиквариат",
+    "festival": "Ярмарки/фестивали",
+}
+
+MONTH_NAMES_RU = {
+    1: "Январь",
+    2: "Февраль",
+    3: "Март",
+    4: "Апрель",
+    5: "Май",
+    6: "Июнь",
+    7: "Июль",
+    8: "Август",
+    9: "Сентябрь",
+    10: "Октябрь",
+    11: "Ноябрь",
+    12: "Декабрь",
 }
 
 MOJIBAKE_RE = re.compile(r"Ã[¤¶¼Ÿ©¨ª¡³º]|â€[œž™“”–—]|Â[©®°±²³´µ¶·¸¹º»¼½¾]|ï»¿|\ufffd")
@@ -317,8 +349,6 @@ def check_country_shard(
     n = len(evs)
     if prev_evs is not None:
         prev_total = len(prev_evs)
-        # Считаем только прошлые события, которые на сегодня ещё актуальны
-        # (чтобы естественное окончание рождественских ярмарок не давало ложных откатов)
         prev_active = sum(
             1 for e in prev_evs if (e.get("endDate") or e.get("date") or "") >= today_iso
         )
@@ -475,14 +505,30 @@ def format_delta(cur: int, prev: int | None) -> str:
     return " (0)"
 
 
-def berlin_today() -> date:
-    """Возвращает текущую дату по немецкому времени (Europe/Berlin)."""
+def format_delta_pct(cur: int, prev: int | None) -> str:
+    if prev is None:
+        return ""
+    diff = cur - prev
+    sign = "+" if diff > 0 else ""
+    if prev > 0:
+        pct = (diff / prev) * 100
+        return f"{sign}{diff} ({sign}{pct:.1f}%)"
+    return f"{sign}{diff}"
+
+
+def berlin_now() -> datetime:
+    """Возвращает текущие дату и время по немецкому времени (Europe/Berlin)."""
     if ZoneInfo is not None:
         try:
-            return datetime.now(ZoneInfo("Europe/Berlin")).date()
+            return datetime.now(ZoneInfo("Europe/Berlin"))
         except Exception:
             pass
-    return date.today()
+    return datetime.now()
+
+
+def berlin_today() -> date:
+    """Возвращает текущую дату по немецкому времени (Europe/Berlin)."""
+    return berlin_now().date()
 
 
 def format_duration(seconds: int | None) -> str:
@@ -510,6 +556,294 @@ def _read_log_tail(log_path: str, max_lines: int = 15) -> str:
         return f"(не удалось прочитать лог: {exc})"
 
 
+# === История метрик (stats_history.json) и периодические отчёты ===
+
+def load_stats_history(path: str) -> dict:
+    """Загружает stats_history.json (или возвращает пустую структуру)."""
+    empty = {
+        "updated_at": "",
+        "last_weekly_report_iso": "",
+        "last_monthly_report_ym": "",
+        "daily": [],
+    }
+    if not path or not os.path.exists(path):
+        return empty
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        if not isinstance(data, dict):
+            return empty
+        daily = data.get("daily")
+        if not isinstance(daily, list):
+            daily = []
+        return {
+            "updated_at": str(data.get("updated_at") or ""),
+            "last_weekly_report_iso": str(data.get("last_weekly_report_iso") or ""),
+            "last_monthly_report_ym": str(data.get("last_monthly_report_ym") or ""),
+            "daily": [d for d in daily if isinstance(d, dict) and d.get("date")],
+        }
+    except Exception as exc:
+        print(f"[history] Не удалось прочитать {path}: {exc}")
+        return empty
+
+
+def save_stats_history(path: str, history: dict) -> None:
+    if not path:
+        return
+    try:
+        history["updated_at"] = berlin_now().strftime("%Y-%m-%d %H:%M %Z").strip()
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(history, f, ensure_ascii=False, indent=2)
+    except OSError as exc:
+        print(f"[history] Не удалось сохранить {path}: {exc}")
+
+
+def update_stats_history(
+    history: dict,
+    today_iso: str,
+    ev: list[dict],
+    by_cc: dict[str, list[dict]],
+    status: str,
+    warns: list[str],
+    rolled_back: list[tuple[str, str]],
+    duration_sec: int | None,
+    max_days: int = 400,
+) -> dict:
+    """Добавляет/обновляет снимок за today_iso и возвращает этот снимок."""
+    cat_counts = collections.Counter((e.get("category") or "other").lower() for e in ev)
+    src_counts = {e.get("source") for e in ev if e.get("source")}
+    snapshot = {
+        "date": today_iso,
+        "total": len(ev),
+        "countries": {cc: len(by_cc[cc]) for cc in sorted(by_cc.keys())},
+        "categories": dict(sorted(cat_counts.items())),
+        "sources_count": len(src_counts),
+        "duration_sec": int(duration_sec) if duration_sec and duration_sec > 0 else 0,
+        "status": status,
+        "warns_count": len(warns),
+        "rolled_back": [cc for cc, _ in rolled_back],
+    }
+
+    daily_by_date = {str(item["date"]): item for item in history.get("daily", [])}
+    daily_by_date[today_iso] = snapshot
+    sorted_dates = sorted(daily_by_date.keys())[-max_days:]
+    history["daily"] = [daily_by_date[d] for d in sorted_dates]
+    return snapshot
+
+
+def find_snapshot_near(daily: list[dict], target_date: date, max_gap_days: int = 3) -> dict | None:
+    """Ищет ближайший снимок к target_date в пределах max_gap_days."""
+    best: dict | None = None
+    best_dist = max_gap_days + 1
+    for item in daily:
+        try:
+            d = date.fromisoformat(str(item.get("date", "")))
+        except ValueError:
+            continue
+        dist = abs((d - target_date).days)
+        if dist <= max_gap_days and dist < best_dist:
+            best = item
+            best_dist = dist
+    return best
+
+
+def _format_categories_line(categories: dict[str, int]) -> str:
+    if not categories:
+        return ""
+    parts = []
+    for cat, cnt in sorted(categories.items(), key=lambda x: (-x[1], x[0])):
+        label = CATEGORY_LABELS_RU.get(cat, cat)
+        parts.append(f"{label}: {cnt}")
+    return " · ".join(parts)
+
+
+def build_weekly_report(
+    history: dict,
+    today_d: date,
+    unadded_count: int = 0,
+    force: bool = False,
+) -> tuple[str, str]:
+    """Формирует еженедельный отчёт. Возвращает (html_text, iso_week_key)."""
+    iso_year, iso_week, _ = today_d.isocalendar()
+    week_key = f"{iso_year}-W{iso_week:02d}"
+    if not force:
+        if today_d.weekday() != 5:  # суббота
+            return "", week_key
+        if history.get("last_weekly_report_iso") == week_key:
+            return "", week_key
+
+    daily = history.get("daily") or []
+    if not daily:
+        return "", week_key
+
+    start_d = today_d - timedelta(days=7)
+    week_entries = []
+    for item in daily:
+        try:
+            d = date.fromisoformat(str(item["date"]))
+        except ValueError:
+            continue
+        if start_d <= d <= today_d:
+            week_entries.append(item)
+
+    if len(week_entries) < 2 and not force:
+        return "", week_key
+
+    latest = week_entries[-1] if week_entries else daily[-1]
+    baseline = find_snapshot_near(daily, start_d, max_gap_days=3)
+    if baseline is None or baseline.get("date") == latest.get("date"):
+        baseline = week_entries[0] if len(week_entries) >= 2 else None
+
+    cur_total = int(latest.get("total", 0))
+    base_total = int(baseline.get("total", 0)) if baseline else None
+    base_date_str = baseline.get("date", "") if baseline else ""
+
+    lines = [
+        f"📊 <b>MarktRadar: итоги недели ({start_d.strftime('%d.%m')} — {today_d.strftime('%d.%m.%Y')})</b>",
+    ]
+    if base_total is not None and base_date_str and base_date_str != latest.get("date"):
+        lines.append(
+            f"База: <b>{base_total} → {cur_total}</b> "
+            f"({html.escape(format_delta_pct(cur_total, base_total))})"
+        )
+    else:
+        lines.append(f"База: <b>{cur_total}</b> <i>(история только начала копиться)</i>")
+
+    cur_cc = latest.get("countries") or {}
+    base_cc = (baseline.get("countries") or {}) if baseline else {}
+    all_ccs = sorted(set(cur_cc.keys()) | set(base_cc.keys()))
+    cc_parts = []
+    for cc in all_ccs:
+        c_now = int(cur_cc.get(cc, 0))
+        if baseline and cc in base_cc:
+            cc_parts.append(f"{cc}: {c_now}{format_delta(c_now, int(base_cc[cc]))}")
+        elif baseline and cc not in base_cc:
+            cc_parts.append(f"{cc}: {c_now} (новая)")
+        else:
+            cc_parts.append(f"{cc}: {c_now}")
+    if cc_parts:
+        lines.append("<code>" + " | ".join(cc_parts) + "</code>")
+
+    cat_line = _format_categories_line(latest.get("categories") or {})
+    if cat_line:
+        lines.append("")
+        lines.append(f"<b>Категории:</b> {html.escape(cat_line)}")
+
+    runs_cnt = len(week_entries)
+    ok_cnt = sum(1 for x in week_entries if x.get("status") == "ok")
+    warn_cnt = sum(1 for x in week_entries if x.get("status") == "warn")
+    rb_cnt = sum(1 for x in week_entries if x.get("rolled_back"))
+    durs = [int(x["duration_sec"]) for x in week_entries if int(x.get("duration_sec") or 0) > 0]
+    avg_dur = format_duration(sum(durs) // len(durs)) if durs else ""
+
+    stab_parts = [f"прогонов: {runs_cnt}", f"чистых: {ok_cnt}"]
+    if warn_cnt:
+        stab_parts.append(f"с пред.: {warn_cnt}")
+    if rb_cnt:
+        stab_parts.append(f"откатов: {rb_cnt}")
+    if avg_dur:
+        stab_parts.append(f"сред. время: {avg_dur}")
+    lines.append(f"<b>Стабильность:</b> {html.escape(' · '.join(stab_parts))}")
+
+    src_cnt = int(latest.get("sources_count") or 0)
+    extra_parts = []
+    if src_cnt:
+        extra_parts.append(f"активных источников: {src_cnt}")
+    if unadded_count:
+        extra_parts.append(f"кандидатов в очереди: {unadded_count}")
+    if extra_parts:
+        lines.append(f"<b>Источники:</b> {html.escape(' · '.join(extra_parts))}")
+
+    return "\n".join(lines), week_key
+
+
+def build_monthly_report(
+    history: dict,
+    today_d: date,
+    force: bool = False,
+) -> tuple[str, str]:
+    """Формирует ежемесячный отчёт за прошлый календарный месяц (или текущий при --force-monthly)."""
+    prev_month_last = today_d.replace(day=1) - timedelta(days=1)
+    prev_ym = prev_month_last.strftime("%Y-%m")
+    cur_ym = today_d.strftime("%Y-%m")
+
+    daily = history.get("daily") or []
+    if not daily:
+        return "", prev_ym
+
+    target_ym = prev_ym
+    if not force:
+        if history.get("last_monthly_report_ym") == prev_ym:
+            return "", prev_ym
+        month_entries = [x for x in daily if str(x.get("date", "")).startswith(prev_ym + "-")]
+        if not month_entries:
+            return "", prev_ym
+    else:
+        month_entries = [x for x in daily if str(x.get("date", "")).startswith(prev_ym + "-")]
+        if not month_entries:
+            target_ym = cur_ym
+            month_entries = [x for x in daily if str(x.get("date", "")).startswith(cur_ym + "-")]
+        if not month_entries:
+            return "", target_ym
+
+    yr, mo = int(target_ym[:4]), int(target_ym[5:7])
+    month_title = f"{MONTH_NAMES_RU.get(mo, target_ym)} {yr}"
+
+    first_entry = month_entries[0]
+    last_entry = month_entries[-1]
+    start_total = int(first_entry.get("total", 0))
+    end_total = int(last_entry.get("total", 0))
+    totals = [int(x.get("total", 0)) for x in month_entries]
+    min_t, max_t = min(totals), max(totals)
+
+    lines = [
+        f"🗓 <b>MarktRadar: итоги месяца — {html.escape(month_title)}</b>",
+    ]
+    if len(month_entries) >= 2:
+        lines.append(
+            f"База: <b>{start_total} → {end_total}</b> "
+            f"({html.escape(format_delta_pct(end_total, start_total))})"
+        )
+        lines.append(f"Диапазон за месяц: мин <b>{min_t}</b> · макс <b>{max_t}</b>")
+    else:
+        lines.append(f"База: <b>{end_total}</b> <i>(1 снимок за месяц)</i>")
+
+    first_cc = first_entry.get("countries") or {}
+    last_cc = last_entry.get("countries") or {}
+    all_ccs = sorted(set(first_cc.keys()) | set(last_cc.keys()))
+    cc_parts = []
+    for cc in all_ccs:
+        c_end = int(last_cc.get(cc, 0))
+        if len(month_entries) >= 2 and cc in first_cc:
+            cc_parts.append(f"{cc}: {c_end}{format_delta(c_end, int(first_cc[cc]))}")
+        elif len(month_entries) >= 2 and cc not in first_cc:
+            cc_parts.append(f"{cc}: {c_end} (новая)")
+        else:
+            cc_parts.append(f"{cc}: {c_end}")
+    if cc_parts:
+        lines.append("<code>" + " | ".join(cc_parts) + "</code>")
+
+    cat_line = _format_categories_line(last_entry.get("categories") or {})
+    if cat_line:
+        lines.append("")
+        lines.append(f"<b>Категории на конец месяца:</b> {html.escape(cat_line)}")
+
+    runs_cnt = len(month_entries)
+    ok_cnt = sum(1 for x in month_entries if x.get("status") == "ok")
+    rb_cnt = sum(1 for x in month_entries if x.get("rolled_back"))
+    durs = [int(x["duration_sec"]) for x in month_entries if int(x.get("duration_sec") or 0) > 0]
+    avg_dur = format_duration(sum(durs) // len(durs)) if durs else ""
+
+    stab_parts = [f"прогонов: {runs_cnt}", f"чистых: {ok_cnt} ({ok_cnt * 100 // max(1, runs_cnt)}%)"]
+    if rb_cnt:
+        stab_parts.append(f"откатов: {rb_cnt}")
+    if avg_dur:
+        stab_parts.append(f"сред. время: {avg_dur}")
+    lines.append(f"<b>Стабильность:</b> {html.escape(' · '.join(stab_parts))}")
+
+    return "\n".join(lines), target_ym
+
+
 def build_telegram_report(
     status: str,
     total: int,
@@ -520,6 +854,7 @@ def build_telegram_report(
     errors: list[str],
     warns: list[str],
     duration_sec: int | None = None,
+    week_ago_total: int | None = None,
 ) -> str:
     """Формирует компактное HTML-сообщение для Telegram."""
     if status == "error":
@@ -533,9 +868,14 @@ def build_telegram_report(
 
     dur_str = format_duration(duration_sec)
     dur_part = f" · ⏱ {html.escape(dur_str)}" if dur_str else ""
+    trend_part = (
+        f" · 7д: {html.escape(format_delta_pct(total, week_ago_total))}"
+        if week_ago_total is not None
+        else ""
+    )
     lines = [
         header,
-        f"База: <b>{total}</b>{html.escape(format_delta(total, prev_total))}{dur_part}",
+        f"База: <b>{total}</b>{html.escape(format_delta(total, prev_total))}{trend_part}{dur_part}",
     ]
 
     cc_parts = []
@@ -618,7 +958,6 @@ def handle_push_failed(log_path: str, notify: bool) -> int:
     if notify:
         send_telegram("\n".join(msg_lines))
     return 1
-
 
 
 SKIP_CANDIDATE_STATUSES = {
@@ -728,6 +1067,8 @@ def load_discovered_candidates(path: str) -> list[dict]:
                 "score": 0.0,
                 "events": 0.0,
                 "dates": 0.0,
+                "recurring": 0.0,
+                "addresses": 0.0,
                 "has_struct": 0,
             }
         elif isinstance(item, dict):
@@ -743,7 +1084,9 @@ def load_discovered_candidates(path: str) -> list[dict]:
             if not host:
                 continue
             country = str(item.get("country") or item.get("cc") or "").strip().upper()
-            title = str(item.get("title") or item.get("name") or "").strip()
+            title = str(
+                item.get("page_title") or item.get("title") or item.get("name") or ""
+            ).strip()
             score = max(
                 _to_float(item.get("score")),
                 _to_float(item.get("rating")),
@@ -756,11 +1099,17 @@ def load_discovered_candidates(path: str) -> list[dict]:
                 _to_float(item.get("raw_found")),
             )
             dates_cnt = max(
+                _to_float(item.get("future_dates_found")),
                 _to_float(item.get("dates_found")),
                 _to_float(item.get("future_dates")),
                 _to_float(item.get("matches")),
                 _to_float(item.get("hits")),
             )
+            recurring_cnt = max(
+                _to_float(item.get("recurring_hints_found")),
+                _to_float(item.get("season_hints_found")),
+            )
+            addresses_cnt = _to_float(item.get("plz_addresses_found"))
             has_struct = int(
                 any(
                     bool(item.get(k))
@@ -775,6 +1124,8 @@ def load_discovered_candidates(path: str) -> list[dict]:
                 "score": score,
                 "events": events_cnt,
                 "dates": dates_cnt,
+                "recurring": recurring_cnt,
+                "addresses": addresses_cnt,
                 "has_struct": has_struct,
             }
         else:
@@ -794,6 +1145,8 @@ def candidate_rank_key(c: dict) -> tuple:
         c.get("events", 0.0),
         c.get("dates", 0.0),
         c.get("has_struct", 0),
+        c.get("recurring", 0.0),
+        c.get("addresses", 0.0),
         1 if c.get("country") else 0,
     )
 
@@ -811,7 +1164,9 @@ def format_candidate_line(c: dict, prefix: str = "•") -> str:
         meta.append(f"{int(c['events'])} соб.")
     elif c.get("dates", 0) > 0:
         meta.append(f"{int(c['dates'])} дат")
-    elif c.get("title") and c["title"].lower() != c["host"].lower():
+    elif c.get("recurring", 0) > 0:
+        meta.append("регулярный")
+    if c.get("title") and c["title"].lower() != c["host"].lower():
         short_title = c["title"][:42].rstrip() + ("…" if len(c["title"]) > 42 else "")
         meta.append(html.escape(short_title))
     suffix = f" — {' · '.join(meta)}" if meta else ""
@@ -868,6 +1223,7 @@ def build_discovered_report(
             lines.append(f"…и ещё {len(top_sorted) - len(shown_top)} в <code>discovered_sources.json</code>")
 
     return "\n".join(lines)
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Проверка и защита базы MarktRadar")
@@ -933,6 +1289,21 @@ def main() -> int:
         help="Сколько лучших недобавленных сайтов слать в субботнем дайджесте",
     )
     parser.add_argument(
+        "--history",
+        default="stats_history.json",
+        help="Путь к файлу истории метрик stats_history.json (пустая строка — отключить)",
+    )
+    parser.add_argument(
+        "--force-weekly",
+        action="store_true",
+        help="Принудительно отправить еженедельный отчёт в Telegram",
+    )
+    parser.add_argument(
+        "--force-monthly",
+        action="store_true",
+        help="Принудительно отправить ежемесячный отчёт в Telegram",
+    )
+    parser.add_argument(
         "--today",
         default=None,
         help="Переопределить сегодняшнюю дату YYYY-MM-DD (для тестов)",
@@ -955,6 +1326,12 @@ def main() -> int:
         return handle_push_failed(args.push_failed, args.notify or args.always_notify)
 
     today = args.today or berlin_today().isoformat()
+    try:
+        today_d = date.fromisoformat(today)
+    except ValueError:
+        today_d = berlin_today()
+        today = today_d.isoformat()
+
     errors: list[str] = []
     warns: list[str] = []
     rolled_back: list[tuple[str, str]] = []
@@ -1125,10 +1502,24 @@ def main() -> int:
         )
         for src, n_prev in prev_src.items():
             if n_prev >= 20 and by_src.get(src, 0) < 0.7 * n_prev:
-                tag = "сезонный спад? " if src in SEASONAL_XMAS_SOURCES else ""
+                if src in SEASONAL_XMAS_SOURCES:
+                    tag = "сезонный спад? "
+                elif src in SEASONAL_CALENDAR_SOURCES and today_d.month in (12, 1):
+                    tag = "сезонная пауза / смена вёрстки? "
+                else:
+                    tag = ""
                 warns.append(f"источник {src}: {n_prev} акт. -> {by_src.get(src, 0)} ({tag}падение >30%)")
 
-    # 3. Вывод в лог
+    # 3. Статус и вывод в лог
+    if errors:
+        status = "error"
+    elif rolled_back:
+        status = "rollback"
+    elif warns:
+        status = "warn"
+    else:
+        status = "ok"
+
     cc_summary = " | ".join(f"{cc} {len(by_cc[cc])}" for cc in sorted(by_cc.keys()))
     mode_tag = "shards" if is_shards else "legacy"
     print(f"[{mode_tag}] events: {len(ev)} | {cc_summary}")
@@ -1139,16 +1530,27 @@ def main() -> int:
     for e_ in errors:
         print("ERROR", e_)
 
-    # 4. Уведомление в Telegram
-    if errors:
-        status = "error"
-    elif rolled_back:
-        status = "rollback"
-    elif warns:
-        status = "warn"
-    else:
-        status = "ok"
+    # 4. Обновление истории метрик (только если база не провалилась)
+    history = load_stats_history(args.history) if args.history else None
+    week_ago_total: int | None = None
+    if history is not None and status != "error":
+        week_snap = find_snapshot_near(history.get("daily", []), today_d - timedelta(days=7), max_gap_days=2)
+        if week_snap and week_snap.get("date") != today:
+            week_ago_total = int(week_snap.get("total", 0))
+        update_stats_history(
+            history=history,
+            today_iso=today,
+            ev=ev,
+            by_cc=by_cc,
+            status=status,
+            warns=warns,
+            rolled_back=rolled_back,
+            duration_sec=duration_sec,
+        )
+        save_stats_history(args.history, history)
+        print(f"[history] Обновлён {args.history} (дней в истории: {len(history['daily'])})")
 
+    # 5. Уведомления в Telegram (текущее + новые сайты + недельный / месячный отчёты)
     should_notify = bool(args.notify or args.always_notify)
     if should_notify:
         msg = build_telegram_report(
@@ -1161,6 +1563,7 @@ def main() -> int:
             errors=errors,
             warns=warns,
             duration_sec=duration_sec,
+            week_ago_total=week_ago_total,
         )
         send_telegram(msg)
 
@@ -1173,10 +1576,7 @@ def main() -> int:
             else set()
         )
         new_unadded = [c for c in unadded if c["host"] not in prev_hosts]
-        try:
-            is_saturday = date.fromisoformat(today).weekday() == 5
-        except ValueError:
-            is_saturday = berlin_today().weekday() == 5
+        is_saturday = today_d.weekday() == 5
         disc_msg = build_discovered_report(
             unadded=unadded,
             new_unadded=new_unadded,
@@ -1187,6 +1587,32 @@ def main() -> int:
             send_telegram(disc_msg)
         else:
             print(f"[discovered] к отправке ничего нет (всего недобавленных: {len(unadded)}, новых: {len(new_unadded)})")
+
+        if history is not None and status != "error":
+            history_dirty = False
+            weekly_msg, week_key = build_weekly_report(
+                history=history,
+                today_d=today_d,
+                unadded_count=len(unadded),
+                force=args.force_weekly,
+            )
+            if weekly_msg:
+                if send_telegram(weekly_msg):
+                    history["last_weekly_report_iso"] = week_key
+                    history_dirty = True
+
+            monthly_msg, month_key = build_monthly_report(
+                history=history,
+                today_d=today_d,
+                force=args.force_monthly,
+            )
+            if monthly_msg:
+                if send_telegram(monthly_msg):
+                    history["last_monthly_report_ym"] = month_key
+                    history_dirty = True
+
+            if history_dirty:
+                save_stats_history(args.history, history)
 
     return 1 if errors else 0
 
