@@ -1140,6 +1140,7 @@ _DE_CITY_LOWER = {
     "am", "an", "im", "in", "ob", "bei", "vor", "vorm", "der", "die", "den",
     "dem", "des", "und", "unter", "über", "auf", "von", "vom", "zum", "zur",
     "a.d.", "i.d.", "v.d.", "b.",
+    "de", "du", "le", "la", "les", "sur", "aux", "en",
 }
 
 
@@ -1751,7 +1752,7 @@ def extract_real_url(href: str) -> str:
 
 SEED_CRAWL_PAGES = [
     ("AT", "https://www.flohmarkt.at/flohmaerkte/wien"),
-    ("CH", "https://trovas.ch/?title=flohmarkttermine"),
+    ("CH", "https://www.fleafind.ch/de/flohmarkt-kalender-schweiz"),
     ("CZ", "https://www.antikport.cz/kalendar/"),
     ("CZ", "https://ceskotvori.cz/akce"),
     ("CZ", "https://www.hobbyvystaviste.cz/inpage/sberatelske-burzy-blesi-trhy-795/"),
@@ -3693,8 +3694,9 @@ def _nearest_city_for_coords(lat: float, lng: float, country: str) -> str:
         return ""
     if country == "NL":
         return NL_CANONICAL_CITY_CASE.get(best_name, best_name.title())
-    if country == "DE":
-        return _format_de_city_name(best_name)
+    if country in ("DE", "AT", "CH"):
+        canon_map = COUNTRY_CONFIG.get(country, {}).get("canonical_cities") or {}
+        return canon_map.get(best_name, _format_de_city_name(best_name))
     canon_map = COUNTRY_CONFIG.get(country, {}).get("canonical_cities") or {}
     return canon_map.get(best_name, best_name.title())
 
@@ -3731,85 +3733,133 @@ def fetch_overpass_weekly_markets(
         "https://overpass-api.de/api/interpreter",
     )
 
-    cached_elements = None
+    prev_regions: dict[str, list] = {}
+    prev_region_dates: dict[str, str] = {}
+    prev_global_date = ""
     if os.path.exists(OSM_MARKETS_CACHE_FILE):
         try:
             with open(OSM_MARKETS_CACHE_FILE, "r", encoding="utf-8") as f:
                 c_data = json.load(f)
-            c_date = date.fromisoformat(str(c_data.get("fetched_date", ""))[:10])
-            c_regs = c_data.get("regions")
-            if (
-                c_data.get("schema") == 3
-                and (today - c_date).days < 7
-                and isinstance(c_regs, dict)
-                and all(rk in c_regs for rk, _, _ in regions)
-                and any(c_regs.values())
-            ):
-                cached_elements = c_regs
-                print(f"[ok]   osm_overpass: использован свежий кэш от {c_date.isoformat()}")
+            if c_data.get("schema") == 3 and isinstance(c_data.get("regions"), dict):
+                prev_global_date = str(c_data.get("fetched_date", ""))[:10]
+                prev_regions = c_data.get("regions") or {}
+                raw_rd = c_data.get("region_dates")
+                if isinstance(raw_rd, dict):
+                    prev_region_dates = {str(k): str(v)[:10] for k, v in raw_rd.items() if v}
         except Exception:
-            cached_elements = None
+            prev_regions = {}
+            prev_region_dates = {}
+
+    def _is_region_fresh(rk: str) -> bool:
+        els = prev_regions.get(rk)
+        if not els:
+            return False
+        d_str = prev_region_dates.get(rk) or prev_global_date
+        if not d_str:
+            return False
+        try:
+            return (today - date.fromisoformat(d_str)).days < 7
+        except ValueError:
+            return False
 
     regions_data: dict[str, list] = {}
-    if cached_elements is not None:
-        regions_data = cached_elements
-        stat["total_urls"] = len(regions)
-        stat["ok_urls"] = sum(1 for rk, _, _ in regions if regions_data.get(rk))
-    else:
-        for rk, cc, bbox in regions:
-            stat["total_urls"] += 1
-            query = (
-                f"[out:json][timeout:30];"
-                f'(node["amenity"="marketplace"]["opening_hours"]({bbox});'
-                f'way["amenity"="marketplace"]["opening_hours"]({bbox}););'
-                f"out center tags;"
-            )
-            fetched_ok = False
-            for ep in endpoints:
-                for attempt in range(2):
-                    try:
-                        resp = http_post(
-                            ep,
-                            data={"data": query},
-                            headers={
-                                "User-Agent": "MarktRadar-Bot/1.9 (berloga-lab)",
-                                "Accept": "application/json",
-                            },
-                            timeout=32,
-                        )
-                        if resp.status_code == 200:
-                            js = resp.json()
-                            els = js.get("elements", []) if isinstance(js, dict) else []
+    merged_regions: dict[str, list] = {k: v for k, v in prev_regions.items() if v}
+    merged_dates: dict[str, str] = {
+        k: (prev_region_dates.get(k) or prev_global_date)
+        for k, v in prev_regions.items()
+        if v and (prev_region_dates.get(k) or prev_global_date)
+    }
+
+    cached_ok_rks: list[str] = []
+    to_fetch: list[tuple[str, str, str]] = []
+    for rk, cc, bbox in regions:
+        stat["total_urls"] += 1
+        if _is_region_fresh(rk):
+            regions_data[rk] = prev_regions[rk]
+            stat["ok_urls"] += 1
+            cached_ok_rks.append(rk)
+        else:
+            to_fetch.append((rk, cc, bbox))
+
+    if cached_ok_rks and not to_fetch:
+        print(f"[ok]   osm_overpass: использован свежий кэш для всех {len(cached_ok_rks)} регионов")
+    elif cached_ok_rks and to_fetch:
+        missing_str = ", ".join(rk for rk, _, _ in to_fetch)
+        print(f"[ok]   osm_overpass: из кэша взято {len(cached_ok_rks)}/{len(regions)} регионов, догружаем: {missing_str}")
+
+    cache_dirty = False
+    for rk, cc, bbox in to_fetch:
+        query = (
+            f"[out:json][timeout:35];"
+            f'(node["amenity"="marketplace"]["opening_hours"]({bbox});'
+            f'way["amenity"="marketplace"]["opening_hours"]({bbox}););'
+            f"out center tags;"
+        )
+        fetched_ok = False
+        for ep in endpoints:
+            for attempt in range(2):
+                try:
+                    resp = http_post(
+                        ep,
+                        data={"data": query},
+                        headers={
+                            "User-Agent": "MarktRadar-Bot/1.9 (berloga-lab)",
+                            "Accept": "application/json",
+                        },
+                        timeout=38,
+                    )
+                    if resp.status_code == 200:
+                        js = resp.json()
+                        els = js.get("elements", []) if isinstance(js, dict) else []
+                        if els:
                             regions_data[rk] = els
+                            merged_regions[rk] = els
+                            merged_dates[rk] = today.isoformat()
                             stat["ok_urls"] += 1
                             fetched_ok = True
+                            cache_dirty = True
                             print(f"[ok]   osm_overpass ({rk} @ {urlparse(ep).netloc}) -> получено {len(els)} рынков")
                             break
-                        if resp.status_code in (429, 502, 503, 504) and attempt == 0:
-                            print(f"[retry] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> HTTP {resp.status_code}")
-                            time.sleep(2.0)
-                            continue
-                        print(f"[skip] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> HTTP {resp.status_code}")
+                        print(f"[skip] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> пустой список (0 рынков)")
                         break
-                    except Exception as exc:
-                        if attempt == 0:
-                            print(f"[retry] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> {exc}")
-                            time.sleep(2.0)
-                            continue
-                        print(f"[err]  osm_overpass ({rk} @ {urlparse(ep).netloc}) -> {exc}")
-                if fetched_ok:
+                    if resp.status_code in (429, 502, 503, 504) and attempt == 0:
+                        print(f"[retry] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> HTTP {resp.status_code}")
+                        time.sleep(3.5)
+                        continue
+                    print(f"[skip] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> HTTP {resp.status_code}")
                     break
-                time.sleep(0.8)
-            if not fetched_ok:
+                except Exception as exc:
+                    if attempt == 0:
+                        print(f"[retry] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> {exc}")
+                        time.sleep(3.5)
+                        continue
+                    print(f"[err]  osm_overpass ({rk} @ {urlparse(ep).netloc}) -> {exc}")
+            if fetched_ok:
+                break
+            time.sleep(0.8)
+        if not fetched_ok:
+            if prev_regions.get(rk):
+                regions_data[rk] = prev_regions[rk]
+                print(f"[keep] osm_overpass ({rk}) -> сохранён прошлый кэш ({len(prev_regions[rk])} рынков), повторим на следующем запуске")
+            else:
                 regions_data[rk] = []
-            time.sleep(1.0)
+        time.sleep(1.2)
 
-        if any(regions_data.values()):
-            try:
-                with open(OSM_MARKETS_CACHE_FILE, "w", encoding="utf-8") as f:
-                    json.dump({"schema": 3, "fetched_date": today.isoformat(), "regions": regions_data}, f, ensure_ascii=False)
-            except Exception as exc:
-                print(f"[warn] Не удалось сохранить {OSM_MARKETS_CACHE_FILE}: {exc}")
+    if cache_dirty and merged_regions:
+        try:
+            with open(OSM_MARKETS_CACHE_FILE, "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "schema": 3,
+                        "fetched_date": today.isoformat(),
+                        "region_dates": merged_dates,
+                        "regions": merged_regions,
+                    },
+                    f,
+                    ensure_ascii=False,
+                )
+        except Exception as exc:
+            print(f"[warn] Не удалось сохранить {OSM_MARKETS_CACHE_FILE}: {exc}")
 
     results = []
     seen_osm = set()
@@ -3878,6 +3928,13 @@ def fetch_overpass_weekly_markets(
                 city = clean_be_city(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
             elif cc == "LU":
                 city = clean_lu_city(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
+            elif cc in ("AT", "CH"):
+                if raw_city:
+                    c_map = COUNTRY_CONFIG.get(cc, {}).get("canonical_cities") or {}
+                    c_tmp = re.sub(r"\s+\d{1,2}$", "", raw_city).strip(" ,.-|/:;")
+                    city = c_map.get(c_tmp.lower(), _format_de_city_name(c_tmp[:38]))
+                else:
+                    city = _nearest_city_for_coords(lat, lng, cc)
             else:
                 if raw_city:
                     c_map = COUNTRY_CONFIG.get(cc, {}).get("canonical_cities") or {}
