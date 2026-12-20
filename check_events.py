@@ -51,6 +51,7 @@ SHARED_URL_ALLOW_PREFIXES = (
     "donevents.nl/",
     "www.vdl.lu/",
     "agenda.esch.lu/",
+    "sitraka.lu/",
     "www.bruxelles.be/",
     "www.antwerpen.be/",
     "www.liege.be/",
