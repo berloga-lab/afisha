@@ -1752,7 +1752,9 @@ def extract_real_url(href: str) -> str:
 
 SEED_CRAWL_PAGES = [
     ("AT", "https://www.flohmarkt.at/flohmaerkte/wien"),
+    ("AT", "https://www.flohmarkt.at/flohmaerkte/steiermark"),
     ("CH", "https://www.fleafind.ch/de/flohmarkt-kalender-schweiz"),
+    ("CH", "https://thevintagemarketguide.com/maerkte"),
     ("CZ", "https://www.antikport.cz/kalendar/"),
     ("CZ", "https://ceskotvori.cz/akce"),
     ("CZ", "https://www.hobbyvystaviste.cz/inpage/sberatelske-burzy-blesi-trhy-795/"),
@@ -1772,6 +1774,7 @@ SEED_CRAWL_PAGES = [
 
 _DISCOVER_BAD_DOMAIN_WORDS = (
     "fruehstueck", "dating", "single", "appstore", "cookie", "datenschutz", "impressum", "wetter",
+    "shopify", "wixsite", "wordpress", "gravatar", "bootstrapcdn", "jsdelivr", "unpkg",
 )
 _DISCOVER_MARKET_WORDS = (
     "flohmarkt", "trödelmarkt", "troedelmarkt", "trödel", "weihnachtsmarkt",
@@ -1781,6 +1784,18 @@ _DISCOVER_MARKET_WORDS = (
     "kunsthandwerk", "kreativmarkt", "designmarkt", "töpfermarkt", "makersmarkt",
     "rommelmarkt", "vlooienmarkt", "kerstmarkt", "snuffelmarkt", "kofferbakmarkt", "brocante",
     "bleší", "blesi", "blší", "blšák", "burza", "jarmark", "jarmok", "farmářské trhy", "starožitnosti", "vianočné trhy", "vánoční trhy",
+    "pchli targ", "targ staroci", "jarmark bożonarodzeniowy", "bolha piac", "régiségvásár", "karácsonyi vásár",
+    "marche de noel", "marché de noël", "vide-grenier", "vide grenier", "mercatino", "mercatini",
+)
+_DISCOVER_RECURRING_HINTS = (
+    "jeden samstag", "jeden sonntag", "jeden freitag", "jeden mittwoch", "jeden dienstag", "jeden montag",
+    "jeden donnerstag", "wöchentlich", "monatlich", "elke zaterdag", "elke zondag", "elke woensdag",
+    "wekelijks", "každou sobotu", "každou neděli", "každú sobotu", "každú nedeľu", "pravidelně", "pravidelne",
+    "tous les samedis", "tous les dimanches", "chaque samedi", "chaque dimanche",
+)
+_DISCOVER_SEASON_HINTS = (
+    "advent", "weihnacht", "christkind", "kerst", "vánočn", "vianočn", "noël", "noel",
+    "ostermarkt", "frühlingsmarkt", "herbstmarkt", "vinobraní", "vinobranie", "hody", "jarmark", "jarmok",
 )
 _DISCOVER_LINK_HINTS = (
     "floh", "trödel", "troedel", "markt", "basar", "bazar", "börse", "boerse",
@@ -1788,25 +1803,50 @@ _DISCOVER_LINK_HINTS = (
     "boeren", "streek", "kunst", "kreativ", "handwerk", "design", "töpfer",
     "toepfer", "termin", "agenda", "kalender", "event",
     "trhy", "burz", "jarmark", "jarmok", "blsak", "blesi", "antik", "akce", "podujat",
+    "targ", "piac", "vasar", "vásár", "brocante", "puces", "mercat",
 )
+
+
+def _infer_domain_country(netloc: str, text_low: str, seed_country: str) -> str:
+    m_tld = re.search(r"\.(at|ch|cz|sk|be|lu|nl|de|pl|hu|fr|it|es|hr|si|dk|ro|bg|se|no|fi)(?::\d+)?$", netloc)
+    if m_tld:
+        tld = m_tld.group(1).upper()
+        return "CZ" if tld == "CZ" else ("SK" if tld == "SK" else tld)
+    if any(w in text_low for w in ("pchli targ", "targ staroci", "jarmark bożonarodzeniowy")):
+        return "PL"
+    if any(w in text_low for w in ("bolha piac", "régiségvásár", "karácsonyi vásár")):
+        return "HU"
+    if any(w in text_low for w in ("každou sobotu", "každou neděli", "vánoční trhy", "farmářské")):
+        return "CZ"
+    if any(w in text_low for w in ("každú sobotu", "každú nedeľu", "vianočné trhy")):
+        return "SK"
+    return seed_country
 
 
 def discover_new_market_sites(today: date) -> dict:
     existing = load_discovered_sources()
-    by_domain = {
-        item["domain"]: item
-        for item in existing.get("candidates", [])
-        if item.get("domain")
-        and not any(item["domain"] == kd or item["domain"].endswith("." + kd) for kd in KNOWN_DOMAINS)
-        and not any(bw in item["domain"].lower() for bw in _DISCOVER_BAD_DOMAIN_WORDS)
-        and not is_spam(item.get("page_title", ""))
-        and item.get("future_dates_found", 0) >= 1
-    }
+    by_domain = {}
+    for item in existing.get("candidates", []):
+        dom = item.get("domain")
+        if not dom:
+            continue
+        if any(dom == kd or dom.endswith("." + kd) for kd in KNOWN_DOMAINS):
+            continue
+        if any(bw in dom.lower() for bw in _DISCOVER_BAD_DOMAIN_WORDS):
+            continue
+        if is_spam(item.get("page_title", ""), title=item.get("page_title", "")):
+            continue
+        has_ev = (
+            item.get("future_dates_found", 0) >= 1
+            or item.get("recurring_hints_found", 0) >= 1
+            or item.get("season_hints_found", 0) >= 1
+        )
+        if has_ev:
+            by_domain[dom] = item
+
     candidate_urls = []
 
-    # DuckDuckGo HTML отключён: в GitHub Actions стабильно падает по таймауту (экономим ~2 минуты на прогон)
-
-    # 2. Резервный обход внешних ссылок на организаторов и площадки со страниц-источников (работает в CI без поисковика)
+    # Обход внешних ссылок на организаторов и площадки со страниц-источников (работает в CI без поисковика)
     for seed_country, seed_url in SEED_CRAWL_PAGES:
         try:
             r_seed = http_get(seed_url, timeout=14)
@@ -1839,15 +1879,15 @@ def discover_new_market_sites(today: date) -> dict:
                 seen_seed_doms.add(netloc)
                 seed_picked.append((score, netloc, full_u, f"seed:{urlparse(seed_url).netloc}", seed_country))
             seed_picked.sort(key=lambda x: x[0], reverse=True)
-            candidate_urls.extend(seed_picked[:10])
+            candidate_urls.extend(seed_picked[:12])
             time.sleep(0.25)
         except Exception as exc:
             print(f"[discover] Резервный обход '{seed_url}': {exc}")
 
     candidate_urls.sort(key=lambda x: x[0], reverse=True)
     checked_domains = set()
-    for _, domain, url, query_used, country_code in candidate_urls:
-        if domain in checked_domains or len(checked_domains) >= 30:
+    for _, domain, url, query_used, seed_country in candidate_urls:
+        if domain in checked_domains or len(checked_domains) >= 40:
             continue
         checked_domains.add(domain)
 
@@ -1862,20 +1902,21 @@ def discover_new_market_sites(today: date) -> dict:
                 continue
             text = re.sub(r"\s+", " ", page_soup.get_text(" ", strip=True))
             text_low = text.lower()
+            title_low = page_title.lower()
 
             future_dates = 0
             for pat in (GERMAN_DATE_RE, NL_DASH_DATE_RE):
                 for m in pat.finditer(text):
                     try:
                         d = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
-                        if today <= d <= today + timedelta(days=180):
+                        if today <= d <= today + timedelta(days=240):
                             future_dates += 1
                     except ValueError:
                         pass
             for m in ISO_DATE_RE.finditer(text):
                 try:
                     d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
-                    if today <= d <= today + timedelta(days=180):
+                    if today <= d <= today + timedelta(days=240):
                         future_dates += 1
                 except ValueError:
                     pass
@@ -1883,16 +1924,31 @@ def discover_new_market_sites(today: date) -> dict:
                 mon = GERMAN_MONTHS.get(m.group(2).lower(), 0)
                 if mon:
                     try:
-                        d = date(int(m.group(3)), mon, int(m.group(1)))
-                        if today <= d <= today + timedelta(days=180):
+                        yr = int(m.group(3))
+                        d = date(yr, mon, int(m.group(1)))
+                        if today <= d <= today + timedelta(days=240):
                             future_dates += 1
                     except ValueError:
                         pass
 
-            plz_hits = len(PLZ_CITY_RE.findall(text)) + len(NL_PLZ_CITY_RE.findall(text))
-            has_market_words = any(w in text_low for w in _DISCOVER_MARKET_WORDS)
+            recurring_hits = sum(1 for rh in _DISCOVER_RECURRING_HINTS if rh in text_low)
+            season_hits = sum(1 for sh in _DISCOVER_SEASON_HINTS if sh in text_low or sh in title_low)
+            plz_hits = (
+                len(PLZ_CITY_RE.findall(text))
+                + len(NL_PLZ_CITY_RE.findall(text))
+                + len(re.findall(r"\b[1-9]\d{3}\s+[A-ZÄÖÜÀ-ÿ][a-zäöüßà-ÿ]{2,}", text))
+            )
+            has_market_words = any(w in text_low for w in _DISCOVER_MARKET_WORDS) or any(h in domain for h in ("floh", "troedel", "markt", "rommel", "vlooien", "kerst", "trhy", "burz", "jarmark"))
 
-            if has_market_words and (future_dates >= 2 or (future_dates >= 1 and plz_hits >= 1)):
+            strong_match = has_market_words and (
+                future_dates >= 2
+                or (future_dates >= 1 and plz_hits >= 1)
+                or (recurring_hits >= 1 and (future_dates >= 1 or plz_hits >= 1))
+                or (season_hits >= 2 and plz_hits >= 1)
+            )
+
+            if strong_match:
+                country_code = _infer_domain_country(domain, text_low, seed_country)
                 prev = by_domain.get(domain, {})
                 by_domain[domain] = {
                     "domain": domain,
@@ -1900,26 +1956,35 @@ def discover_new_market_sites(today: date) -> dict:
                     "url": url,
                     "page_title": page_title,
                     "future_dates_found": max(future_dates, prev.get("future_dates_found", 0)),
+                    "recurring_hints_found": max(recurring_hits, prev.get("recurring_hints_found", 0)),
+                    "season_hints_found": max(season_hits, prev.get("season_hints_found", 0)),
                     "plz_addresses_found": max(plz_hits, prev.get("plz_addresses_found", 0)),
                     "query": query_used,
                     "first_seen": prev.get("first_seen", today.isoformat()),
                     "last_checked": today.isoformat(),
                     "status": "ready_to_add",
                 }
-                print(f"[discover] Найден новый живой сайт ({country_code}): {domain} (дат: {future_dates}, адресов: {plz_hits})")
-            time.sleep(0.3)
+                print(
+                    f"[discover] Найден новый живой сайт ({country_code}): {domain} "
+                    f"(дат: {future_dates}, регулярных: {recurring_hits}, сезонных: {season_hits}, адресов: {plz_hits})"
+                )
+            time.sleep(0.25)
         except Exception:
             continue
 
     sorted_candidates = sorted(
         by_domain.values(),
-        key=lambda x: (x.get("future_dates_found", 0), x.get("plz_addresses_found", 0)),
+        key=lambda x: (
+            x.get("future_dates_found", 0),
+            x.get("recurring_hints_found", 0) + x.get("season_hints_found", 0),
+            x.get("plz_addresses_found", 0),
+        ),
         reverse=True,
     )[:50]
 
     result_payload = {
         "updated_at": datetime.now(TZ).strftime("%Y-%m-%d %H:%M %Z"),
-        "note": "Новые сайты с ярмарками и барахолками (DE/NL/BE/LU/CZ/SK), найденные автоматически",
+        "note": "Новые сайты с ярмарками и барахолками (Европа), найденные автоматически",
         "candidates": sorted_candidates,
     }
     save_discovered_sources(result_payload)
