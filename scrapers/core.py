@@ -193,7 +193,7 @@ KNOWN_DOMAINS = {
     "donevents.nl", "org-buro-vitalis.nl", "animo-vlooienmarkten.nl",
     "bb-evenementen.nl", "mikado-markten.nl",
     "uitzinnig.nl", "kraam-huren.nl", "zwartemarkten.nl", "das-andere-holland.de",
-    "najaarsmarkten.nl", "kunstmarkten.nl", "boekenmarkten.nl", "antiekmarkten.nl", "kofferbakmarkten.nl",
+    "najaarsmarkten.nl", "voorjaarsmarkten.nl", "muntenmarkt.nl", "kunstmarkten.nl", "boekenmarkten.nl", "antiekmarkten.nl", "kofferbakmarkten.nl",
     "rommelmarkten.be", "rommelmarkt.be", "brocantes.be", "brocabrac.fr", "quefaire.be", "uitinvlaanderen.be",
     "plaisirsdhiver.be", "visitantwerpen.be", "gentsewinterfeesten.be", "visitbruges.be", "villagedenoel.be",
     "winterland.be", "leuvensekerstmarkt.be", "visitoostende.be", "namur.be", "durbuy.be", "visitmons.be", "charleroi.be",
@@ -756,11 +756,11 @@ GERMAN_MONTHS = {
     "maart": 3, "mrt": 3,
     "apr": 4,
     "mei": 5,
-    "juni": 6, "jun": 6,
-    "juli": 7, "jul": 7,
+    "jun": 6,
+    "jul": 7,
     "augustus": 8, "aug": 8,
     "sep": 9, "sept": 9,
-    "oktober": 10, "okt": 10,
+    "okt": 10,
     "nov": 11,
     "december": 12, "dec": 12, "dez": 12, "mär": 3, "mrz": 3,
     # Французские названия и сокращения месяцев (BE / LU)
@@ -1147,7 +1147,7 @@ _DE_CITY_LOWER = {
     "am", "an", "im", "in", "ob", "bei", "vor", "vorm", "der", "die", "den",
     "dem", "des", "und", "unter", "über", "auf", "von", "vom", "zum", "zur",
     "a.d.", "i.d.", "v.d.", "b.",
-    "de", "du", "des", "le", "la", "les", "lès", "sur", "sous", "aux", "au", "en", "et",
+    "de", "du", "le", "la", "les", "lès", "sur", "sous", "aux", "au", "en", "et",
 }
 
 
@@ -1759,7 +1759,7 @@ def extract_real_url(href: str) -> str:
 
 SEED_CRAWL_PAGES = [
     ("FR", "https://brocabrac.fr/67/"),
-    ("FR", "https://vide-greniers.org/67-Bas-Rhin"),
+    ("FR", "https://www.jds.fr/brocantes-et-marches-aux-puces/"),
     ("AT", "https://www.flohmarkt.at/flohmaerkte/wien"),
     ("AT", "https://www.flohmarkt.at/flohmaerkte/steiermark"),
     ("CH", "https://www.fleafind.ch/de/flohmarkt-kalender-schweiz"),
