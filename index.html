@@ -1567,8 +1567,6 @@
         countryLU: '🇱🇺 Lucembursko',
         countryCZ: '🇨🇿 Česko',
         countrySK: '🇸🇰 Slovensko',
-        countryAT: '🇦🇹 Rakúsko',
-        countryCH: '🇨🇭 Švajčiarsko',
         countryAT: '🇦🇹 Rakousko',
         countryCH: '🇨🇭 Švýcarsko',
         periodAll: 'Všechny termíny',
@@ -1672,6 +1670,8 @@
         countryLU: '🇱🇺 Luxembursko',
         countryCZ: '🇨🇿 Česko',
         countrySK: '🇸🇰 Slovensko',
+        countryAT: '🇦🇹 Rakúsko',
+        countryCH: '🇨🇭 Švajčiarsko',
         periodAll: 'Všetky termíny',
         periodToday: 'Dnes',
         periodWeekend: 'Tento víkend',
@@ -1928,6 +1928,21 @@
     const STORAGE_KEY_SAVED_ITEMS = 'marktradar_saved_items_v1';
     const STORAGE_KEY_CUSTOM = 'marktradar_custom_events_v1';
     const STORAGE_KEY_LANG = 'marktradar_lang_v1';
+    const STORAGE_KEY_CENTER = 'marktradar_center_v1';
+    const STORAGE_KEY_IP_TRIED = 'marktradar_ip_init_v1';
+
+    const DEFAULT_CENTER = { name: 'Senden', plz: '48308', lat: 51.8528, lng: 7.4847, isGps: false };
+    const MAX_WALK_ROUTE_STOPS = 10;
+    const COUNTRY_MAP_NAMES = {
+      DE: 'Germany',
+      NL: 'Netherlands',
+      BE: 'Belgium',
+      LU: 'Luxembourg',
+      CZ: 'Czechia',
+      SK: 'Slovakia',
+      AT: 'Austria',
+      CH: 'Switzerland'
+    };
 
     function detectDefaultLang() {
       try {
@@ -1952,7 +1967,7 @@
       savedIds: [],
       savedItems: {},
       updatedAtRaw: '',
-      center: { name: 'Senden', plz: '48308', lat: 51.8528, lng: 7.4847 },
+      center: { ...DEFAULT_CENTER },
       radiusKm: 35,
       radiusAutoExpanded: false,
       filtersOpen: false,
@@ -2024,21 +2039,98 @@
       return /^https?:\/\/[\w.-]+\.[a-z]{2,}(?:[\/?#]|$)/i.test(u) ? u : '';
     }
 
-    function renderSpotItemHtml(sp) {
+    function orderSpotsForRoute(spots) {
+      if (!Array.isArray(spots) || spots.length <= 2) return Array.isArray(spots) ? spots.slice() : [];
+      const allHaveCoords = spots.every(
+        (sp) => sp && typeof sp === 'object' && Number.isFinite(Number(sp.lat)) && Number.isFinite(Number(sp.lng))
+      );
+      if (!allHaveCoords) return spots.slice();
+      const remaining = spots.slice();
+      const ordered = [remaining.shift()];
+      while (remaining.length > 0) {
+        const last = ordered[ordered.length - 1];
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < remaining.length; i++) {
+          const d = haversineKm(Number(last.lat), Number(last.lng), Number(remaining[i].lat), Number(remaining[i].lng));
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        }
+        ordered.push(remaining.splice(bestIdx, 1)[0]);
+      }
+      return ordered;
+    }
+
+    function formatSpotMapsQuery(sp, ev, countrySuffix) {
+      if (sp && typeof sp === 'object' && Number.isFinite(Number(sp.lat)) && Number.isFinite(Number(sp.lng))) {
+        return `${Number(sp.lat)},${Number(sp.lng)}`;
+      }
+      const rawName = (typeof sp === 'string' ? sp : (sp && sp.n ? sp.n : '')).trim();
+      if (!rawName) return '';
+      const city = (ev.city || '').trim();
+      let q = rawName
+        .replace(/\s*\(([^)]+)\)\s*/g, ', $1 ')
+        .replace(/\s*,\s*,+/g, ', ')
+        .replace(/\s+/g, ' ')
+        .replace(/^[\s,]+|[\s,]+$/g, '');
+      if (city && !q.toLowerCase().includes(city.toLowerCase())) {
+        q = `${q}, ${city}`;
+      }
+      if (countrySuffix && !q.toLowerCase().includes(countrySuffix.toLowerCase())) {
+        q = `${q}, ${countrySuffix}`;
+      }
+      return q;
+    }
+
+    function buildSingleSpotMapsUrl(sp, ev) {
+      const countrySuffix = COUNTRY_MAP_NAMES[(ev.country || 'DE').toUpperCase()] || 'Germany';
+      const q = formatSpotMapsQuery(sp, ev, countrySuffix);
+      if (!q) return buildMapsUrl(ev);
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}&travelmode=walking`;
+    }
+
+    function getRouteButtonLabel(ev) {
+      if (isCityXmasGroup(ev)) {
+        const stopsCount = Math.min(ev.spots.length, MAX_WALK_ROUTE_STOPS);
+        return `${t('btnRoute')} (${stopsCount})`;
+      }
+      return t('btnRoute');
+    }
+
+    function renderSpotItemHtml(sp, idx, ev) {
       const name = typeof sp === 'string' ? sp : (sp && sp.n ? sp.n : '');
       if (!name) return '';
       const url = typeof sp === 'object' && sp ? normalizeSpotUrl(sp.u) : '';
+      const spotRouteUrl = buildSingleSpotMapsUrl(sp, ev);
       const content = url
         ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-sky-300 underline decoration-slate-600/80 underline-offset-2 transition">${escapeHtml(name)}</a>`
         : `<span class="text-slate-200">${escapeHtml(name)}</span>`;
-      return `<li class="flex items-start gap-1.5 leading-snug"><span class="text-red-400/90 shrink-0">•</span><span>${content}</span></li>`;
+      const stopNum = `${idx + 1}.`;
+      return `
+        <li class="flex items-start justify-between gap-2 leading-snug">
+          <div class="flex items-start gap-1.5 min-w-0">
+            <span class="text-[11px] font-extrabold text-orange-300/90 tabular-nums shrink-0 min-w-[16px]">${stopNum}</span>
+            <span class="min-w-0">${content}</span>
+          </div>
+          <a
+            href="${escapeHtml(spotRouteUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="${escapeHtml(t('btnRoute'))}: ${escapeHtml(name)}"
+            aria-label="${escapeHtml(t('btnRoute'))}: ${escapeHtml(name)}"
+            class="shrink-0 text-[11px] text-blue-300/85 hover:text-blue-200 px-1.5 py-0.5 rounded-md bg-blue-950/50 border border-blue-700/40 hover:border-blue-500/70 transition no-underline"
+          >🧭</a>
+        </li>
+      `;
     }
 
     function renderSpotsBlockHtml(ev) {
       if (!isCityXmasGroup(ev)) return '';
-      const spots = ev.spots;
+      const spots = orderSpotsForRoute(ev.spots);
       const VISIBLE_MAX = 5;
-      const firstHtml = spots.slice(0, VISIBLE_MAX).map(renderSpotItemHtml).join('');
+      const firstHtml = spots.slice(0, VISIBLE_MAX).map((sp, i) => renderSpotItemHtml(sp, i, ev)).join('');
       const rest = spots.slice(VISIBLE_MAX);
       const restHtml = rest.length > 0
         ? `
@@ -2047,14 +2139,14 @@
               <span>${escapeHtml(t('spotsMore').replace('{n}', String(rest.length)))}</span>
               <span class="text-[10px] transition-transform group-open:rotate-180">▾</span>
             </summary>
-            <ul class="mt-1.5 space-y-1 text-xs">${rest.map(renderSpotItemHtml).join('')}</ul>
+            <ul class="mt-1.5 space-y-1.5 text-xs">${rest.map((sp, i) => renderSpotItemHtml(sp, VISIBLE_MAX + i, ev)).join('')}</ul>
           </details>
         `
         : '';
       return `
         <div class="mr-glass-detail border border-slate-800/80 rounded-xl px-3 py-2 space-y-1.5">
           <div class="text-[11px] font-bold text-slate-400">${escapeHtml(t('spotsLabel'))}</div>
-          <ul class="space-y-1 text-xs">${firstHtml}</ul>
+          <ul class="space-y-1.5 text-xs">${firstHtml}</ul>
           ${restHtml}
         </div>
       `;
@@ -2542,11 +2634,29 @@
       const city = (ev.city || '').trim();
       const venue = (ev.venue || ev.address || '').trim();
       const loc = parseLocationParts(ev);
-      const COUNTRY_NAMES = { DE: 'Germany', NL: 'Netherlands', BE: 'Belgium', LU: 'Luxembourg', CZ: 'Czechia', SK: 'Slovakia', AT: 'Austria', CH: 'Switzerland' };
-      const countrySuffix = COUNTRY_NAMES[(ev.country || 'DE').toUpperCase()] || 'Germany';
+      const countrySuffix = COUNTRY_MAP_NAMES[(ev.country || 'DE').toUpperCase()] || 'Germany';
       if (isCityXmasGroup(ev)) {
+        const orderedSpots = orderSpotsForRoute(ev.spots);
+        const stops = [];
+        const seenStops = new Set();
+        for (const sp of orderedSpots) {
+          const q = formatSpotMapsQuery(sp, ev, countrySuffix);
+          const normKey = q.toLowerCase();
+          if (q && !seenStops.has(normKey)) {
+            seenStops.add(normKey);
+            stops.push(q);
+          }
+          if (stops.length >= MAX_WALK_ROUTE_STOPS) break;
+        }
+        if (stops.length >= 2) {
+          const origin = stops[0];
+          const destination = stops[stops.length - 1];
+          const waypoints = stops.slice(1, -1);
+          const wpPart = waypoints.length ? `&waypoints=${encodeURIComponent(waypoints.join('|'))}` : '';
+          return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}${wpPart}&travelmode=walking`;
+        }
         const centerDest = [venue || city, countrySuffix].filter(Boolean).join(', ');
-        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(centerDest || `${ev.lat},${ev.lng}`)}`;
+        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(centerDest || `${ev.lat},${ev.lng}`)}&travelmode=walking`;
       }
       let destination = '';
 
@@ -3522,8 +3632,13 @@
         el.textContent = t(el.dataset.i18n);
       });
 
+      const centerDisplayName = getCenterDisplayName(state.center);
       const plzPart = state.center.plz ? ` (${state.center.plz})` : '';
-      document.getElementById('cityStatusMsg').innerHTML = `${t('centerLabel')} <b class="text-slate-200">${escapeHtml(state.center.name)}${escapeHtml(plzPart)}</b>`;
+      document.getElementById('cityStatusMsg').innerHTML = `${t('centerLabel')} <b class="text-slate-200">${escapeHtml(centerDisplayName)}${escapeHtml(plzPart)}</b>`;
+      const cityInputEl = document.getElementById('cityInput');
+      if (cityInputEl && state.center.isGps && document.activeElement !== cityInputEl) {
+        cityInputEl.value = centerDisplayName;
+      }
 
       document.querySelectorAll('.radius-btn').forEach((btn) => {
         const val = Number(btn.dataset.radius);
@@ -3828,7 +3943,7 @@
                   rel="noopener noreferrer"
                   class="min-h-[44px] py-2.5 px-3 rounded-xl bg-blue-950/80 hover:bg-blue-900/80 text-blue-100 border border-blue-700/70 text-xs sm:text-sm font-extrabold flex items-center justify-center transition"
                 >
-                  ${escapeHtml(t('btnRoute'))}
+                  ${escapeHtml(getRouteButtonLabel(ev))}
                 </a>
               </div>
             </article>
@@ -3905,7 +4020,7 @@
 
         const centerIcon = L.divIcon({
           className: 'custom-div-icon',
-          html: `<div class="center-pin">📍 ${escapeHtml(state.center.name)}</div>`,
+          html: `<div class="center-pin">📍 ${escapeHtml(getCenterDisplayName(state.center))}</div>`,
           iconSize: [0, 0],
           iconAnchor: [0, 0]
         });
@@ -3944,7 +4059,7 @@
               ${ev._moreDates && ev._moreDates.length ? `<div class="text-[11px] leading-snug text-slate-600"><span class="font-bold text-orange-700">${escapeHtml(t('moreDates'))}:</span> ${escapeHtml(ev._moreDates.slice(0, 6).join(' · '))}${ev._moreDates.length > 6 ? ' …' : ''}</div>` : ''}
               <div class="text-xs text-slate-600">📍 ${escapeHtml(locationLine)}</div>
               ${popupSpotsHtml}
-              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="block text-center py-2 px-2.5 rounded-lg bg-slate-900 text-white text-xs font-bold no-underline">${escapeHtml(t('btnRoute'))}</a>
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="block text-center py-2 px-2.5 rounded-lg bg-slate-900 text-white text-xs font-bold no-underline">${escapeHtml(getRouteButtonLabel(ev))}</a>
             </div>
           `;
 
@@ -3970,42 +4085,244 @@
       }, 80);
     }
 
+    function getCenterDisplayName(center) {
+      if (!center) return DEFAULT_CENTER.name;
+      return center.isGps ? t('myLocationName') : String(center.name || DEFAULT_CENTER.name);
+    }
+
+    function isValidCenterObj(obj) {
+      if (!obj || typeof obj !== 'object') return false;
+      const lat = Number(obj.lat);
+      const lng = Number(obj.lng);
+      const name = String(obj.name || '').trim();
+      return Boolean(name) && Number.isFinite(lat) && Number.isFinite(lng) && lat >= 35 && lat <= 72 && lng >= -15 && lng <= 40;
+    }
+
+    function loadSavedCenter() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CENTER);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!isValidCenterObj(parsed)) return null;
+        return {
+          name: String(parsed.name).trim(),
+          plz: String(parsed.plz || '').trim(),
+          lat: Number(parsed.lat),
+          lng: Number(parsed.lng),
+          isGps: Boolean(parsed.isGps)
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function saveCenterToStorage(center) {
+      if (!isValidCenterObj(center)) return;
+      try {
+        localStorage.setItem(
+          STORAGE_KEY_CENTER,
+          JSON.stringify({
+            name: String(center.name).trim(),
+            plz: String(center.plz || '').trim(),
+            lat: Number(center.lat),
+            lng: Number(center.lng),
+            isGps: Boolean(center.isGps)
+          })
+        );
+      } catch {}
+    }
+
+    function clearCityParamFromUrl() {
+      try {
+        const u = new URL(window.location.href);
+        if (u.searchParams.has('city')) {
+          u.searchParams.delete('city');
+          const qs = u.searchParams.toString();
+          window.history.replaceState(null, '', u.pathname + (qs ? '?' + qs : '') + u.hash);
+        }
+      } catch {}
+    }
+
+    async function fetchJsonWithTimeout(url, timeoutMs = 2000) {
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      try {
+        const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    async function resolveCityQuery(rawQuery, timeoutMs = 5000) {
+      const query = String(rawQuery || '').trim();
+      if (!query) return null;
+
+      const low = query.toLowerCase();
+      const localMatch = CITY_DIRECTORY.find(
+        (c) => c.name.toLowerCase() === low || c.aliases.includes(low) || c.plz === query
+      );
+      if (localMatch) {
+        return {
+          name: localMatch.name,
+          plz: localMatch.plz,
+          lat: localMatch.lat,
+          lng: localMatch.lng,
+          isGps: false
+        };
+      }
+
+      const activeCcList =
+        shardCache.manifest && shardCache.manifest.countries
+          ? Object.keys(shardCache.manifest.countries).map((c) => c.toLowerCase()).join(',')
+          : 'de,nl,be,lu,cz,sk,at,ch';
+      const data = await fetchJsonWithTimeout(
+        `https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=${activeCcList}&q=${encodeURIComponent(query)}`,
+        timeoutMs
+      );
+      if (Array.isArray(data) && data.length > 0) {
+        const settlementTypes = new Set(['city', 'town', 'village', 'municipality', 'borough', 'suburb', 'hamlet']);
+        const best = data.find((d) => settlementTypes.has(d.addresstype) || settlementTypes.has(d.type)) || data[0];
+        const shortName = (best.name || best.display_name.split(',')[0]).trim();
+        const lat = parseFloat(best.lat);
+        const lng = parseFloat(best.lon);
+        if (shortName && Number.isFinite(lat) && Number.isFinite(lng)) {
+          return { name: shortName, plz: '', lat, lng, isGps: false };
+        }
+      }
+      return null;
+    }
+
+    async function detectCenterByIp() {
+      try {
+        localStorage.setItem(STORAGE_KEY_IP_TRIED, '1');
+      } catch {}
+
+      const providers = [
+        {
+          url: 'https://get.geojs.io/v1/ip/geo.json',
+          parse: (d) =>
+            d
+              ? {
+                  city: String(d.city || '').trim(),
+                  plz: '',
+                  lat: Number(d.latitude),
+                  lng: Number(d.longitude)
+                }
+              : null
+        },
+        {
+          url: 'https://ipwho.is/',
+          parse: (d) =>
+            d && d.success !== false
+              ? {
+                  city: String(d.city || '').trim(),
+                  plz: String(d.postal || '').trim(),
+                  lat: Number(d.latitude),
+                  lng: Number(d.longitude)
+                }
+              : null
+        }
+      ];
+
+      for (const p of providers) {
+        const raw = await fetchJsonWithTimeout(p.url, 1800);
+        const parsed = p.parse(raw);
+        if (!parsed) continue;
+        const { city, plz, lat, lng } = parsed;
+        // Принимаем IP-координаты только в пределах европейского покрытия, чтобы VPN за океаном не давал пустой экран
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+        if (lat < 44.5 || lat > 56.5 || lng < 1.5 || lng > 24.5) continue;
+
+        if (city) {
+          const low = city.toLowerCase();
+          const dirMatch = CITY_DIRECTORY.find((c) => c.name.toLowerCase() === low || c.aliases.includes(low));
+          if (dirMatch) {
+            return {
+              name: dirMatch.name,
+              plz: dirMatch.plz || plz,
+              lat: dirMatch.lat,
+              lng: dirMatch.lng,
+              isGps: false
+            };
+          }
+          return { name: city, plz, lat, lng, isGps: false };
+        }
+      }
+      return null;
+    }
+
+    async function initStartCity() {
+      const input = document.getElementById('cityInput');
+      const setCenterState = (centerObj) => {
+        state.center = {
+          name: centerObj.name,
+          plz: centerObj.plz || '',
+          lat: Number(centerObj.lat),
+          lng: Number(centerObj.lng),
+          isGps: Boolean(centerObj.isGps)
+        };
+        if (input) input.value = getCenterDisplayName(state.center);
+      };
+
+      // Приоритет 1: URL ?city=
+      let urlCity = '';
+      try {
+        urlCity = (new URLSearchParams(window.location.search).get('city') || '').trim();
+      } catch {}
+      if (urlCity) {
+        const resolvedUrl = await resolveCityQuery(urlCity, 3500);
+        if (resolvedUrl) {
+          setCenterState(resolvedUrl);
+          return;
+        }
+      }
+
+      // Приоритет 2: LocalStorage (если город ранее сохранён)
+      const saved = loadSavedCenter();
+      if (saved) {
+        setCenterState(saved);
+        return;
+      }
+
+      // Приоритет 3: IP (только при первом посещении)
+      let ipTried = false;
+      try {
+        ipTried = localStorage.getItem(STORAGE_KEY_IP_TRIED) === '1';
+      } catch {}
+      if (!ipTried) {
+        const ipCenter = await detectCenterByIp();
+        if (ipCenter) {
+          setCenterState(ipCenter);
+          saveCenterToStorage(state.center);
+          return;
+        }
+      }
+
+      // Приоритет 4: Senden по умолчанию
+      setCenterState(DEFAULT_CENTER);
+    }
+
     async function applyCitySearch(customQuery) {
       const input = document.getElementById('cityInput');
       const query = (customQuery !== undefined ? customQuery : input.value).trim();
       if (!query) return;
 
-      const low = query.toLowerCase();
-      const localMatch = CITY_DIRECTORY.find(
-        (c) => c.aliases.includes(low) || c.plz === query
-      );
-      if (localMatch) {
-        state.center = { name: localMatch.name, plz: localMatch.plz, lat: localMatch.lat, lng: localMatch.lng };
+      const resolved = await resolveCityQuery(query, 6000);
+      if (resolved) {
+        state.center = resolved;
         state.radiusAutoExpanded = false;
         state.visibleLimit = 60;
-        input.value = localMatch.name;
+        input.value = resolved.name;
+        saveCenterToStorage(state.center);
+        clearCityParamFromUrl();
         await ensureRequiredCountriesLoaded(false);
         renderAll();
         return;
       }
-
-      try {
-        const activeCcList = shardCache.manifest && shardCache.manifest.countries ? Object.keys(shardCache.manifest.countries).map((c) => c.toLowerCase()).join(',') : 'de,nl,be,lu,cz,sk,at,ch';
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=${activeCcList}&q=${encodeURIComponent(query)}`);
-        const data = await res.json();
-        if (data && data.length > 0) {
-          const settlementTypes = new Set(['city', 'town', 'village', 'municipality', 'borough', 'suburb', 'hamlet']);
-          const best = data.find((d) => settlementTypes.has(d.addresstype) || settlementTypes.has(d.type)) || data[0];
-          const shortName = (best.name || best.display_name.split(',')[0]).trim();
-          state.center = { name: shortName, plz: '', lat: parseFloat(best.lat), lng: parseFloat(best.lon) };
-          state.radiusAutoExpanded = false;
-          state.visibleLimit = 60;
-          input.value = shortName;
-          await ensureRequiredCountriesLoaded(false);
-          renderAll();
-          return;
-        }
-      } catch {}
       showToast(t('cityNotFound'));
     }
 
@@ -4020,10 +4337,13 @@
             name: t('myLocationName'),
             plz: '',
             lat: pos.coords.latitude,
-            lng: pos.coords.longitude
+            lng: pos.coords.longitude,
+            isGps: true
           };
           state.radiusAutoExpanded = false;
           document.getElementById('cityInput').value = t('myLocationName');
+          saveCenterToStorage(state.center);
+          clearCityParamFromUrl();
           ensureRequiredCountriesLoaded(true);
           renderAll();
         },
@@ -4414,14 +4734,15 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       const shareBtn = document.getElementById('btnShareApp');
       if (shareBtn) {
         shareBtn.addEventListener('click', shareApp);
       }
       bindEvents();
       syncRadiusUI();
-      loadEventsData();
+      await initStartCity();
+      await loadEventsData();
     });
 
     window.addEventListener('pageshow', () => {
