@@ -3726,9 +3726,9 @@ def fetch_overpass_weekly_markets(
     if not regions:
         return [], stat
     endpoints = (
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
         "https://overpass.private.coffee/api/interpreter",
         "https://overpass-api.de/api/interpreter",
-        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     )
 
     cached_elements = None
@@ -3759,7 +3759,7 @@ def fetch_overpass_weekly_markets(
         for rk, cc, bbox in regions:
             stat["total_urls"] += 1
             query = (
-                f"[out:json][timeout:45];"
+                f"[out:json][timeout:30];"
                 f'(node["amenity"="marketplace"]["opening_hours"]({bbox});'
                 f'way["amenity"="marketplace"]["opening_hours"]({bbox}););'
                 f"out center tags;"
@@ -3775,7 +3775,7 @@ def fetch_overpass_weekly_markets(
                                 "User-Agent": "MarktRadar-Bot/1.9 (berloga-lab)",
                                 "Accept": "application/json",
                             },
-                            timeout=50,
+                            timeout=32,
                         )
                         if resp.status_code == 200:
                             js = resp.json()
@@ -3787,22 +3787,22 @@ def fetch_overpass_weekly_markets(
                             break
                         if resp.status_code in (429, 502, 503, 504) and attempt == 0:
                             print(f"[retry] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> HTTP {resp.status_code}")
-                            time.sleep(3.0)
+                            time.sleep(2.0)
                             continue
                         print(f"[skip] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> HTTP {resp.status_code}")
                         break
                     except Exception as exc:
                         if attempt == 0:
                             print(f"[retry] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> {exc}")
-                            time.sleep(3.0)
+                            time.sleep(2.0)
                             continue
                         print(f"[err]  osm_overpass ({rk} @ {urlparse(ep).netloc}) -> {exc}")
                 if fetched_ok:
                     break
-                time.sleep(1.2)
+                time.sleep(0.8)
             if not fetched_ok:
                 regions_data[rk] = []
-            time.sleep(1.5)
+            time.sleep(1.0)
 
         if any(regions_data.values()):
             try:
