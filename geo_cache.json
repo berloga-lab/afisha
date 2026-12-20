@@ -10031,5 +10031,457 @@
   "FR|38350|la mure": [
     44.90384,
     5.7872
-  ]
+  ],
+  "st|AT|hauptplatz 12|3430|tulln an der donau": [
+    48.33036,
+    16.0509
+  ],
+  "st|AT|ikea-platz 4|4053|haid": [
+    48.1949,
+    14.24708
+  ],
+  "st|AT|sandstraße 8|4451|garsten": [
+    47.99758,
+    14.40319
+  ],
+  "st|AT|messeplatz 1|4600|wels": [
+    48.15181,
+    14.01876
+  ],
+  "st|AT|mielestraße 1|5071|wals-siezenheim": [
+    47.81518,
+    12.99252
+  ],
+  "st|AT|andechsstraße 85|6020|innsbruck": [
+    47.26503,
+    11.42699
+  ],
+  "st|AT|reichsstraße 91|8472|vogau": [
+    46.73967,
+    15.60409
+  ],
+  "st|AT|josef-platz 13|6330|kufstein": [
+    47.58398,
+    12.17172
+  ],
+  "st|AT|spitalgasse 2|1090|wien": [
+    48.21723,
+    16.35327
+  ],
+  "st|AT|zeughausgasse 1|6020|innsbruck": [
+    47.27076,
+    11.40712
+  ],
+  "st|AT|radlstraße 81|8501|lieboch": [
+    46.9567,
+    15.34574
+  ],
+  "st|AT|cytastrasse 12|6176|völs": [
+    47.2584,
+    11.32346
+  ],
+  "st|AT|höhenstraße 151|6020|innsbruck": [
+    47.28635,
+    11.40002
+  ],
+  "st|AT|leopoldstraße 31|6020|innsbruck": [
+    47.25937,
+    11.39734
+  ],
+  "st|AT|hetzendorf marschallplatz 6b|1120|wien": null,
+  "st|AT|schönbrunner schloßstraße 47|1130|wien": [
+    48.18499,
+    16.31157
+  ],
+  "st|AT|schubertring 5|1010|wien": [
+    48.20238,
+    16.37642
+  ],
+  "st|AT|museumsplatz 1|1070|wien": [
+    48.20259,
+    16.35907
+  ],
+  "st|AT|schultheßgasse 8|1170|wien": [
+    48.22459,
+    16.31798
+  ],
+  "st|AT|eugen-straße 27|1030|wien": [
+    48.19154,
+    16.38089
+  ],
+  "st|AT|adventmarkt kolonitzplatz 1|1030|wien": null,
+  "st|AT|fruethstraße 2|1030|wien": [
+    48.19651,
+    16.4076
+  ],
+  "st|AT|schlossplatz 9|2651|reichenau an der rax": [
+    47.69985,
+    15.83873
+  ],
+  "st|AT|schlossplatz 1|2540|bad vöslau": [
+    47.96541,
+    16.21541
+  ],
+  "st|AT|dominikanerplatz 11|3500|krems an der donau": [
+    48.41127,
+    15.59825
+  ],
+  "st|AT|im garten laabergstraße 15|3553|schiltern": null,
+  "st|AT|am hyrtlplatz hyrtlplatz 1|2340|mödling": null,
+  "st|AT|katzberger-platz 1|2380|perchtoldsdorf": [
+    48.11972,
+    16.26422
+  ],
+  "st|AT|eduard röschstraße 41|2000|stockerau": [
+    48.38673,
+    16.22319
+  ],
+  "st|AT|hauptstraße 2|3400|klosterneuburg": [
+    48.3086,
+    16.25853
+  ],
+  "FR|38110|la tour-du-pin": [
+    45.57032,
+    5.45287
+  ],
+  "FR|38690|longechenal": [
+    45.4185,
+    5.35196
+  ],
+  "FR|38210|tullins": [
+    45.2701,
+    5.5088
+  ],
+  "FR|38500|voiron": [
+    45.36993,
+    5.59835
+  ],
+  "FR|38140|beaucroissant": [
+    45.34085,
+    5.47042
+  ],
+  "FR|38080|l'isle-d'abeau": [
+    45.61687,
+    5.22291
+  ],
+  "FR|38270|beaurepaire": [
+    45.33703,
+    5.05463
+  ],
+  "FR|38270|jarcieu": [
+    45.3336,
+    4.94618
+  ],
+  "FR|38800|le pont-de-claix": [
+    45.11737,
+    5.71264
+  ],
+  "FR|38340|voreppe": [
+    45.30108,
+    5.65588
+  ],
+  "FR|38160|saint-sauveur": [
+    47.35727,
+    5.41413
+  ],
+  "FR|38000|chiner dans l'isère": null,
+  "FR|33290|blanquefort": [
+    44.92476,
+    -0.62313
+  ],
+  "FR|33410|cadillac": [
+    44.63023,
+    -0.307
+  ],
+  "FR|33230|coutras": [
+    45.04147,
+    -0.12746
+  ],
+  "FR|33260|la teste-de-buch": [
+    44.55849,
+    -1.17603
+  ],
+  "FR|33123|le verdon-sur-mer": [
+    45.54063,
+    -1.08146
+  ],
+  "FR|33500|libourne": [
+    44.92254,
+    -0.23414
+  ],
+  "FR|33330|saint-émilion": [
+    44.88039,
+    -0.15457
+  ],
+  "FR|33660|saint-seurin-sur-l'isle": [
+    45.01665,
+    0.00659
+  ],
+  "FR|33780|soulac-sur-mer": [
+    45.4936,
+    -1.10819
+  ],
+  "FR|33400|talence": [
+    44.80582,
+    -0.59124
+  ],
+  "FR|33000|chiner en gironde": null,
+  "FR|31130|balma": [
+    43.60854,
+    1.49226
+  ],
+  "FR|31600|muret": [
+    43.45618,
+    1.28497
+  ],
+  "FR|31320|pechbusque": [
+    43.52758,
+    1.45892
+  ],
+  "FR|31190|puydaniel": [
+    43.33737,
+    1.43253
+  ],
+  "FR|31250|revel": [
+    43.45554,
+    1.99768
+  ],
+  "FR|31800|saint-gaudens": [
+    43.12933,
+    0.73433
+  ],
+  "FR|31000|chiner en haute-garonne": null,
+  "FR|13100|aix-en": [
+    43.53309,
+    5.54402
+  ],
+  "FR|13400|aubagne": [
+    43.29365,
+    5.56319
+  ],
+  "FR|13130|berre-l'étang": [
+    43.47569,
+    5.11546
+  ],
+  "FR|13620|carry-le-rouet": [
+    43.34289,
+    5.15374
+  ],
+  "FR|13260|cassis": [
+    43.22321,
+    5.5507
+  ],
+  "FR|13990|fontvieille": [
+    43.72322,
+    4.72245
+  ],
+  "FR|13800|istres": [
+    43.55053,
+    4.95062
+  ],
+  "FR|13600|la ciotat": [
+    43.20569,
+    5.62256
+  ],
+  "FR|13910|maillane": [
+    43.82311,
+    4.7849
+  ],
+  "FR|13210|saint-rémy-de": [
+    43.7833,
+    4.85329
+  ],
+  "FR|13300|salon-de": [
+    43.64627,
+    5.06776
+  ],
+  "FR|13000|aix-en": [
+    50.47517,
+    1.85897
+  ],
+  "FR|13000|salon-de": [
+    45.02046,
+    0.7734
+  ],
+  "FR|13000|chiner dans les bouches-du-rhône": null,
+  "FR|06410|biot": [
+    43.62798,
+    7.08335
+  ],
+  "FR|06530|saint-cézaire-sur-siagne": [
+    43.64769,
+    6.83534
+  ],
+  "FR|06640|saint-jeannet": [
+    43.75902,
+    7.14057
+  ],
+  "FR|06000|chiner dans les alpes-maritimes": null,
+  "FR|34150|aniane": [
+    43.69884,
+    3.57057
+  ],
+  "FR|34600|bédarieux": [
+    43.59562,
+    3.15539
+  ],
+  "FR|34280|la grande-motte": [
+    43.56787,
+    4.07754
+  ],
+  "FR|34710|lespignan": [
+    43.27333,
+    3.17
+  ],
+  "FR|34700|lodève": [
+    43.74539,
+    3.34669
+  ],
+  "FR|34130|mauguio": [
+    43.6108,
+    4.02067
+  ],
+  "FR|34230|paulhan": [
+    43.53693,
+    3.46347
+  ],
+  "FR|34730|prades-le-lez": [
+    43.70818,
+    3.86721
+  ],
+  "FR|34250|palavas-les-flots": [
+    43.53342,
+    3.92603
+  ],
+  "FR|34570|saussan": [
+    43.57312,
+    3.77426
+  ],
+  "FR|34000|chiner dans l'hérault": null,
+  "FR|44160|pontchâteau": [
+    47.42667,
+    -2.10086
+  ],
+  "FR|44210|pornic": [
+    47.12238,
+    -2.05201
+  ],
+  "FR|44380|pornichet": [
+    47.26137,
+    -2.31524
+  ],
+  "FR|44440|riaillé": [
+    47.49833,
+    -1.33323
+  ],
+  "FR|44660|ruffigné": [
+    47.75645,
+    -1.49297
+  ],
+  "FR|44480|donges": [
+    47.33621,
+    -2.07078
+  ],
+  "FR|44530|drefféac": [
+    47.47678,
+    -2.05673
+  ],
+  "FR|44680|sainte-pazanne": [
+    47.09994,
+    -1.83525
+  ],
+  "FR|44110|châteaubriant": [
+    47.70851,
+    -1.36024
+  ],
+  "FR|44150|ancenis": [
+    47.39295,
+    -1.13902
+  ],
+  "FR|44000|chiner en loire-atlantique": null,
+  "FR|35230|bourgbarré": [
+    47.99588,
+    -1.61626
+  ],
+  "FR|35800|dinard": [
+    48.6151,
+    -2.06201
+  ],
+  "FR|35150|janzé": [
+    47.97221,
+    -1.49439
+  ],
+  "FR|35137|la nouaye": [
+    48.16255,
+    -1.97956
+  ],
+  "FR|35610|roz-sur-couesnon": [
+    48.58845,
+    -1.59175
+  ],
+  "FR|35450|val-d'izé": [
+    48.20589,
+    -1.32173
+  ],
+  "FR|35770|vern-sur-seiche": [
+    48.05285,
+    -1.60518
+  ],
+  "FR|35300|fougères": [
+    48.35276,
+    -1.19437
+  ],
+  "FR|35000|chiner en ille-et-vilaine": null,
+  "FR|21700|nuits-saint-georges": [
+    47.13145,
+    4.97142
+  ],
+  "FR|21210|saulieu": [
+    47.29513,
+    4.25131
+  ],
+  "FR|21240|talant": [
+    47.3392,
+    4.99754
+  ],
+  "FR|21800|quetigny": [
+    47.31844,
+    5.10629
+  ],
+  "FR|21850|saint-apollinaire": [
+    47.33599,
+    5.09319
+  ],
+  "FR|21110|longeault": [
+    47.22007,
+    5.25293
+  ],
+  "FR|21340|nolay": [
+    46.95202,
+    4.63471
+  ],
+  "FR|76680|bellencombre": [
+    49.70773,
+    1.22578
+  ],
+  "FR|76460|blosseville": null,
+  "FR|76810|gruchet-saint-siméon": null,
+  "FR|76400|senneville-sur-fécamp": [
+    49.77232,
+    0.41763
+  ],
+  "FR|76440|serqueux": [
+    49.61861,
+    1.54527
+  ],
+  "FR|76360|villers-écalles": [
+    49.52966,
+    0.93496
+  ],
+  "FR|76660|wanchy-capval": null,
+  "FR|76320|saint-pierre-lès-elbeuf": [
+    49.27958,
+    1.03967
+  ],
+  "FR|76000|chiner en seine-maritime": null
 }
