@@ -52,6 +52,7 @@ from scrapers.core import (
 )
 from scrapers.countries import get_collectors
 from scrapers.countries.benelux import parse_nl_markets
+from scrapers.countries.cz_sk import parse_cz_sk_generic
 from scrapers.countries.de import parse_mft
 from scrapers.countries.pl import parse_pl_generic
 
@@ -152,6 +153,10 @@ def run_pipeline(
                     elif c_country == "PL":
                         c_items = parse_pl_generic(
                             c_soup, "flohmarkt", c_dom, c_url, fallback_city="", strict_market=True
+                        )
+                    elif c_country in ("CZ", "SK"):
+                        c_items = parse_cz_sk_generic(
+                            c_soup, "flohmarkt", c_dom, c_country, c_url, fallback_city="", strict_market=True
                         )
                     else:
                         c_items = parse_mft(c_soup, "flohmarkt", source_domain=c_dom, base_url=c_url)
