@@ -10831,5 +10831,22 @@
   "st|DE|siedlungsstraße 52|69517|gorxheimertal": [
     49.53298,
     8.72418
+  ],
+  "CZ|76824|hulín": [
+    49.31472,
+    17.47558
+  ],
+  "DE|04736|waldheim": [
+    51.07399,
+    13.03522
+  ],
+  "st|DE|opelstraße 9|30916|hannover": [
+    52.42582,
+    9.83042
+  ],
+  "st|DE|römmerring 8|31137|hildesheim": null,
+  "DE|55606|kirn": [
+    49.78521,
+    7.49161
   ]
 }

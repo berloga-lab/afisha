@@ -1,20 +1,5 @@
 {
-  "updated_at": "2026-12-21 16:46 CET",
+  "updated_at": "2026-12-21 17:11 CET",
   "note": "Новые сайты с ярмарками и барахолками (Европа), найденные автоматически",
-  "candidates": [
-    {
-      "domain": "nedelni-trhy.cz",
-      "country": "CZ",
-      "url": "http://www.nedelni-trhy.cz/",
-      "page_title": "Nedělní trhy severu Čech",
-      "future_dates_found": 0,
-      "recurring_hints_found": 1,
-      "season_hints_found": 0,
-      "plz_addresses_found": 2,
-      "query": "seed:www.hobbyvystaviste.cz",
-      "first_seen": "2026-12-20",
-      "last_checked": "2026-12-21",
-      "status": "ready_to_add"
-    }
-  ]
+  "candidates": []
 }
