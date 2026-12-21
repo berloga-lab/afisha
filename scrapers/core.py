@@ -3253,8 +3253,10 @@ def parse_date_span(text: str, ref_year: int = 2026, max_span_days: int = 65) ->
             d1, m1 = int(m_range.group(1)), int(m_range.group(2))
             d2, m2 = int(m_range.group(3)), int(m_range.group(4))
             y2 = int(m_range.group(5)) if m_range.group(5) else ref_year
-            if not m_range.group(5) and m1 >= 10 and m2 <= 3:
-                y2 = ref_year + 1
+            if not m_range.group(5):
+                today_cur = datetime.now(TZ).date()
+                if (m1 >= 10 and m2 <= 3) or (today_cur.month >= 10 and m1 <= 4 and m2 <= 4):
+                    y2 = ref_year + 1
             y1 = y2 - 1 if (m1 >= 10 and m2 <= 3) else y2
             start_d = date(y1, m1, d1)
             end_d = date(y2, m2, d2)
