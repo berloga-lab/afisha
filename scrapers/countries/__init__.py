@@ -8,6 +8,7 @@ def get_collectors() -> dict:
     from scrapers.countries.benelux import collect_be, collect_lu, collect_nl
     from scrapers.countries.cz_sk import collect_cz, collect_sk
     from scrapers.countries.de import collect_de
+    from scrapers.countries.es_pt import collect_es, collect_pt
     from scrapers.countries.fr import collect_fr
     from scrapers.countries.pl import collect_pl
 
@@ -22,5 +23,7 @@ def get_collectors() -> dict:
         "CH": collect_ch,
         "FR": collect_fr,
         "PL": collect_pl,
+        "ES": collect_es,
+        "PT": collect_pt,
     }
 
