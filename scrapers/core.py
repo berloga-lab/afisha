@@ -824,19 +824,19 @@ GERMAN_MONTHS = {
     "október": 10, "októbra": 10, "oktobra": 10,
     "novembra": 11,
     "decembra": 12,
-    # Польские названия месяцев (именительный + родительный падеж + ASCII)
-    "styczeń": 1, "styczen": 1, "stycznia": 1,
-    "luty": 2, "lutego": 2,
-    "marzec": 3, "marca": 3,
-    "kwiecień": 4, "kwiecien": 4, "kwietnia": 4,
+    # Польские названия и сокращения месяцев (именительный + родительный падеж + ASCII + 3-букв.)
+    "styczeń": 1, "styczen": 1, "stycznia": 1, "sty": 1,
+    "luty": 2, "lutego": 2, "lut": 2,
+    "marzec": 3, "marca": 3, "mar": 3,
+    "kwiecień": 4, "kwiecien": 4, "kwietnia": 4, "kwi": 4,
     "maja": 5,
-    "czerwiec": 6, "czerwca": 6,
-    "lipiec": 7, "lipca": 7,
-    "sierpień": 8, "sierpien": 8, "sierpnia": 8,
-    "wrzesień": 9, "wrzesien": 9, "września": 9, "wrzesnia": 9,
-    "październik": 10, "pazdziernik": 10, "października": 10, "pazdziernika": 10,
-    "listopada": 11,
-    "grudzień": 12, "grudzien": 12, "grudnia": 12,
+    "czerwiec": 6, "czerwca": 6, "cze": 6,
+    "lipiec": 7, "lipca": 7, "lip": 7,
+    "sierpień": 8, "sierpien": 8, "sierpnia": 8, "sie": 8,
+    "wrzesień": 9, "wrzesien": 9, "września": 9, "wrzesnia": 9, "wrz": 9,
+    "październik": 10, "pazdziernik": 10, "października": 10, "pazdziernika": 10, "paź": 10, "paz": 10,
+    "listopada": 11, "lis": 11,
+    "grudzień": 12, "grudzien": 12, "grudnia": 12, "gru": 12,
 }
 
 NL_WEEKDAY_RE = re.compile(
@@ -865,7 +865,11 @@ NL_CROSS_MONTH_RANGE_RE = re.compile(
     re.I,
 )
 NL_SAME_MONTH_RANGE_RE = re.compile(
-    r"\b(\d{1,2})(?:er|\.)?\s*(?:t/m|tot\s+en\s+met|tot|bis|au|et|en|und|do|a|\+|[–—-])\s*(\d{1,2})(?:er|\.)?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*['’]?(20\d{2}|\d{2}))?\b",
+    r"\b(\d{1,2})(?:er|\.)?\s*(?:t/m|tot\s+en\s+met|tot|bis|au|et|en|und|do|i|a|\+|[–—-])\s*(\d{1,2})(?:er|\.)?\s+(" + _MONTH_NAMES_PAT + r")\.?(?:\s*['’]?(20\d{2}|\d{2}))?\b",
+    re.I,
+)
+DOT_SAME_MONTH_RANGE_RE = re.compile(
+    r"\b(\d{1,2})\.?\s*(?:[–—-]|\bi\b)\s*(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d{2})\b",
     re.I,
 )
 NL_PLZ_CITY_RE = re.compile(r"\b(\d{4}\s?[A-Z]{2})[\s,\-–]+([A-Z][A-Za-zÀ-ÿ\-/() ']{1,42})")
@@ -1795,7 +1799,8 @@ def extract_real_url(href: str) -> str:
 
 SEED_CRAWL_PAGES = [
     ("PL", "https://gdziejarmarki.pl/jarmarki"),
-    ("PL", "https://starocia.com/kalendarium-gield-staroci/"),
+    ("PL", "https://www.empire-antyki.com/gieldy-staroci-i-antykow,63.html"),
+    ("PL", "https://www.kochamantyki.pl/kalendarium/caloroczne-kalendarium-gield.html"),
     ("FR", "https://brocabrac.fr/67/"),
     ("FR", "https://www.jds.fr/brocantes-et-marches-aux-puces/"),
     ("AT", "https://www.flohmarkt.at/flohmaerkte/wien"),
@@ -3193,6 +3198,16 @@ def parse_date_span(text: str, ref_year: int = 2026, max_span_days: int = 65) ->
                 e_sm = date(yr, mon, d2)
                 if e_sm >= s_sm and (e_sm - s_sm).days <= max_span_days:
                     return s_sm, e_sm
+        except ValueError:
+            pass
+
+    m_dot_sm = DOT_SAME_MONTH_RANGE_RE.search(text or "")
+    if m_dot_sm:
+        try:
+            s_dsm = date(int(m_dot_sm.group(4)), int(m_dot_sm.group(3)), int(m_dot_sm.group(1)))
+            e_dsm = date(int(m_dot_sm.group(4)), int(m_dot_sm.group(3)), int(m_dot_sm.group(2)))
+            if e_dsm >= s_dsm and (e_dsm - s_dsm).days <= max_span_days:
+                return s_dsm, e_dsm
         except ValueError:
             pass
 
