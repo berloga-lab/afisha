@@ -10,6 +10,7 @@
 import argparse
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta
 from urllib.parse import urlparse
 
@@ -52,11 +53,12 @@ from scrapers.core import (
 from scrapers.countries import get_collectors
 from scrapers.countries.benelux import parse_nl_markets
 from scrapers.countries.de import parse_mft
+from scrapers.countries.pl import parse_pl_generic
 
 
 def run_pipeline(
     target_countries: list[str] | None = None,
-    write_legacy_json: bool = True,
+    write_legacy_json: bool = False,
 ) -> dict:
     collectors = get_collectors()
     now_dt = datetime.now(TZ)
@@ -75,11 +77,36 @@ def run_pipeline(
     raw_items: list[dict] = []
     source_stats: dict = {}
 
-    for cc in selected:
-        try:
-            raw_items.extend(collectors[cc](today, max_date, source_stats))
-        except Exception as exc:
-            print(f"[err]  collector[{cc}] -> {exc}")
+    def _run_country_collector(cc: str) -> tuple[str, list[dict], dict]:
+        local_stats: dict = {}
+        items = collectors[cc](today, max_date, local_stats)
+        return cc, items, local_stats
+
+    if len(selected) <= 1:
+        for cc in selected:
+            try:
+                _, items_cc, st_cc = _run_country_collector(cc)
+                raw_items.extend(items_cc)
+                source_stats.update(st_cc)
+            except Exception as exc:
+                print(f"[err]  collector[{cc}] -> {exc}")
+    else:
+        max_workers = min(4, len(selected))
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futures = {pool.submit(_run_country_collector, cc): cc for cc in selected}
+            for fut in as_completed(futures):
+                cc = futures[fut]
+                try:
+                    _, items_cc, st_cc = fut.result()
+                    raw_items.extend(items_cc)
+                    for sk, sv in st_cc.items():
+                        if sk in source_stats and isinstance(sv, dict):
+                            for mk in ("ok_urls", "total_urls", "raw_found"):
+                                source_stats[sk][mk] = source_stats[sk].get(mk, 0) + sv.get(mk, 0)
+                        else:
+                            source_stats[sk] = sv
+                except Exception as exc:
+                    print(f"[err]  collector[{cc}] -> {exc}")
 
     try:
         osm_items, osm_stat = fetch_overpass_weekly_markets(
@@ -121,6 +148,10 @@ def run_pipeline(
                         c_items = parse_nl_markets(
                             c_soup, "flohmarkt", c_dom, fallback_city="",
                             strict_market_filter=True, page_url=c_url, country=c_country,
+                        )
+                    elif c_country == "PL":
+                        c_items = parse_pl_generic(
+                            c_soup, "flohmarkt", c_dom, c_url, fallback_city="", strict_market=True
                         )
                     else:
                         c_items = parse_mft(c_soup, "flohmarkt", source_domain=c_dom, base_url=c_url)
@@ -363,7 +394,12 @@ def main():
     parser.add_argument(
         "--no-legacy-json",
         action="store_true",
-        help="Не записывать монолитный events.json (писать только шарды в data/).",
+        help="Не записывать монолитный events.json (поведение по умолчанию).",
+    )
+    parser.add_argument(
+        "--write-legacy-json",
+        action="store_true",
+        help="Дополнительно записать монолитный events.json рядом с data/.",
     )
     args = parser.parse_args()
 
@@ -373,8 +409,9 @@ def main():
         return
 
     countries = [c.strip().upper() for c in args.countries.split(",") if c.strip()] if args.countries else None
-    run_pipeline(target_countries=countries, write_legacy_json=not args.no_legacy_json)
+    run_pipeline(target_countries=countries, write_legacy_json=bool(args.write_legacy_json and not args.no_legacy_json))
 
 
 if __name__ == "__main__":
     main()
+
