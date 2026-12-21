@@ -106,13 +106,38 @@ _PL_WEEK_ORD_MAP = [
 ]
 
 
+_PL_CITY_LOWER = {"nad", "pod", "na", "w", "we", "z", "ze", "k.", "koło", "przy", "u", "i"}
+
+
+def _format_pl_city_name(name: str) -> str:
+    """Приводит польское название города к аккуратному регистру (без ALL CAPS и лишних заглавных в предлогах)."""
+    clean = re.sub(r"\s+", " ", (name or "").strip(" ,.-|/:;"))
+    if not clean:
+        return ""
+
+    def _cap_part(p: str, is_first: bool) -> str:
+        low = p.lower()
+        if not is_first and low in _PL_CITY_LOWER:
+            return low
+        return low[0].upper() + low[1:] if low else low
+
+    out = []
+    for idx, w in enumerate(clean.split()):
+        if "-" in w:
+            parts = w.split("-")
+            out.append("-".join(_cap_part(p, idx == 0 and j == 0) for j, p in enumerate(parts)))
+        else:
+            out.append(_cap_part(w, idx == 0))
+    return " ".join(out)
+
+
 def find_known_pl_city(text: str) -> str:
     if not text:
         return ""
     for k, pat in _PL_CITY_PATTERNS:
         m = pat.search(text)
         if m:
-            return PL_CITY_CANONICAL.get(k, m.group(0)[0].upper() + m.group(0)[1:])
+            return PL_CITY_CANONICAL.get(k) or _format_pl_city_name(k)
     low = text.lower()
     decl_map = (
         ("warszawie", "Warszawa"),
@@ -169,6 +194,7 @@ def find_known_pl_city(text: str) -> str:
         ("kutnie", "Kutno"),
         ("pszczyński", "Pszczyna"),
         ("jarosławska", "Jarosław"),
+        ("kamiennej górze", "Kamienna Góra"),
     )
     for form, canon in decl_map:
         if form in low:
@@ -179,7 +205,9 @@ def find_known_pl_city(text: str) -> str:
 def clean_pl_city(raw_city: str) -> str:
     c = re.sub(r"\s*\([^)]*\)", "", raw_city or "").strip(" ,.-|/:;")
     c = re.split(
-        r"\b(?:woj\.|województwo|powiat|Polska|Poland|PL|Adres|Data|Kontakt)\b",
+        r"\b(?:woj\.|województwo|powiat|gmina|gm\.|Polska|Poland|PL|Adres|Data|Kontakt|"
+        r"ul\.|al\.|pl\.|os\.|Rynek|Plac|Targ|Targi|Giełda|Gielda|Jarmark|Bazar|Hala|Park|Stadion|"
+        r"sobota|niedziela|piątek|każda|co\s+niedziel)\b",
         c,
         flags=re.I,
     )[0].strip(" ,.-|/:;")
@@ -187,11 +215,13 @@ def clean_pl_city(raw_city: str) -> str:
     if known:
         return known
     res = c[:36].strip(" ,.-|/:;")
-    if not res or res.lower() in _PL_FAKE_CITIES or re.search(r"\d{3,}", res):
+    if not res or res.lower() in _PL_FAKE_CITIES or re.search(r"\d", res):
         return ""
-    if res.isupper() and len(res) > 2:
-        res = res.title()
-    return PL_CITY_CANONICAL.get(res.lower(), res)
+    if len(res.split()) > 3:
+        return ""
+    if res.lower() in PL_CITY_CANONICAL:
+        return PL_CITY_CANONICAL[res.lower()]
+    return _format_pl_city_name(res)
 
 
 def _is_bad_pl_title(title: str) -> bool:
@@ -360,7 +390,7 @@ def _parse_pl_recurring_catalog(
         venue_parts = [p for p in (addr_part, f"{plz} {city}".strip()) if p]
         venue = ", ".join(dict.fromkeys(venue_parts))[:120] or city
 
-        ev_u = event_link(block, page_url) or page_url
+        ev_u = event_link(block, page_url)
         ev_time = parse_time(text)
 
         for ev_d in dates:
@@ -454,7 +484,7 @@ def parse_pl_generic(
                 city_cand = str(addr_obj.get("addressLocality", "")).strip() if isinstance(addr_obj, dict) else ""
                 plz_cand = str(addr_obj.get("postalCode", "")).strip() if isinstance(addr_obj, dict) else ""
                 street_str = str(addr_obj.get("streetAddress", "")).strip() if isinstance(addr_obj, dict) else str(addr_obj)
-                ev_url_ld = jsonld_event_url(node, page_url)
+                ev_url_ld = jsonld_event_url(node, page_url) if node.get("url") else (page_url if fallback_city else "")
 
                 city = clean_pl_city(
                     find_known_pl_city(raw_title)
@@ -533,7 +563,7 @@ def parse_pl_generic(
 
         cat = classify_category(f"{raw_title} {text}", default_cat, title=raw_title) or default_cat
         title = sanitize_title(raw_title, city, default_prefix="Targ staroci")
-        ev_u = event_link(block, page_url) or ("" if _is_bare_aggregator_url(page_url) else page_url)
+        ev_u = event_link(block, page_url) or (page_url if fallback_city and not _is_bare_aggregator_url(page_url) else "")
         venue = f"{plz} {city}".strip() if plz else city
 
         key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
