@@ -10,7 +10,8 @@ CZ_SOURCES = [
     # stankar.cz стабильно падает по ConnectTimeoutError с GitHub Actions и тормозит прогон:
     # ("cz_stankar", "fair", "https://stankar.cz/vypis-akci/", ""),
     # ("cz_stankar", "farmers", "https://stankar.cz/mec-category/farmarske-trhy/", ""),
-    ("cz_kudyznudy", "craft", "https://www.kudyznudy.cz/kalendar-akci/lidova-remesla-a-trhy", ""),
+    # kudyznudy.cz подгружает карточки через JS (отдаёт 0 событий на 5 страницах):
+    # ("cz_kudyznudy", "craft", "https://www.kudyznudy.cz/kalendar-akci/lidova-remesla-a-trhy", ""),
     ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/praha", "Praha"),
     ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/stredocesky", ""),
     ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/jihocesky", ""),
@@ -40,7 +41,7 @@ SK_SOURCES = [
     ("sk_gopresov", "fair", "https://www.gopresov.sk/podujatia/kalendar-podujati/", "Prešov"),
     ("sk_folklorfest", "fair", "https://www.folklorfest.sk/jarmoky-trhy-a-hody/", ""),
     ("sk_folklorfest_strict", "fair", "https://www.folklorfest.sk/slavnosti-a-festivaly/", ""),
-    ("sk_antikport", "flohmarkt", "https://www.antikport.cz/kalendar/", ""),
+    # antikport.cz содержит только чешские события (0 по SK за 5 месяцев)
     ("sk_hobby", "flohmarkt", "https://www.hobbyvystaviste.cz/inpage/sberatelske-burzy-blesi-trhy-795/", ""),
 ]
 

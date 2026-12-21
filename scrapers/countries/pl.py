@@ -705,7 +705,7 @@ def collect_pl(today: date, max_date: date, source_stats: dict) -> list[dict]:
                     st["raw_found"] += len(items)
                     raw_items.extend(items)
                     print(f"[ok]   pl_market ({fetch_url}) -> найдено {len(items)}")
-                    if not paginated and mode == "pl_gdziejarmarki":
+                    if items and not paginated and mode == "pl_gdziejarmarki":
                         paginated = True
                         for ep in _find_pl_pagination_urls(soup, fetch_url, max_extra=4):
                             if ep not in urls_to_fetch:

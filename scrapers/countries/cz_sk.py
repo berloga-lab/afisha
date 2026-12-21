@@ -190,11 +190,11 @@ _CZ_SK_DOW_PAT = {
     6: r"(?:neděl[eií]|nedel[ei]|nedeľ[au]|nedele)",
 }
 _CZ_SK_WEEK_ORD_MAP = [
-    (1, r"(?:(?i:první|prvni|prv[úáu]|prvý)|\b1\.|\bI\.)"),
-    (2, r"(?:(?i:druh[ýáéouú])|\b2\.|\bII\.)"),
-    (3, r"(?:(?i:třetí|treti|tret[íiíu])|\b3\.|\bIII\.)"),
-    (4, r"(?:(?i:čtvrt[ýáéou]|štvrt[ýáéú])|\b4\.|\bIV\.)"),
-    (-1, r"(?:(?i:posledn[íiíu]))"),
+    (1, r"(?:(?i:první|prvni|prv(?:ý|á|é|ou|ú|u))|\b1\.|\bI\.)"),
+    (2, r"(?:(?i:druh(?:ý|á|é|ou|ú|y|a|e|u))|\b2\.|\bII\.)"),
+    (3, r"(?:(?i:třetí|treti|tret(?:í|i|ú|u))|\b3\.|\bIII\.)"),
+    (4, r"(?:(?i:čtvrt(?:ý|á|é|ou|y|a|e|u)|štvrt(?:ý|á|é|ú|u))|\b4\.|\bIV\.)"),
+    (-1, r"(?:(?i:posledn(?:í|i|ú|u)))"),
 ]
 _CZ_SK_RECURRING_SKIP_RE = re.compile(
     r"(?:cookies?|ochran[au]\s+osobn|gdpr|přihlásit|prihlásiť|registrac|newsletter|"
@@ -299,7 +299,7 @@ def _extract_cz_sk_recurring_dates(text: str, today: date, days_ahead: int = 60)
             y_cur += 1
 
     matched_monthly = False
-    _sec_ord = r"(?:(?i:první|prvni|prv[úáu]|druh[ýáéouú]|třetí|treti|tret[íiíu]|čtvrt[ýáéou]|štvrt[ýáéú]|posledn[íiíu])|\b[1-4]\.|\bII\.|\bIII\.|\bIV\.)"
+    _sec_ord = r"(?:(?i:první|prvni|prv(?:ý|á|é|ou|ú|u)|druh(?:ý|á|é|ou|ú|y|a|e|u)|třetí|treti|tret(?:í|i|ú|u)|čtvrt(?:ý|á|é|ou|y|a|e|u)|štvrt(?:ý|á|é|ú|u)|posledn(?:í|i|ú|u))|\b[1-4]\.|\bII\.|\bIII\.|\bIV\.)"
 
     # 1. Ежемесячные правила ("1. a 3. sobotu v měsíci", "každou první neděli", "poslednú sobotu v mesiaci")
     for dow, dow_pat in _CZ_SK_DOW_PAT.items():
@@ -312,7 +312,7 @@ def _extract_cz_sk_recurring_dates(text: str, today: date, days_ahead: int = 60)
                 + dow_ci
             )
             pat_second = re.compile(
-                r"(?:(?i:první|prvni|prv[úáu]|druh[ýáéouú]|třetí|treti|tret[íiíu])|\b[1-3]\.|\bI\.|\bII\.|\bIII\.)\s*(?:(?i:a|i)|,)\s*"
+                r"(?:(?i:první|prvni|prv(?:ý|á|é|ou|ú|u)|druh(?:ý|á|é|ou|ú|y|a|e|u)|třetí|treti|tret(?:í|i|ú|u))|\b[1-3]\.|\bI\.|\bII\.|\bIII\.)\s*(?:(?i:a|i)|,)\s*"
                 + ord_pat
                 + r"\s+(?:(?i:pátek|patek|piatok|sobot[auy])\s*(?:(?i:a|i)|,)\s*)?"
                 + dow_ci
@@ -328,16 +328,17 @@ def _extract_cz_sk_recurring_dates(text: str, today: date, days_ahead: int = 60)
 
     # 2. Еженедельные правила ("každou sobotu", "každú nedeľu", "každou sobotu a neděli", "každý víkend")
     if not matched_monthly:
+        _kazdy_pat = r"(?:každ(?:ý|á|é|ou|ú|y|a|e|u)|kazd(?:y|a|e|ou|u))"
         weekly_dows: set[int] = set()
         if re.search(
-            r"(?:každ[ýáéouú]|kazd[yaeou])\s+(?:sobot[auy]\s*(?:a|i|,)\s*(?:každ[ýáéouú]\s+)?(?:neděl|nedel|nedeľ)|víkend|vikend)"
+            _kazdy_pat + r"\s+(?:sobot[auy]\s*(?:a|i|,)\s*(?:" + _kazdy_pat + r"\s+)?(?:neděl|nedel|nedeľ)|víkend|vikend)"
             r"|\bsoboty\s+a\s+(?:neděle|nedele)\b",
             low,
         ):
             weekly_dows.update((5, 6))
         else:
             for dow, dow_pat in _CZ_SK_DOW_PAT.items():
-                if re.search(r"(?:každ[ýáéouú]|kazd[yaeou])\s+" + dow_pat, low):
+                if re.search(_kazdy_pat + r"\s+" + dow_pat, low):
                     weekly_dows.add(dow)
         for dow in weekly_dows:
             for offset in range(min(days_ahead, 28)):
@@ -442,6 +443,60 @@ def _parse_cz_sk_recurring_catalog(
                 "url": ev_u,
                 "raw_text": text[:400],
             })
+
+    # Резерв для одностраничных сайтов конкретной площадки (напр. nedelni-trhy.cz),
+    # где расписание ("každou neděli") в шапке, а адрес/PSČ с городом — в подвале
+    if not results:
+        page_text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True)).strip()
+        if page_text and not is_spam(page_text[:1500]):
+            page_dates = _extract_cz_sk_recurring_dates(page_text[:4000], today, days_ahead=45)
+            if page_dates:
+                plz = ""
+                plz_city = ""
+                m_psc = CZ_SK_PSC_CITY_RE.search(page_text)
+                if m_psc:
+                    plz = re.sub(r"\s+", "", m_psc.group(1))
+                    plz_city = m_psc.group(2)
+                if _detect_cz_or_sk(page_text[:4000], plz, country) == country:
+                    title_el = soup.find("h1") or soup.find("title")
+                    raw_t = re.sub(r"\s+", " ", title_el.get_text(" ", strip=True)).strip(" *|/:;-·") if title_el else ""
+                    if "|" in raw_t:
+                        raw_t = raw_t.split("|", 1)[0].strip()
+                    if " – " in raw_t and len(raw_t) > 55:
+                        raw_t = raw_t.split(" – ", 1)[0].strip()
+                    text_no_reg = _SK_KRAJ_OKRES_RE.sub(" ", page_text[:5000]) if country == "SK" else page_text[:5000]
+                    city = clean_cz_sk_city(
+                        find_city_fn(raw_t) or plz_city or find_city_fn(text_no_reg) or fallback_city,
+                        country,
+                    )
+                    if city:
+                        prefix = "Bleší trh" if country == "CZ" else "Blší trh"
+                        if not raw_t or _is_bad_cz_sk_title(raw_t) or raw_t.lower() == city.lower():
+                            raw_t = f"{prefix} {city}"
+                        elif city.lower() not in raw_t.lower() and len(raw_t) < 42:
+                            raw_t = f"{raw_t} — {city}"
+                        cat = classify_category(f"{raw_t} {page_text[:1200]}", default_cat, title=raw_t) or default_cat
+                        title = sanitize_title(raw_t, city, default_prefix=prefix)
+                        venue = f"{plz} {city}".strip() if plz else city
+                        ev_time = parse_time(page_text[:4000])
+                        for ev_d in page_dates:
+                            results.append({
+                                "title": title,
+                                "city": city,
+                                "country": country,
+                                "plz": plz,
+                                "venue": venue[:120],
+                                "date": ev_d,
+                                "end_date": ev_d,
+                                "time": ev_time,
+                                "indoor": detect_indoor(page_text[:2500]),
+                                "category": cat,
+                                "description": "",
+                                "source": source_domain,
+                                "url": page_url,
+                                "raw_text": page_text[:400],
+                            })
+
     return results
 
 
@@ -1322,7 +1377,7 @@ def parse_cz_sk_generic(
         if source_domain == "citylife.sk" and ("dnes je" in text.lower() or "osn deň" in text.lower()):
             continue
 
-        start_d, end_d = parse_date_span(text, ref_year, max_span_days=120)
+        start_d, end_d = _parse_cz_sk_date_span(text, ref_year, max_span_days=120)
         if not start_d:
             continue
 
@@ -1525,7 +1580,7 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
                     raw_items.extend(items)
                     print(f"[ok]   {target_cc.lower()}_market ({fetch_url}) -> найдено {len(items)}")
                     # Безопасная динамическая пагинация (только по реальным ссылкам на странице)
-                    if not paginated and mode in ("cz_ceskotvori", "cz_kudyznudy", "cz_zberatelom", "sk_trhovka", "sk_folklorfest", "sk_citylife", "sk_zberatelom"):
+                    if items and not paginated and mode in ("cz_ceskotvori", "cz_kudyznudy", "cz_zberatelom", "sk_trhovka", "sk_folklorfest", "sk_citylife", "sk_zberatelom"):
                         paginated = True
                         extra_pages = _find_pagination_urls(soup, fetch_url, max_extra=4)
                         for ep in extra_pages:
