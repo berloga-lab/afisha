@@ -321,13 +321,20 @@ def _extract_es_pt_recurring_dates(text: str, today: date, days_ahead: int = 60)
     return sorted(out)
 
 
-def _find_es_pt_subpages(soup: BeautifulSoup, page_url: str, country: str, max_pages: int = 12) -> list[str]:
-    """Динамически находит реальные внутренние разделы на корневой странице каталога (без риска 404)."""
+def _find_es_pt_subpages(soup: BeautifulSoup, page_url: str, country: str, max_pages: int = 22) -> list[str]:
+    """Динамически находит реальные разделы провинций и островов на корневой странице каталога (без риска 404)."""
     base_host = urlparse(page_url).netloc.lower()
     found = []
     seen = {page_url.rstrip("/")}
     hints = (
-        ("madrid", "barcelona", "valencia", "malaga", "sevilla", "alicante", "baleares", "mallorca", "tenerife", "las-palmas", "bilbao", "zaragoza", "rastro", "antiguedades", "mercadillos")
+        (
+            "madrid", "barcelona", "valencia", "malaga", "sevilla", "alicante", "murcia",
+            "baleares", "mallorca", "ibiza", "menorca", "tenerife", "gran-canaria", "las-palmas",
+            "lanzarote", "fuerteventura", "cadiz", "granada", "cordoba", "almeria",
+            "girona", "tarragona", "bilbao", "vizcaya", "bizkaia", "zaragoza", "asturias",
+            "cantabria", "galicia", "coruna", "pontevedra", "navarra", "castellon",
+            "rastro", "antiguedades", "mercadillos",
+        )
         if country == "ES"
         else ("lisboa", "porto", "braga", "coimbra", "aveiro", "faro", "algarve", "madeira", "funchal", "acores", "velharias", "antiguidades", "feiras", "ladra")
     )
@@ -340,14 +347,19 @@ def _find_es_pt_subpages(soup: BeautifulSoup, page_url: str, country: str, max_p
         parsed = urlparse(full)
         if parsed.netloc.lower() != base_host or not parsed.path.strip("/"):
             continue
-        if any(ext in parsed.path.lower() for ext in (".jpg", ".png", ".pdf", ".css", ".js", "contacto", "privacidad", "cookies", "login")):
+        path_low = parsed.path.lower()
+        if any(ext in path_low for ext in (".jpg", ".png", ".pdf", ".css", ".js", "contacto", "privacidad", "cookies", "login", "aviso")):
             continue
         norm = full.rstrip("/")
         if norm in seen:
             continue
-        blob = f"{parsed.path.lower()} {a.get_text(' ', strip=True).lower()}"
+        blob = f"{path_low} {a.get_text(' ', strip=True).lower()}"
         score = sum(1 for h in hints if h in blob)
         if score > 0:
+            # Приоритет — обзорным страницам провинций/островов (/mercadillos/tenerife, /en.alicante)
+            segs = [s for s in path_low.strip("/").split("/") if s]
+            if (len(segs) == 2 and segs[0] == "mercadillos") or (len(segs) == 1 and segs[0].startswith("en.")):
+                score += 4
             seen.add(norm)
             scored.append((score, full))
     scored.sort(key=lambda x: x[0], reverse=True)
@@ -530,7 +542,7 @@ def _collect_es_or_pt(target_cc: str, today: date, max_date: date, source_stats:
     raw_items: list[dict] = []
     sources = ES_SOURCES if target_cc == "ES" else PT_SOURCES
     stat_key = "es_sources" if target_cc == "ES" else "pt_sources"
-    st = source_stats.setdefault(stat_key, {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+    st = source_stats.setdefault(stat_key, {"ok_urls": 0, "total_urls": 0, "raw_found": 0}) if sources else {"ok_urls": 0, "total_urls": 0, "raw_found": 0}
     succeeded_domains: set[str] = set()
     failed_domains: set[str] = set()
 
@@ -564,7 +576,7 @@ def _collect_es_or_pt(target_cc: str, today: date, max_date: date, source_stats:
                     print(f"[ok]   {target_cc.lower()}_market ({fetch_url}) -> найдено {len(items)}")
                     if not expanded and mode in ("es_mercadillosemanal", "pt_feiras"):
                         expanded = True
-                        for sub_u in _find_es_pt_subpages(soup, fetch_url, target_cc, max_pages=10):
+                        for sub_u in _find_es_pt_subpages(soup, fetch_url, target_cc, max_pages=22):
                             if sub_u not in urls_to_fetch:
                                 urls_to_fetch.append(sub_u)
                 else:

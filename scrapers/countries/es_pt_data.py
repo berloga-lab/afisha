@@ -1,33 +1,29 @@
 """Справочники координат, полигоны границ, канонизации городов и источники для Испании (ES) и Португалии (PT),
 включая Балеарские и Канарские острова, Мадейру и Азорские острова."""
 
-# Проверенные корневые источники по Испании (динамически обходятся найденные региональные разделы без риска 404)
+# Проверенные корневые источники по Испании (динамически обходятся найденные разделы провинций и островов)
 ES_SOURCES = [
     ("es_mercadillosemanal", "flohmarkt", "https://www.mercadillosemanal.com/", ""),
-    ("es_generic", "flohmarkt", "https://encantsbarcelona.com/", "Barcelona"),
-    ("es_generic", "flohmarkt", "https://www.elrastro.org/", "Madrid"),
 ]
 
-# Проверенные корневые источники по Португалии
-PT_SOURCES = [
-    ("pt_feiras", "flohmarkt", "https://www.feiras.pt/", ""),
-]
+# Источники по Португалии (добавляются только проверенные статические каталоги; основные рынки идут через OSM и регулярный реестр)
+PT_SOURCES = []
 
 # Проверенные крупные сезонные ярмарки Испании и Португалии 2026/2027 (материк + все острова)
 # Формат: (страна, город, название, площадка, категория, крытое, время, начало, конец, источник, url)
 MANUAL_ES_PT_EVENTS = [
     # Испания — рождественские ярмарки 2026/2027
-    ("ES", "Madrid", "Mercado de Navidad de la Plaza Mayor", "Plaza Mayor, 28012 Madrid", "christmas", False, "10:00 – 21:00", "2026-11-27", "2026-12-31", "esmadrid.com", "https://www.esmadrid.com/"),
-    ("ES", "Madrid", "Feria Mercado de Artesanía de la Comunidad de Madrid", "Paseo de Recoletos, 28004 Madrid", "christmas", False, "11:00 – 21:00", "2026-12-01", "2026-12-30", "esmadrid.com", "https://www.esmadrid.com/"),
-    ("ES", "Barcelona", "Fira de Santa Llúcia", "Avinguda de la Catedral, 08002 Barcelona", "christmas", False, "10:00 – 21:00", "2026-11-27", "2026-12-23", "barcelona.cat", "https://www.barcelona.cat/"),
-    ("ES", "Barcelona", "Fira de Nadal de la Sagrada Família", "Plaça de la Sagrada Família, 08025 Barcelona", "christmas", False, "10:00 – 21:00", "2026-11-28", "2026-12-23", "barcelona.cat", "https://www.barcelona.cat/"),
-    ("ES", "Barcelona", "Fira de Reis de la Gran Via", "Gran Via de les Corts Catalanes, 08015 Barcelona", "christmas", False, "10:00 – 21:00", "2026-12-18", "2027-01-06", "barcelona.cat", "https://www.barcelona.cat/"),
-    ("ES", "Valencia", "Feria de Artesanía de Navidad — Plaza de la Reina", "Plaza de la Reina, 46001 Valencia", "christmas", False, "10:30 – 21:00", "2026-11-28", "2027-01-06", "visitvalencia.com", "https://www.visitvalencia.com/"),
-    ("ES", "Valencia", "Mercado de Navidad del Mercado Central", "Plaza del Mercado, 46001 Valencia", "christmas", False, "09:00 – 22:00", "2026-12-10", "2027-01-06", "visitvalencia.com", "https://www.visitvalencia.com/"),
-    ("ES", "Sevilla", "Feria del Belén de Sevilla", "Avenida de la Constitución, 41004 Sevilla", "christmas", False, "10:30 – 21:00", "2026-11-07", "2026-12-23", "visitasevilla.es", "https://www.visitasevilla.es/"),
-    ("ES", "Sevilla", "Mercado Navideño de Artesanía — Plaza Nueva", "Plaza Nueva, 41001 Sevilla", "christmas", False, "11:00 – 21:00", "2026-12-15", "2027-01-05", "visitasevilla.es", "https://www.visitasevilla.es/"),
-    ("ES", "Málaga", "Mercadillo de Navidad del Paseo del Parque", "Paseo del Parque, 29015 Málaga", "christmas", False, "11:00 – 22:00", "2026-12-01", "2027-01-06", "malagaturismo.com", "https://www.malagaturismo.com/"),
-    ("ES", "Bilbao", "Mercado de Navidad del Muelle de Ripa", "Muelle de Ripa, 48001 Bilbao", "christmas", False, "11:30 – 21:00", "2026-12-05", "2027-01-05", "turismodebilbao.com", "https://www.bilbaoturismo.net/"),
+    ("ES", "Madrid", "Mercado de Navidad de la Plaza Mayor", "Plaza Mayor, 28012 Madrid", "christmas", False, "10:00 – 21:00", "2026-11-27", "2026-12-31", "esmadrid.com", ""),
+    ("ES", "Madrid", "Feria Mercado de Artesanía de la Comunidad de Madrid", "Paseo de Recoletos, 28004 Madrid", "christmas", False, "11:00 – 21:00", "2026-12-01", "2026-12-30", "esmadrid.com", ""),
+    ("ES", "Barcelona", "Fira de Santa Llúcia", "Avinguda de la Catedral, 08002 Barcelona", "christmas", False, "10:00 – 21:00", "2026-11-27", "2026-12-23", "barcelona.cat", ""),
+    ("ES", "Barcelona", "Fira de Nadal de la Sagrada Família", "Plaça de la Sagrada Família, 08025 Barcelona", "christmas", False, "10:00 – 21:00", "2026-11-28", "2026-12-23", "barcelona.cat", ""),
+    ("ES", "Barcelona", "Fira de Reis de la Gran Via", "Gran Via de les Corts Catalanes, 08015 Barcelona", "christmas", False, "10:00 – 21:00", "2026-12-18", "2027-01-06", "barcelona.cat", ""),
+    ("ES", "Valencia", "Feria de Artesanía de Navidad — Plaza de la Reina", "Plaza de la Reina, 46001 Valencia", "christmas", False, "10:30 – 21:00", "2026-11-28", "2027-01-06", "visitvalencia.com", ""),
+    ("ES", "Valencia", "Mercado de Navidad del Mercado Central", "Plaza del Mercado, 46001 Valencia", "christmas", False, "09:00 – 22:00", "2026-12-10", "2027-01-06", "visitvalencia.com", ""),
+    ("ES", "Sevilla", "Feria del Belén de Sevilla", "Avenida de la Constitución, 41004 Sevilla", "christmas", False, "10:30 – 21:00", "2026-11-07", "2026-12-23", "visitasevilla.es", ""),
+    ("ES", "Sevilla", "Mercado Navideño de Artesanía — Plaza Nueva", "Plaza Nueva, 41001 Sevilla", "christmas", False, "11:00 – 21:00", "2026-12-15", "2027-01-05", "visitasevilla.es", ""),
+    ("ES", "Málaga", "Mercadillo de Navidad del Paseo del Parque", "Paseo del Parque, 29015 Málaga", "christmas", False, "11:00 – 22:00", "2026-12-01", "2027-01-06", "malagaturismo.com", ""),
+    ("ES", "Bilbao", "Mercado de Navidad del Muelle de Ripa", "Muelle de Ripa, 48001 Bilbao", "christmas", False, "11:30 – 21:00", "2026-12-05", "2027-01-05", "turismodebilbao.com", ""),
     ("ES", "Zaragoza", "Muestra Navideña de la Plaza del Pilar", "Plaza del Pilar, 50003 Zaragoza", "christmas", False, "11:00 – 22:00", "2026-11-29", "2027-01-06", "zaragoza.es", ""),
     ("ES", "San Sebastián", "Mercado de Navidad de Donostia", "Paseo de Francia & Urumea, 20012 San Sebastián", "christmas", False, "11:00 – 20:30", "2026-11-28", "2027-01-06", "sansebastianturismoa.eus", ""),
     ("ES", "Granada", "Mercado de Navidad de Plaza Bib-Rambla", "Plaza Bib-Rambla, 18001 Granada", "christmas", False, "11:00 – 21:00", "2026-12-01", "2027-01-06", "granada.org", ""),
@@ -36,17 +32,17 @@ MANUAL_ES_PT_EVENTS = [
     ("ES", "Las Palmas de Gran Canaria", "Mercadillo de Navidad de San Telmo", "Parque de San Telmo, 35002 Las Palmas de Gran Canaria", "christmas", False, "10:00 – 21:00", "2026-12-01", "2027-01-05", "lpavisit.com", ""),
     ("ES", "Santa Cruz de Tenerife", "Mercado de Navidad de la Alameda", "Alameda del Duque de Santa Elena, 38002 Santa Cruz de Tenerife", "christmas", False, "10:30 – 21:00", "2026-12-12", "2027-01-05", "webtenerife.com", ""),
     # Португалия — рождественские ярмарки 2026/2027 (материк + Мадейра + Азоры)
-    ("PT", "Lisboa", "Wonderland Lisboa — Mercado de Natal", "Parque Eduardo VII, 1070-051 Lisboa", "christmas", False, "12:00 – 22:00", "2026-11-28", "2027-01-04", "wonderlandlisboa.pt", "https://www.visitlisboa.com/"),
-    ("PT", "Lisboa", "Mercado de Natal do Rossio", "Praça Dom Pedro IV, 1100-200 Lisboa", "christmas", False, "10:00 – 22:00", "2026-11-14", "2026-12-22", "visitlisboa.com", "https://www.visitlisboa.com/"),
-    ("PT", "Porto", "Mercado de Natal da Cordoaria", "Jardim da Cordoaria, 4050-366 Porto", "christmas", False, "11:00 – 20:00", "2026-12-01", "2026-12-23", "visitporto.travel", "https://visitporto.travel/"),
-    ("PT", "Porto", "Mercado de Natal da Praça da Batalha", "Praça da Batalha, 4000-101 Porto", "christmas", False, "10:00 – 20:00", "2026-11-30", "2026-12-31", "visitporto.travel", "https://visitporto.travel/"),
+    ("PT", "Lisboa", "Wonderland Lisboa — Mercado de Natal", "Parque Eduardo VII, 1070-051 Lisboa", "christmas", False, "12:00 – 22:00", "2026-11-28", "2027-01-04", "wonderlandlisboa.pt", ""),
+    ("PT", "Lisboa", "Mercado de Natal do Rossio", "Praça Dom Pedro IV, 1100-200 Lisboa", "christmas", False, "10:00 – 22:00", "2026-11-14", "2026-12-22", "visitlisboa.com", ""),
+    ("PT", "Porto", "Mercado de Natal da Cordoaria", "Jardim da Cordoaria, 4050-366 Porto", "christmas", False, "11:00 – 20:00", "2026-12-01", "2026-12-23", "visitporto.travel", ""),
+    ("PT", "Porto", "Mercado de Natal da Praça da Batalha", "Praça da Batalha, 4000-101 Porto", "christmas", False, "10:00 – 20:00", "2026-11-30", "2026-12-31", "visitporto.travel", ""),
     ("PT", "Óbidos", "Óbidos Vila Natal", "Cerca do Castelo, 2510-089 Óbidos", "christmas", False, "11:00 – 20:00", "2026-11-28", "2027-01-04", "obidosvilanatal.pt", ""),
     ("PT", "Braga", "Mercado de Natal de Braga", "Avenida Central, 4710-228 Braga", "christmas", False, "10:00 – 20:00", "2026-12-01", "2026-12-24", "cm-braga.pt", ""),
     ("PT", "Coimbra", "Mercado de Natal de Coimbra", "Praça do Comércio, 3000-116 Coimbra", "christmas", False, "10:00 – 20:00", "2026-12-01", "2026-12-24", "cm-coimbra.pt", ""),
     ("PT", "Aveiro", "Mercado de Natal de Aveiro", "Largo do Rossio, 3800-273 Aveiro", "christmas", False, "10:00 – 20:00", "2026-12-01", "2026-12-24", "cm-aveiro.pt", ""),
     ("PT", "Faro", "Mercado de Natal de Faro", "Jardim Manuel Bivar, 8000-147 Faro", "christmas", False, "10:00 – 19:00", "2026-12-01", "2026-12-24", "cm-faro.pt", ""),
-    ("PT", "Funchal", "Mercadinho de Natal do Funchal", "Placa Central, Avenida Arriaga, 9004-518 Funchal", "christmas", False, "10:00 – 23:00", "2026-12-01", "2027-01-07", "visitmadeira.com", "https://visitmadeira.com/"),
-    ("PT", "Ponta Delgada", "Mercado de Natal de Ponta Delgada", "Largo da Matriz, 9500-094 Ponta Delgada", "christmas", False, "10:00 – 20:00", "2026-12-05", "2026-12-24", "visitazores.com", "https://www.visitazores.com/"),
+    ("PT", "Funchal", "Mercadinho de Natal do Funchal", "Placa Central, Avenida Arriaga, 9004-518 Funchal", "christmas", False, "10:00 – 23:00", "2026-12-01", "2027-01-07", "visitmadeira.com", ""),
+    ("PT", "Ponta Delgada", "Mercado de Natal de Ponta Delgada", "Largo da Matriz, 9500-094 Ponta Delgada", "christmas", False, "10:00 – 20:00", "2026-12-05", "2026-12-24", "visitazores.com", ""),
 ]
 
 # Регулярные еженедельные культовые барахолки, антикварные и фермерские рынки ES и PT (материк + все острова)
@@ -54,18 +50,18 @@ MANUAL_ES_PT_EVENTS = [
 ES_PT_WEEKLY_EVENTS = [
     # === ИСПАНИЯ — МАТЕРИК ===
     ("ES", "Madrid", "El Rastro de Madrid", "Plaza de Cascorro & Ribera de Curtidores, 28005 Madrid", "flohmarkt", 6, "09:00 – 15:00", False, "elrastro.org", "https://www.elrastro.org/"),
-    ("ES", "Madrid", "Mercado de la Cebada", "Plaza de la Cebada, 28005 Madrid", "farmers", 5, "09:00 – 14:30", True, "esmadrid.com", "https://www.esmadrid.com/"),
-    ("ES", "Madrid", "Mercado de Maravillas", "Calle de Bravo Murillo 122, 28020 Madrid", "farmers", 5, "09:00 – 14:30", True, "esmadrid.com", "https://www.esmadrid.com/"),
+    ("ES", "Madrid", "Mercado de la Cebada", "Plaza de la Cebada, 28005 Madrid", "farmers", 5, "09:00 – 14:30", True, "esmadrid.com", ""),
+    ("ES", "Madrid", "Mercado de Maravillas", "Calle de Bravo Murillo 122, 28020 Madrid", "farmers", 5, "09:00 – 14:30", True, "esmadrid.com", ""),
     ("ES", "Barcelona", "Mercat dels Encants — Fira de Bellcaire", "Carrer de los Castillejos 158, 08013 Barcelona", "flohmarkt", 5, "09:00 – 20:00", True, "encantsbarcelona.com", "https://encantsbarcelona.com/"),
     ("ES", "Barcelona", "Mercat dels Encants — Fira de Bellcaire", "Carrer de los Castillejos 158, 08013 Barcelona", "flohmarkt", 2, "09:00 – 20:00", True, "encantsbarcelona.com", "https://encantsbarcelona.com/"),
-    ("ES", "Barcelona", "Mercat Dominical de Sant Antoni (Libros y Coleccionismo)", "Carrer del Comte d'Urgell 1, 08011 Barcelona", "flohmarkt", 6, "08:30 – 14:30", True, "barcelona.cat", "https://www.barcelona.cat/"),
-    ("ES", "Barcelona", "Mercat de la Boqueria", "La Rambla 91, 08001 Barcelona", "farmers", 5, "08:00 – 20:00", True, "barcelona.cat", "https://www.barcelona.cat/"),
-    ("ES", "Valencia", "El Rastro de Valencia", "Avenida de los Tarongers & Lluís Peixó, 46011 Valencia", "flohmarkt", 6, "09:00 – 14:00", False, "visitvalencia.com", "https://www.visitvalencia.com/"),
-    ("ES", "Valencia", "Mercado Central de Valencia", "Plaça de la Ciutat de Bruges, 46001 Valencia", "farmers", 5, "07:30 – 15:00", True, "visitvalencia.com", "https://www.visitvalencia.com/"),
-    ("ES", "Sevilla", "Mercadillo de El Jueves (Antigüedades)", "Calle Feria, 41003 Sevilla", "flohmarkt", 3, "07:30 – 14:30", False, "visitasevilla.es", "https://www.visitasevilla.es/"),
-    ("ES", "Sevilla", "Mercadillo El Charco de la Pava", "Avenida Carlos III, Isla de la Cartuja, 41092 Sevilla", "flohmarkt", 5, "08:00 – 14:30", False, "visitasevilla.es", "https://www.visitasevilla.es/"),
-    ("ES", "Sevilla", "Mercadillo El Charco de la Pava", "Avenida Carlos III, Isla de la Cartuja, 41092 Sevilla", "flohmarkt", 6, "08:00 – 14:30", False, "visitasevilla.es", "https://www.visitasevilla.es/"),
-    ("ES", "Málaga", "Rastro del Cortijo de Torres", "Recinto Ferial Cortijo de Torres, 29006 Málaga", "flohmarkt", 6, "09:00 – 14:30", False, "malagaturismo.com", "https://www.malagaturismo.com/"),
+    ("ES", "Barcelona", "Mercat Dominical de Sant Antoni (Libros y Coleccionismo)", "Carrer del Comte d'Urgell 1, 08011 Barcelona", "flohmarkt", 6, "08:30 – 14:30", True, "barcelona.cat", ""),
+    ("ES", "Barcelona", "Mercat de la Boqueria", "La Rambla 91, 08001 Barcelona", "farmers", 5, "08:00 – 20:00", True, "barcelona.cat", ""),
+    ("ES", "Valencia", "El Rastro de Valencia", "Avenida de los Tarongers & Lluís Peixó, 46011 Valencia", "flohmarkt", 6, "09:00 – 14:00", False, "visitvalencia.com", ""),
+    ("ES", "Valencia", "Mercado Central de Valencia", "Plaça de la Ciutat de Bruges, 46001 Valencia", "farmers", 5, "07:30 – 15:00", True, "visitvalencia.com", ""),
+    ("ES", "Sevilla", "Mercadillo de El Jueves (Antigüedades)", "Calle Feria, 41003 Sevilla", "flohmarkt", 3, "07:30 – 14:30", False, "visitasevilla.es", ""),
+    ("ES", "Sevilla", "Mercadillo El Charco de la Pava", "Avenida Carlos III, Isla de la Cartuja, 41092 Sevilla", "flohmarkt", 5, "08:00 – 14:30", False, "visitasevilla.es", ""),
+    ("ES", "Sevilla", "Mercadillo El Charco de la Pava", "Avenida Carlos III, Isla de la Cartuja, 41092 Sevilla", "flohmarkt", 6, "08:00 – 14:30", False, "visitasevilla.es", ""),
+    ("ES", "Málaga", "Rastro del Cortijo de Torres", "Recinto Ferial Cortijo de Torres, 29006 Málaga", "flohmarkt", 6, "09:00 – 14:30", False, "malagaturismo.com", ""),
     ("ES", "Fuengirola", "Mercadillo de Fuengirola — El Rastro", "Recinto Ferial, 29640 Fuengirola", "flohmarkt", 5, "09:00 – 14:00", False, "mercadillosemanal.com", ""),
     ("ES", "Marbella", "Mercadillo de Nueva Andalucía (Puerto Banús)", "Avenida Pilar Calvo, 29660 Marbella", "flohmarkt", 5, "09:00 – 14:30", False, "mercadillosemanal.com", ""),
     ("ES", "Torremolinos", "Rastro de Torremolinos", "Recinto Ferial, 29620 Torremolinos", "flohmarkt", 6, "09:00 – 14:00", False, "mercadillosemanal.com", ""),
@@ -79,8 +75,8 @@ ES_PT_WEEKLY_EVENTS = [
     ("ES", "Girona", "Mercat Setmanal de la Devesa", "Passeig de la Devesa, 17001 Girona", "farmers", 5, "08:00 – 14:00", False, "mercadillosemanal.com", ""),
     ("ES", "Celrà", "Rastro de Celrà — Antigüedades", "Polígon Industrial, 17460 Celrà", "flohmarkt", 6, "08:00 – 14:00", False, "mercadillosemanal.com", ""),
     ("ES", "Vic", "Mercat Setmanal de Vic", "Plaça Major, 08500 Vic", "farmers", 5, "08:00 – 14:00", False, "mercadillosemanal.com", ""),
-    ("ES", "Bilbao", "Mercadillo de la Plaza Nueva (Coleccionismo y Antigüedades)", "Plaza Nueva, 48005 Bilbao", "flohmarkt", 6, "09:00 – 14:30", False, "turismodebilbao.com", "https://www.bilbaoturismo.net/"),
-    ("ES", "Bilbao", "Mercado de la Ribera", "Calle Erribera, 48005 Bilbao", "farmers", 5, "08:00 – 14:30", True, "turismodebilbao.com", "https://www.bilbaoturismo.net/"),
+    ("ES", "Bilbao", "Mercadillo de la Plaza Nueva (Coleccionismo y Antigüedades)", "Plaza Nueva, 48005 Bilbao", "flohmarkt", 6, "09:00 – 14:30", False, "turismodebilbao.com", ""),
+    ("ES", "Bilbao", "Mercado de la Ribera", "Calle Erribera, 48005 Bilbao", "farmers", 5, "08:00 – 14:30", True, "turismodebilbao.com", ""),
     ("ES", "San Sebastián", "Mercado de la Bretxa", "Alameda del Boulevard 3, 20003 San Sebastián", "farmers", 5, "08:00 – 14:00", True, "mercadillosemanal.com", ""),
     ("ES", "Zaragoza", "Rastro de Zaragoza — Parking Sur Expo", "Avenida de Ranillas, 50018 Zaragoza", "flohmarkt", 6, "08:30 – 14:30", False, "mercadillosemanal.com", ""),
     ("ES", "Oviedo", "Mercado y Rastro de El Fontán", "Plaza del Fontán, 33009 Oviedo", "flohmarkt", 6, "09:00 – 14:30", False, "mercadillosemanal.com", ""),
@@ -121,15 +117,15 @@ ES_PT_WEEKLY_EVENTS = [
     ("ES", "Puntagorda", "Mercadillo del Agricultor de Puntagorda (La Palma)", "El Fayal, 38789 Puntagorda (La Palma)", "farmers", 6, "11:00 – 15:00", True, "mercadillosemanal.com", ""),
     ("ES", "Los Llanos de Aridane", "Rastro de Los Llanos de Aridane (La Palma)", "Argual, 38760 Los Llanos de Aridane (La Palma)", "flohmarkt", 6, "09:00 – 14:00", False, "mercadillosemanal.com", ""),
     # === ПОРТУГАЛИЯ — МАТЕРИК ===
-    ("PT", "Lisboa", "Feira da Ladra (Mercado de Velharias)", "Campo de Santa Clara, 1100-472 Lisboa", "flohmarkt", 1, "09:00 – 17:00", False, "visitlisboa.com", "https://www.visitlisboa.com/"),
-    ("PT", "Lisboa", "Feira da Ladra (Mercado de Velharias)", "Campo de Santa Clara, 1100-472 Lisboa", "flohmarkt", 5, "09:00 – 17:00", False, "visitlisboa.com", "https://www.visitlisboa.com/"),
-    ("PT", "Lisboa", "LX Market — LX Factory", "Rua Rodrigues de Faria 103, 1300-501 Lisboa", "craft", 6, "10:00 – 18:00", False, "visitlisboa.com", "https://www.visitlisboa.com/"),
-    ("PT", "Lisboa", "Mercado Biológico do Príncipe Real", "Jardim do Príncipe Real, 1250-096 Lisboa", "farmers", 5, "09:00 – 14:00", False, "visitlisboa.com", "https://www.visitlisboa.com/"),
+    ("PT", "Lisboa", "Feira da Ladra (Mercado de Velharias)", "Campo de Santa Clara, 1100-472 Lisboa", "flohmarkt", 1, "09:00 – 17:00", False, "visitlisboa.com", ""),
+    ("PT", "Lisboa", "Feira da Ladra (Mercado de Velharias)", "Campo de Santa Clara, 1100-472 Lisboa", "flohmarkt", 5, "09:00 – 17:00", False, "visitlisboa.com", ""),
+    ("PT", "Lisboa", "LX Market — LX Factory", "Rua Rodrigues de Faria 103, 1300-501 Lisboa", "craft", 6, "10:00 – 18:00", False, "visitlisboa.com", ""),
+    ("PT", "Lisboa", "Mercado Biológico do Príncipe Real", "Jardim do Príncipe Real, 1250-096 Lisboa", "farmers", 5, "09:00 – 14:00", False, "visitlisboa.com", ""),
     ("PT", "Cascais", "Mercado da Vila de Cascais", "Rua Padre Moisés da Silva, 2750-437 Cascais", "farmers", 5, "07:00 – 14:00", True, "feiras.pt", ""),
     ("PT", "Cascais", "Feira Semanal de Carcavelos", "Avenida Jorge V, 2775-605 Carcavelos", "fair", 3, "08:00 – 14:00", False, "feiras.pt", ""),
     ("PT", "Mafra", "Feira Tradicional da Malveira", "Largo da Feira, 2665-238 Malveira", "fair", 3, "07:30 – 14:00", False, "feiras.pt", ""),
-    ("PT", "Porto", "Feira da Vandoma", "Avenida 25 de Abril, 4300-010 Porto", "flohmarkt", 5, "08:00 – 13:00", False, "visitporto.travel", "https://visitporto.travel/"),
-    ("PT", "Porto", "Mercado do Bolhão", "Rua Formosa 322, 4000-248 Porto", "farmers", 5, "08:00 – 18:00", True, "mercadodobolhao.pt", "https://visitporto.travel/"),
+    ("PT", "Porto", "Feira da Vandoma", "Avenida 25 de Abril, 4300-010 Porto", "flohmarkt", 5, "08:00 – 13:00", False, "visitporto.travel", ""),
+    ("PT", "Porto", "Mercado do Bolhão", "Rua Formosa 322, 4000-248 Porto", "farmers", 5, "08:00 – 18:00", True, "mercadodobolhao.pt", ""),
     ("PT", "Espinho", "Feira Semanal de Espinho", "Rua 24, 4500-272 Espinho", "fair", 0, "07:00 – 18:00", False, "feiras.pt", ""),
     ("PT", "Barcelos", "Feira Semanal de Barcelos", "Campo da República, 4750-333 Barcelos", "fair", 3, "07:00 – 18:00", False, "feiras.pt", ""),
     ("PT", "Braga", "Feira Semanal de Braga", "Parque de Exposições (Altice Forum), 4705-082 Braga", "fair", 1, "07:30 – 14:00", False, "feiras.pt", ""),
@@ -149,14 +145,25 @@ ES_PT_WEEKLY_EVENTS = [
     ("PT", "Tavira", "Mercado Municipal de Tavira", "Rua da Comunidade Lusíada, 8800-316 Tavira", "farmers", 5, "07:00 – 14:00", True, "feiras.pt", ""),
     ("PT", "Faro", "Mercado Municipal de Faro", "Largo Dr. Francisco Sá Carneiro, 8000-151 Faro", "farmers", 5, "07:00 – 14:00", True, "feiras.pt", ""),
     # === ПОРТУГАЛИЯ — МАДЕЙРА ===
-    ("PT", "Funchal", "Mercado dos Lavradores (Madeira)", "Largo dos Lavradores, 9060-158 Funchal", "farmers", 4, "07:00 – 19:00", True, "visitmadeira.com", "https://visitmadeira.com/"),
-    ("PT", "Funchal", "Mercado dos Lavradores (Madeira)", "Largo dos Lavradores, 9060-158 Funchal", "farmers", 5, "07:00 – 14:00", True, "visitmadeira.com", "https://visitmadeira.com/"),
-    ("PT", "Santa Cruz", "Feira do Santo da Serra (Madeira)", "Santo António da Serra, 9100-265 Santa Cruz", "farmers", 6, "08:30 – 16:00", False, "visitmadeira.com", "https://visitmadeira.com/"),
+    ("PT", "Funchal", "Mercado dos Lavradores (Madeira)", "Largo dos Lavradores, 9060-158 Funchal", "farmers", 4, "07:00 – 19:00", True, "visitmadeira.com", ""),
+    ("PT", "Funchal", "Mercado dos Lavradores (Madeira)", "Largo dos Lavradores, 9060-158 Funchal", "farmers", 5, "07:00 – 14:00", True, "visitmadeira.com", ""),
+    ("PT", "Santa Cruz", "Feira do Santo da Serra (Madeira)", "Santo António da Serra, 9100-265 Santa Cruz", "farmers", 6, "08:30 – 16:00", False, "visitmadeira.com", ""),
     ("PT", "Câmara de Lobos", "Mercado Municipal de Câmara de Lobos (Madeira)", "Rua Padre Pita Ferreira, 9300-115 Câmara de Lobos", "farmers", 5, "07:30 – 13:30", True, "visitmadeira.com", ""),
     # === ПОРТУГАЛИЯ — АЗОРСКИЕ ОСТРОВА ===
-    ("PT", "Ponta Delgada", "Mercado da Graça (São Miguel, Açores)", "Rua do Mercado, 9500-326 Ponta Delgada", "farmers", 5, "07:30 – 13:30", True, "visitazores.com", "https://www.visitazores.com/"),
-    ("PT", "Angra do Heroísmo", "Mercado Municipal Duque de Bragança (Terceira, Açores)", "Rua do Galo, 9700-091 Angra do Heroísmo", "farmers", 5, "07:30 – 13:00", True, "visitazores.com", "https://www.visitazores.com/"),
-    ("PT", "Horta", "Mercado Municipal da Horta (Faial, Açores)", "Rua Conselheiro Medeiros, 9900-144 Horta", "farmers", 5, "07:30 – 13:00", True, "visitazores.com", "https://www.visitazores.com/"),
+    ("PT", "Ponta Delgada", "Mercado da Graça (São Miguel, Açores)", "Rua do Mercado, 9500-326 Ponta Delgada", "farmers", 5, "07:30 – 13:30", True, "visitazores.com", ""),
+    ("PT", "Angra do Heroísmo", "Mercado Municipal Duque de Bragança (Terceira, Açores)", "Rua do Galo, 9700-091 Angra do Heroísmo", "farmers", 5, "07:30 – 13:00", True, "visitazores.com", ""),
+    ("PT", "Horta", "Mercado Municipal da Horta (Faial, Açores)", "Rua Conselheiro Medeiros, 9900-144 Horta", "farmers", 5, "07:30 – 13:00", True, "visitazores.com", ""),
+    ("PT", "Leiria", "Mercado Municipal de Sant'Ana", "Largo Cândido dos Reis, 2400-112 Leiria", "farmers", 5, "07:00 – 14:00", True, "feiras.pt", ""),
+    ("PT", "Tomar", "Mercado Municipal de Tomar", "Avenida Torres Pinheiro, 2300-310 Tomar", "farmers", 4, "07:00 – 13:30", True, "feiras.pt", ""),
+    ("PT", "Nazaré", "Mercado Municipal da Nazaré", "Rua Adrião Batalha, 2450-163 Nazaré", "farmers", 5, "07:00 – 14:00", True, "feiras.pt", ""),
+    ("PT", "Figueira da Foz", "Mercado Municipal Engenheiro Silva", "Rua Engenheiro Silva, 3080-150 Figueira da Foz", "farmers", 5, "07:00 – 14:00", True, "feiras.pt", ""),
+    ("PT", "Matosinhos", "Mercado Municipal de Matosinhos", "Rua França Júnior, 4450-137 Matosinhos", "farmers", 5, "07:00 – 14:00", True, "feiras.pt", ""),
+    ("PT", "Vila Nova de Gaia", "Feira Semanal dos Carvalhos", "Largo da Feira dos Carvalhos, 4415-218 Vila Nova de Gaia", "fair", 2, "07:30 – 14:00", False, "feiras.pt", ""),
+    ("PT", "Chaves", "Feira Semanal de Chaves", "Largo do Arrabalde, 5400-094 Chaves", "fair", 2, "08:00 – 14:00", False, "feiras.pt", ""),
+    ("PT", "Silves", "Mercado Municipal de Silves", "Rua Elias Garcia, 8300-143 Silves", "farmers", 5, "07:00 – 13:30", True, "feiras.pt", ""),
+    ("PT", "Albufeira", "Mercado Municipal dos Caliços", "Largo do Mercado, 8200-151 Albufeira", "farmers", 5, "08:00 – 14:00", True, "feiras.pt", ""),
+    ("PT", "Beja", "Mercado Municipal de Beja", "Largo de Santo Amaro, 7800-427 Beja", "farmers", 5, "07:00 – 13:30", True, "feiras.pt", ""),
+    ("PT", "Funchal", "Mercado da Penteada (Madeira)", "Caminho da Penteada, 9020-105 Funchal", "farmers", 5, "07:30 – 13:30", True, "visitmadeira.com", ""),
 ]
 
 # Регулярные ежемесячные антикварные и винтажные ярмарки Испании и Португалии (горизонт 60 дней)
@@ -165,7 +172,7 @@ ES_PT_MONTHLY_EVENTS = [
     # Испания
     ("ES", "Madrid", "Mercado de Motores (Museo del Ferrocarril)", "Paseo de las Delicias 61, 28045 Madrid", "flohmarkt", 2, 5, "11:00 – 21:00", True, "mercadodemotores.es", ""),
     ("ES", "Madrid", "Mercado de Motores (Museo del Ferrocarril)", "Paseo de las Delicias 61, 28045 Madrid", "flohmarkt", 2, 6, "11:00 – 20:00", True, "mercadodemotores.es", ""),
-    ("ES", "Madrid", "Mercado de las Ranas — Barrio de las Letras", "Calle de las Huertas, 28014 Madrid", "craft", 1, 5, "12:00 – 20:00", False, "esmadrid.com", "https://www.esmadrid.com/"),
+    ("ES", "Madrid", "Mercado de las Ranas — Barrio de las Letras", "Calle de las Huertas, 28014 Madrid", "craft", 1, 5, "12:00 – 20:00", False, "esmadrid.com", ""),
     ("ES", "Las Rozas de Madrid", "El Rastro de Las Rozas (Antigüedades)", "Bulevar Camilo José Cela, 28232 Las Rozas de Madrid", "flohmarkt", 3, 5, "10:00 – 14:30", False, "mercadillosemanal.com", ""),
     ("ES", "Sant Cugat del Vallès", "Mercantic — Vintage Fest (Antigüedades)", "Avinguda de Rius i Taulet 120, 08173 Sant Cugat del Vallès", "flohmarkt", 1, 6, "10:00 – 15:00", True, "mercantic.com", ""),
     ("ES", "Barcelona", "Palo Market Fest — Poblenou", "Carrer dels Pellaires 30, 08019 Barcelona", "craft", 1, 5, "12:00 – 21:00", False, "barcelona.cat", ""),
@@ -174,7 +181,7 @@ ES_PT_MONTHLY_EVENTS = [
     ("ES", "Vitoria-Gasteiz", "Mercado de la Almendra y Antigüedades", "Casco Medieval, 01001 Vitoria-Gasteiz", "flohmarkt", 1, 5, "10:30 – 15:00", False, "mercadillosemanal.com", ""),
     ("ES", "Santander", "Rastro de Antigüedades de Santander", "Plaza de la Esperanza, 39002 Santander", "flohmarkt", 1, 6, "10:00 – 14:30", False, "mercadillosemanal.com", ""),
     # Португалия
-    ("PT", "Lisboa", "Feira de Antiguidades e Velharias da Avenida da Liberdade", "Avenida da Liberdade, 1250-140 Lisboa", "flohmarkt", 2, 5, "10:00 – 18:00", False, "visitlisboa.com", "https://www.visitlisboa.com/"),
+    ("PT", "Lisboa", "Feira de Antiguidades e Velharias da Avenida da Liberdade", "Avenida da Liberdade, 1250-140 Lisboa", "flohmarkt", 2, 5, "10:00 – 18:00", False, "visitlisboa.com", ""),
     ("PT", "Lisboa", "Feira da Bagageira — Belém", "Jardim Vasco da Gama, 1400-027 Lisboa", "flohmarkt", 1, 6, "10:00 – 17:00", False, "visitlisboa.com", ""),
     ("PT", "Sintra", "Feira de São Pedro de Sintra", "Largo D. Fernando II, 2710-481 Sintra", "flohmarkt", 2, 6, "08:00 – 15:00", False, "feiras.pt", ""),
     ("PT", "Sintra", "Feira de São Pedro de Sintra", "Largo D. Fernando II, 2710-481 Sintra", "flohmarkt", 4, 6, "08:00 – 15:00", False, "feiras.pt", ""),
@@ -190,6 +197,12 @@ ES_PT_MONTHLY_EVENTS = [
     ("PT", "Faro", "Feira de Velharias de Faro", "Largo do Carmo, 8000-148 Faro", "flohmarkt", 2, 6, "09:00 – 14:00", False, "feiras.pt", ""),
     ("PT", "Funchal", "Feira de Velharias do Funchal (Madeira)", "Rua da Carreira / Praça do Carmo, 9000-042 Funchal", "flohmarkt", 1, 5, "09:00 – 15:00", False, "visitmadeira.com", ""),
     ("PT", "Funchal", "Feira de Velharias do Funchal (Madeira)", "Rua da Carreira / Praça do Carmo, 9000-042 Funchal", "flohmarkt", 3, 5, "09:00 – 15:00", False, "visitmadeira.com", ""),
+    ("PT", "Évora", "Feira de Velharias e Antiguidades de Évora", "Praça do Giraldo, 7000-508 Évora", "flohmarkt", 2, 5, "09:00 – 17:00", False, "feiras.pt", ""),
+    ("PT", "Leiria", "Feira de Antiguidades e Velharias de Leiria", "Jardim Luís de Camões, 2400-172 Leiria", "flohmarkt", 2, 5, "09:00 – 17:00", False, "feiras.pt", ""),
+    ("PT", "Viana do Castelo", "Feira de Velharias de Viana do Castelo", "Praça da República, 4900-348 Viana do Castelo", "flohmarkt", 3, 5, "09:00 – 17:00", False, "feiras.pt", ""),
+    ("PT", "Lagos", "Feira de Velharias e Colecionismo de Lagos", "Parque da Cidade, 8600-645 Lagos", "flohmarkt", 1, 6, "08:30 – 13:30", False, "feiras.pt", ""),
+    ("PT", "Albufeira", "Feira de Velharias de Albufeira (Ferreiras)", "Parque de Feiras de Ferreiras, 8200-559 Albufeira", "flohmarkt", 2, 6, "08:30 – 13:30", False, "feiras.pt", ""),
+    ("PT", "Ponta Delgada", "Feira de Velharias de Ponta Delgada (Açores)", "Portas da Cidade / Praça Gonçalo Velho, 9500-063 Ponta Delgada", "flohmarkt", 1, 5, "09:00 – 15:00", False, "visitazores.com", ""),
 ]
 
 # Координаты городов Испании (материк + Балеарские и Канарские острова)
@@ -1061,16 +1074,21 @@ ES_POLYGON = [
 ES_OSM_REGIONS = [
     ("ES_NW", "ES", "41.50,-9.35,43.85,-4.50"),
     ("ES_NE", "ES", "40.60,-4.50,43.45,3.35"),
-    ("ES_CENTER", "ES", "38.50,-7.55,41.55,-1.50"),
+    ("ES_MADRID", "ES", "39.75,-4.65,41.20,-2.85"),
+    ("ES_WEST", "ES", "38.50,-7.55,41.55,-4.60"),
+    ("ES_MANCHA", "ES", "38.50,-4.65,39.80,-1.50"),
     ("ES_EAST", "ES", "37.40,-1.55,40.65,0.80"),
     ("ES_SOUTH", "ES", "35.95,-7.55,38.55,-1.50"),
     ("ES_BALEARES", "ES", "38.60,1.05,40.15,4.40"),
-    ("ES_CANARIAS", "ES", "27.55,-18.25,29.45,-13.25"),
+    ("ES_TENERIFE", "ES", "27.60,-18.20,28.90,-16.05"),
+    ("ES_GRANCAN", "ES", "27.70,-15.85,29.30,-13.30"),
 ]
 
 PT_OSM_REGIONS = [
     ("PT_NORTH", "PT", "39.80,-9.05,42.20,-6.15"),
-    ("PT_SOUTH", "PT", "36.90,-9.55,39.85,-6.90"),
+    ("PT_LISBOA", "PT", "38.35,-9.55,39.85,-8.10"),
+    ("PT_ALGARVE", "PT", "36.95,-9.05,38.80,-6.90"),
     ("PT_MADEIRA", "PT", "32.35,-17.35,33.15,-16.20"),
-    ("PT_AZORES", "PT", "36.85,-31.40,39.80,-24.85"),
+    ("PT_AZORES_E", "PT", "36.90,-26.00,37.95,-24.95"),
+    ("PT_AZORES_C", "PT", "38.30,-28.90,39.15,-26.95"),
 ]
