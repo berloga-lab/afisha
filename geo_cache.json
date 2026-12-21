@@ -10781,5 +10781,26 @@
   "FR|76330|port-jérôme-sur-seine": [
     49.49072,
     0.56783
+  ],
+  "st|CH|kanzleistrasse 56||zürich": [
+    47.37552,
+    8.52581
+  ],
+  "st|AT|enns lauriacumstraße 4|4470|enns": [
+    48.21758,
+    14.46929
+  ],
+  "FR|78270|bennecourt": null,
+  "FR|76210|bolbec": [
+    49.5851,
+    0.50086
+  ],
+  "PL|25-033|druga": [
+    49.9364,
+    20.84161
+  ],
+  "st|DE|gasstraße 10|58256|ennepetal": [
+    51.29921,
+    7.35462
   ]
 }
