@@ -10802,5 +10802,34 @@
   "st|DE|gasstraße 10|58256|ennepetal": [
     51.29921,
     7.35462
+  ],
+  "PL|05-850|ożarów maz": [
+    52.21576,
+    20.79971
+  ],
+  "PL|21-003|ciecierzyn": [
+    51.13685,
+    18.15559
+  ],
+  "PL|baszków": [
+    51.66214,
+    18.63847
+  ],
+  "PL|jastrzębie zdrój": [
+    49.96068,
+    18.59937
+  ],
+  "PL|kozy k. bielska-białej": null,
+  "DE|30926|seelze": [
+    52.38595,
+    9.57478
+  ],
+  "DE|30916|altwarmbüchen": [
+    52.4348,
+    9.84837
+  ],
+  "st|DE|siedlungsstraße 52|69517|gorxheimertal": [
+    49.53298,
+    8.72418
   ]
 }
