@@ -1194,19 +1194,7 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
             idx += 1
             st["total_urls"] += 1
             try:
-                resp = None
-                for _attempt in range(2):
-                    try:
-                        resp = http_get(fetch_url, timeout=22)
-                        if resp.status_code in (429, 500, 502, 503, 504) and _attempt == 0:
-                            time.sleep(1.5)
-                            continue
-                        break
-                    except Exception:
-                        if _attempt == 0:
-                            time.sleep(1.5)
-                            continue
-                        raise
+                resp = http_get(fetch_url, timeout=15, retries=1)
                 if resp is not None and resp.status_code == 200:
                     st["ok_urls"] += 1
                     domain = urlparse(fetch_url).netloc.lower().removeprefix("www.")
@@ -1357,3 +1345,4 @@ def collect_cz(today: date, max_date: date, source_stats: dict) -> list[dict]:
 
 def collect_sk(today: date, max_date: date, source_stats: dict) -> list[dict]:
     return _collect_cz_or_sk("SK", today, max_date, source_stats)
+

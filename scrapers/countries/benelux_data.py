@@ -39,7 +39,8 @@ NL_SOURCES = [
     # а mikado-markten.nl и org-buro-vitalis.nl не резолвятся по DNS.
     ("nl_market", "flohmarkt", "https://www.rommelmarkten.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.vlooienmarktenkalender.nl/", ""),
-    ("nl_market", "flohmarkt", "https://donevents.nl/marktkalender/", ""),
+    # donevents.nl стабильно висит по ConnectTimeoutError с GitHub Actions:
+    # ("nl_market", "flohmarkt", "https://donevents.nl/marktkalender/", ""),
     ("nl_market", "flohmarkt", "https://www.animo-vlooienmarkten.nl/", ""),
     ("nl_market", "flohmarkt", "https://www.bb-evenementen.nl/", ""),
     # Общие агрегаторы NL (обрабатываются со строгим тематическим фильтром)
@@ -115,8 +116,9 @@ MANUAL_NL_EVENTS = [
 BE_SOURCES = [
     # Барахолки и броканты (Фландрия + Брюссель + Валлония)
     ("be_market", "flohmarkt", "https://www.rommelmarkten.be/", ""),
-    ("be_market", "flohmarkt", "https://www.brocantes.be/", ""),
-    ("be_market", "flohmarkt", "https://www.brocantes.be/fr/agenda/province/Toute_la_Belgique/Tous_les_evenements", ""),
+    # brocantes.be стабильно висит по ConnectTimeoutError с GitHub Actions:
+    # ("be_market", "flohmarkt", "https://www.brocantes.be/", ""),
+    # ("be_market", "flohmarkt", "https://www.brocantes.be/fr/agenda/province/Toute_la_Belgique/Tous_les_evenements", ""),
     ("be_market_strict", "flohmarkt", "https://www.quefaire.be/brocantes/", ""),
     # Сезонные и ремесленные рынки Бельгии
     ("be_market", "christmas", "https://www.kerstmarkten.net/belgie/", ""),
@@ -937,5 +939,4 @@ NL_CANONICAL_CITY_CASE = {
     "sittard-geleen": "Sittard-Geleen",
     "ijmuiden": "IJmuiden",
 }
-
 

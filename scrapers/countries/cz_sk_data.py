@@ -7,8 +7,9 @@ CZ_SOURCES = [
     ("cz_hobby", "flohmarkt", "https://www.hobbyvystaviste.cz/inpage/sberatelske-burzy-blesi-trhy-795/", ""),
     ("cz_zberatelom", "flohmarkt", "https://www.zberatelom.sk/najblizsie-udalosti/", ""),
     ("cz_burzavhradci", "flohmarkt", "http://www.burzavhradci.cz/", "Hradec Králové"),
-    ("cz_stankar", "fair", "https://stankar.cz/vypis-akci/", ""),
-    ("cz_stankar", "farmers", "https://stankar.cz/mec-category/farmarske-trhy/", ""),
+    # stankar.cz стабильно падает по ConnectTimeoutError с GitHub Actions и тормозит прогон:
+    # ("cz_stankar", "fair", "https://stankar.cz/vypis-akci/", ""),
+    # ("cz_stankar", "farmers", "https://stankar.cz/mec-category/farmarske-trhy/", ""),
     ("cz_kudyznudy", "craft", "https://www.kudyznudy.cz/kalendar-akci/lidova-remesla-a-trhy", ""),
     ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/praha", "Praha"),
     ("cz_mapafarem", "farmers", "https://www.mapafarem.cz/trhy/kraj/stredocesky", ""),
@@ -796,3 +797,4 @@ CZ_OSM_REGIONS = [
 SK_OSM_REGIONS = [
     ("SK", "SK", "47.73,16.83,49.62,22.57"),
 ]
+
