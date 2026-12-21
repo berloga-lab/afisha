@@ -79,6 +79,24 @@ _PL_FAKE_CITIES = {
     "targ", "targi", "jarmark", "giełda", "bazar", "rynek",
 }
 
+_PL_VOIVODESHIPS_PAT = (
+    r"(?:dolnośląskie|dolnoslaskie|kujawsko-pomorskie|lubelskie|lubuskie|łódzkie|lodzkie|"
+    r"małopolskie|malopolskie|mazowieckie|opolskie|podkarpackie|podlaskie|pomorskie|"
+    r"śląskie|slaskie|świętokrzyskie|swietokrzyskie|warmińsko-mazurskie|warminsko-mazurskie|"
+    r"wielkopolskie|zachodniopomorskie)"
+)
+PL_VOIVODESHIP_CITY_RE = re.compile(
+    r"(?<![A-Za-zÀ-žĄĆĘŁŃÓŚŹŻąćęłńóśźż])"
+    r"([A-ZĄĆĘŁŃÓŚŹŻ][A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż\- ]{2,28}?)"
+    r"\s*(?:,|·|\(|\bwoj\.?\s*)\s*" + _PL_VOIVODESHIPS_PAT + r"\b",
+    re.I,
+)
+_PL_RECURRING_SKIP_RE = re.compile(
+    r"(?:cookies?|polityk[aę]\s+prywatno|regulamin|koszyk|logowanie|rejestracj|newsletter|"
+    r"wszelkie\s+prawa\s+zastrzeżone|copyright|kontakt\s+z\s+nami|do\s+koszyka)",
+    re.I,
+)
+
 _PL_MARKET_STRICT_RE = re.compile(
     r"(?:pchli\s+targ|giełd[ay]\s+staroci|gield[ay]\s+staroci|targ[i]?\s+staroci|"
     r"jarmark|targowisk|bazar|wyprzedaż\s+garażow|wyprzedaz\s+garazow|"
@@ -98,10 +116,10 @@ _PL_DOW_PAT = {
     6: r"(?:niedziel[aęei]|niedziele)",
 }
 _PL_WEEK_ORD_MAP = [
-    (1, r"(?:(?i:pierwsz[aeyą])|1\.|\bI\b)"),
-    (2, r"(?:(?i:drug[aiąe])|2\.|\bII\b)"),
-    (3, r"(?:(?i:trzeci[aąe])|3\.|\bIII\b)"),
-    (4, r"(?:(?i:czwart[aeyą])|4\.|\bIV\b)"),
+    (1, r"(?:(?i:pierwsz[aeyą])|\b1\.?|\bI\b)"),
+    (2, r"(?:(?i:drug[aiąe])|\b2\.?|\bII\b)"),
+    (3, r"(?:(?i:trzeci[aąe])|\b3\.?|\bIII\b)"),
+    (4, r"(?:(?i:czwart[aeyą])|\b4\.?|\bIV\b)"),
     (-1, r"(?:(?i:ostatni[aąe]))"),
 ]
 
@@ -249,15 +267,14 @@ def _nth_weekday_of_month(year: int, month: int, weekday: int, week_rule: int) -
     return None
 
 
-def _extract_pl_recurring_dates(text: str, today: date, days_ahead: int = 45) -> list[date]:
-    """Разворачивает польское словесное расписание ('każda niedziela', 'pierwsza niedziela miesiąca',
-    'I i III niedziela miesiąca', 'ostatnia sobota') в конкретные ближайшие даты."""
+def _extract_pl_recurring_dates(text: str, today: date, days_ahead: int = 60) -> list[date]:
+    """Разворачивает польское словесное расписание ('każda niedziela', 'w soboty i niedziele',
+    '1 i 3 niedziela miesiąca', 'pierwszy weekend miesiąca', 'ostatnia sobota') в ближайшие даты."""
     raw_txt = text or ""
     low = raw_txt.lower()
     out: set[date] = set()
     limit_d = today + timedelta(days=days_ahead)
 
-    # Сезонные ограничения ("od kwietnia do października", "od marca do listopada") — не выдаём зимой
     seasonal_summer = bool(
         re.search(
             r"od\s+(?:marca|kwietnia|maja|czerwca)\s+do\s+(?:września|wrzesnia|października|pazdziernika|listopada|sierpnia)",
@@ -265,7 +282,6 @@ def _extract_pl_recurring_dates(text: str, today: date, days_ahead: int = 45) ->
         )
     )
 
-    # Убираем ложное совпадение союза "I" в ALL CAPS фразах вроде "KAŻDA SOBOTA I NIEDZIELA"
     safe_txt = re.sub(
         r"\b(poniedziałek|poniedzialek|wtorek|środ[aęy]|srod[aey]|czwartek|piątek|piatek|sobot[aęy]|soboty)\s+I\s+(?=(?:wtorek|środ|srod|czwartek|piątek|piatek|sobot|niedziel))",
         r"\1 i ",
@@ -273,7 +289,6 @@ def _extract_pl_recurring_dates(text: str, today: date, days_ahead: int = 45) ->
         flags=re.I,
     )
 
-    # 1. Ежемесячные правила ("pierwsza niedziela", "III sobota", "ostatnia niedziela miesiąca", "I i III niedziela")
     months_to_check = []
     y_cur, m_cur = today.year, today.month
     for _ in range(3):
@@ -284,18 +299,42 @@ def _extract_pl_recurring_dates(text: str, today: date, days_ahead: int = 45) ->
             y_cur += 1
 
     matched_monthly = False
-    _second_ord_pat = r"(?:(?i:pierwsz[aeyą]|drug[aiąe]|trzeci[aąe]|czwart[aeyą]|ostatni[aąe])|1\.|2\.|3\.|4\.|\bII\b|\bIII\b|\bIV\b)"
+    _second_ord_pat = r"(?:(?i:pierwsz[aeyą]|drug[aiąe]|trzeci[aąe]|czwart[aeyą]|ostatni[aąe])|\b[1-4]\.?|\bII\b|\bIII\b|\bIV\b)"
+
+    for ord_val, ord_pat in _PL_WEEK_ORD_MAP:
+        pat_wknd = re.compile(
+            ord_pat + r"(?:\s*(?:(?i:i|oraz)|,)\s*" + _second_ord_pat + r")?\s+(?i:weekend\w*)"
+        )
+        pat_wknd_second = re.compile(
+            r"(?:(?i:pierwsz[aeyą]|drug[aiąe]|trzeci[aąe])|\b[1-3]\.?|\bI\b|\bII\b|\bIII\b)\s*(?:(?i:i|oraz)|,)\s*"
+            + ord_pat + r"\s+(?i:weekend\w*)"
+        )
+        if pat_wknd.search(safe_txt) or pat_wknd_second.search(safe_txt):
+            matched_monthly = True
+            for yr, mn in months_to_check:
+                if seasonal_summer and mn in (11, 12, 1, 2):
+                    continue
+                for wk_dow in (5, 6):
+                    ev_d = _nth_weekday_of_month(yr, mn, wk_dow, ord_val)
+                    if ev_d and today <= ev_d <= limit_d:
+                        out.add(ev_d)
+
     for dow, dow_pat in _PL_DOW_PAT.items():
         dow_ci = r"(?i:" + dow_pat + r")"
         for ord_val, ord_pat in _PL_WEEK_ORD_MAP:
-            # Римские цифры I/II/III/IV матчим строго в верхнем регистре, чтобы союз "i" ("и") не давал ложных совпадений
             pat_combo = re.compile(
                 ord_pat
-                + r"(?:\s+(?i:i|oraz)\s+" + _second_ord_pat + r")?"
-                + r"\s+(?:(?i:piątek|piatek|sobot[aęy])\s+(?i:i|oraz)\s+)?"
+                + r"(?:\s*(?:(?i:i|oraz)|,)\s*" + _second_ord_pat + r")?"
+                + r"\s+(?:(?i:piątek|piatek|sobot[aęy])\s*(?:(?i:i|oraz)|,)\s*)?"
                 + dow_ci
             )
-            if pat_combo.search(safe_txt):
+            pat_second = re.compile(
+                r"(?:(?i:pierwsz[aeyą]|drug[aiąe]|trzeci[aąe])|\b[1-3]\.?|\bI\b|\bII\b|\bIII\b)\s*(?:(?i:i|oraz)|,)\s*"
+                + ord_pat
+                + r"\s+(?:(?i:piątek|piatek|sobot[aęy])\s*(?:(?i:i|oraz)|,)\s*)?"
+                + dow_ci
+            )
+            if pat_combo.search(safe_txt) or pat_second.search(safe_txt):
                 matched_monthly = True
                 for yr, mn in months_to_check:
                     if seasonal_summer and mn in (11, 12, 1, 2):
@@ -304,17 +343,29 @@ def _extract_pl_recurring_dates(text: str, today: date, days_ahead: int = 45) ->
                     if ev_d and today <= ev_d <= limit_d:
                         out.add(ev_d)
 
-    # 2. Еженедельные правила ("każda sobota", "każdą niedzielę", "co niedzielę", "każda sobota i niedziela")
     if not matched_monthly:
         weekly_dows: set[int] = set()
-        if re.search(r"(?:każd[aąey]|kazd[aey]|co)\s+(?:sobot[aęy]\s*(?:i|,)\s*(?:każd[aąey]\s+)?niedziel|weekend)", low):
+        if re.search(
+            r"(?:każd[aąey]|kazd[aey]|co\s+tydzień\s+w|co)\s+(?:sobot[aęy]\s*(?:i|,)\s*(?:każd[aąey]\s+)?niedziel|weekend)"
+            r"|\b(?:w\s+)?soboty\s*(?:i|,)\s*niedziele\b"
+            r"|\bw\s+weekendy\b",
+            low,
+        ):
             weekly_dows.update((5, 6))
-        elif re.search(r"(?:każd[aąey]|kazd[aey]|co)\s+piątek\s*(?:i|,)\s*(?:każd[aąey]\s+)?sobot", low):
+        elif re.search(
+            r"(?:każd[aąey]|kazd[aey]|co)\s+piątek\s*(?:i|,)\s*(?:każd[aąey]\s+)?sobot|\bw\s+piątki\s*(?:i|,)\s*soboty\b",
+            low,
+        ):
             weekly_dows.update((4, 5))
         else:
             for dow, dow_pat in _PL_DOW_PAT.items():
-                if re.search(r"(?:każd[aąey]|kazd[aey]|co)\s+" + dow_pat, low):
+                if re.search(r"(?:każd[aąey]|kazd[aey]|co\s+tydzień\s+w|co)\s+" + dow_pat, low):
                     weekly_dows.add(dow)
+            if not weekly_dows:
+                if re.search(r"\bw\s+niedziele\b", low):
+                    weekly_dows.add(6)
+                if re.search(r"\bw\s+soboty\b", low):
+                    weekly_dows.add(5)
         for dow in weekly_dows:
             for offset in range(min(days_ahead, 28)):
                 d_cand = today + timedelta(days=offset)
@@ -326,6 +377,17 @@ def _extract_pl_recurring_dates(text: str, today: date, days_ahead: int = 45) ->
     return sorted(out)
 
 
+def _extract_voivodeship_city(text: str) -> str:
+    """Извлекает название любого польского города/гмины перед названием воеводства ('Płock, mazowieckie')."""
+    m = PL_VOIVODESHIP_CITY_RE.search(text or "")
+    if not m:
+        return ""
+    cand = m.group(1).strip(" ,.-|/:;·")
+    if re.search(r"\b(?:jarmark|giełd|gield|targ|bazar|kiermasz|festiwal|imprez|wydarzen)\b", cand, re.I):
+        return ""
+    return clean_pl_city(cand)
+
+
 def _parse_pl_recurring_catalog(
     soup: BeautifulSoup,
     default_cat: str,
@@ -333,23 +395,21 @@ def _parse_pl_recurring_catalog(
     page_url: str,
     today: date,
 ) -> list[dict]:
-    """Парсер общепольских справочников регулярных барахолок (starocia.com, empire-antyki.com, mapastaroci.pl, kochamantyki.pl)."""
+    """Парсер общепольских справочников регулярных барахолок (empire-antyki.com, kochamantyki.pl)."""
     results = []
     seen = set()
 
-    for block in soup.find_all(["article", "li", "tr", "p", "div"]):
+    for block in soup.find_all(["tr", "li", "p", "article", "div"]):
+        if block.name == "div" and block.find(["tr", "li", "p", "article"]) is not None:
+            continue
         raw_ml = block.get_text("\n", strip=True)
         text = re.sub(r"\s+", " ", raw_ml).strip()
-        if len(text) < 24 or len(text) > 650:
+        if len(text) < 14 or len(text) > 700:
             continue
-        if block.name == "div" and (len(block.find_all("article")) > 1 or len(block.find_all("li")) > 2 or len(block.find_all("p")) > 3):
-            continue
-        if is_spam(text):
-            continue
-        if not _PL_MARKET_STRICT_RE.search(text):
+        if is_spam(text) or _PL_RECURRING_SKIP_RE.search(text):
             continue
 
-        dates = _extract_pl_recurring_dates(text, today, days_ahead=45)
+        dates = _extract_pl_recurring_dates(text, today, days_ahead=60)
         if not dates:
             continue
 
@@ -360,8 +420,14 @@ def _parse_pl_recurring_catalog(
             plz = m_psc.group(1)
             plz_city = m_psc.group(2)
 
+        cell_city_cand = ""
+        if block.name == "tr":
+            cells = [re.sub(r"\s+", " ", td.get_text(" ", strip=True)).strip() for td in block.find_all(["td", "th"])]
+            if cells and 3 <= len(cells[0]) <= 36:
+                cell_city_cand = cells[0]
+
         raw_title = ""
-        for tag in block.find_all(["h1", "h2", "h3", "h4", "strong", "a"]):
+        for tag in block.find_all(["h1", "h2", "h3", "h4", "strong", "b", "a"]):
             cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
             if _is_bad_pl_title(cand) or cand.lower() in PL_CITY_COORDS:
                 continue
@@ -369,19 +435,30 @@ def _parse_pl_recurring_catalog(
                 raw_title = cand
                 break
 
-        city = clean_pl_city(find_known_pl_city(raw_title) or plz_city or find_known_pl_city(text))
+        lead_city_cand = ""
+        m_lead = re.match(r"^([A-ZĄĆĘŁŃÓŚŹŻ][A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż\- ]{2,26}?)\s*(?:[-–—:]|\()", text)
+        if m_lead:
+            lead_city_cand = m_lead.group(1).strip()
+
+        city = clean_pl_city(
+            find_known_pl_city(raw_title)
+            or plz_city
+            or find_known_pl_city(text)
+            or _extract_voivodeship_city(text)
+            or cell_city_cand
+            or lead_city_cand
+        )
         if not city:
             continue
 
-        if not raw_title or raw_title.lower() == city.lower():
+        if not raw_title or raw_title.lower() == city.lower() or len(raw_title) < 6:
             raw_title = f"Giełda Staroci {city}"
-        elif city.lower() not in raw_title.lower() and len(raw_title) < 40:
+        elif city.lower() not in raw_title.lower() and len(raw_title) < 42:
             raw_title = f"{raw_title} — {city}"
 
         cat = classify_category(f"{raw_title} {text}", default_cat, title=raw_title) or default_cat
         title = sanitize_title(raw_title, city, default_prefix="Giełda Staroci")
 
-        # Пытаемся вытянуть улицу/площадь (ul. ..., pl. ..., Rynek)
         m_addr = re.search(
             r"\b((?:ul\.|al\.|pl\.|os\.)\s*[A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż0-9.\-/ ]{3,45}|Rynek(?:\s+Główny|\s+Staromiejski)?|Plac\s+[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż\- ]{2,28})",
             text,
@@ -426,7 +503,7 @@ def _find_pl_pagination_urls(soup: BeautifulSoup, page_url: str, max_extra: int 
         href = str(a.get("href") or "").strip()
         if not href or href.startswith(("#", "javascript:")):
             continue
-        if not re.search(r"(?:[?&](?:strona|page|p)=[2-5]\b|/page/[2-5]/?$|/strona/[2-5]/?$)", href, re.I):
+        if not re.search(r"(?:[?&](?:strona|page|p)=[2-8]\b|/page/[2-8]/?$|/strona/[2-8]/?$)", href, re.I):
             continue
         full = urljoin(page_url, href)
         if urlparse(full).netloc.lower() != base_host:
@@ -522,7 +599,7 @@ def parse_pl_generic(
             continue
 
     # 2. HTML-карточки
-    for block in soup.find_all(["article", "li", "tr", "div"]):
+    for block in soup.find_all(["article", "li", "tr", "div", "a"]):
         raw_ml = block.get_text("\n", strip=True)
         text = re.sub(r"\s+", " ", raw_ml).strip()
         if len(text) < 20 or len(text) > 750:
@@ -557,7 +634,7 @@ def parse_pl_generic(
             raw_title = cand
             break
 
-        city = clean_pl_city(find_known_pl_city(raw_title) or plz_city or find_known_pl_city(text) or fallback_city)
+        city = clean_pl_city(find_known_pl_city(raw_title) or plz_city or find_known_pl_city(text) or _extract_voivodeship_city(text) or fallback_city)
         if not city or not raw_title or raw_title.lower() == city.lower():
             continue
 
@@ -630,7 +707,7 @@ def collect_pl(today: date, max_date: date, source_stats: dict) -> list[dict]:
                     print(f"[ok]   pl_market ({fetch_url}) -> найдено {len(items)}")
                     if not paginated and mode == "pl_gdziejarmarki":
                         paginated = True
-                        for ep in _find_pl_pagination_urls(soup, fetch_url, max_extra=2):
+                        for ep in _find_pl_pagination_urls(soup, fetch_url, max_extra=4):
                             if ep not in urls_to_fetch:
                                 urls_to_fetch.append(ep)
                 else:
