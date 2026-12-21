@@ -312,6 +312,9 @@ def _extract_es_pt_recurring_dates(text: str, today: date, days_ahead: int = 60)
             for dow, dow_pat in _ES_PT_DOW_PAT.items():
                 if re.search(r"(?:todos\s+los|todos\s+os|todas\s+as|cada|los|os)\s+" + dow_pat + r"\b", low):
                     weekly_dows.add(dow)
+        if len(weekly_dows) > 2:
+            pref = [d for d in (5, 6, 3, 2, 4, 1, 0) if d in weekly_dows]
+            weekly_dows = set(pref[:2])
         for dow in weekly_dows:
             for offset in range(min(days_ahead, 28)):
                 d_cand = today + timedelta(days=offset)
@@ -381,6 +384,7 @@ def parse_es_pt_generic(
     """Универсальный парсер для испанских и португальских сайтов (JSON-LD + конкретные даты + регулярные расписания)."""
     results = []
     seen = set()
+    seen_url_date = set()
     ref_year = today.year
     find_city_fn = find_known_es_city if country == "ES" else find_known_pt_city
     coords_map = ES_CITY_COORDS if country == "ES" else PT_CITY_COORDS
@@ -513,11 +517,15 @@ def parse_es_pt_generic(
         venue = f"{plz} {city}".strip() if plz else city
         ev_time = parse_time(raw_ml)
 
-        for d_start, d_end in date_pairs:
+        norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != page_url.rstrip("/") else ""
+        for d_start, d_end in date_pairs[:8]:
             key = (city.lower(), d_start.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-            if key in seen:
+            u_key = (norm_u, d_start.isoformat()) if norm_u else None
+            if key in seen or (u_key and u_key in seen_url_date):
                 continue
             seen.add(key)
+            if u_key:
+                seen_url_date.add(u_key)
             results.append({
                 "title": title,
                 "city": city,
@@ -545,6 +553,7 @@ def _collect_es_or_pt(target_cc: str, today: date, max_date: date, source_stats:
     st = source_stats.setdefault(stat_key, {"ok_urls": 0, "total_urls": 0, "raw_found": 0}) if sources else {"ok_urls": 0, "total_urls": 0, "raw_found": 0}
     succeeded_domains: set[str] = set()
     failed_domains: set[str] = set()
+    seen_page_url_dates: set[tuple[str, str]] = set()
 
     for mode, def_cat, url, fallback_city in sources:
         urls_to_fetch = [url]
@@ -570,6 +579,16 @@ def _collect_es_or_pt(target_cc: str, today: date, max_date: date, source_stats:
                         fallback_city=fallback_city,
                         strict_market=(mode in ("es_generic", "pt_generic")),
                     )
+                    deduped_items = []
+                    for it in items:
+                        it_u = (it.get("url") or "").rstrip("/").lower()
+                        it_ukey = (it_u, it["date"].isoformat()) if it_u else None
+                        if it_ukey and it_ukey in seen_page_url_dates:
+                            continue
+                        if it_ukey:
+                            seen_page_url_dates.add(it_ukey)
+                        deduped_items.append(it)
+                    items = deduped_items
                     succeeded_domains.add(domain)
                     st["raw_found"] += len(items)
                     raw_items.extend(items)
