@@ -10591,5 +10591,195 @@
   "st|AT|eugen-straße 27||wien": [
     48.19154,
     16.38089
+  ],
+  "st|DE|augustusstraße 1|01067|dresden": [
+    51.05177,
+    13.73925
+  ],
+  "st|DE|wiemken-straße 61|26316|dangast": [
+    53.45041,
+    8.12055
+  ],
+  "DE|52382|niederzier-hambach": null,
+  "st|DE|auelstraße 49|53925|kall": [
+    50.54561,
+    6.5501
+  ],
+  "st|DE|klausenweg 1|86551|aichach": [
+    48.47242,
+    11.15575
+  ],
+  "DE|90515|altdorf": null,
+  "st|DE|altrathausplatz 9|91550|dinkelsbühl": [
+    49.06936,
+    10.32133
+  ],
+  "DE|97941|tauberbischofsheim": [
+    49.62262,
+    9.65535
+  ],
+  "st|DE|ehrler-platz 35|97980|bad mergentheim": [
+    49.48943,
+    9.77318
+  ],
+  "st|NL|schaapweg 4|2285SP|rijswijk": [
+    52.03857,
+    4.29881
+  ],
+  "st|AT|wien schottenfeldgasse 29|1070|wien": null,
+  "st|AT|tribuswinkel kirchenplatz 3|2512|tribuswinkel kirchenplatz": [
+    48.00613,
+    16.27038
+  ],
+  "st|AT|rannersdorf brauhausstraße 23|2320|rannersdorf brauhausstraße": [
+    48.13084,
+    16.46766
+  ],
+  "AT|2650|payerbach karl feldbacher straße": null,
+  "AT|3003|gablitz friedrich lintner platz": null,
+  "AT|3250|wieselburg bodensdorf": null,
+  "AT|2851|krumbach sägemühle": null,
+  "st|AT|prinzersdorf wachaustraße 45|3385|prinzersdorf wachaustraße": null,
+  "AT|3385|prinzersdorf wachaustraße": null,
+  "st|AT|marchtrenk goethestraße 7|4614|marchtrenk": null,
+  "AT|8600|bruck mur heimgartenstraße gegenüber": null,
+  "st|AT|am wörthersee siriusstraße 18|9500|villach": null,
+  "st|AT|triglavstrasse 75|9500|villach": [
+    46.58962,
+    13.83532
+  ],
+  "st|AT|kirchengasse 11|4780|schärding": [
+    48.45834,
+    13.43043
+  ],
+  "AT|3250|wieselburg": [
+    48.11736,
+    15.12397
+  ],
+  "st|AT|stadionstrasse 1|6020|innsbruck": [
+    47.2563,
+    11.41215
+  ],
+  "st|AT|untere bachgasse 8|2340|mödling": [
+    48.08454,
+    16.29985
+  ],
+  "AT|7531|kemeten": [
+    47.25151,
+    16.15394
+  ],
+  "st|AT|nikolaus-gasse 1|6020|innsbruck": [
+    47.27228,
+    11.39207
+  ],
+  "st|AT|stifterstraße 4|4020|linz": [
+    48.29996,
+    14.28692
+  ],
+  "st|AT|friedrich-straße 15|6020|innsbruck": [
+    47.26866,
+    11.39327
+  ],
+  "st|AT|siegmund-ufer 1||innsbruck": [
+    47.26719,
+    11.3896
+  ],
+  "st|CH|bern liebefeld 10||bettenhausen": null,
+  "st|CH|stockackerstrasse 17|5013|niedergösgen": [
+    47.36604,
+    7.99064
+  ],
+  "st|CH|tägerhardstrasse 122|5430|wettingen": [
+    47.45473,
+    8.33761
+  ],
+  "st|CH|hamelstrasse 15|9320|arbon": [
+    47.51005,
+    9.43137
+  ],
+  "st|CH|sonnmatthof 2|6023|rothenburg": [
+    47.0914,
+    8.24207
+  ],
+  "st|CH|steinentorberg 20|4051|basel": [
+    47.54925,
+    7.58762
+  ],
+  "st|CH|kanzleistrasse 56|8004|zürich": [
+    47.37552,
+    8.52581
+  ],
+  "st|CH|gallussplatz 1|9000|st. gallen": null,
+  "st|CH|bundesgasse 7|3007|bern": [
+    46.94604,
+    7.44099
+  ],
+  "FR|67140|andlau": [
+    48.39619,
+    7.41153
+  ],
+  "FR|67440|marmoutier": [
+    48.68519,
+    7.36403
+  ],
+  "FR|67540|ostwald": [
+    48.54683,
+    7.70819
+  ],
+  "FR|67202|wolfisheim": [
+    48.58734,
+    7.66377
+  ],
+  "FR|67390|ohnenheim": [
+    48.18404,
+    7.50819
+  ],
+  "FR|62223|anzin-saint-aubin": [
+    50.30746,
+    2.75272
+  ],
+  "FR|62270|frévent": [
+    50.28059,
+    2.28565
+  ],
+  "FR|69800|saint-priest": [
+    45.70178,
+    4.94892
+  ],
+  "FR|38440|saint-jean-de-bournay": [
+    45.4921,
+    5.13491
+  ],
+  "FR|31150|fenouillet": [
+    43.67886,
+    1.39121
+  ],
+  "FR|44320|chauvé": [
+    47.15143,
+    -1.98607
+  ],
+  "FR|44190|gorges": [
+    49.25601,
+    -1.40708
+  ],
+  "FR|76420|bihorel": [
+    49.4625,
+    1.12854
+  ],
+  "FR|76120|le grand-quevilly": [
+    49.40982,
+    1.03956
+  ],
+  "FR|76150|maromme": [
+    49.48557,
+    1.02545
+  ],
+  "FR|76680|saint-saëns": [
+    49.67477,
+    1.28825
+  ],
+  "FR|76330|port-jérôme-sur-seine": [
+    49.49072,
+    0.56783
   ]
 }

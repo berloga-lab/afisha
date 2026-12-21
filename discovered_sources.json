@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 23:57 CET",
+  "updated_at": "2026-12-21 08:27 CET",
   "note": "Новые сайты с ярмарками и барахолками (Европа), найденные автоматически",
   "candidates": [
     {
@@ -13,7 +13,7 @@
       "plz_addresses_found": 2,
       "query": "seed:www.hobbyvystaviste.cz",
       "first_seen": "2026-12-20",
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-21",
       "status": "ready_to_add"
     }
   ]
