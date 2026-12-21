@@ -198,7 +198,7 @@ KNOWN_DOMAINS = {
     "plaisirsdhiver.be", "visitantwerpen.be", "gentsewinterfeesten.be", "visitbruges.be", "villagedenoel.be",
     "winterland.be", "leuvensekerstmarkt.be", "visitoostende.be", "namur.be", "durbuy.be", "visitmons.be", "charleroi.be",
     "vdl.lu", "visitluxembourg.com", "esch.lu", "differdange.lu", "sitraka.lu",
-    "antikport.cz", "ceskotvori.cz", "hobbyvystaviste.cz", "burzavhradci.cz", "blesitrhy.cz", "antiktrhy.cz",
+    "antikport.cz", "ceskotvori.cz", "hobbyvystaviste.cz", "burzavhradci.cz", "blesitrhy.cz", "antiktrhy.cz", "nedelni-trhy.cz",
     "farmarsketrziste.cz", "trhyjirak.cz", "kudyznudy.cz", "prague.eu", "brnenskevanoce.cz", "brno.cz",
     "zberatelom.sk", "burzoblsak.sk", "staratrznica.sk", "folklorfest.sk",
     "mapafarem.cz", "stankar.cz", "trhovka.sk", "antikmedia.sk", "citylife.sk", "gopresov.sk", "expocenter.sk",
@@ -798,19 +798,19 @@ GERMAN_MONTHS = {
     "octobre": 10,
     "novembre": 11,
     "décembre": 12, "decembre": 12, "déc": 12,
-    # Чешские названия месяцев (именительный + родительный падеж + ASCII)
-    "leden": 1, "ledna": 1,
-    "únor": 2, "února": 2, "unor": 2, "unora": 2,
-    "březen": 3, "března": 3, "brezen": 3, "brezna": 3,
-    "duben": 4, "dubna": 4,
-    "květen": 5, "května": 5, "kveten": 5, "kvetna": 5,
-    "červen": 6, "června": 6, "cerven": 6, "cervna": 6,
-    "červenec": 7, "července": 7, "cervenec": 7, "cervence": 7,
-    "srpen": 8, "srpna": 8,
-    "září": 9, "zari": 9,
-    "říjen": 10, "října": 10, "rijen": 10, "rijna": 10,
+    # Чешские названия и сокращения месяцев (именительный + родительный падеж + ASCII + 3-букв.)
+    "leden": 1, "ledna": 1, "led": 1,
+    "únor": 2, "února": 2, "unor": 2, "unora": 2, "úno": 2, "uno": 2,
+    "březen": 3, "března": 3, "brezen": 3, "brezna": 3, "bře": 3, "bre": 3,
+    "duben": 4, "dubna": 4, "dub": 4,
+    "květen": 5, "května": 5, "kveten": 5, "kvetna": 5, "kvě": 5, "kve": 5,
+    "červen": 6, "června": 6, "cerven": 6, "cervna": 6, "čvn": 6, "cvn": 6,
+    "červenec": 7, "července": 7, "cervenec": 7, "cervence": 7, "čvc": 7, "cvc": 7,
+    "srpen": 8, "srpna": 8, "srp": 8,
+    "září": 9, "zari": 9, "zář": 9, "zar": 9,
+    "říjen": 10, "října": 10, "rijen": 10, "rijna": 10, "říj": 10, "rij": 10,
     "listopad": 11, "listopadu": 11,
-    "prosinec": 12, "prosince": 12,
+    "prosinec": 12, "prosince": 12, "pro": 12,
     # Словацкие названия месяцев (именительный + родительный падеж + ASCII)
     "január": 1, "januára": 1, "januara": 1,
     "február": 2, "februára": 2, "februara": 2,
@@ -1813,6 +1813,7 @@ SEED_CRAWL_PAGES = [
     ("SK", "https://www.zberatelom.sk/najblizsie-udalosti/"),
     ("SK", "https://www.folklorfest.sk/jarmoky-trhy-a-hody/"),
     ("SK", "https://trhovka.sk/trhy"),
+    ("SK", "https://antikmedia.sk/terminy/"),
     ("BE", "https://www.rommelmarkten.be/"),
     ("LU", "https://www.vdl.lu/fr/visiter/loisirs-et-divertissement/fetes-foires-et-marches"),
     ("NL", "https://www.rommelmarkten.nl/"),
@@ -4071,7 +4072,7 @@ def fetch_overpass_weekly_markets(
                 if raw_city:
                     c_map = COUNTRY_CONFIG.get(cc, {}).get("canonical_cities") or {}
                     c_tmp = re.sub(r"\s+\d{1,2}$", "", raw_city).strip(" ,.-|/:;")
-                    city = c_map.get(c_tmp.lower(), c_tmp[:38])
+                    city = c_map.get(c_tmp.lower(), _format_de_city_name(c_tmp[:38]) if c_tmp.isupper() and len(c_tmp) > 2 else c_tmp[:38])
                 else:
                     city = _nearest_city_for_coords(lat, lng, cc)
             if not city:
