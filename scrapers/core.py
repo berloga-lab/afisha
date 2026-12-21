@@ -1854,7 +1854,6 @@ def extract_real_url(href: str) -> str:
 
 SEED_CRAWL_PAGES = [
     ("ES", "https://www.mercadillosemanal.com/"),
-    ("PT", "https://www.feiras.pt/"),
     ("PL", "https://gdziejarmarki.pl/jarmarki"),
     ("PL", "https://www.empire-antyki.com/gieldy-staroci-i-antykow,63.html"),
     ("PL", "https://www.kochamantyki.pl/kalendarium/caloroczne-kalendarium-gield.html"),
@@ -3921,9 +3920,9 @@ def fetch_overpass_weekly_markets(
     if not regions:
         return [], stat
     endpoints = (
-        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-        "https://overpass.private.coffee/api/interpreter",
-        "https://overpass-api.de/api/interpreter",
+        ("https://maps.mail.ru/osm/tools/overpass/api/interpreter", 3),
+        ("https://overpass-api.de/api/interpreter", 2),
+        ("https://overpass.private.coffee/api/interpreter", 1),
     )
 
     prev_regions: dict[str, list] = {}
@@ -3944,8 +3943,11 @@ def fetch_overpass_weekly_markets(
             prev_region_dates = {}
 
     def _is_region_fresh(rk: str) -> bool:
+        if rk not in prev_regions:
+            return False
         els = prev_regions.get(rk)
-        if not els:
+        is_tiny_island = any(tag in rk for tag in ("AZORES", "MADEIRA"))
+        if not els and not is_tiny_island:
             return False
         d_str = prev_region_dates.get(rk) or prev_global_date
         if not d_str:
@@ -3956,11 +3958,14 @@ def fetch_overpass_weekly_markets(
             return False
 
     regions_data: dict[str, list] = {}
-    merged_regions: dict[str, list] = {k: v for k, v in prev_regions.items() if v}
+    merged_regions: dict[str, list] = {
+        k: v for k, v in prev_regions.items()
+        if v or (isinstance(v, list) and any(tag in k for tag in ("AZORES", "MADEIRA")))
+    }
     merged_dates: dict[str, str] = {
         k: (prev_region_dates.get(k) or prev_global_date)
-        for k, v in prev_regions.items()
-        if v and (prev_region_dates.get(k) or prev_global_date)
+        for k in merged_regions
+        if (prev_region_dates.get(k) or prev_global_date)
     }
 
     cached_ok_rks: list[str] = []
@@ -3983,14 +3988,15 @@ def fetch_overpass_weekly_markets(
     cache_dirty = False
     for rk, cc, bbox in to_fetch:
         query = (
-            f"[out:json][timeout:35];"
+            f"[out:json][timeout:45];"
             f'(node["amenity"="marketplace"]["opening_hours"]({bbox});'
             f'way["amenity"="marketplace"]["opening_hours"]({bbox}););'
             f"out center tags;"
         )
+        is_tiny_island = any(tag in rk for tag in ("AZORES", "MADEIRA"))
         fetched_ok = False
-        for ep in endpoints:
-            for attempt in range(2):
+        for ep, max_att in endpoints:
+            for attempt in range(max_att):
                 try:
                     resp = http_post(
                         ep,
@@ -3999,12 +4005,13 @@ def fetch_overpass_weekly_markets(
                             "User-Agent": "MarktRadar-Bot/1.9 (berloga-lab)",
                             "Accept": "application/json",
                         },
-                        timeout=38,
+                        timeout=48,
                     )
                     if resp.status_code == 200:
                         js = resp.json()
                         els = js.get("elements", []) if isinstance(js, dict) else []
-                        if els:
+                        valid_empty = is_tiny_island and isinstance(js, dict) and "elements" in js and bool(js.get("version"))
+                        if els or valid_empty:
                             regions_data[rk] = els
                             merged_regions[rk] = els
                             merged_dates[rk] = today.isoformat()
@@ -4015,16 +4022,16 @@ def fetch_overpass_weekly_markets(
                             break
                         print(f"[skip] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> пустой список (0 рынков)")
                         break
-                    if resp.status_code in (429, 502, 503, 504) and attempt == 0:
+                    if resp.status_code in (429, 502, 503, 504) and attempt + 1 < max_att:
                         print(f"[retry] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> HTTP {resp.status_code}")
-                        time.sleep(3.5)
+                        time.sleep(4.0)
                         continue
                     print(f"[skip] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> HTTP {resp.status_code}")
                     break
                 except Exception as exc:
-                    if attempt == 0:
+                    if attempt + 1 < max_att:
                         print(f"[retry] osm_overpass ({rk} @ {urlparse(ep).netloc}) -> {exc}")
-                        time.sleep(3.5)
+                        time.sleep(4.0)
                         continue
                     print(f"[err]  osm_overpass ({rk} @ {urlparse(ep).netloc}) -> {exc}")
             if fetched_ok:
