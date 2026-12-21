@@ -203,6 +203,14 @@ KNOWN_DOMAINS = {
     "zberatelom.sk", "burzoblsak.sk", "staratrznica.sk", "folklorfest.sk",
     "mapafarem.cz", "stankar.cz", "trhovka.sk", "antikmedia.sk", "citylife.sk", "gopresov.sk", "expocenter.sk",
     "visitbratislava.com", "visitkosice.org", "presov.sk", "banskabystrica.sk", "zilina.sk", "trnava.sk", "nitra.sk",
+    "jarmarkbozonarodzeniowy.com", "bozonarodzeniowy.pl", "jarmarkwarszawski.pl", "betlejempoznanskie.pl",
+    "jarmarkslaski.pl", "kolorowaaleja.pl", "bazarnakole.pl", "biobazar.org.pl", "starykleparz.com",
+    "targpietruszkowy.pl", "kiermusy.com.pl", "krakow.pl", "wroclaw.pl", "gdansk.pl", "poznan.pl",
+    "lodz.pl", "bydgoszcz.pl", "lublin.eu", "torun.pl", "szczecin.eu", "katowice.eu", "zakopane.pl",
+    "bytom.pl", "swidnica.pl", "sandomierz.eu", "um.warszawa.pl",
+    "gdziejarmarki.pl", "starocia.com", "mapastaroci.pl", "empire-antyki.com",
+    "kochamantyki.pl", "targstarociwroclaw.pl", "gieldastaroci.bielsko.pl",
+    "rzeszow.pl", "erzeszow.pl", "czestochowa.pl", "opole.pl", "gdynia.pl",
     "flohmarkt.at", "trovas.ch", "thevintagemarketguide.com", "pikitup.ch", "fleafind.ch", "flohmarkttermine.ch",
     "gutesvombauernhof.at", "niederoesterreich.at", "austria.info", "wien.info", "salzburg.info", "innsbruck.info", "graztourismus.at",
     "baslerwienachtsdorf.ch", "myswitzerland.com", "zuerich.com", "basel.com", "bern.com", "geneve.com", "montreuxnoel.com", "bo-noel.ch",
@@ -356,11 +364,13 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
         return tag_cc if tag_cc in COUNTRY_CONFIG else ""
     plz_raw = str(tags.get("addr:postcode", "")).strip().upper()
     web_raw = str(tags.get("website") or tags.get("contact:website") or "").lower()
-    # Отсекаем явные соседние страны, которые ещё не подключены (PL, HU, UA)
+    # Отсекаем явные соседние страны, которые ещё не подключены (HU, UA)
+    if re.search(r"\.(?:hu|ua)(?:/|$)", web_raw):
+        return ""
     if re.fullmatch(r"\d{2}-\d{3}", plz_raw):
-        return ""
-    if re.search(r"\.(?:pl|hu|ua)(?:/|$)", web_raw):
-        return ""
+        return "PL" if "PL" in COUNTRY_CONFIG else ""
+    if re.search(r"\.pl(?:/|$)", web_raw):
+        return "PL" if "PL" in COUNTRY_CONFIG else ""
     if re.fullmatch(r"\d{4}\s?[A-Z]{2}", plz_raw):
         return "NL"
     if plz_raw.startswith("L-"):
@@ -392,8 +402,8 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
     # Саксонские индексы (01xxx–09xxx западнее 16.5° в.д.) — Германия, а не Чехия
     if re.fullmatch(r"0\d{4}", plz_raw) and lng < 16.5:
         return "DE"
-    poly_order = [c for c in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "FR") if c in _COUNTRY_POLYGONS] + [
-        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "FR")
+    poly_order = [c for c in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "FR", "PL") if c in _COUNTRY_POLYGONS] + [
+        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "FR", "PL")
     ]
     for cc_poly in poly_order:
         if _point_in_poly(lat, lng, _COUNTRY_POLYGONS[cc_poly]):
@@ -414,6 +424,7 @@ HARD_SPAM_KEYWORDS = (
     "abgesagt", "winterpause", "fällt aus", "ausverkauft", "verschoben",
     "geannuleerd", "afgelast", "vervalt", "annulé", "annulée", "reporté",
     "zrušeno", "zruseno", "zrušené", "zrušený", "odloženo", "odložené", "vyprodáno", "vypredané",
+    "odwołany", "odwołane", "odwołano", "odwolany", "przełożony", "wyprzedane",
     "urlaub", "weihnachtsurlaub", "betriebsferien", "geschlossen", "ruhetag",
     "kein flohmarkt", "kein trödel",
     "ü60", "seniorentreff", "schrottwichteln",
@@ -494,6 +505,7 @@ INDOOR_KEYWORDS = (
     "wetterunabhängig", "overdekt", "binnen", "sporthal", "evenementenhal",
     "beurshal", "megaland", "mecc", "ijsselhallen", "brabanthallen", "jaarbeurs",
     "couvert", "couverte", "intérieur", "interieur", "beursgebouw", "luxexpo",
+    "zadaszony", "pod dachem", "hala targowa", "centrum targowe",
     "крытой", "в залах", "павильон",
 )
 
@@ -517,6 +529,8 @@ CHRISTMAS_KEYWORDS = (
     "adventní", "adventni", "adventné", "adventne",
     "mikulášsk", "mikulassk", "svařák", "punč",
     "wienachtsdorf", "wiehnachtsmärt", "christkindlimärt", "chlausmärt", "adventmarkt", "märlimarkt", "noël au quai", "bô noël",
+    "bożonarodzeniow", "bozonarodzeniow", "jarmark świąteczny", "jarmark swiateczny",
+    "betlejem poznańskie", "betlejem poznanskie", "mikołajkow",
     "christmas", "x-mas", "xmas", "рождествен", "новогодн",
 )
 
@@ -536,6 +550,7 @@ FAIR_KEYWORDS = (
     "fête foraine", "fete foraine", "kermesse", "ducasse", "schueberfouer", "oktavmäertchen",
     "jarmark", "jarmok", "jarmarky", "jarmoky", "pouť", "pout", "hody", "slavnosti",
     "vinobraní", "vinobranie", "dožínky", "dožinky", "trh-piac-markt",
+    "odpust", "dożynki", "dozynki", "kiermasz", "festyn",
     "design gipfel", "designfestival", "designmarkt", "kreativmarkt",
 )
 
@@ -563,6 +578,8 @@ FLOHMARKT_KEYWORDS = (
     "burza", "burzy", "sběratel", "sberatel", "zberateľ", "zberatel", "prodej z kufru", "všehotrhy",
     "flohmi", "flohmärt", "flohmäärt", "brocki", "mercatino", "mercatini", "trödlermarkt", "pfarrflohmarkt",
     "výměnná schůzka", "antiktrhy", "antik trhy", "bazárek", "bazár", "bazar",
+    "pchli targ", "giełda staroci", "gielda staroci", "targ staroci", "targi staroci",
+    "jarmark staroci", "wyprzedaż garażowa", "wyprzedaz garazowa", "starocie", "antyki",
 )
 
 STRICT_FLOH_TITLE_WORDS = (
@@ -577,6 +594,7 @@ STRICT_FLOH_TITLE_WORDS = (
     "bleší", "blesi", "blešák", "blesak", "blší", "blsi", "blšák", "blsak", "burzoblšák", "burzoblsak",
     "flohmi", "flohmärt", "mercatino", "trödlermarkt", "pfarrflohmarkt",
     "starožitnosti", "starozitnosti", "starožitnícke", "burza", "sběratel", "zberateľ", "prodej z kufru",
+    "pchli targ", "giełda staroci", "gielda staroci", "targ staroci", "targi staroci", "jarmark staroci", "wyprzedaż garażowa",
 )
 
 KIDS_KEYWORDS = (
@@ -593,6 +611,7 @@ KIDS_KEYWORDS = (
     "kindervlooienmarkt", "babybeurs", "speelgoedbeurs", "speelgoedmarkt", "tweedehandsbeurs gezinsbond",
     "bourse aux jouets", "bourse puériculture", "bourse puericulture", "puériculture", "vêtements enfants",
     "dětský bazárek", "dětská burza", "dětský blešák", "detská burza", "detský bazár", "pro děti", "pre deti",
+    "dla dzieci", "giełda dziecięca", "gielda dziecieca", "ubranka dziecięce",
     "детск",
 )
 
@@ -605,6 +624,7 @@ FARMERS_WEEKLY_KEYWORDS = (
     "wöchentlicher", "wöchentliche", "wöchentlich", "wekelijkse", "wekelijks",
     "marché hebdomadaire", "marche hebdomadaire", "wochenmaart", "marché matinal",
     "trhovisko", "tržnice", "tržnica", "zelný trh", "farmářský trh", "farmárske trhy",
+    "targowisko", "rynek", "hala targowa", "bazar smakoszy", "biobazar", "ekobazar", "ekotarg", "targ rolny",
 )
 
 FARMERS_KEYWORDS = (
@@ -619,6 +639,8 @@ FARMERS_KEYWORDS = (
     "marché bio", "marche bio", "marché hebdomadaire", "marche hebdomadaire",
     "producteurs locaux", "bauerenmaart", "wochenmaart",
     "farmářsk", "farmarsk", "farmársk", "trhovisko", "tržnice", "tržnica", "zelný trh", "trh-piac-markt",
+    "targowisko", "targ śniadaniowy", "targ sniadaniowy", "targ rolny", "targ rolniczy",
+    "biobazar", "ekobazar", "ekotarg", "bazar smakoszy", "bazar natury", "stary kleparz", "targ pietruszkowy",
     "фермер",
 )
 
@@ -635,6 +657,7 @@ CRAFT_KEYWORDS = (
     "marché artisanal", "marche artisanal", "marché d'artisans", "marché des créateurs",
     "marche des createurs", "ambachtenmarkt", "kunstambacht", "marché potier", "handwierk",
     "řemesln", "remesln", "remeseln", "hrnčířsk", "hrncirsk", "keramick", "rukoděln", "arttrh", "dizajn trh",
+    "rękodzieł", "rekodziel", "rzemieśln", "rzemiesln", "targi rzemiosła", "targi designu", "ceramika",
     "ремесл",
 )
 
@@ -801,6 +824,19 @@ GERMAN_MONTHS = {
     "október": 10, "októbra": 10, "oktobra": 10,
     "novembra": 11,
     "decembra": 12,
+    # Польские названия месяцев (именительный + родительный падеж + ASCII)
+    "styczeń": 1, "styczen": 1, "stycznia": 1,
+    "luty": 2, "lutego": 2,
+    "marzec": 3, "marca": 3,
+    "kwiecień": 4, "kwiecien": 4, "kwietnia": 4,
+    "maja": 5,
+    "czerwiec": 6, "czerwca": 6,
+    "lipiec": 7, "lipca": 7,
+    "sierpień": 8, "sierpien": 8, "sierpnia": 8,
+    "wrzesień": 9, "wrzesien": 9, "września": 9, "wrzesnia": 9,
+    "październik": 10, "pazdziernik": 10, "października": 10, "pazdziernika": 10,
+    "listopada": 11,
+    "grudzień": 12, "grudzien": 12, "grudnia": 12,
 }
 
 NL_WEEKDAY_RE = re.compile(
@@ -1671,12 +1707,12 @@ def build_event_desc_meta(category: str, indoor: bool, raw_text: str = "", title
             dk = "floh_food"
         elif any(k in title_low for k in ("sammler", "münzen", "briefmarken", "ansichtskarten", "mineralen", "militaria")):
             dk = "floh_collector"
-        elif "antik" in combined or "antiek" in combined or "brocante" in combined or "curiosa" in combined:
+        elif any(w in combined for w in ("antik", "antiek", "brocante", "curiosa", "staroci", "antyk")):
             dk = "antik"
         else:
             dk = "floh"
 
-    is_free = any(w in combined for w in ("eintritt frei", "бесплатно", "gratis entree", "gratis toegang", "entrée gratuite", "entree gratuite", "accès gratuit"))
+    is_free = any(w in combined for w in ("eintritt frei", "бесплатно", "gratis entree", "gratis toegang", "entrée gratuite", "entree gratuite", "accès gratuit", "wstęp wolny", "wstep wolny", "wstęp bezpłatny"))
     org = ""
     m_org = re.search(r"Veranstalter\s*:\s*([A-Za-zÄÖÜäöüß0-9\-&., ]{3,95})", raw_text or "", re.I)
     if m_org:
@@ -1758,6 +1794,8 @@ def extract_real_url(href: str) -> str:
 
 
 SEED_CRAWL_PAGES = [
+    ("PL", "https://gdziejarmarki.pl/jarmarki"),
+    ("PL", "https://starocia.com/kalendarium-gield-staroci/"),
     ("FR", "https://brocabrac.fr/67/"),
     ("FR", "https://www.jds.fr/brocantes-et-marches-aux-puces/"),
     ("AT", "https://www.flohmarkt.at/flohmaerkte/wien"),
@@ -2425,7 +2463,7 @@ def _canonical_xmas_city(ev: dict) -> str:
         return BE_CITY_CANONICAL.get(city.lower(), city)
     if country == "LU":
         return LU_CITY_CANONICAL.get(city.lower(), city)
-    if country in ("FR", "AT", "CH", "CZ", "SK"):
+    if country in ("FR", "AT", "CH", "CZ", "SK", "PL"):
         c_map = COUNTRY_CONFIG.get(country, {}).get("canonical_cities") or {}
         return c_map.get(city.lower(), city)
 
@@ -3965,7 +4003,7 @@ def fetch_overpass_weekly_markets(
             is_collapsed_daily = False
             if schedule_strict:
                 schedule = schedule_strict
-            elif cc in ("CZ", "SK"):
+            elif cc in ("CZ", "SK", "PL"):
                 schedule = parse_osm_opening_hours(raw_oh, collapse_daily=True)
                 is_collapsed_daily = bool(schedule)
             else:
@@ -3979,19 +4017,19 @@ def fetch_overpass_weekly_markets(
             # Отсекаем ошибочно размеченные в OSM магазины/копицентры/ТЦ (напр. Faxcopy, Drogerie DM, OC Kvartet) и венгерский Эстергом
             if re.search(
                 r"\b(?:faxcopy|drogeri[ae]|dm|obchodn[íi]\s+d[ůu]m|oc\s+\w+|shopping|supermarket|"
-                r"lidl|kaufland|tesco|billa|albert|penny|vinamo|esztergom\w*|piac)\b",
+                r"lidl|kaufland|tesco|billa|albert|penny|biedronka|dino|żabka|zabka|carrefour|auchan|lewiatan|netto|vinamo|esztergom\w*|piac)\b",
                 osm_chk_blob,
                 re.I,
             ):
                 continue
             if tags.get("shop") and not re.search(
-                r"(?:trh|tržnic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár)",
+                r"(?:trh|tržnic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár|targ|bazar|rynek|giełd|gield|hala\s+targowa)",
                 raw_name_chk,
                 re.I,
             ):
                 continue
             if is_collapsed_daily and raw_name_chk and not re.search(
-                r"(?:trh|tržnic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár)",
+                r"(?:trh|tržnic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár|targ|rynek|giełd|gield|pchli)",
                 raw_name_chk,
                 re.I,
             ):
@@ -4046,7 +4084,7 @@ def fetch_overpass_weekly_markets(
                 continue
             seen_osm.add(osm_uid)
 
-            cat = "flohmarkt" if any(k in title.lower() for k in ("flohmarkt", "trödel", "rommelmarkt", "vlooienmarkt", "brocante", "puces", "floumaart")) else "farmers"
+            cat = "flohmarkt" if any(k in title.lower() for k in ("flohmarkt", "trödel", "rommelmarkt", "vlooienmarkt", "brocante", "puces", "floumaart", "pchli", "staroci", "antyk")) else "farmers"
             for dow, time_fmt in schedule:
                 for offset in range(days_ahead):
                     d_cand = today + timedelta(days=offset)
@@ -4142,7 +4180,7 @@ def write_sharded_data(
     source_stats: dict,
     discovered_count: int = 0,
     data_dir: str = DATA_DIR,
-    write_legacy_events_json: bool = True,
+    write_legacy_events_json: bool = False,
 ) -> dict:
     """Сохраняет события в шарды по странам (data/<cc>.json + data/manifest.json)
     и при необходимости дублирует в events.json для обратной совместимости."""
@@ -4195,7 +4233,7 @@ def write_sharded_data(
     with open(manifest_path, "w", encoding="utf-8") as mf:
         json.dump(manifest_payload, mf, ensure_ascii=False, separators=(",", ":"))
 
-    if write_legacy_events_json:
+    if write_legacy_events_json and os.environ.get("MARKTRADAR_WRITE_LEGACY_JSON") == "1":
         legacy_payload = {
             "updated_at": updated_at,
             "region": region_str,
@@ -4221,4 +4259,3 @@ def split_existing_events_json(events_path: str = OUTPUT_FILE, data_dir: str = D
         data_dir=data_dir,
         write_legacy_events_json=False,
     )
-
