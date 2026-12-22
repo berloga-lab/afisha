@@ -2131,6 +2131,33 @@
       { name: 'Dülmen', aliases: ['dülmen', 'duelmen', 'дюльмен'], plz: '48249', lat: 51.8308, lng: 7.2793 },
       { name: 'Haltern am See', aliases: ['haltern', 'haltern am see', 'хальтерн'], plz: '45721', lat: 51.7429, lng: 7.1892 },
       { name: 'Coesfeld', aliases: ['coesfeld', 'косфельд', 'косвельд'], plz: '48653', lat: 51.9453, lng: 7.1674 },
+      { name: 'Nottuln', aliases: ['nottuln', 'notuln', 'ноттульн', 'нотульн'], plz: '48301', lat: 51.9288, lng: 7.3526 },
+      { name: 'Havixbeck', aliases: ['havixbeck', 'хавиксбек', 'хавіксбек'], plz: '48329', lat: 51.9765, lng: 7.4126 },
+      { name: 'Billerbeck', aliases: ['billerbeck', 'биллербек', 'біллербек'], plz: '48727', lat: 51.9792, lng: 7.2950 },
+      { name: 'Ascheberg', aliases: ['ascheberg', 'ашеберг'], plz: '59387', lat: 51.7897, lng: 7.6203 },
+      { name: 'Nordkirchen', aliases: ['nordkirchen', 'нордкирхен'], plz: '59394', lat: 51.7376, lng: 7.5269 },
+      { name: 'Olfen', aliases: ['olfen', 'ольфен'], plz: '59399', lat: 51.7082, lng: 7.3789 },
+      { name: 'Selm', aliases: ['selm', 'зельм'], plz: '59379', lat: 51.6939, lng: 7.4622 },
+      { name: 'Warendorf', aliases: ['warendorf', 'варендорф'], plz: '48231', lat: 51.9531, lng: 7.9912 },
+      { name: 'Telgte', aliases: ['telgte', 'тельгте'], plz: '48291', lat: 51.9822, lng: 7.7852 },
+      { name: 'Everswinkel', aliases: ['everswinkel', 'эверсвинкель'], plz: '48351', lat: 51.9242, lng: 7.8473 },
+      { name: 'Sendenhorst', aliases: ['sendenhorst', 'зенденхорст'], plz: '48324', lat: 51.8439, lng: 7.8277 },
+      { name: 'Drensteinfurt', aliases: ['drensteinfurt', 'дренштайнфурт'], plz: '48317', lat: 51.7950, lng: 7.7378 },
+      { name: 'Greven', aliases: ['greven', 'гревен'], plz: '48268', lat: 52.0919, lng: 7.6083 },
+      { name: 'Steinfurt', aliases: ['steinfurt', 'штайнфурт'], plz: '48565', lat: 52.1489, lng: 7.3366 },
+      { name: 'Rheine', aliases: ['rheine', 'райне'], plz: '48431', lat: 52.2797, lng: 7.4368 },
+      { name: 'Datteln', aliases: ['datteln', 'даттельн'], plz: '45711', lat: 51.6540, lng: 7.3417 },
+      { name: 'Recklinghausen', aliases: ['recklinghausen', 'рекклингхаузен'], plz: '45657', lat: 51.6141, lng: 7.1979 },
+      { name: 'Dorsten', aliases: ['dorsten', 'дорстен'], plz: '46282', lat: 51.6601, lng: 6.9647 },
+      { name: 'Marl', aliases: ['marl', 'марль'], plz: '45768', lat: 51.6562, lng: 7.0904 },
+      { name: 'Borken', aliases: ['borken', 'боркен'], plz: '46325', lat: 51.8437, lng: 6.8581 },
+      { name: 'Bocholt', aliases: ['bocholt', 'бохольт'], plz: '46395', lat: 51.8388, lng: 6.6153 },
+      { name: 'Ahlen', aliases: ['ahlen', 'ален'], plz: '59227', lat: 51.7633, lng: 7.8911 },
+      { name: 'Werne', aliases: ['werne', 'верне'], plz: '59368', lat: 51.6626, lng: 7.6352 },
+      { name: 'Lünen', aliases: ['lünen', 'luenen', 'люнен'], plz: '44532', lat: 51.6167, lng: 7.5286 },
+      { name: 'Unna', aliases: ['unna', 'унна'], plz: '59423', lat: 51.5349, lng: 7.6889 },
+      { name: 'Soest', aliases: ['soest', 'зост'], plz: '59494', lat: 51.5711, lng: 8.1082 },
+      { name: 'Lippstadt', aliases: ['lippstadt', 'липпштадт'], plz: '59555', lat: 51.6766, lng: 8.3463 },
       { name: 'Hamm', aliases: ['hamm', 'хамм'], plz: '59065', lat: 51.6739, lng: 7.8160 },
       { name: 'Dortmund', aliases: ['dortmund', 'дортмунд'], plz: '44135', lat: 51.5136, lng: 7.4653 },
       { name: 'Essen', aliases: ['essen', 'эссен', 'ессен'], plz: '45127', lat: 51.4556, lng: 7.0116 },
@@ -4714,6 +4741,92 @@
       }
     }
 
+    function editDistance(a, b) {
+      const la = a.length;
+      const lb = b.length;
+      if (Math.abs(la - lb) > 2) return 99;
+      let prev = Array.from({ length: lb + 1 }, (_, j) => j);
+      for (let i = 1; i <= la; i++) {
+        const curr = [i];
+        for (let j = 1; j <= lb; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+        }
+        prev = curr;
+      }
+      return prev[lb];
+    }
+
+    function findFuzzyDirectoryCity(rawQuery) {
+      const low = String(rawQuery || '').trim().toLowerCase();
+      if (low.length < 5 || /^\d/.test(low)) return null;
+      const maxDist = low.length >= 9 ? 2 : 1;
+      let bestMatch = null;
+      let bestDist = maxDist + 1;
+      let tie = false;
+      for (const c of CITY_DIRECTORY) {
+        const keys = [c.name.toLowerCase(), ...(c.aliases || [])];
+        let minD = 99;
+        for (const k of keys) {
+          if (k.length < 4) continue;
+          const d = editDistance(low, k);
+          if (d < minD) minD = d;
+        }
+        if (minD < bestDist) {
+          bestDist = minD;
+          bestMatch = c;
+          tie = false;
+        } else if (minD === bestDist && bestMatch && bestMatch.name !== c.name) {
+          tie = true;
+        }
+      }
+      if (!bestMatch || tie || bestDist > maxDist) return null;
+      return {
+        name: bestMatch.name,
+        plz: bestMatch.plz,
+        lat: bestMatch.lat,
+        lng: bestMatch.lng,
+        isGps: false
+      };
+    }
+
+    function extractSettlementFromNominatim(data) {
+      if (!Array.isArray(data) || data.length === 0) return null;
+      const settlementTypes = new Set(['city', 'town', 'village', 'municipality', 'borough', 'suburb', 'hamlet', 'quarter', 'city_district']);
+      const settlementClasses = new Set(['place', 'boundary']);
+
+      const isSettlement = (d) =>
+        d && (settlementTypes.has(d.addresstype) || settlementTypes.has(d.type) || settlementClasses.has(d.class));
+      const isPostcode = (d) => d && (d.addresstype === 'postcode' || d.type === 'postcode');
+
+      const best = data.find(isSettlement) || data.find(isPostcode) || data[0];
+      if (!best) return null;
+      const lat = parseFloat(best.lat);
+      const lng = parseFloat(best.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+
+      const addr = best.address || {};
+      const addrCity = (addr.city || addr.town || addr.village || addr.municipality || addr.hamlet || '').trim();
+      const addrPlz = String(addr.postcode || '').trim();
+      const rawName = (best.name || (best.display_name ? best.display_name.split(',')[0] : '')).trim();
+
+      if (isSettlement(best)) {
+        const shortName = rawName || addrCity;
+        return shortName ? { name: shortName, plz: addrPlz, lat, lng, isGps: false } : null;
+      }
+      if (isPostcode(best)) {
+        const shortName = addrCity || rawName;
+        const plz = addrPlz || rawName;
+        return shortName ? { name: shortName, plz, lat, lng, isGps: false } : null;
+      }
+      // Если Nominatim вернул только POI/инфостенд (напр. при опечатке «Notuln» -> «Barocke Stiftskurien Notuln»),
+      // берём реальный населённый пункт из addressdetails вместо названия таблички.
+      if (addrCity) {
+        return { name: addrCity, plz: addrPlz, lat, lng, isGps: false };
+      }
+      return rawName ? { name: rawName, plz: addrPlz, lat, lng, isGps: false } : null;
+    }
+
     async function resolveCityQuery(rawQuery, timeoutMs = 5000) {
       const query = String(rawQuery || '').trim();
       if (!query) return null;
@@ -4737,20 +4850,13 @@
           ? Object.keys(shardCache.manifest.countries).map((c) => c.toLowerCase()).join(',')
           : 'de,nl,be,lu,cz,sk,at,ch,fr,pl,es,pt';
       const data = await fetchJsonWithTimeout(
-        `https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=${activeCcList}&q=${encodeURIComponent(query)}`,
+        `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&countrycodes=${activeCcList}&q=${encodeURIComponent(query)}`,
         timeoutMs
       );
-      if (Array.isArray(data) && data.length > 0) {
-        const settlementTypes = new Set(['city', 'town', 'village', 'municipality', 'borough', 'suburb', 'hamlet']);
-        const best = data.find((d) => settlementTypes.has(d.addresstype) || settlementTypes.has(d.type)) || data[0];
-        const shortName = (best.name || best.display_name.split(',')[0]).trim();
-        const lat = parseFloat(best.lat);
-        const lng = parseFloat(best.lon);
-        if (shortName && Number.isFinite(lat) && Number.isFinite(lng)) {
-          return { name: shortName, plz: '', lat, lng, isGps: false };
-        }
-      }
-      return null;
+      const fromNom = extractSettlementFromNominatim(data);
+      if (fromNom) return fromNom;
+
+      return findFuzzyDirectoryCity(query);
     }
 
     async function detectCenterByIp() {
