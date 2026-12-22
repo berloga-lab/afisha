@@ -4050,7 +4050,7 @@ def parse_osm_opening_hours(oh: str, collapse_daily: bool = False) -> list[tuple
         if not rule or re.search(r"\b(?:off|closed|ph\s+off)\b", rule, re.I):
             continue
         m_rule = re.match(
-            r"^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*[-,]\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))*)\s+(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})",
+            r"^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*[-,]\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))*)(?:\s*:\s*|\s+)(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})",
             rule,
             re.I,
         )
@@ -4060,7 +4060,7 @@ def parse_osm_opening_hours(oh: str, collapse_daily: bool = False) -> list[tuple
         try:
             h1, m1 = map(int, t1.split(":"))
             h2, m2 = map(int, t2.split(":"))
-            if not (5 <= h1 <= 22 and 6 <= h2 <= 23 and (h2 > h1 or (h2 == h1 and m2 > m1))):
+            if not (4 <= h1 <= 22 and 6 <= h2 <= 23 and (h2 > h1 or (h2 == h1 and m2 > m1))):
                 continue
             time_fmt = f"{h1:02d}:{m1:02d} – {h2:02d}:{m2:02d}"
         except ValueError:
@@ -4085,7 +4085,7 @@ def parse_osm_opening_hours(oh: str, collapse_daily: bool = False) -> list[tuple
                 try:
                     h1, m1 = map(int, m_bare_oh.group(1).split(":"))
                     h2, m2 = map(int, m_bare_oh.group(2).split(":"))
-                    if 5 <= h1 <= 22 and 6 <= h2 <= 23 and (h2 > h1 or (h2 == h1 and m2 > m1)):
+                    if 4 <= h1 <= 22 and 6 <= h2 <= 23 and (h2 > h1 or (h2 == h1 and m2 > m1)):
                         return [(5, f"{h1:02d}:{m1:02d} – {h2:02d}:{m2:02d}")]
                 except ValueError:
                     pass
@@ -4132,7 +4132,7 @@ def _format_it_osm_city_name(name: str) -> str:
 def _nearest_city_for_coords(lat: float, lng: float, country: str) -> str:
     coord_dict = COUNTRY_CONFIG.get(country, COUNTRY_CONFIG["DE"])["city_coords"]
     best_name = ""
-    best_dist = 32.0 if country in ("HU", "SI", "HR", "RS", "BA", "ME", "RO", "BG", "MD", "IT", "ES", "PT", "PL", "CZ", "SK") else 18.0
+    best_dist = 45.0 if country in ("RO", "BG", "MD") else (32.0 if country in ("HU", "SI", "HR", "RS", "BA", "ME", "IT", "ES", "PT", "PL", "CZ", "SK") else 18.0)
     for cname, (clat, clng) in coord_dict.items():
         d = haversine_km(lat, lng, clat, clng)
         if d < best_dist:
@@ -4246,12 +4246,20 @@ def fetch_overpass_weekly_markets(
 
     cache_dirty = False
     for rk, cc, bbox in to_fetch:
-        query = (
-            f"[out:json][timeout:45];"
-            f'(node["amenity"="marketplace"]["opening_hours"]({bbox});'
-            f'way["amenity"="marketplace"]["opening_hours"]({bbox}););'
-            f"out center tags;"
-        )
+        if rk.endswith("_V2"):
+            query = (
+                f"[out:json][timeout:45];"
+                f'(node["amenity"="marketplace"]["name"]({bbox});'
+                f'way["amenity"="marketplace"]["name"]({bbox}););'
+                f"out center tags;"
+            )
+        else:
+            query = (
+                f"[out:json][timeout:45];"
+                f'(node["amenity"="marketplace"]["opening_hours"]({bbox});'
+                f'way["amenity"="marketplace"]["opening_hours"]({bbox}););'
+                f"out center tags;"
+            )
         is_tiny_island = any(tag in rk for tag in ("AZORES", "MADEIRA"))
         fetched_ok = False
         for ep, max_att in endpoints:
@@ -4349,6 +4357,12 @@ def fetch_overpass_weekly_markets(
             elif cc in ("CZ", "SK", "PL", "ES", "PT", "IT", "SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD"):
                 schedule = parse_osm_opening_hours(raw_oh, collapse_daily=True)
                 is_collapsed_daily = bool(schedule)
+                if not schedule and cc in ("RO", "BG", "MD") and not raw_oh.strip():
+                    # В RO/BG/MD большинство рынков в OSM размечены amenity=marketplace + name без opening_hours
+                    raw_n_tmp = str(tags.get("name") or "").lower()
+                    is_flea_tmp = any(k in raw_n_tmp for k in ("talcioc", "oser", "vechituri", "antichit", "битак", "антиквар", "толкучк"))
+                    schedule = [(6 if is_flea_tmp else 5, "")]
+                    is_collapsed_daily = True
             else:
                 schedule = []
             if not schedule:
@@ -4361,19 +4375,19 @@ def fetch_overpass_weekly_markets(
             if re.search(
                 r"\b(?:faxcopy|drogeri[ae]|dm|obchodn[íi]\s+d[ůu]m|oc\s+\w+|shopping|supermarket|"
                 r"lidl|kaufland|tesco|billa|albert|penny|biedronka|dino|żabka|zabka|carrefour|auchan|lewiatan|netto|vinamo|spar|cba|coop|pr[íi]ma|"
-                r"mercadona|eroski|consum|alcampo|hipercor|corte\s+ingl[eé]s|pingo\s+doce|continente|minipre[cç]o|intermarch[eé]|bonpreu|caprabo|conad|esselunga|eurospin|despar|tigros|iperal|bennet|crai|md\s+discount|konzum|plodine|tommy|studenac|mercator|tu[šs]|interspar|hofer|maxi|idea|roda|univerexport|bingo|voli|lakovi[ćc]|aroma|mega\s+image|profi|cora|selgros|fantastico|фантастико|t-market|т-маркет|linella|nr1|sheriff|шериф|fidesco)\b",
+                r"mercadona|eroski|consum|alcampo|hipercor|corte\s+ingl[eé]s|pingo\s+doce|continente|minipre[cç]o|intermarch[eé]|bonpreu|caprabo|conad|esselunga|eurospin|despar|tigros|iperal|bennet|crai|md\s+discount|konzum|plodine|tommy|studenac|mercator|tu[šs]|interspar|hofer|maxi|idea|roda|univerexport|bingo|voli|lakovi[ćc]|aroma|mega\s+image|profi|cora|selgros|fantastico|фантастико|t-market|т-маркет|linella|nr1|sheriff|шериф|fidesco|dedeman|hornbach|leroy\s+merlin|brico|jysk|pepco|kik|tedi|dm\b|rossmann|mall|plaza|hypermarket|supermarket|супермаркет|хипермаркет|търговски\s+център|торговый\s+центр)\b",
                 osm_chk_blob,
                 re.I,
             ):
                 continue
             if tags.get("shop") and not re.search(
-                r"(?:trh|tržnic|trznic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár|targ|bazar|rynek|giełd|gield|hala\s+targowa|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog|пијац|тржниц|бувљак|пазар|вашар|va[šs]ar|tepa|pia[țt]|t[âa]rg|talcioc|oser|битак|тържищ|рынок|ринок|базар|хали|obor)",
+                r"(?:trh|tržnic|trznic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár|targ|bazar|rynek|giełd|gield|hala\s+targowa|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog|пијац|тржниц|бувљак|пазар|вашар|va[šs]ar|tepa|pia[țţt]|t[âîa]rg|hal[aăe]|talcioc|oser|obor|iarmaroc|битак|тържищ|борса|пазар|хали|рынок|ринок|базар|пяц|ярмарк|толкучк)",
                 raw_name_chk,
                 re.I,
             ):
                 continue
             if is_collapsed_daily and raw_name_chk and not re.search(
-                r"(?:trh|tržnic|trznic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár|targ|rynek|giełd|gield|pchli|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog|пијац|тржниц|бувљак|пазар|вашар|va[šs]ar|tepa|pia[țt]|t[âa]rg|talcioc|oser|битак|тържищ|рынок|ринок|базар|хали|obor)",
+                r"(?:trh|tržnic|trznic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár|targ|rynek|giełd|gield|pchli|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog|пијац|тржниц|бувљак|пазар|вашар|va[šs]ar|tepa|pia[țţt]|t[âîa]rg|hal[aăe]|talcioc|oser|obor|iarmaroc|битак|тържищ|борса|пазар|хали|рынок|ринок|базар|пяц|ярмарк|толкучк)",
                 raw_name_chk,
                 re.I,
             ):
@@ -4451,7 +4465,7 @@ def fetch_overpass_weekly_markets(
                             "time": time_fmt,
                             "indoor": str(tags.get("indoor", "")).lower() == "yes",
                             "category": cat,
-                            "weekly": True,
+                            "weekly": (cat == "farmers"),
                             "preset_coords": (round(lat, 5), round(lng, 5)),
                             "description": "",
                             "source": "openstreetmap.org",
