@@ -596,6 +596,50 @@
         #3c4352 84%,
         #2b313d 100%);
     }
+    body[data-country="UA"]::before {
+      background: linear-gradient(180deg,
+        #0a2f6e 0%,
+        #0f3e8c 26%,
+        #174d99 44%,
+        #48543d 55%,
+        #725e18 72%,
+        #665012 88%,
+        #47360c 100%);
+    }
+
+    /* RTL-поддержка для арабского языка */
+    html[dir="rtl"] .mr-picker-trigger,
+    html[dir="rtl"] .mr-picker-item {
+      text-align: right;
+    }
+    html[dir="rtl"] .mr-picker-search {
+      padding: 0.5rem 2.15rem 0.5rem 2rem;
+    }
+    html[dir="rtl"] #countrySearchWrap > svg {
+      left: auto;
+      right: 0.75rem;
+    }
+    html[dir="rtl"] #countrySearchClear {
+      right: auto;
+      left: 0.625rem;
+    }
+    html[dir="rtl"] #langMenu {
+      left: 0.875rem;
+      right: 0.875rem;
+    }
+    @media (min-width: 640px) {
+      html[dir="rtl"] #langMenu {
+        left: 0.875rem;
+        right: auto;
+      }
+    }
+    html[dir="rtl"] #map {
+      direction: ltr;
+    }
+    html[dir="rtl"] .leaflet-popup-content {
+      direction: rtl;
+      text-align: right;
+    }
 
     /* Матовое стекло: фон страны мягко просвечивает сквозь шапку, панель и карточки */
     .mr-glass-header {
@@ -1298,6 +1342,7 @@
         countryLT: '🇱🇹 Литва',
         countryLV: '🇱🇻 Латвия',
         countryEE: '🇪🇪 Эстония',
+        countryUA: '🇺🇦 Украина',
         periodAll: 'Все даты',
         periodToday: 'Сегодня',
         periodWeekend: 'Эти выходные',
@@ -1430,6 +1475,7 @@
         countryLT: '🇱🇹 Литва',
         countryLV: '🇱🇻 Латвія',
         countryEE: '🇪🇪 Естонія',
+        countryUA: '🇺🇦 Україна',
         periodAll: 'Всі дати',
         periodToday: 'Сьогодні',
         periodWeekend: 'Ці вихідні',
@@ -1562,6 +1608,7 @@
         countryLT: '🇱🇹 Litauen',
         countryLV: '🇱🇻 Lettland',
         countryEE: '🇪🇪 Estland',
+        countryUA: '🇺🇦 Ukraine',
         periodAll: 'Alle Termine',
         periodToday: 'Heute',
         periodWeekend: 'Dieses WE',
@@ -1694,6 +1741,7 @@
         countryLT: '🇱🇹 Litouwen',
         countryLV: '🇱🇻 Letland',
         countryEE: '🇪🇪 Estland',
+        countryUA: '🇺🇦 Oekraïne',
         periodAll: 'Alle data',
         periodToday: 'Vandaag',
         periodWeekend: 'Dit weekend',
@@ -1826,6 +1874,7 @@
         countryLT: '🇱🇹 Lituanie',
         countryLV: '🇱🇻 Lettonie',
         countryEE: '🇪🇪 Estonie',
+        countryUA: '🇺🇦 Ukraine',
         periodAll: 'Toutes dates',
         periodToday: "Aujourd'hui",
         periodWeekend: 'Ce week-end',
@@ -1958,6 +2007,7 @@
         countryLT: '🇱🇹 Lithuania',
         countryLV: '🇱🇻 Latvia',
         countryEE: '🇪🇪 Estonia',
+        countryUA: '🇺🇦 Ukraine',
         periodAll: 'All dates',
         periodToday: 'Today',
         periodWeekend: 'This weekend',
@@ -2090,6 +2140,7 @@
         countryLT: '🇱🇹 Litva',
         countryLV: '🇱🇻 Lotyšsko',
         countryEE: '🇪🇪 Estonsko',
+        countryUA: '🇺🇦 Ukrajina',
         periodAll: 'Všechny termíny',
         periodToday: 'Dnes',
         periodWeekend: 'Tento víkend',
@@ -2222,6 +2273,7 @@
         countryLT: '🇱🇹 Litva',
         countryLV: '🇱🇻 Lotyšsko',
         countryEE: '🇪🇪 Estónsko',
+        countryUA: '🇺🇦 Ukrajina',
         periodAll: 'Všetky termíny',
         periodToday: 'Dnes',
         periodWeekend: 'Tento víkend',
@@ -2354,6 +2406,7 @@
         countryLT: '🇱🇹 Litwa',
         countryLV: '🇱🇻 Łotwa',
         countryEE: '🇪🇪 Estonia',
+        countryUA: '🇺🇦 Ukraina',
         periodAll: 'Wszystkie daty',
         periodToday: 'Dziś',
         periodWeekend: 'Ten weekend',
@@ -2486,6 +2539,7 @@
         countryLT: '🇱🇹 Lituania',
         countryLV: '🇱🇻 Letonia',
         countryEE: '🇪🇪 Estonia',
+        countryUA: '🇺🇦 Ucrania',
         periodAll: 'Todas las fechas',
         periodToday: 'Hoy',
         periodWeekend: 'Este fin de semana',
@@ -2618,6 +2672,7 @@
         countryLT: '🇱🇹 Lituânia',
         countryLV: '🇱🇻 Letónia',
         countryEE: '🇪🇪 Estónia',
+        countryUA: '🇺🇦 Ucrânia',
         periodAll: 'Todas as datas',
         periodToday: 'Hoje',
         periodWeekend: 'Este fim de semana',
@@ -2750,6 +2805,7 @@
         countryLT: '🇱🇹 Lituania',
         countryLV: '🇱🇻 Lettonia',
         countryEE: '🇪🇪 Estonia',
+        countryUA: '🇺🇦 Ucraina',
         periodAll: 'Tutte le date',
         periodToday: 'Oggi',
         periodWeekend: 'Questo weekend',
@@ -2882,6 +2938,7 @@
         countryLT: '🇱🇹 Litva',
         countryLV: '🇱🇻 Latvija',
         countryEE: '🇪🇪 Estonija',
+        countryUA: '🇺🇦 Ukrajina',
         periodAll: 'Vsi datumi',
         periodToday: 'Danes',
         periodWeekend: 'Ta vikend',
@@ -3014,6 +3071,7 @@
         countryLT: '🇱🇹 Litva',
         countryLV: '🇱🇻 Latvija',
         countryEE: '🇪🇪 Estonija',
+        countryUA: '🇺🇦 Ukrajina',
         periodAll: 'Svi datumi',
         periodToday: 'Danas',
         periodWeekend: 'Ovaj vikend',
@@ -3146,6 +3204,7 @@
         countryLT: '🇱🇹 Litvánia',
         countryLV: '🇱🇻 Lettország',
         countryEE: '🇪🇪 Észtország',
+        countryUA: '🇺🇦 Ukrajna',
         periodAll: 'Összes dátum',
         periodToday: 'Ma',
         periodWeekend: 'Hétvége',
@@ -3278,6 +3337,7 @@
         countryLT: '🇱🇹 Litvanija',
         countryLV: '🇱🇻 Letonija',
         countryEE: '🇪🇪 Estonija',
+        countryUA: '🇺🇦 Ukrajina',
         periodAll: 'Svi datumi',
         periodToday: 'Danas',
         periodWeekend: 'Ovaj vikend',
@@ -3410,6 +3470,7 @@
         countryLT: '🇱🇹 Lituania',
         countryLV: '🇱🇻 Letonia',
         countryEE: '🇪🇪 Estonia',
+        countryUA: '🇺🇦 Ucraina',
         periodAll: 'Toate datele',
         periodToday: 'Astăzi',
         periodWeekend: 'Acest weekend',
@@ -3542,6 +3603,7 @@
         countryLT: '🇱🇹 Литва',
         countryLV: '🇱🇻 Латвия',
         countryEE: '🇪🇪 Естония',
+        countryUA: '🇺🇦 Украйна',
         periodAll: 'Всички дати',
         periodToday: 'Днес',
         periodWeekend: 'Този уикенд',
@@ -3674,6 +3736,7 @@
         countryLT: '🇱🇹 Λιθουανία',
         countryLV: '🇱🇻 Λετονία',
         countryEE: '🇪🇪 Εσθονία',
+        countryUA: '🇺🇦 Ουκρανία',
         periodAll: 'Όλες οι ημερομηνίες',
         periodToday: 'Σήμερα',
         periodWeekend: 'Αυτό το Σ/Κ',
@@ -3731,6 +3794,139 @@
         searchCountryPlaceholder: 'Αναζήτηση χώρας...',
         countryNotFound: 'Η χώρα δεν βρέθηκε',
         weekdays: ['Κυρ', 'Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ']
+      },
+      ar: {
+        timeUnknown: 'يرجى التحقق من الوقت',
+        timeFrom: 'من',
+        subtitle: 'أسواق السلع المستعملة والمعارض',
+        addBtn: '+ إضافة',
+        shareBtn: 'مشاركة',
+        shareText: 'أكثر من مجرد أسواق أعياد: MarktRadar هو رادارك الشامل للأسواق وأسواق السلع المستعملة والفعاليات المحلية:',
+        toastCopied: 'تم نسخ الرابط',
+        updatedPrefix: 'آخر تحديث:',
+        loadingDb: 'جاري تحميل البيانات...',
+        sourcePrefix: 'المصدر:',
+        catAll: 'الكل',
+        catAllOpt: 'جميع الفئات',
+        catSelectLabel: 'الفئة',
+        catFlohmarkt: 'أسواق المستعمل',
+        catKids: 'أسواق الأطفال',
+        catFarmers: 'أسواق المزارعين',
+        catCraft: 'الحرف اليدوية',
+        catChristmas: 'أسواق الميلاد',
+        catFair: 'المعارض والمهرجانات',
+        catSaved: 'المحفوظات',
+        filterGroupRadius: 'نطاق البحث',
+        filterGroupCountry: 'الدولة',
+        filterGroupPeriod: 'الفترة',
+        filterGroupDays: 'الأيام والنوع',
+        cityPlaceholder: 'المدينة أو الرمز البريدي...',
+        findBtn: 'بحث',
+        locateTitle: 'موقعي الحالي',
+        centerLabel: 'المركز:',
+        radiusLabel: 'النطاق:',
+        kmUnit: 'كم',
+        allRegion: 'بلا حدود',
+        autoRadiusBadge: 'تلقائي',
+        toastAutoRadius: 'تم توسيع النطاق إلى «بلا حدود» للدولة المختارة',
+        filtersBtn: 'الفلاتر',
+        resetFiltersBtn: 'إعادة ضبط',
+        countryAll: '🌍 جميع الدول',
+        countryDE: '🇩🇪 ألمانيا',
+        countryNL: '🇳🇱 هولندا',
+        countryBE: '🇧🇪 بلجيكا',
+        countryLU: '🇱🇺 لوكسمبورغ',
+        countryCZ: '🇨🇿 التشيك',
+        countrySK: '🇸🇰 سلوفاكيا',
+        countryAT: '🇦🇹 النمسا',
+        countryCH: '🇨🇭 سويسرا',
+        countryFR: '🇫🇷 فرنسا',
+        countryPL: '🇵🇱 بولندا',
+        countryES: '🇪🇸 إسبانيا',
+        countryPT: '🇵🇹 البرتغال',
+        countryIT: '🇮🇹 إيطاليا',
+        countrySI: '🇸🇮 سلوفينيا',
+        countryHR: '🇭🇷 كرواتيا',
+        countryHU: '🇭🇺 المجر',
+        countryRS: '🇷🇸 صربيا',
+        countryBA: '🇧🇦 البوسنة والهرسك',
+        countryME: '🇲🇪 الجبل الأسود',
+        countryRO: '🇷🇴 رومانيا',
+        countryBG: '🇧🇬 بلغاريا',
+        countryMD: '🇲🇩 مولدوفا',
+        countryGR: '🇬🇷 اليونان',
+        countryAL: '🇦🇱 ألبانيا',
+        countryMK: '🇲🇰 مقدونيا الشمالية',
+        countryMT: '🇲🇹 مالطا',
+        countryCY: '🇨🇾 قبرص',
+        countryGB: '🇬🇧 المملكة المتحدة',
+        countryIE: '🇮🇪 أيرلندا',
+        countryDK: '🇩🇰 الدنمارك',
+        countrySE: '🇸🇪 السويد',
+        countryNO: '🇳🇴 النرويج',
+        countryFI: '🇫🇮 فنلندا',
+        countryIS: '🇮🇸 آيسلندا',
+        countryLT: '🇱🇹 ليتوانيا',
+        countryLV: '🇱🇻 لاتفيا',
+        countryEE: '🇪🇪 إستونيا',
+        countryUA: '🇺🇦 أوكرانيا',
+        periodAll: 'كل التواريخ',
+        periodToday: 'اليوم',
+        periodWeekend: 'نهاية الأسبوع',
+        period7d: '7 أيام',
+        period30d: '30 يوماً',
+        dateFrom: 'من',
+        dateTo: 'إلى',
+        showResults: 'عرض',
+        moreDates: 'تواريخ أخرى',
+        dayAll: 'كل الأيام',
+        daySat: 'السبت',
+        daySun: 'الأحد',
+        dayWeekday: 'أيام الأسبوع',
+        indoorBtn: 'مغطاة',
+        sortDist: '↕ المسافة',
+        sortDate: '↕ التاريخ',
+        viewList: 'القائمة',
+        viewMap: 'على الخريطة',
+        mapCount: 'على الخريطة: {n}',
+        emptyState: 'لم يتم العثور على فعاليات وفق الفلاتر المحددة',
+        expandRadiusHint: 'فعاليات قليلة بالجوار — هل تريد توسيع النطاق؟',
+        expandRadiusEmpty: 'جرب نطاقاً أوسع:',
+        showMoreBtn: 'عرض المزيد ({shown} من {total})',
+        badgeFlohmarkt: 'سوق مستعمل',
+        badgeKids: 'سوق أطفال',
+        badgeFarmers: 'سوق مزارعين',
+        badgeCraft: 'حرف يدوية',
+        badgeWeekly: 'أسبوعي',
+        badgeChristmas: 'سوق ميلاد',
+        badgeFair: 'معرض',
+        badgeIndoor: '🏠 مغطى',
+        cityXmasPrefix: 'أسواق الميلاد:',
+        spotsLabel: 'المواقع في المدينة:',
+        spotsMore: '+ {n} أخرى',
+        spotsCount: ['موقع', 'مواقع', 'مواقع'],
+        btnSave: '☆ حفظ',
+        btnSaved: '⭐ محفوظ',
+        btnRoute: '🧭 المسار',
+        myLocationName: 'موقعي الحالي',
+        cityNotFound: 'المدينة غير موجودة',
+        geoUnsupported: 'تحديد الموقع غير مدعوم',
+        geoError: 'تعذر تحديد الموقع عبر GPS',
+        modalTitle: 'إضافة فعالية خاصة',
+        modalName: 'الاسم *',
+        modalCat: 'الفئة',
+        modalCity: 'المدينة / الرمز البريدي *',
+        modalAddr: 'عنوان الموقع',
+        modalCancel: 'إلغاء',
+        modalSave: 'حفظ',
+        toastAdded: 'تمت إضافة الفعالية',
+        months: ['', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+        moreCountries: 'مزيد من الدول',
+        moreCategories: 'مزيد من الفئات',
+        collapseList: 'طي القائمة',
+        searchCountryPlaceholder: 'ابحث عن دولة...',
+        countryNotFound: 'الدولة غير موجودة',
+        weekdays: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
       }
     };
 
@@ -4411,7 +4607,33 @@
       { name: 'Haapsalu', aliases: ['haapsalu', 'хаапсалу', 'гаапсалу'], plz: '90503', lat: 58.9431, lng: 23.5414 },
       { name: 'Viljandi', aliases: ['viljandi', 'вильянди', 'вільянди'], plz: '71020', lat: 58.3639, lng: 25.5900 },
       { name: 'Rakvere', aliases: ['rakvere', 'раквере'], plz: '44307', lat: 59.3464, lng: 26.3558 },
-      { name: 'Võru', aliases: ['võru', 'voru', 'выру'], plz: '65609', lat: 57.8339, lng: 27.0194 }
+      { name: 'Võru', aliases: ['võru', 'voru', 'выру'], plz: '65609', lat: 57.8339, lng: 27.0194 },
+      { name: 'Київ', aliases: ['київ', 'киев', 'kyiv', 'kiev', 'kiew', 'كييف'], plz: '01001', lat: 50.4501, lng: 30.5234 },
+      { name: 'Львів', aliases: ['львів', 'львов', 'lviv', 'lemberg', 'لفيف'], plz: '79000', lat: 49.8397, lng: 24.0297 },
+      { name: 'Одеса', aliases: ['одеса', 'одесса', 'odesa', 'odessa', 'أوديسا'], plz: '65000', lat: 46.4825, lng: 30.7233 },
+      { name: 'Харків', aliases: ['харків', 'харьков', 'kharkiv', 'خاركيف'], plz: '61000', lat: 49.9935, lng: 36.2304 },
+      { name: 'Дніпро', aliases: ['дніпро', 'днепр', 'dnipro', 'دنيبرو'], plz: '49000', lat: 48.4647, lng: 35.0462 },
+      { name: 'Запоріжжя', aliases: ['запоріжжя', 'запорожье', 'zaporizhzhia'], plz: '69000', lat: 47.8388, lng: 35.1396 },
+      { name: 'Вінниця', aliases: ['вінниця', 'винница', 'vinnytsia'], plz: '21000', lat: 49.2331, lng: 28.4682 },
+      { name: 'Полтава', aliases: ['полтава', 'poltava'], plz: '36000', lat: 49.5883, lng: 34.5514 },
+      { name: 'Чернівці', aliases: ['чернівці', 'черновцы', 'chernivtsi'], plz: '58000', lat: 48.2921, lng: 25.9358 },
+      { name: 'Івано-Франківськ', aliases: ['івано-франківськ', 'ивано-франковск', 'ivano-frankivsk'], plz: '76000', lat: 48.9226, lng: 24.7111 },
+      { name: 'Ужгород', aliases: ['ужгород', 'uzhhorod'], plz: '88000', lat: 48.6208, lng: 22.2879 },
+      { name: 'Мукачево', aliases: ['мукачево', 'mukachevo'], plz: '89600', lat: 48.4414, lng: 22.7178 },
+      { name: 'Тернопіль', aliases: ['тернопіль', 'тернополь', 'ternopil'], plz: '46000', lat: 49.5535, lng: 25.5948 },
+      { name: 'Хмельницький', aliases: ['хмельницький', 'хмельницкий', 'khmelnytskyi'], plz: '29000', lat: 49.4230, lng: 26.9871 },
+      { name: 'Луцьк', aliases: ['луцьк', 'луцк', 'lutsk'], plz: '43000', lat: 50.7472, lng: 25.3254 },
+      { name: 'Рівне', aliases: ['рівне', 'ровно', 'rivne'], plz: '33000', lat: 50.6199, lng: 26.2516 },
+      { name: 'Житомир', aliases: ['житомир', 'zhytomyr'], plz: '10000', lat: 50.2547, lng: 28.6587 },
+      { name: 'Черкаси', aliases: ['черкаси', 'черкассы', 'cherkasy'], plz: '18000', lat: 49.4444, lng: 32.0598 },
+      { name: 'Чернігів', aliases: ['чернігів', 'чернигов', 'chernihiv'], plz: '14000', lat: 51.4982, lng: 31.2893 },
+      { name: 'Суми', aliases: ['суми', 'сумы', 'sumy'], plz: '40000', lat: 50.9077, lng: 34.7981 },
+      { name: 'Кропивницький', aliases: ['кропивницький', 'кропивницкий', 'kropyvnytskyi'], plz: '25000', lat: 48.5079, lng: 32.2623 },
+      { name: 'Миколаїв', aliases: ['миколаїв', 'николаев', 'mykolaiv'], plz: '54000', lat: 46.9750, lng: 31.9946 },
+      { name: 'Кривий Ріг', aliases: ['кривий ріг', 'кривой рог', 'kryvyi rih'], plz: '50000', lat: 47.9105, lng: 33.3918 },
+      { name: 'Кам\'янець-Подільський', aliases: ['кам\'янець-подільський', 'каменец-подольский', 'kamianets-podilskyi'], plz: '32300', lat: 48.6833, lng: 26.5833 },
+      { name: 'Ізмаїл', aliases: ['ізмаїл', 'измаил', 'izmail'], plz: '68600', lat: 45.3502, lng: 28.8364 },
+      { name: 'Косів', aliases: ['косів', 'косов', 'kosiv'], plz: '78600', lat: 48.3106, lng: 25.0956 }
     ];
 
     const STORAGE_KEY_SAVED = 'afisha_nrw_saved_v4';
@@ -4460,7 +4682,8 @@
       IS: 'Iceland',
       LT: 'Lithuania',
       LV: 'Latvia',
-      EE: 'Estonia'
+      EE: 'Estonia',
+      UA: 'Ukraine'
     };
 
     function detectDefaultLang() {
@@ -4486,6 +4709,7 @@
       if (nav.startsWith('ro') || nav.startsWith('mo')) return 'ro';
       if (nav.startsWith('bg')) return 'bg';
       if (nav.startsWith('el')) return 'el';
+      if (nav.startsWith('ar')) return 'ar';
       if (nav.startsWith('en')) return 'en';
       return 'ru';
     }
@@ -4556,7 +4780,7 @@
         else if (abs === 2) word = forms[1];
         else if (abs === 3 || abs === 4) word = forms[2];
         else word = forms[3];
-      } else if (state.lang === 'de' || state.lang === 'nl' || state.lang === 'fr' || state.lang === 'en' || state.lang === 'it' || state.lang === 'es' || state.lang === 'pt' || state.lang === 'ro' || state.lang === 'bg' || state.lang === 'el') {
+      } else if (state.lang === 'de' || state.lang === 'nl' || state.lang === 'fr' || state.lang === 'en' || state.lang === 'it' || state.lang === 'es' || state.lang === 'pt' || state.lang === 'ro' || state.lang === 'bg' || state.lang === 'el' || state.lang === 'ar') {
         word = Math.abs(Number(n)) === 1 ? forms[0] : forms[1];
       } else if (state.lang === 'cs' || state.lang === 'sk') {
         const num = Math.abs(Number(n));
@@ -4712,6 +4936,7 @@
       else if (state.lang === 'ro' && ev.title_ro) raw = ev.title_ro;
       else if (state.lang === 'bg' && ev.title_bg) raw = ev.title_bg;
       else if (state.lang === 'el' && ev.title_el) raw = ev.title_el;
+      else if (state.lang === 'ar' && ev.title_ar) raw = ev.title_ar;
       else if (state.lang === 'en' && ev.title_en) raw = ev.title_en;
       else raw = ev.title || '';
       return raw.replace(/(?<!\bStr)(?<!\bNr)\.$/, '').trim();
@@ -4737,7 +4962,8 @@
         sr: 'Buvljak, vintage i polovne stvari iz druge ruke',
         ro: 'Talcioc, obiecte vintage și lucruri la mâna a doua',
         bg: 'Битак, винтидж и стоки втора употреба',
-        el: 'Υπαίθριο παζάρι, αντίκες, vintage και μεταχειρισμένα είδη'
+        el: 'Υπαίθριο παζάρι, αντίκες, vintage και μεταχειρισμένα είδη',
+        ar: 'سوق سلع مستعملة وقطع فينتاج ومقتنيات'
       },
       floh_car: {
         ru: 'Автомобильная барахолка и торговля с багажников',
@@ -4758,7 +4984,8 @@
         sr: 'Auto-buvljak i prodaja iz gepeka',
         ro: 'Talcioc auto și vânzare din portbagaj',
         bg: 'Автобитак и продажба от багажници',
-        el: 'Παζάρι αυτοκινήτων και πώληση από πορτ-μπαγκάζ'
+        el: 'Παζάρι αυτοκινήτων και πώληση από πορτ-μπαγκάζ',
+        ar: 'سوق مستعمل للسيارات وبيع من صناديق السيارات'
       },
       floh_food: {
         ru: 'Фермерский и гастрономический маркет',
@@ -4779,7 +5006,8 @@
         sr: 'Pijaca domaćih proizvoda i gastronomski bazar',
         ro: 'Piață de producători și târg gastronomic cu bunătăți locale',
         bg: 'Фермерски и гастрономически пазар с местни вкусотии',
-        el: 'Λαϊκή και γαστρονομική αγορά με τοπικά προϊόντα'
+        el: 'Λαϊκή και γαστρονομική αγορά με τοπικά προϊόντα',
+        ar: 'سوق مزارعين وأطعمة محلية ومأكولات شارع'
       },
       floh_collector: {
         ru: 'Ярмарка коллекционеров, редкие вещи и винтаж',
@@ -4800,7 +5028,8 @@
         sr: 'Sajam kolekcionara, retkosti i starina',
         ro: 'Târg de colecționari, rarități și antichități',
         bg: 'Пазар за колекционери, рядкости и антики',
-        el: 'Έκθεση συλλεκτών, σπάνια αντικείμενα και αντίκες'
+        el: 'Έκθεση συλλεκτών, σπάνια αντικείμενα και αντίκες',
+        ar: 'معرض هواة الجمع والعملات والتحف النادرة'
       },
       xmas_city: {
         ru: 'Несколько рождественских площадок в одном городе — удобно обойти за одну прогулку',
@@ -4821,7 +5050,8 @@
         sr: 'Više prazničnih bazara u jednom gradu — lako obići u jednoj šetnji',
         ro: 'Mai multe târguri de Crăciun în același oraș — ușor de vizitat într-o singură plimbare',
         bg: 'Няколко коледни базара в един град — удобно за една разходка',
-        el: 'Πολλές χριστουγεννιάτικες αγορές στην ίδια πόλη — ιδανικές για μία βόλτα'
+        el: 'Πολλές χριστουγεννιάτικες αγορές στην ίδια πόλη — ιδανικές για μία βόλτα',
+        ar: 'عدة أسواق ميلاد في مدينة واحدة — يسهل استكشافها في نزهة واحدة'
       },
       xmas: {
         ru: 'Рождественская ярмарка, глинтвейн и праздничные сувениры',
@@ -4842,7 +5072,8 @@
         sr: 'Zimski i novogodišnji bazar, kuvano vino i praznični suveniri',
         ro: 'Târg de Crăciun, vin fiert și cadouri festive',
         bg: 'Коледен базар, греяно вино и празнични подаръци',
-        el: 'Χριστουγεννιάτικη αγορά, ζεστό κρασί και γιορτινά δώρα'
+        el: 'Χριστουγεννιάτικη αγορά, ζεστό κρασί και γιορτινά δώρα',
+        ar: 'سوق عيد الميلاد مع أكشاك احتفالية ومشروبات دافئة وهدايا'
       },
       xmas_cave: {
         ru: 'Подземная рождественская ярмарка в пещерах или погребах',
@@ -4863,7 +5094,8 @@
         sr: 'Podzemni praznični bazar u pećinama ili starim podrumima',
         ro: 'Târg de Crăciun subteran în peșteri sau pivnițe istorice',
         bg: 'Подземен коледен базар в пещери или исторически изби',
-        el: 'Υπόγεια χριστουγεννιάτικη αγορά σε σπήλαια ή ιστορικές κρύπτες'
+        el: 'Υπόγεια χριστουγεννιάτικη αγορά σε σπήλαια ή ιστορικές κρύπτες',
+        ar: 'سوق ميلاد تحت الأرض في كهوف أو أقبية تاريخية'
       },
       xmas_medieval: {
         ru: 'Средневековая рождественская ярмарка, ремёсла и угощения',
@@ -4884,7 +5116,8 @@
         sr: 'Srednjovekovni praznični bazar, stari zanati i specijaliteti',
         ro: 'Târg medieval de Crăciun, meșteșuguri vechi și bunătăți',
         bg: 'Средновековен коледен базар, стари занаяти и лакомства',
-        el: 'Μεσαιωνική χριστουγεννιάτικη αγορά, παλιά επαγγέλματα και λιχουδιές'
+        el: 'Μεσαιωνική χριστουγεννιάτικη αγορά, παλιά επαγγέλματα και λιχουδιές',
+        ar: 'سوق ميلاد تاريخي من العصور الوسطى مع حرف تقليدية ومأكولات'
       },
       xmas_castle: {
         ru: 'Рождественская ярмарка у замка или старинной усадьбы',
@@ -4905,7 +5138,8 @@
         sr: 'Praznični bazar kod tvrđave, dvorca ili istorijskog imanja',
         ro: 'Târg de Crăciun la castel, cetate sau domeniu istoric',
         bg: 'Коледен базар край замък, крепост или историческо имение',
-        el: 'Χριστουγεννιάτικη αγορά σε κάστρο, μονή ή ιστορικό κτήμα'
+        el: 'Χριστουγεννιάτικη αγορά σε κάστρο, μονή ή ιστορικό κτήμα',
+        ar: 'سوق ميلاد في قلعة أو دير أو قصر تاريخي'
       },
       xmas_forest: {
         ru: 'Лесная рождественская ярмарка с огоньками и глинтвейном',
@@ -4926,7 +5160,8 @@
         sr: 'Šumski zimski bazar sa lampicama i kuvanim vinom',
         ro: 'Târg de Crăciun în pădure, cu luminițe și vin fiert',
         bg: 'Горски коледен базар със светлинки и греяно вино',
-        el: 'Χριστουγεννιάτικη αγορά στο δάσος με φωτάκια και ζεστό κρασί'
+        el: 'Χριστουγεννιάτικη αγορά στο δάσος με φωτάκια και ζεστό κρασί',
+        ar: 'سوق ميلاد في الغابة مع أضواء احتفالية وأجواء شتوية'
       },
       xmas_craft: {
         ru: 'Рождественский маркет ремесленников, ручной работы и подарков',
@@ -4947,7 +5182,8 @@
         sr: 'Praznični bazar zanatlija, rukotvorina i poklona',
         ro: 'Târg de Crăciun cu meșteșugari, creații handmade și cadouri',
         bg: 'Коледен занаятчийски базар с ръчни изделия и подаръци',
-        el: 'Χριστουγεννιάτικη αγορά χειροτεχνίας, δημιουργών και δώρων'
+        el: 'Χριστουγεννιάτικη αγορά χειροτεχνίας, δημιουργών και δώρων',
+        ar: 'سوق ميلاد للحرفيين والمشغولات اليدوية والهدايا'
       },
       xmas_winter: {
         ru: 'Зимний городок, праздничная иллюминация и сезонные угощения',
@@ -4968,7 +5204,8 @@
         sr: 'Zimsko selo, praznična rasveta i sezonske poslastice',
         ro: 'Orășel de iarnă, luminițe festive și delicii de sezon',
         bg: 'Зимно градче, празнична украса и сезонни вкусотии',
-        el: 'Χριστουγεννιάτικο χωριό, εορταστικός φωτισμός και εποχικές γεύσεις'
+        el: 'Χριστουγεννιάτικο χωριό, εορταστικός φωτισμός και εποχικές γεύσεις',
+        ar: 'قرية شتوية وإضاءة احتفالية ومأكولات موسمية'
       },
       xmas_music: {
         ru: 'Рождественский музыкальный вечер, песни и глинтвейн',
@@ -4989,7 +5226,8 @@
         sr: 'Praznično muzičko veče, koncerti i kuvano vino',
         ro: 'Seară muzicală de Crăciun, colinde și vin fiert',
         bg: 'Коледна музикална вечер, концерти и греяно вино',
-        el: 'Χριστουγεννιάτικη μουσική βραδιά, κάλαντα και ζεστό κρασί'
+        el: 'Χριστουγεννιάτικη μουσική βραδιά, κάλαντα και ζεστό κρασί',
+        ar: 'أمسية موسيقية احتفالية وأجواء شتوية دافئة'
       },
       fair: {
         ru: 'Городская ярмарка, аттракционы и праздничная торговля',
@@ -5010,7 +5248,8 @@
         sr: 'Gradski vašar, tradicionalne tezge i svečana atmosfera',
         ro: 'Târg tradițional, standuri locale și atmosferă de sărbătoare',
         bg: 'Градски панаир, традиционни щандове и празнична атмосфера',
-        el: 'Τοπικό πανηγύρι, υπαίθριοι πάγκοι και γιορτινή ατμόσφαιρα'
+        el: 'Τοπικό πανηγύρι, υπαίθριοι πάγκοι και γιορτινή ατμόσφαιρα',
+        ar: 'معرض مدينة وأكشاك تقليدية وأجواء احتفالية'
       },
       fair_craft: {
         ru: 'Ярмарка мастеров, искусства и авторских изделий',
@@ -5031,7 +5270,8 @@
         sr: 'Sajam rukotvorina, umetnosti i autorskih proizvoda',
         ro: 'Târg de meșteșuguri, artă și produse de autor',
         bg: 'Базар на занаяти, изкуство и авторски изделия',
-        el: 'Αγορά τεχνιτών, τέχνης και χειροποίητων δημιουργιών'
+        el: 'Αγορά τεχνιτών, τέχνης και χειροποίητων δημιουργιών',
+        ar: 'معرض للفنون والحرف اليدوية والمصممين المستقلين'
       },
       fair_food: {
         ru: 'Гастрономическая ярмарка, уличная еда и локальные продукты',
@@ -5052,7 +5292,8 @@
         sr: 'Gastronomski festival, ulična hrana i domaći specijaliteti',
         ro: 'Festival gastronomic, street food și specialități regionale',
         bg: 'Гастрономически фестивал, улична храна и местни специалитети',
-        el: 'Γαστρονομικό φεστιβάλ, street food και τοπικές σπεσιαλιτέ'
+        el: 'Γαστρονομικό φεστιβάλ, street food και τοπικές σπεσιαλιτέ',
+        ar: 'مهرجان طعام ومأكولات شارع ومنتجات إقليمية'
       },
       fair_kram: {
         ru: 'Традиционная торговая ярмарка с уличными рядами',
@@ -5073,7 +5314,8 @@
         sr: 'Tradicionalni ulični vašar sa raznovrsnim tezgama',
         ro: 'Târg tradițional în aer liber cu standuri variate',
         bg: 'Традиционен открит панаир с разнообразни сергии',
-        el: 'Παραδοσιακό υπαίθριο πανηγύρι με ποικιλία πάγκων'
+        el: 'Παραδοσιακό υπαίθριο πανηγύρι με ποικιλία πάγκων',
+        ar: 'سوق شارع تقليدي في الهواء الطلق بأكشاك متنوعة'
       },
       carnival: {
         ru: 'Карнавальное шествие, костюмы и уличный праздник',
@@ -5094,7 +5336,8 @@
         sr: 'Karnevalska povorka, maske i ulična fešta',
         ro: 'Paradă de carnaval, măști și sărbătoare stradală',
         bg: 'Карнавално шествие, маски и уличен празник',
-        el: 'Καρναβαλική παρέλαση, μεταμφιέσεις και γιορτή δρόμου'
+        el: 'Καρναβαλική παρέλαση, μεταμφιέσεις και γιορτή δρόμου',
+        ar: 'موكب كرنفالي وأزياء تنكرية واحتفال في الشارع'
       },
       women: {
         ru: 'Женский маркет одежды, обуви и аксессуаров',
@@ -5115,7 +5358,8 @@
         sr: 'Ženski bazar odeće, obuće i modnih dodataka',
         ro: 'Târg de modă pentru femei: haine, încălțăminte și accesorii',
         bg: 'Дамски базар за дрехи, обувки и аксесоари',
-        el: 'Γυναικείο παζάρι ρούχων, παπουτσιών και αξεσουάρ'
+        el: 'Γυναικείο παζάρι ρούχων, παπουτσιών και αξεσουάρ',
+        ar: 'سوق أزياء نسائية للملابس والأحذية والإكسسوارات'
       },
       kids: {
         ru: 'Детский базар одежды, игрушек и колясок',
@@ -5136,7 +5380,8 @@
         sr: 'Dečji bazar odeće, igračaka i opreme za decu',
         ro: 'Târg pentru copii și bebeluși: haine, jucării și accesorii',
         bg: 'Детски базар за дрехи, играчки и детски стоки',
-        el: 'Παιδικό παζάρι ρούχων, παιχνιδιών και βρεφικών ειδών'
+        el: 'Παιδικό παζάρι ρούχων, παιχνιδιών και βρεφικών ειδών',
+        ar: 'سوق أطفال ورضع للملابس والألعاب والعربات'
       },
       model: {
         ru: 'Ярмарка моделей железных дорог и коллекционных игрушек',
@@ -5157,7 +5402,8 @@
         sr: 'Sajam modela železnica i kolekcionarskih igračaka',
         ro: 'Târg de machete feroviare și jucării de colecție',
         bg: 'Борса за жп модели и колекционерски играчки',
-        el: 'Έκθεση μοντελισμού τρένων και συλλεκτικών παιχνιδιών'
+        el: 'Έκθεση μοντελισμού τρένων και συλλεκτικών παιχνιδιών',
+        ar: 'معرض نماذج القطارات والألعاب القابلة للجمع'
       },
       vinyl: {
         ru: 'Ярмарка виниловых пластинок, комиксов и медиа',
@@ -5178,7 +5424,8 @@
         sr: 'Berza gramofonskih ploča, stripova i muzičkih izdanja',
         ro: 'Târg de discuri de vinil, benzi desenate și muzică',
         bg: 'Базар за грамофонни плочи, комикси и музикални издания',
-        el: 'Παζάρι δίσκων βινυλίου, κόμικς και μουσικών συλλογών'
+        el: 'Παζάρι δίσκων βινυλίου, κόμικς και μουσικών συλλογών',
+        ar: 'معرض أسطوانات الفينيل والقصص المصورة والموسيقى'
       },
       books: {
         ru: 'Книжная ярмарка и букинистический рынок',
@@ -5199,7 +5446,8 @@
         sr: 'Sajam polovnih i antikvarnih knjiga',
         ro: 'Târg de carte veche și anticariat',
         bg: 'Пазар на употребявани и антикварни книги',
-        el: 'Παζάρι μεταχειρισμένων και παλιών βιβλίων'
+        el: 'Παζάρι μεταχειρισμένων και παλιών βιβλίων',
+        ar: 'سوق كتب مستعملة وطبعات قديمة ونادرة'
       },
       design: {
         ru: 'Маркет дизайна, хендмейда и авторских изделий',
@@ -5220,7 +5468,8 @@
         sr: 'Bazar dizajna, rukotvorina i nezavisnih autora',
         ro: 'Târg de design, handmade și creatori independenți',
         bg: 'Базар за дизайн, ръчна изработка и независими автори',
-        el: 'Αγορά design, χειροποίητων ειδών και ανεξάρτητων δημιουργών'
+        el: 'Αγορά design, χειροποίητων ειδών και ανεξάρτητων δημιουργών',
+        ar: 'سوق تصميم ومشغولات يدوية وإبداعات مستقلة'
       },
       night: {
         ru: 'Вечерний блошиный рынок с музыкой и стритфудом',
@@ -5241,7 +5490,8 @@
         sr: 'Večernji buvljak uz muziku i uličnu hranu',
         ro: 'Talcioc de seară cu muzică și street food',
         bg: 'Вечерен битак с музика и улична храна',
-        el: 'Βραδινό παζάρι με μουσική και street food'
+        el: 'Βραδινό παζάρι με μουσική και street food',
+        ar: 'سوق ليلي للسلع المستعملة مع موسيقى ومأكولات شارع'
       },
       antik: {
         ru: 'Ярмарка антиквариата, винтажа и редких вещей',
@@ -5262,7 +5512,8 @@
         sr: 'Sajam antikviteta, starina, vintagea i kolekcionarstva',
         ro: 'Târg de antichități, vechituri, vintage și colecții',
         bg: 'Антикварен базар, старини, винтидж и колекционерство',
-        el: 'Αγορά αντικών, παλαιοπωλείων, vintage και συλλεκτικών'
+        el: 'Αγορά αντικών, παλαιοπωλείων, vintage και συλλεκτικών',
+        ar: 'سوق تحف وأنتيكات وقطع فينتاج ومقتنيات نادرة'
       },
       farmers: {
         ru: 'Фермерский и региональный рынок: свежие продукты от местных хозяйств',
@@ -5283,7 +5534,8 @@
         sr: 'Seljačka i regionalna pijaca: sveži proizvodi domaćih gazdinstava',
         ro: 'Piață de producători: produse proaspete direct de la fermieri locali',
         bg: 'Фермерски пазар: пресни продукти директно от местни производители',
-        el: 'Αγορά παραγωγών: φρέσκα προϊόντα απευθείας από τοπικές φάρμες'
+        el: 'Αγορά παραγωγών: φρέσκα προϊόντα απευθείας από τοπικές φάρμες',
+        ar: 'سوق مزارعين ومنتجات طازجة مباشرة من المزارع المحلية'
       },
       farmers_weekly: {
         ru: 'Еженедельный городской рынок: свежие овощи, фрукты, сыр, хлеб и локальные продукты',
@@ -5304,7 +5556,8 @@
         sr: 'Nedeljna gradska pijaca: sveže voće, povrće, sir, hleb i domaći proizvodi',
         ro: 'Piață agroalimentară săptămânală: fructe, legume proaspete, brânzeturi, pâine și produse locale',
         bg: 'Седмичен градски пазар: пресни плодове, зеленчуци, сирене, хляб и местни продукти',
-        el: 'Εβδομαδιαία λαϊκή αγορά: φρέσκα φρούτα, λαχανικά, τυριά, ψωμί και τοπικά προϊόντα'
+        el: 'Εβδομαδιαία λαϊκή αγορά: φρέσκα φρούτα, λαχανικά, τυριά, ψωμί και τοπικά προϊόντα',
+        ar: 'سوق أسبوعي للمدينة: خضار وفواكه طازجة وأجبان وخبز ومنتجات محلية'
       },
       craft: {
         ru: 'Ярмарка ремесленников, хендмейда и авторских изделий',
@@ -5325,7 +5578,8 @@
         sr: 'Bazar rukotvorina, starih zanata i autorskih radova',
         ro: 'Târg de meșteșuguri, artizanat și obiecte lucrate manual',
         bg: 'Занаятчийски базар с ръчно изработени и авторски изделия',
-        el: 'Αγορά χειροτεχνίας και παραδοσιακών δημιουργιών'
+        el: 'Αγορά χειροτεχνίας και παραδοσιακών δημιουργιών',
+        ar: 'سوق حرفيين ومشغولات يدوية وإبداعات محلية'
       },
       craft_pottery: {
         ru: 'Ярмарка керамики, гончарного искусства и ручной работы',
@@ -5346,7 +5600,8 @@
         sr: 'Sajam keramike, grnčarstva i umetničkih rukotvorina',
         ro: 'Târg de ceramică, olărit și meșteșuguri artistice',
         bg: 'Базар на керамика, грънчарство и художествени занаяти',
-        el: 'Αγορά κεραμικής, αγγειοπλαστικής και καλλιτεχνικής χειροτεχνίας'
+        el: 'Αγορά κεραμικής, αγγειοπλαστικής και καλλιτεχνικής χειροτεχνίας',
+        ar: 'سوق خزف وفخار وحرف يدوية فنية'
       }
     };
 
@@ -5369,7 +5624,8 @@
       sr: { indoor: 'natkriveno', free: 'besplatan ulaz', org: 'org.: ' },
       ro: { indoor: 'acoperit', free: 'intrare liberă', org: 'org.: ' },
       bg: { indoor: 'на закрито', free: 'вход свободен', org: 'орг.: ' },
-      el: { indoor: 'στεγασμένο', free: 'δωρεάν είσοδος', org: 'διοργ.: ' }
+      el: { indoor: 'στεγασμένο', free: 'δωρεάν είσοδος', org: 'διοργ.: ' },
+      ar: { indoor: 'مغطى', free: 'دخول مجاني', org: 'المنظم: ' }
     };
 
     function getFallbackDescription(ev) {
@@ -5413,6 +5669,7 @@
       else if (state.lang === 'ro' && ev.description_ro) rawDesc = ev.description_ro;
       else if (state.lang === 'bg' && ev.description_bg) rawDesc = ev.description_bg;
       else if (state.lang === 'el' && ev.description_el) rawDesc = ev.description_el;
+      else if (state.lang === 'ar' && ev.description_ar) rawDesc = ev.description_ar;
       else rawDesc = ev.description || '';
 
       rawDesc = rawDesc
@@ -5475,7 +5732,7 @@
     }
 
     function parseLocationParts(ev) {
-      const COUNTRY_FLAGS = { DE: '🇩🇪', NL: '🇳🇱', BE: '🇧🇪', LU: '🇱🇺', CZ: '🇨🇿', SK: '🇸🇰', AT: '🇦🇹', CH: '🇨🇭', FR: '🇫🇷', PL: '🇵🇱', ES: '🇪🇸', PT: '🇵🇹', IT: '🇮🇹', SI: '🇸🇮', HR: '🇭🇷', HU: '🇭🇺', RS: '🇷🇸', BA: '🇧🇦', ME: '🇲🇪', RO: '🇷🇴', BG: '🇧🇬', MD: '🇲🇩', GR: '🇬🇷', AL: '🇦🇱', MK: '🇲🇰', MT: '🇲🇹', CY: '🇨🇾', GB: '🇬🇧', IE: '🇮🇪', DK: '🇩🇰', SE: '🇸🇪', NO: '🇳🇴', FI: '🇫🇮', IS: '🇮🇸', LT: '🇱🇹', LV: '🇱🇻', EE: '🇪🇪' };
+      const COUNTRY_FLAGS = { DE: '🇩🇪', NL: '🇳🇱', BE: '🇧🇪', LU: '🇱🇺', CZ: '🇨🇿', SK: '🇸🇰', AT: '🇦🇹', CH: '🇨🇭', FR: '🇫🇷', PL: '🇵🇱', ES: '🇪🇸', PT: '🇵🇹', IT: '🇮🇹', SI: '🇸🇮', HR: '🇭🇷', HU: '🇭🇺', RS: '🇷🇸', BA: '🇧🇦', ME: '🇲🇪', RO: '🇷🇴', BG: '🇧🇬', MD: '🇲🇩', GR: '🇬🇷', AL: '🇦🇱', MK: '🇲🇰', MT: '🇲🇹', CY: '🇨🇾', GB: '🇬🇧', IE: '🇮🇪', DK: '🇩🇰', SE: '🇸🇪', NO: '🇳🇴', FI: '🇫🇮', IS: '🇮🇸', LT: '🇱🇹', LV: '🇱🇻', EE: '🇪🇪', UA: '🇺🇦' };
       const flag = COUNTRY_FLAGS[(ev.country || 'DE').toUpperCase()] || '🇩🇪';
       const city = (ev.city || '').trim();
       let venue = (ev.venue || '').trim();
@@ -5814,7 +6071,7 @@
     }
 
     function normalizeMatchTitle(str) {
-      return String(str || '').toLowerCase().replace(/[^a-z0-9äöüßà-ÿа-яёіїє]+/gi, '').slice(0, 26);
+      return String(str || '').toLowerCase().replace(/[^a-z0-9äöüßà-ÿа-яёіїє\u0600-\u06ff]+/gi, '').slice(0, 26);
     }
 
     function saveSavedIds() {
@@ -6218,37 +6475,38 @@
     const PICKER_GRID_LIMIT = 6;
     const PRIORITY_COUNTRY_CODES = ['DE', 'NL', 'BE', 'LU', 'CZ', 'SK'];
     const EXTRA_COUNTRY_NAMES = {
-      PL: { ru: 'Польша', ua: 'Польща', de: 'Polen', nl: 'Polen', fr: 'Pologne', en: 'Poland', cs: 'Polsko', sk: 'Poľsko', pl: 'Polska', es: 'Polonia', pt: 'Polónia', it: 'Polonia', sl: 'Poljska', hr: 'Poljska', hu: 'Lengyelország', sr: 'Poljska', ro: 'Polonia', bg: 'Полша', el: 'Πολωνία' },
-      AT: { ru: 'Австрия', ua: 'Австрія', de: 'Österreich', nl: 'Oostenrijk', fr: 'Autriche', en: 'Austria', cs: 'Rakousko', sk: 'Rakúsko', pl: 'Austria', es: 'Austria', pt: 'Áustria', it: 'Austria', sl: 'Avstrija', hr: 'Austrija', hu: 'Ausztria', sr: 'Austrija', ro: 'Austria', bg: 'Австрия', el: 'Αυστρία' },
-      FR: { ru: 'Франция', ua: 'Франція', de: 'Frankreich', nl: 'Frankrijk', fr: 'France', en: 'France', cs: 'Francie', sk: 'Francúzsko', pl: 'Francja', es: 'Francia', pt: 'França', it: 'Francia', sl: 'Francija', hr: 'Francuska', hu: 'Franciaország', sr: 'Francuska', ro: 'Franța', bg: 'Франция', el: 'Γαλλία' },
-      CH: { ru: 'Швейцария', ua: 'Швейцарія', de: 'Schweiz', nl: 'Zwitserland', fr: 'Suisse', en: 'Switzerland', cs: 'Švýcarsko', sk: 'Švajčiarsko', pl: 'Szwajcaria', es: 'Suiza', pt: 'Suíça', it: 'Svizzera', sl: 'Švica', hr: 'Švicarska', hu: 'Svájc', sr: 'Švajcarska', ro: 'Elveția', bg: 'Швейцария', el: 'Ελβετία' },
-      ES: { ru: 'Испания', ua: 'Іспанія', de: 'Spanien', nl: 'Spanje', fr: 'Espagne', en: 'Spain', cs: 'Španělsko', sk: 'Španielsko', pl: 'Hiszpania', es: 'España', pt: 'Espanha', it: 'Spagna', sl: 'Španija', hr: 'Španjolska', hu: 'Spanyolország', sr: 'Španija', ro: 'Spania', bg: 'Испания', el: 'Ισπανία' },
-      PT: { ru: 'Португалия', ua: 'Португалія', de: 'Portugal', nl: 'Portugal', fr: 'Portugal', en: 'Portugal', cs: 'Portugalsko', sk: 'Portugalsko', pl: 'Portugalia', es: 'Portugal', pt: 'Portugal', it: 'Portogallo', sl: 'Portugalska', hr: 'Portugal', hu: 'Portugália', sr: 'Portugal', ro: 'Portugalia', bg: 'Португалия', el: 'Πορτογαλία' },
-      DK: { ru: 'Дания', ua: 'Данія', de: 'Dänemark', nl: 'Denemarken', fr: 'Danemark', en: 'Denmark', cs: 'Dánsko', sk: 'Dánsko', pl: 'Dania', es: 'Dinamarca', pt: 'Dinamarca', it: 'Danimarca', sl: 'Danska', hr: 'Danska', hu: 'Dánia', sr: 'Danska', ro: 'Danemarca', bg: 'Дания', el: 'Δανία' },
-      IT: { ru: 'Италия', ua: 'Італія', de: 'Italien', nl: 'Italië', fr: 'Italie', en: 'Italy', cs: 'Itálie', sk: 'Taliansko', pl: 'Włochy', es: 'Italia', pt: 'Itália', it: 'Italia', sl: 'Italija', hr: 'Italija', hu: 'Olaszország', sr: 'Italija', ro: 'Italia', bg: 'Италия', el: 'Ιταλία' },
-      HU: { ru: 'Венгрия', ua: 'Угорщина', de: 'Ungarn', nl: 'Hongarije', fr: 'Hongrie', en: 'Hungary', cs: 'Maďarsko', sk: 'Maďarsko', pl: 'Węgry', es: 'Hungría', pt: 'Hungria', it: 'Ungheria', sl: 'Madžarska', hr: 'Mađarska', hu: 'Magyarország', sr: 'Mađarska', ro: 'Ungaria', bg: 'Унгария', el: 'Ουγγαρία' },
-      SI: { ru: 'Словения', ua: 'Словенія', de: 'Slowenien', nl: 'Slovenië', fr: 'Slovénie', en: 'Slovenia', cs: 'Slovinsko', sk: 'Slovinsko', pl: 'Słowenia', es: 'Eslovenia', pt: 'Eslovénia', it: 'Slovenia', sl: 'Slovenija', hr: 'Slovenija', hu: 'Szlovénia', sr: 'Slovenija', ro: 'Slovenia', bg: 'Словения', el: 'Σλοβενία' },
-      HR: { ru: 'Хорватия', ua: 'Хорватія', de: 'Kroatien', nl: 'Kroatië', fr: 'Croatie', en: 'Croatia', cs: 'Chorvatsko', sk: 'Chorvátsko', pl: 'Chorwacja', es: 'Croacia', pt: 'Croácia', it: 'Croazia', sl: 'Hrvaška', hr: 'Hrvatska', hu: 'Horvátország', sr: 'Hrvatska', ro: 'Croația', bg: 'Хърватия', el: 'Κροατία' },
-      RS: { ru: 'Сербия', ua: 'Сербія', de: 'Serbien', nl: 'Servië', fr: 'Serbie', en: 'Serbia', cs: 'Srbsko', sk: 'Srbsko', pl: 'Serbia', es: 'Serbia', pt: 'Sérvia', it: 'Serbia', sl: 'Srbija', hr: 'Srbija', hu: 'Szerbia', sr: 'Srbija', ro: 'Serbia', bg: 'Сърбия', el: 'Σερβία' },
-      BA: { ru: 'Босния и Герцеговина', ua: 'Боснія і Герцеговина', de: 'Bosnien und Herzegowina', nl: 'Bosnië en Herzegovina', fr: 'Bosnie-Herzégovine', en: 'Bosnia and Herzegovina', cs: 'Bosna a Hercegovina', sk: 'Bosna a Hercegovina', pl: 'Bośnia i Hercegowina', es: 'Bosnia y Herzegovina', pt: 'Bósnia e Herzegovina', it: 'Bosnia ed Erzegovina', sl: 'Bosna in Hercegovina', hr: 'Bosna i Hercegovina', hu: 'Bosznia-Hercegovina', sr: 'Bosna i Hercegovina', ro: 'Bosnia și Herțegovina', bg: 'Босна и Херцеговина', el: 'Βοσνία και Ερζεγοβίνη' },
-      ME: { ru: 'Черногория', ua: 'Чорногорія', de: 'Montenegro', nl: 'Montenegro', fr: 'Monténégro', en: 'Montenegro', cs: 'Černá Hora', sk: 'Čierna Hora', pl: 'Czarnogóra', es: 'Montenegro', pt: 'Montenegro', it: 'Montenegro', sl: 'Črna gora', hr: 'Crna Gora', hu: 'Montenegró', sr: 'Crna Gora', ro: 'Muntenegru', bg: 'Черна гора', el: 'Μαυροβούνιο' },
-      RO: { ru: 'Румыния', ua: 'Румунія', de: 'Rumänien', nl: 'Roemenië', fr: 'Roumanie', en: 'Romania', cs: 'Rumunsko', sk: 'Rumunsko', pl: 'Rumunia', es: 'Rumanía', pt: 'Roménia', it: 'Romania', sl: 'Romunija', hr: 'Rumunjska', hu: 'Románia', sr: 'Rumunija', ro: 'România', bg: 'Румъния', el: 'Ρουμανία' },
-      BG: { ru: 'Болгария', ua: 'Болгарія', de: 'Bulgarien', nl: 'Bulgarije', fr: 'Bulgarie', en: 'Bulgaria', cs: 'Bulharsko', sk: 'Bulharsko', pl: 'Bułgaria', es: 'Bulgaria', pt: 'Bulgária', it: 'Bulgaria', sl: 'Bolgarija', hr: 'Bugarska', hu: 'Bulgária', sr: 'Bugarska', ro: 'Bulgaria', bg: 'България', el: 'Βουλγαρία' },
-      MD: { ru: 'Молдова', ua: 'Молдова', de: 'Moldau', nl: 'Moldavië', fr: 'Moldavie', en: 'Moldova', cs: 'Moldavsko', sk: 'Moldavsko', pl: 'Mołdawia', es: 'Moldavia', pt: 'Moldávia', it: 'Moldavia', sl: 'Moldavija', hr: 'Moldavija', hu: 'Moldova', sr: 'Moldavija', ro: 'Moldova', bg: 'Молдова', el: 'Μολδαβία' },
-      GR: { ru: 'Греция', ua: 'Греція', de: 'Griechenland', nl: 'Griekenland', fr: 'Grèce', en: 'Greece', cs: 'Řecko', sk: 'Grécko', pl: 'Grecja', es: 'Grecia', pt: 'Grécia', it: 'Grecia', sl: 'Grčija', hr: 'Grčka', hu: 'Görögország', sr: 'Grčka', ro: 'Grecia', bg: 'Гърция', el: 'Ελλάδα' },
-      AL: { ru: 'Албания', ua: 'Албанія', de: 'Albanien', nl: 'Albanië', fr: 'Albanie', en: 'Albania', cs: 'Albánie', sk: 'Albánsko', pl: 'Albania', es: 'Albania', pt: 'Albânia', it: 'Albania', sl: 'Albanija', hr: 'Albanija', hu: 'Albánia', sr: 'Albanija', ro: 'Albania', bg: 'Албания', el: 'Αλβανία' },
-      MK: { ru: 'Северная Македония', ua: 'Північна Македонія', de: 'Nordmazedonien', nl: 'Noord-Macedonië', fr: 'Macédoine du Nord', en: 'North Macedonia', cs: 'Severní Makedonie', sk: 'Severné Macedónsko', pl: 'Macedonia Północna', es: 'Macedonia del Norte', pt: 'Macedónia do Norte', it: 'Macedonia del Nord', sl: 'Severna Makedonija', hr: 'Sjeverna Makedonija', hu: 'Észak-Macedónia', sr: 'Severna Makedonija', ro: 'Macedonia de Nord', bg: 'Северна Македония', el: 'Βόρεια Μακεδονία' },
-      MT: { ru: 'Мальта', ua: 'Мальта', de: 'Malta', nl: 'Malta', fr: 'Malte', en: 'Malta', cs: 'Malta', sk: 'Malta', pl: 'Malta', es: 'Malta', pt: 'Malta', it: 'Malta', sl: 'Malta', hr: 'Malta', hu: 'Málta', sr: 'Malta', ro: 'Malta', bg: 'Малта', el: 'Μάλτα' },
-      CY: { ru: 'Кипр', ua: 'Кіпр', de: 'Zypern', nl: 'Cyprus', fr: 'Chypre', en: 'Cyprus', cs: 'Kypr', sk: 'Cyprus', pl: 'Cypr', es: 'Chipre', pt: 'Chipre', it: 'Cipro', sl: 'Ciper', hr: 'Cipar', hu: 'Ciprus', sr: 'Kipar', ro: 'Cipru', bg: 'Кипър', el: 'Κύπρος' },
-      GB: { ru: 'Великобритания', ua: 'Велика Британія', de: 'Großbritannien', nl: 'Verenigd Koninkrijk', fr: 'Royaume-Uni', en: 'United Kingdom', cs: 'Velká Británie', sk: 'Veľká Británia', pl: 'Wielka Brytania', es: 'Reino Unido', pt: 'Reino Unido', it: 'Regno Unito', sl: 'Združeno kraljestvo', hr: 'Ujedinjeno Kraljevstvo', hu: 'Egyesült Királyság', sr: 'Ujedinjeno Kraljevstvo', ro: 'Regatul Unit', bg: 'Великобритания', el: 'Ηνωμένο Βασίλειο' },
-      IE: { ru: 'Ирландия', ua: 'Ірландія', de: 'Irland', nl: 'Ierland', fr: 'Irlande', en: 'Ireland', cs: 'Irsko', sk: 'Írsko', pl: 'Irlandia', es: 'Irlanda', pt: 'Irlanda', it: 'Irlanda', sl: 'Irska', hr: 'Irska', hu: 'Írország', sr: 'Irska', ro: 'Irlanda', bg: 'Ирландия', el: 'Ιρλανδία' },
-      SE: { ru: 'Швеция', ua: 'Швеція', de: 'Schweden', nl: 'Zweden', fr: 'Suède', en: 'Sweden', cs: 'Švédsko', sk: 'Švédsko', pl: 'Szwecja', es: 'Suecia', pt: 'Suécia', it: 'Svezia', sl: 'Švedska', hr: 'Švedska', hu: 'Svédország', sr: 'Švedska', ro: 'Suedia', bg: 'Швеция', el: 'Σουηδία' },
-      NO: { ru: 'Норвегия', ua: 'Норвегія', de: 'Norwegen', nl: 'Noorwegen', fr: 'Norvège', en: 'Norway', cs: 'Norsko', sk: 'Nórsko', pl: 'Norwegia', es: 'Noruega', pt: 'Noruega', it: 'Norvegia', sl: 'Norveška', hr: 'Norveška', hu: 'Norvégia', sr: 'Norveška', ro: 'Norvegia', bg: 'Норвегия', el: 'Νορβηγία' },
-      FI: { ru: 'Финляндия', ua: 'Фінляндія', de: 'Finnland', nl: 'Finland', fr: 'Finlande', en: 'Finland', cs: 'Finsko', sk: 'Fínsko', pl: 'Finlandia', es: 'Finlandia', pt: 'Finlândia', it: 'Finlandia', sl: 'Finska', hr: 'Finska', hu: 'Finnország', sr: 'Finska', ro: 'Finlanda', bg: 'Финландия', el: 'Φινλανδία' },
-      IS: { ru: 'Исландия', ua: 'Ісландія', de: 'Island', nl: 'IJsland', fr: 'Islande', en: 'Iceland', cs: 'Island', sk: 'Island', pl: 'Islandia', es: 'Islandia', pt: 'Islândia', it: 'Islanda', sl: 'Islandija', hr: 'Island', hu: 'Izland', sr: 'Island', ro: 'Islanda', bg: 'Исландия', el: 'Ισλανδία' },
-      LT: { ru: 'Литва', ua: 'Литва', de: 'Litauen', nl: 'Litouwen', fr: 'Lituanie', en: 'Lithuania', cs: 'Litva', sk: 'Litva', pl: 'Litwa', es: 'Lituania', pt: 'Lituânia', it: 'Lituania', sl: 'Litva', hr: 'Litva', hu: 'Litvánia', sr: 'Litvanija', ro: 'Lituania', bg: 'Литва', el: 'Λιθουανία' },
-      LV: { ru: 'Латвия', ua: 'Латвія', de: 'Lettland', nl: 'Letland', fr: 'Lettonie', en: 'Latvia', cs: 'Lotyšsko', sk: 'Lotyšsko', pl: 'Łotwa', es: 'Letonia', pt: 'Letónia', it: 'Lettonia', sl: 'Latvija', hr: 'Latvija', hu: 'Lettország', sr: 'Letonija', ro: 'Letonia', bg: 'Латвия', el: 'Λετονία' },
-      EE: { ru: 'Эстония', ua: 'Естонія', de: 'Estland', nl: 'Estland', fr: 'Estonie', en: 'Estonia', cs: 'Estonsko', sk: 'Estónsko', pl: 'Estonia', es: 'Estonia', pt: 'Estónia', it: 'Estonia', sl: 'Estonija', hr: 'Estonija', hu: 'Észtország', sr: 'Estonija', ro: 'Estonia', bg: 'Естония', el: 'Εσθονία' }
+      PL: { ru: 'Польша', ua: 'Польща', de: 'Polen', nl: 'Polen', fr: 'Pologne', en: 'Poland', cs: 'Polsko', sk: 'Poľsko', pl: 'Polska', es: 'Polonia', pt: 'Polónia', it: 'Polonia', sl: 'Poljska', hr: 'Poljska', hu: 'Lengyelország', sr: 'Poljska', ro: 'Polonia', bg: 'Полша', el: 'Πολωνία', ar: 'بولندا' },
+      AT: { ru: 'Австрия', ua: 'Австрія', de: 'Österreich', nl: 'Oostenrijk', fr: 'Autriche', en: 'Austria', cs: 'Rakousko', sk: 'Rakúsko', pl: 'Austria', es: 'Austria', pt: 'Áustria', it: 'Austria', sl: 'Avstrija', hr: 'Austrija', hu: 'Ausztria', sr: 'Austrija', ro: 'Austria', bg: 'Австрия', el: 'Αυστρία', ar: 'النمسا' },
+      FR: { ru: 'Франция', ua: 'Франція', de: 'Frankreich', nl: 'Frankrijk', fr: 'France', en: 'France', cs: 'Francie', sk: 'Francúzsko', pl: 'Francja', es: 'Francia', pt: 'França', it: 'Francia', sl: 'Francija', hr: 'Francuska', hu: 'Franciaország', sr: 'Francuska', ro: 'Franța', bg: 'Франция', el: 'Γαλλία', ar: 'فرنسا' },
+      CH: { ru: 'Швейцария', ua: 'Швейцарія', de: 'Schweiz', nl: 'Zwitserland', fr: 'Suisse', en: 'Switzerland', cs: 'Švýcarsko', sk: 'Švajčiarsko', pl: 'Szwajcaria', es: 'Suiza', pt: 'Suíça', it: 'Svizzera', sl: 'Švica', hr: 'Švicarska', hu: 'Svájc', sr: 'Švajcarska', ro: 'Elveția', bg: 'Швейцария', el: 'Ελβετία', ar: 'سويسرا' },
+      ES: { ru: 'Испания', ua: 'Іспанія', de: 'Spanien', nl: 'Spanje', fr: 'Espagne', en: 'Spain', cs: 'Španělsko', sk: 'Španielsko', pl: 'Hiszpania', es: 'España', pt: 'Espanha', it: 'Spagna', sl: 'Španija', hr: 'Španjolska', hu: 'Spanyolország', sr: 'Španija', ro: 'Spania', bg: 'Испания', el: 'Ισπανία', ar: 'إسبانيا' },
+      PT: { ru: 'Португалия', ua: 'Португалія', de: 'Portugal', nl: 'Portugal', fr: 'Portugal', en: 'Portugal', cs: 'Portugalsko', sk: 'Portugalsko', pl: 'Portugalia', es: 'Portugal', pt: 'Portugal', it: 'Portogallo', sl: 'Portugalska', hr: 'Portugal', hu: 'Portugália', sr: 'Portugal', ro: 'Portugalia', bg: 'Португалия', el: 'Πορτογαλία', ar: 'البرتغال' },
+      DK: { ru: 'Дания', ua: 'Данія', de: 'Dänemark', nl: 'Denemarken', fr: 'Danemark', en: 'Denmark', cs: 'Dánsko', sk: 'Dánsko', pl: 'Dania', es: 'Dinamarca', pt: 'Dinamarca', it: 'Danimarca', sl: 'Danska', hr: 'Danska', hu: 'Dánia', sr: 'Danska', ro: 'Danemarca', bg: 'Дания', el: 'Δανία', ar: 'الدنمارك' },
+      IT: { ru: 'Италия', ua: 'Італія', de: 'Italien', nl: 'Italië', fr: 'Italie', en: 'Italy', cs: 'Itálie', sk: 'Taliansko', pl: 'Włochy', es: 'Italia', pt: 'Itália', it: 'Italia', sl: 'Italija', hr: 'Italija', hu: 'Olaszország', sr: 'Italija', ro: 'Italia', bg: 'Италия', el: 'Ιταλία', ar: 'إيطاليا' },
+      HU: { ru: 'Венгрия', ua: 'Угорщина', de: 'Ungarn', nl: 'Hongarije', fr: 'Hongrie', en: 'Hungary', cs: 'Maďarsko', sk: 'Maďarsko', pl: 'Węgry', es: 'Hungría', pt: 'Hungria', it: 'Ungheria', sl: 'Madžarska', hr: 'Mađarska', hu: 'Magyarország', sr: 'Mađarska', ro: 'Ungaria', bg: 'Унгария', el: 'Ουγγαρία', ar: 'المجر' },
+      SI: { ru: 'Словения', ua: 'Словенія', de: 'Slowenien', nl: 'Slovenië', fr: 'Slovénie', en: 'Slovenia', cs: 'Slovinsko', sk: 'Slovinsko', pl: 'Słowenia', es: 'Eslovenia', pt: 'Eslovénia', it: 'Slovenia', sl: 'Slovenija', hr: 'Slovenija', hu: 'Szlovénia', sr: 'Slovenija', ro: 'Slovenia', bg: 'Словения', el: 'Σλοβενία', ar: 'سلوفينيا' },
+      HR: { ru: 'Хорватия', ua: 'Хорватія', de: 'Kroatien', nl: 'Kroatië', fr: 'Croatie', en: 'Croatia', cs: 'Chorvatsko', sk: 'Chorvátsko', pl: 'Chorwacja', es: 'Croacia', pt: 'Croácia', it: 'Croazia', sl: 'Hrvaška', hr: 'Hrvatska', hu: 'Horvátország', sr: 'Hrvatska', ro: 'Croația', bg: 'Хърватия', el: 'Κροατία', ar: 'كرواتيا' },
+      RS: { ru: 'Сербия', ua: 'Сербія', de: 'Serbien', nl: 'Servië', fr: 'Serbie', en: 'Serbia', cs: 'Srbsko', sk: 'Srbsko', pl: 'Serbia', es: 'Serbia', pt: 'Sérvia', it: 'Serbia', sl: 'Srbija', hr: 'Srbija', hu: 'Szerbia', sr: 'Srbija', ro: 'Serbia', bg: 'Сърбия', el: 'Σερβία', ar: 'صربيا' },
+      BA: { ru: 'Босния и Герцеговина', ua: 'Боснія і Герцеговина', de: 'Bosnien und Herzegowina', nl: 'Bosnië en Herzegovina', fr: 'Bosnie-Herzégovine', en: 'Bosnia and Herzegovina', cs: 'Bosna a Hercegovina', sk: 'Bosna a Hercegovina', pl: 'Bośnia i Hercegowina', es: 'Bosnia y Herzegovina', pt: 'Bósnia e Herzegovina', it: 'Bosnia ed Erzegovina', sl: 'Bosna in Hercegovina', hr: 'Bosna i Hercegovina', hu: 'Bosznia-Hercegovina', sr: 'Bosna i Hercegovina', ro: 'Bosnia și Herțegovina', bg: 'Босна и Херцеговина', el: 'Βοσνία και Ερζεγοβίνη', ar: 'البوسنة والهرسك' },
+      ME: { ru: 'Черногория', ua: 'Чорногорія', de: 'Montenegro', nl: 'Montenegro', fr: 'Monténégro', en: 'Montenegro', cs: 'Černá Hora', sk: 'Čierna Hora', pl: 'Czarnogóra', es: 'Montenegro', pt: 'Montenegro', it: 'Montenegro', sl: 'Črna gora', hr: 'Crna Gora', hu: 'Montenegró', sr: 'Crna Gora', ro: 'Muntenegru', bg: 'Черна гора', el: 'Μαυροβούνιο', ar: 'الجبل الأسود' },
+      RO: { ru: 'Румыния', ua: 'Румунія', de: 'Rumänien', nl: 'Roemenië', fr: 'Roumanie', en: 'Romania', cs: 'Rumunsko', sk: 'Rumunsko', pl: 'Rumunia', es: 'Rumanía', pt: 'Roménia', it: 'Romania', sl: 'Romunija', hr: 'Rumunjska', hu: 'Románia', sr: 'Rumunija', ro: 'România', bg: 'Румъния', el: 'Ρουμανία', ar: 'رومانيا' },
+      BG: { ru: 'Болгария', ua: 'Болгарія', de: 'Bulgarien', nl: 'Bulgarije', fr: 'Bulgarie', en: 'Bulgaria', cs: 'Bulharsko', sk: 'Bulharsko', pl: 'Bułgaria', es: 'Bulgaria', pt: 'Bulgária', it: 'Bulgaria', sl: 'Bolgarija', hr: 'Bugarska', hu: 'Bulgária', sr: 'Bugarska', ro: 'Bulgaria', bg: 'България', el: 'Βουλγαρία', ar: 'بلغاريا' },
+      MD: { ru: 'Молдова', ua: 'Молдова', de: 'Moldau', nl: 'Moldavië', fr: 'Moldavie', en: 'Moldova', cs: 'Moldavsko', sk: 'Moldavsko', pl: 'Mołdawia', es: 'Moldavia', pt: 'Moldávia', it: 'Moldavia', sl: 'Moldavija', hr: 'Moldavija', hu: 'Moldova', sr: 'Moldavija', ro: 'Moldova', bg: 'Молдова', el: 'Μολδαβία', ar: 'مولدوفا' },
+      GR: { ru: 'Греция', ua: 'Греція', de: 'Griechenland', nl: 'Griekenland', fr: 'Grèce', en: 'Greece', cs: 'Řecko', sk: 'Grécko', pl: 'Grecja', es: 'Grecia', pt: 'Grécia', it: 'Grecia', sl: 'Grčija', hr: 'Grčka', hu: 'Görögország', sr: 'Grčka', ro: 'Grecia', bg: 'Гърция', el: 'Ελλάδα', ar: 'اليونان' },
+      AL: { ru: 'Албания', ua: 'Албанія', de: 'Albanien', nl: 'Albanië', fr: 'Albanie', en: 'Albania', cs: 'Albánie', sk: 'Albánsko', pl: 'Albania', es: 'Albania', pt: 'Albânia', it: 'Albania', sl: 'Albanija', hr: 'Albanija', hu: 'Albánia', sr: 'Albanija', ro: 'Albania', bg: 'Албания', el: 'Αλβανία', ar: 'ألبانيا' },
+      MK: { ru: 'Северная Македония', ua: 'Північна Македонія', de: 'Nordmazedonien', nl: 'Noord-Macedonië', fr: 'Macédoine du Nord', en: 'North Macedonia', cs: 'Severní Makedonie', sk: 'Severné Macedónsko', pl: 'Macedonia Północna', es: 'Macedonia del Norte', pt: 'Macedónia do Norte', it: 'Macedonia del Nord', sl: 'Severna Makedonija', hr: 'Sjeverna Makedonija', hu: 'Észak-Macedónia', sr: 'Severna Makedonija', ro: 'Macedonia de Nord', bg: 'Северна Македония', el: 'Βόρεια Μακεδονία', ar: 'مقدونيا الشمالية' },
+      MT: { ru: 'Мальта', ua: 'Мальта', de: 'Malta', nl: 'Malta', fr: 'Malte', en: 'Malta', cs: 'Malta', sk: 'Malta', pl: 'Malta', es: 'Malta', pt: 'Malta', it: 'Malta', sl: 'Malta', hr: 'Malta', hu: 'Málta', sr: 'Malta', ro: 'Malta', bg: 'Малта', el: 'Μάλτα', ar: 'مالطا' },
+      CY: { ru: 'Кипр', ua: 'Кіпр', de: 'Zypern', nl: 'Cyprus', fr: 'Chypre', en: 'Cyprus', cs: 'Kypr', sk: 'Cyprus', pl: 'Cypr', es: 'Chipre', pt: 'Chipre', it: 'Cipro', sl: 'Ciper', hr: 'Cipar', hu: 'Ciprus', sr: 'Kipar', ro: 'Cipru', bg: 'Кипър', el: 'Κύπρος', ar: 'قبرص' },
+      GB: { ru: 'Великобритания', ua: 'Велика Британія', de: 'Großbritannien', nl: 'Verenigd Koninkrijk', fr: 'Royaume-Uni', en: 'United Kingdom', cs: 'Velká Británie', sk: 'Veľká Británia', pl: 'Wielka Brytania', es: 'Reino Unido', pt: 'Reino Unido', it: 'Regno Unito', sl: 'Združeno kraljestvo', hr: 'Ujedinjeno Kraljevstvo', hu: 'Egyesült Királyság', sr: 'Ujedinjeno Kraljevstvo', ro: 'Regatul Unit', bg: 'Великобритания', el: 'Ηνωμένο Βασίλειο', ar: 'المملكة المتحدة' },
+      IE: { ru: 'Ирландия', ua: 'Ірландія', de: 'Irland', nl: 'Ierland', fr: 'Irlande', en: 'Ireland', cs: 'Irsko', sk: 'Írsko', pl: 'Irlandia', es: 'Irlanda', pt: 'Irlanda', it: 'Irlanda', sl: 'Irska', hr: 'Irska', hu: 'Írország', sr: 'Irska', ro: 'Irlanda', bg: 'Ирландия', el: 'Ιρλανδία', ar: 'أيرلندا' },
+      SE: { ru: 'Швеция', ua: 'Швеція', de: 'Schweden', nl: 'Zweden', fr: 'Suède', en: 'Sweden', cs: 'Švédsko', sk: 'Švédsko', pl: 'Szwecja', es: 'Suecia', pt: 'Suécia', it: 'Svezia', sl: 'Švedska', hr: 'Švedska', hu: 'Svédország', sr: 'Švedska', ro: 'Suedia', bg: 'Швеция', el: 'Σουηδία', ar: 'السويد' },
+      NO: { ru: 'Норвегия', ua: 'Норвегія', de: 'Norwegen', nl: 'Noorwegen', fr: 'Norvège', en: 'Norway', cs: 'Norsko', sk: 'Nórsko', pl: 'Norwegia', es: 'Noruega', pt: 'Noruega', it: 'Norvegia', sl: 'Norveška', hr: 'Norveška', hu: 'Norvégia', sr: 'Norveška', ro: 'Norvegia', bg: 'Норвегия', el: 'Νορβηγία', ar: 'النرويج' },
+      FI: { ru: 'Финляндия', ua: 'Фінляндія', de: 'Finnland', nl: 'Finland', fr: 'Finlande', en: 'Finland', cs: 'Finsko', sk: 'Fínsko', pl: 'Finlandia', es: 'Finlandia', pt: 'Finlândia', it: 'Finlandia', sl: 'Finska', hr: 'Finska', hu: 'Finnország', sr: 'Finska', ro: 'Finlanda', bg: 'Финландия', el: 'Φινλανδία', ar: 'فنلندا' },
+      IS: { ru: 'Исландия', ua: 'Ісландія', de: 'Island', nl: 'IJsland', fr: 'Islande', en: 'Iceland', cs: 'Island', sk: 'Island', pl: 'Islandia', es: 'Islandia', pt: 'Islândia', it: 'Islanda', sl: 'Islandija', hr: 'Island', hu: 'Izland', sr: 'Island', ro: 'Islanda', bg: 'Исландия', el: 'Ισλανδία', ar: 'آيسلندا' },
+      LT: { ru: 'Литва', ua: 'Литва', de: 'Litauen', nl: 'Litouwen', fr: 'Lituanie', en: 'Lithuania', cs: 'Litva', sk: 'Litva', pl: 'Litwa', es: 'Lituania', pt: 'Lituânia', it: 'Lituania', sl: 'Litva', hr: 'Litva', hu: 'Litvánia', sr: 'Litvanija', ro: 'Lituania', bg: 'Литва', el: 'Λιθουανία', ar: 'ليتوانيا' },
+      LV: { ru: 'Латвия', ua: 'Латвія', de: 'Lettland', nl: 'Letland', fr: 'Lettonie', en: 'Latvia', cs: 'Lotyšsko', sk: 'Lotyšsko', pl: 'Łotwa', es: 'Letonia', pt: 'Letónia', it: 'Lettonia', sl: 'Latvija', hr: 'Latvija', hu: 'Lettország', sr: 'Letonija', ro: 'Letonia', bg: 'Латвия', el: 'Λετονία', ar: 'لاتفيا' },
+      EE: { ru: 'Эстония', ua: 'Естонія', de: 'Estland', nl: 'Estland', fr: 'Estonie', en: 'Estonia', cs: 'Estonsko', sk: 'Estónsko', pl: 'Estonia', es: 'Estonia', pt: 'Estónia', it: 'Estonia', sl: 'Estonija', hr: 'Estonija', hu: 'Észtország', sr: 'Estonija', ro: 'Estonia', bg: 'Естония', el: 'Εσθονία', ar: 'إستونيا' },
+      UA: { ru: 'Украина', ua: 'Україна', de: 'Ukraine', nl: 'Oekraïne', fr: 'Ukraine', en: 'Ukraine', cs: 'Ukrajina', sk: 'Ukrajina', pl: 'Ukraina', es: 'Ucrania', pt: 'Ucrânia', it: 'Ucraina', sl: 'Ukrajina', hr: 'Ukrajina', hu: 'Ukrajna', sr: 'Ukrajina', ro: 'Ucraina', bg: 'Украйна', el: 'Ουκρανία', ar: 'أوكرانيا' }
     };
     const CATEGORY_PICKER_ITEMS = [
       { id: 'flohmarkt', icon: '🛍️', i18nKey: 'catFlohmarkt' },
@@ -6267,7 +6525,7 @@
     }
 
     function stripLeadingEmoji(str) {
-      return String(str || '').replace(/^[^A-Za-zА-Яа-яЁёІіЇїЄєÄÖÜäöüßÀ-ÿČčĎďĚěŇňŘřŠšŤťŮůŽžĽľŔŕĄąĆćĘęŁłŃńŚśŹźŻżŐőŰűȘșȚțĂăĐđ\u0370-\u03FF]+/, '').trim();
+      return String(str || '').replace(/^[^A-Za-zА-Яа-яЁёІіЇїЄєÄÖÜäöüßÀ-ÿČčĎďĚěŇňŘřŠšŤťŮůŽžĽľŔŕĄąĆćĘęŁłŃńŚśŹźŻżŐőŰűȘșȚțĂăĐđ\u0370-\u03FF\u0600-\u06FF]+/, '').trim();
     }
 
     function getCountryDisplay(code) {
@@ -6348,6 +6606,7 @@
       { id: 'ro', flag: '🇷🇴', code: 'RO', name: 'Română' },
       { id: 'bg', flag: '🇧🇬', code: 'BG', name: 'Български' },
       { id: 'el', flag: '🇬🇷', code: 'EL', name: 'Ελληνικά' },
+      { id: 'ar', flag: '🇸🇦', code: 'AR', name: 'العربية' },
       { id: 'en', flag: '🇬🇧', code: 'EN', name: 'English' }
     ];
 
@@ -6560,6 +6819,7 @@
 
     function applyStaticTranslations() {
       document.documentElement.lang = state.lang === 'ua' ? 'uk' : state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
       document.getElementById('subtitleLabel').textContent = t('subtitle');
       const shareTxtEl = document.getElementById('shareBtnText');
       if (shareTxtEl) shareTxtEl.textContent = t('shareBtn');
@@ -6678,7 +6938,7 @@
       syncRadiusUI();
 
       document.body.dataset.country = state.countryFilter;
-      const themeColors = { all: '#16181f', DE: '#060608', NL: '#53131f', BE: '#07080b', LU: '#591722', CZ: '#143363', SK: '#4b5260', AT: '#5d121d', CH: '#66121b', FR: '#0c1d45', PL: '#4c5260', ES: '#5e1118', PT: '#0f3d28', IT: '#0e3e26', SI: '#1a396c', HR: '#5d121d', HU: '#5c141d', RS: '#5e131e', BA: '#14306b', ME: '#66171d', RO: '#0c1e4a', BG: '#4b515e', MD: '#0e2454', GR: '#0e2f63', AL: '#5e0f17', MK: '#63131b', MT: '#4b515e', CY: '#4c525f', GB: '#0e1d4a', IE: '#0f4729', DK: '#66121b', SE: '#0c2a59', NO: '#5e111b', FI: '#4b5362', IS: '#0c285e', LT: '#695012', LV: '#52121f', EE: '#0c3366' };
+      const themeColors = { all: '#16181f', DE: '#060608', NL: '#53131f', BE: '#07080b', LU: '#591722', CZ: '#143363', SK: '#4b5260', AT: '#5d121d', CH: '#66121b', FR: '#0c1d45', PL: '#4c5260', ES: '#5e1118', PT: '#0f3d28', IT: '#0e3e26', SI: '#1a396c', HR: '#5d121d', HU: '#5c141d', RS: '#5e131e', BA: '#14306b', ME: '#66171d', RO: '#0c1e4a', BG: '#4b515e', MD: '#0e2454', GR: '#0e2f63', AL: '#5e0f17', MK: '#63131b', MT: '#4b515e', CY: '#4c525f', GB: '#0e1d4a', IE: '#0f4729', DK: '#66121b', SE: '#0c2a59', NO: '#5e111b', FI: '#4b5362', IS: '#0c285e', LT: '#695012', LV: '#52121f', EE: '#0c3366', UA: '#0a2f6e' };
       const activeThemeColor = themeColors[state.countryFilter] || '#16181f';
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta && themeMeta.getAttribute('content') !== activeThemeColor) {
@@ -7924,4 +8184,4 @@
   </script>
 </body>
 </html>
-<!-- 37 countries -->
+<!-- 38 countries, 20 languages (incl. ar RTL) -->

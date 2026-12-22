@@ -72,6 +72,7 @@ COUNTRY_BOUNDS = {
     "LT": (53.88, 56.46, 20.90, 26.85),
     "LV": (55.65, 58.10, 20.90, 28.26),
     "EE": (57.50, 59.75, 21.70, 28.22),
+    "UA": (44.35, 52.40, 22.12, 40.25),
 }
 
 SHARED_URL_ALLOW_PREFIXES = (
@@ -260,6 +261,11 @@ SHARED_URL_ALLOW_PREFIXES = (
     "www.visittallinn.ee/",
     "astri.ee/",
     "visittartu.com/",
+    "kyivcity.gov.ua/",
+    "lviv.travel/",
+    "omr.gov.ua/",
+    "vsisvoi.ua/",
+    "vdng.ua/",
 )
 
 BARE_AGGREGATOR_HOSTS = {
