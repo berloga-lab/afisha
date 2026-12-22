@@ -286,8 +286,47 @@ SI_HR_WEEKLY_EVENTS: list[tuple] = [
     ("HR", "Samobor", "Samoborski plac", "Ulica svete Ane, Samobor", "farmers", 5, "", False, "samobor.hr", "https://www.samobor.hr/"),
 ]
 
-# Ежемесячные антикварные ярмарки Словении и Хорватии (на 60 дней вперёд)
+# Живые веб-источники Словении и Хорватии: (cc, default_cat, url)
+SI_HR_SOURCES: list[tuple[str, str, str]] = [
+    ("SI", "flohmarkt", "https://manjjevec.si/koledar_dogodkov/"),
+    ("HR", "fair", "https://www.agroklub.com/raspored-sajmova/"),
+]
+
+# Дополнительные еженедельные рынки Словении и Хорватии
+SI_HR_WEEKLY_EVENTS.extend([
+    ("SI", "Celje", "Bolšji sejem Celje", "Središče mesta, Celje", "flohmarkt", 5, "", False, "slovenia.info", "https://www.slovenia.info/sl/zgodbe/obiscite-bolsje-sejme-v-sloveniji"),
+    ("SI", "Velenje", "Mestna tržnica Velenje", "Ploščad Centra Nova, Velenje", "farmers", 5, "", False, "velenje.si", ""),
+    ("SI", "Kamnik", "Tržnica Kamnik", "Glavni trg, Kamnik", "farmers", 5, "", False, "visitkamnik.com", ""),
+    ("SI", "Škofja Loka", "Tržnica Škofja Loka", "Mestni trg, Škofja Loka", "farmers", 5, "", False, "visitskofjaloka.si", ""),
+    ("SI", "Murska Sobota", "Mestna tržnica Murska Sobota", "Trg zmage, Murska Sobota", "farmers", 5, "", False, "visitpomurje.eu", ""),
+    ("HR", "Velika Gorica", "Gradska tržnica Velika Gorica", "Trg kralja Tomislava, Velika Gorica", "farmers", 5, "", False, "tzvg.hr", ""),
+    ("HR", "Čakovec", "Gradska tržnica Čakovec", "Valenta Morandinija, Čakovec", "farmers", 5, "", False, "visitcakovec.com", ""),
+    ("HR", "Koprivnica", "Gradska tržnica Koprivnica", "Trg mladosti, Koprivnica", "farmers", 5, "", False, "koprivnicatourism.com", ""),
+    ("HR", "Bjelovar", "Gradska tržnica Bjelovar", "Šetalište dr. Ivše Lebovića, Bjelovar", "farmers", 5, "", False, "bjelovar.hr", ""),
+    ("HR", "Sisak", "Gradska tržnica Sisak (Kontroba)", "Ivana Kukuljevića Sakcinskog, Sisak", "farmers", 5, "", False, "sisakturist.com", ""),
+    ("HR", "Slavonski Brod", "Gradska tržnica Slavonski Brod", "Ulica Andrije Štampara, Slavonski Brod", "farmers", 5, "", False, "tzgsb.hr", ""),
+    ("HR", "Vinkovci", "Gradska tržnica Vinkovci", "Reljkovićeva ulica, Vinkovci", "farmers", 5, "", False, "visitvinkovci.com", ""),
+    ("HR", "Đakovo", "Gradska tržnica Đakovo", "Ulica kralja Tomislava, Đakovo", "farmers", 5, "", False, "tzdjakovo.eu", ""),
+    ("HR", "Umag", "Gradska tržnica Umag", "Ulica 1. svibnja, Umag", "farmers", 5, "", False, "coloursofistria.com", ""),
+    ("HR", "Labin", "Gradska tržnica Labin", "Zelenice, Labin", "farmers", 5, "", False, "rabac-labin.com", ""),
+    ("HR", "Krk", "Tržnica Krk", "Trg bana Josipa Jelačića, Krk", "farmers", 5, "", False, "tz-krk.hr", ""),
+    ("HR", "Vodice", "Gradska tržnica Vodice", "Obala Vladimira Nazora, Vodice", "farmers", 5, "", False, "vodice.hr", ""),
+    ("HR", "Omiš", "Gradska tržnica Omiš", "Fošal, Omiš", "farmers", 5, "", False, "visitomis.hr", ""),
+])
+
+# Ежемесячные антикварные ярмарки и блошиные рынки Словении и Хорватии (на 60 дней вперёд)
 # (cc, city, title, venue, cat, week_rule, dow_0mon, time, indoor, source, url)
 SI_HR_MONTHLY_EVENTS: list[tuple] = [
+    ("SI", "Radovljica", "Sejem starin v Radovljici", "Linhartov trg, Radovljica", "flohmarkt", 1, 6, "", False, "slovenia.info", "https://www.slovenia.info/sl/zgodbe/obiscite-bolsje-sejme-v-sloveniji"),
+    ("SI", "Piran", "Sejem starin, domače obrti in darov narave Piran", "Tartinijev trg, Piran", "flohmarkt", -1, 5, "", False, "slovenia.info", "https://www.slovenia.info/sl/zgodbe/obiscite-bolsje-sejme-v-sloveniji"),
+    ("SI", "Kranj", "Bolšji sejem Kranj", "Staro mestno jedro, Kranj", "flohmarkt", 2, 5, "", False, "slovenia.info", "https://www.slovenia.info/sl/zgodbe/obiscite-bolsje-sejme-v-sloveniji"),
+    ("SI", "Izola", "Sejem starin in domače obrti Izola", "Trg Lonka & Park Pietro Coppo, Izola", "flohmarkt", 2, 5, "", False, "slovenia.info", "https://www.slovenia.info/sl/zgodbe/obiscite-bolsje-sejme-v-sloveniji"),
+    ("SI", "Nova Gorica", "Goriški bolšji sejem", "Nova Gorica", "flohmarkt", 2, 5, "", False, "manjjevec.si", "https://manjjevec.si/koledar_dogodkov/"),
     ("HR", "Osijek", "Sajam antikviteta Osijek", "Tvrđa — Trg Svetog Trojstva, Osijek", "flohmarkt", 1, 5, "09:00 – 14:00", False, "tzosijek.hr", "https://www.tzosijek.hr/"),
+]
+
+# Ежемесячные ярмарки по фиксированному числу месяца (на 60 дней вперёд)
+# (cc, city, title, venue, cat, day_of_month, time, indoor, source, url)
+SI_HR_FIXED_DAY_EVENTS: list[tuple] = [
+    ("HR", "Benkovac", "Benkovački sajam", "Sajmište Benkovac, Benkovac", "fair", 10, "07:00 – 15:00", False, "benkovac.hr", "https://benkovac.hr/o-benkovcu/sajam.html"),
 ]

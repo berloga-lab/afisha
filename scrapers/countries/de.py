@@ -48,6 +48,8 @@ from scrapers.core import (
     is_valid_de_plz,
     jsonld_event_url,
     load_existing_sharded_events,
+    load_geo_cache,
+    save_geo_cache,
     normalize_de_ascii,
     parse_any_german_date,
     parse_date_span,
@@ -1928,18 +1930,81 @@ def _has_next_page(soup: BeautifulSoup, next_page: int) -> bool:
     return False
 
 
+
+_MFT_404_LOCK = threading.Lock()
+_MFT_404_CACHE: dict[str, str] = {}
+_MFT_404_DIRTY = False
+_MFT_404_HITS = 0
+_MFT_404_TTL_DAYS = 7
+
+
+def _load_mft_404_cache(today: date) -> None:
+    global _MFT_404_CACHE, _MFT_404_DIRTY, _MFT_404_HITS
+    with _MFT_404_LOCK:
+        _MFT_404_DIRTY = False
+        _MFT_404_HITS = 0
+        raw = load_geo_cache().get("__mft_404__")
+        if not isinstance(raw, dict):
+            _MFT_404_CACHE = {}
+            return
+        fresh: dict[str, str] = {}
+        for u, d_str in raw.items():
+            try:
+                if (today - date.fromisoformat(str(d_str)[:10])).days < _MFT_404_TTL_DAYS:
+                    fresh[str(u)] = str(d_str)[:10]
+            except ValueError:
+                pass
+        if len(fresh) != len(raw):
+            _MFT_404_DIRTY = True
+        _MFT_404_CACHE = fresh
+
+
+def _save_mft_404_cache() -> None:
+    global _MFT_404_DIRTY
+    with _MFT_404_LOCK:
+        hits = _MFT_404_HITS
+        if hits:
+            print(f"[cache] mft 404-кэш пропустил {hits} заведомо пустых запросов (экономия ~{hits * 1.1:.0f}s)")
+        if not _MFT_404_DIRTY:
+            return
+        geo = load_geo_cache()
+        geo["__mft_404__"] = dict(_MFT_404_CACHE)
+        save_geo_cache(geo)
+        _MFT_404_DIRTY = False
+
+
+def _is_mft_404_cached(url: str) -> bool:
+    global _MFT_404_HITS
+    with _MFT_404_LOCK:
+        if url in _MFT_404_CACHE:
+            _MFT_404_HITS += 1
+            return True
+        return False
+
+
+def _record_mft_404(url: str, today_iso: str) -> None:
+    global _MFT_404_DIRTY
+    with _MFT_404_LOCK:
+        if _MFT_404_CACHE.get(url) != today_iso:
+            _MFT_404_CACHE[url] = today_iso
+            _MFT_404_DIRTY = True
+
+
 def _fetch_source_page(
     source_type: str,
     default_cat: str,
     url: str,
     next_page: int | None = None,
 ) -> tuple[list[dict], bool, bool]:
+    if source_type == "mft" and default_cat != "flohmarkt" and _is_mft_404_cached(url):
+        return [], True, False
     try:
         resp = http_get(url, timeout=20)
         if resp is None:
             print(f"[skip] {source_type} ({url}) -> HTTP ERR")
             return [], False, False
         if resp.status_code == 404 and source_type == "mft" and default_cat != "flohmarkt":
+            _record_mft_404(url, datetime.now(TZ).date().isoformat())
             print(f"[empty] {source_type}/{default_cat} ({url}) -> нет событий (HTTP 404)")
             return [], True, False
         if resp.status_code != 200:
@@ -2062,6 +2127,7 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
     raw_items: list[dict] = []
     succeeded_domains: set[str] = set()
     failed_domains: set[str] = set()
+    _load_mft_404_cache(today)
 
     # 1. Статичные источники (Brauns, Betep, Weihnachtsmarkt-Deutschland)
     for source_type, default_cat, url in STATIC_SOURCES:
@@ -2500,5 +2566,6 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
         except Exception as exc:
             print(f"[warn] Не удалось подхватить кэш DE для {sorted(truly_failed)}: {exc}")
 
+    _save_mft_404_cache()
     return raw_items
 
