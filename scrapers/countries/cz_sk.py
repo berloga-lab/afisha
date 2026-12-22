@@ -1298,7 +1298,7 @@ def parse_cz_sk_generic(
     """Универсальный парсер для чешских и словацких сайтов (ceskotvori.cz, hobbyvystaviste.cz, trhovka.sk, citylife.sk, gopresov.sk, staratrznica.sk, folklorfest.sk)."""
     results = []
     seen = set()
-    seen_url_date = set()
+    jsonld_url_dates = set()
     ref_year = datetime.now(TZ).year
     find_city_fn = find_known_cz_city if country == "CZ" else find_known_sk_city
 
@@ -1359,10 +1359,10 @@ def parse_cz_sk_generic(
                 norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != page_url.rstrip("/") else ""
                 key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
                 u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
-                if key not in seen and not (u_key_ld and u_key_ld in seen_url_date):
+                if key not in seen and not (u_key_ld and u_key_ld in jsonld_url_dates):
                     seen.add(key)
                     if u_key_ld:
-                        seen_url_date.add(u_key_ld)
+                        jsonld_url_dates.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -1477,11 +1477,9 @@ def parse_cz_sk_generic(
         norm_u = ev_u_cand.rstrip("/").lower() if ev_u_cand and ev_u_cand.rstrip("/") != page_url.rstrip("/") else ""
         key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
         u_key = (norm_u, start_d.isoformat()) if norm_u else None
-        if key in seen or (u_key and u_key in seen_url_date):
+        if key in seen or (u_key and u_key in jsonld_url_dates):
             continue
         seen.add(key)
-        if u_key:
-            seen_url_date.add(u_key)
         results.append({
             "title": title,
             "city": city,

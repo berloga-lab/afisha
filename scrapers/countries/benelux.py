@@ -70,7 +70,7 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
     country = (country or "NL").upper()
     results = []
     seen_local = set()
-    seen_url_date = set()
+    jsonld_url_dates = set()
     ref_year = datetime.now(TZ).year
     base_u = page_url or f"https://{source_domain}/"
     if country == "BE":
@@ -157,10 +157,10 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
                 norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != base_u.rstrip("/") else ""
                 u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-                if local_key not in seen_local and not (u_key_ld and u_key_ld in seen_url_date):
+                if local_key not in seen_local and not (u_key_ld and u_key_ld in jsonld_url_dates):
                     seen_local.add(local_key)
                     if u_key_ld:
-                        seen_url_date.add(u_key_ld)
+                        jsonld_url_dates.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -330,11 +330,9 @@ def parse_nl_markets(soup: BeautifulSoup, default_cat: str, source_domain: str, 
         norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != base_u.rstrip("/") else ""
         u_key = (norm_u, start_d.isoformat()) if norm_u else None
         local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-        if local_key in seen_local or (u_key and u_key in seen_url_date):
+        if local_key in seen_local or (u_key and u_key in jsonld_url_dates):
             continue
         seen_local.add(local_key)
-        if u_key:
-            seen_url_date.add(u_key)
 
         results.append({
             "title": title,

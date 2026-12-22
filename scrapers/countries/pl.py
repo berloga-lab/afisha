@@ -543,7 +543,7 @@ def parse_pl_generic(
     """Универсальный парсер для польских сайтов с конкретными датами (gdziejarmarki.pl, targstarociwroclaw.pl и др.)."""
     results = []
     seen = set()
-    seen_url_date = set()
+    jsonld_url_dates = set()
     ref_year = datetime.now(TZ).year
 
     # 1. JSON-LD Event
@@ -596,10 +596,10 @@ def parse_pl_generic(
                 norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != page_url.rstrip("/") else ""
                 u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-                if key not in seen and not (u_key_ld and u_key_ld in seen_url_date):
+                if key not in seen and not (u_key_ld and u_key_ld in jsonld_url_dates):
                     seen.add(key)
                     if u_key_ld:
-                        seen_url_date.add(u_key_ld)
+                        jsonld_url_dates.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -667,11 +667,9 @@ def parse_pl_generic(
         norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != page_url.rstrip("/") else ""
         u_key = (norm_u, start_d.isoformat()) if norm_u else None
         key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-        if key in seen or (u_key and u_key in seen_url_date):
+        if key in seen or (u_key and u_key in jsonld_url_dates):
             continue
         seen.add(key)
-        if u_key:
-            seen_url_date.add(u_key)
         results.append({
             "title": title,
             "city": city,

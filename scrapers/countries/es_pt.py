@@ -400,7 +400,7 @@ def parse_es_pt_generic(
     """Универсальный парсер для испанских и португальских сайтов (JSON-LD + конкретные даты + регулярные расписания)."""
     results = []
     seen = set()
-    seen_url_date = set()
+    jsonld_url_dates = set()
     ref_year = today.year
     find_city_fn = find_known_es_city if country == "ES" else find_known_pt_city
     coords_map = ES_CITY_COORDS if country == "ES" else PT_CITY_COORDS
@@ -458,10 +458,10 @@ def parse_es_pt_generic(
                 norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != page_url.rstrip("/") else ""
                 key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
                 u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
-                if key not in seen and not (u_key_ld and u_key_ld in seen_url_date):
+                if key not in seen and not (u_key_ld and u_key_ld in jsonld_url_dates):
                     seen.add(key)
                     if u_key_ld:
-                        seen_url_date.add(u_key_ld)
+                        jsonld_url_dates.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -543,11 +543,9 @@ def parse_es_pt_generic(
         for d_start, d_end in date_pairs[:MAX_DATES_PER_BLOCK]:
             key = (city.lower(), d_start.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
             u_key = (norm_u, d_start.isoformat()) if norm_u else None
-            if key in seen or (u_key and u_key in seen_url_date):
+            if key in seen or (u_key and u_key in jsonld_url_dates):
                 continue
             seen.add(key)
-            if u_key:
-                seen_url_date.add(u_key)
             results.append({
                 "title": title,
                 "city": city,
@@ -602,9 +600,10 @@ def _collect_es_or_pt(target_cc: str, today: date, max_date: date, source_stats:
                         strict_market=(mode in ("es_generic", "pt_generic")),
                     )
                     deduped_items = []
+                    fetch_u_norm = fetch_url.rstrip("/").lower()
                     for it in items:
                         it_u = (it.get("url") or "").rstrip("/").lower()
-                        it_ukey = (it_u, it["date"].isoformat()) if it_u else None
+                        it_ukey = (it_u, it["date"].isoformat()) if (it_u and it_u != fetch_u_norm) else None
                         if it_ukey and it_ukey in seen_page_url_dates:
                             continue
                         if it_ukey:

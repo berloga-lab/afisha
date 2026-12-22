@@ -403,7 +403,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str, page_url: str = "https:/
 def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str, page_url: str = "") -> list[dict]:
     results = []
     seen_local = set()
-    seen_url_date = set()
+    jsonld_url_dates = set()
     ref_year = datetime.now(TZ).year
     base_u = page_url or "https://www.weihnachtsmarkt-deutschland.de/"
 
@@ -447,10 +447,10 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str, page_url: st
                 norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != base_u.rstrip("/") else ""
                 u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:24])
-                if local_key not in seen_local and not (u_key_ld and u_key_ld in seen_url_date):
+                if local_key not in seen_local and not (u_key_ld and u_key_ld in jsonld_url_dates):
                     seen_local.add(local_key)
                     if u_key_ld:
-                        seen_url_date.add(u_key_ld)
+                        jsonld_url_dates.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -525,11 +525,9 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str, page_url: st
         norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != base_u.rstrip("/") else ""
         u_key = (norm_u, start_d.isoformat()) if norm_u else None
         local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:24])
-        if local_key in seen_local or (u_key and u_key in seen_url_date):
+        if local_key in seen_local or (u_key and u_key in jsonld_url_dates):
             continue
         seen_local.add(local_key)
-        if u_key:
-            seen_url_date.add(u_key)
 
         results.append({
             "title": title,
@@ -608,7 +606,7 @@ def parse_christkindlmaerkte(
     """Парсер всегерманских каталогов рождественских ярмарок (christkindlmaerkte.com, alle-weihnachtsmaerkte.de)."""
     results = []
     seen_local = set()
-    seen_url_date = set()
+    jsonld_url_dates = set()
     ref_year = datetime.now(TZ).year
     base_u = page_url or f"https://www.{source_domain}/"
 
@@ -661,10 +659,10 @@ def parse_christkindlmaerkte(
                 norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != base_u.rstrip("/") else ""
                 u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-                if local_key not in seen_local and not (u_key_ld and u_key_ld in seen_url_date):
+                if local_key not in seen_local and not (u_key_ld and u_key_ld in jsonld_url_dates):
                     seen_local.add(local_key)
                     if u_key_ld:
-                        seen_url_date.add(u_key_ld)
+                        jsonld_url_dates.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -767,11 +765,9 @@ def parse_christkindlmaerkte(
         norm_u = item_url.rstrip("/").lower() if item_url and item_url.rstrip("/") != base_u.rstrip("/") else ""
         u_key = (norm_u, start_d.isoformat()) if norm_u else None
         local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-        if local_key in seen_local or (u_key and u_key in seen_url_date):
+        if local_key in seen_local or (u_key and u_key in jsonld_url_dates):
             continue
         seen_local.add(local_key)
-        if u_key:
-            seen_url_date.add(u_key)
 
         results.append({
             "title": title,
@@ -1101,7 +1097,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
     """
     results = []
     seen_local = set()
-    seen_url_date = set()
+    jsonld_url_dates = set()
     ref_year = datetime.now(TZ).year
     base_u = page_url or f"https://{source_domain}/"
 
@@ -1142,10 +1138,10 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
                 norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != base_u.rstrip("/") else ""
                 u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 local_key = (start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:28])
-                if local_key not in seen_local and not (u_key_ld and u_key_ld in seen_url_date):
+                if local_key not in seen_local and not (u_key_ld and u_key_ld in jsonld_url_dates):
                     seen_local.add(local_key)
                     if u_key_ld:
-                        seen_url_date.add(u_key_ld)
+                        jsonld_url_dates.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -1229,11 +1225,9 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
         norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != base_u.rstrip("/") else ""
         u_key = (norm_u, start_d.isoformat()) if norm_u else None
         local_key = (start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:28])
-        if local_key in seen_local or (u_key and u_key in seen_url_date):
+        if local_key in seen_local or (u_key and u_key in jsonld_url_dates):
             continue
         seen_local.add(local_key)
-        if u_key:
-            seen_url_date.add(u_key)
 
         results.append({
             "title": title,
@@ -1413,7 +1407,7 @@ def parse_regional_portal(
     """
     results = []
     seen_local = set()
-    seen_url_date = set()
+    jsonld_url_dates = set()
     ref_year = datetime.now(TZ).year
     base_u = page_url or f"https://{source_domain}/"
 
@@ -1480,10 +1474,10 @@ def parse_regional_portal(
                 norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != base_u.rstrip("/") else ""
                 u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-                if local_key not in seen_local and not (u_key_ld and u_key_ld in seen_url_date):
+                if local_key not in seen_local and not (u_key_ld and u_key_ld in jsonld_url_dates):
                     seen_local.add(local_key)
                     if u_key_ld:
-                        seen_url_date.add(u_key_ld)
+                        jsonld_url_dates.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -1653,11 +1647,9 @@ def parse_regional_portal(
         norm_u = item_url.rstrip("/").lower() if item_url and item_url.rstrip("/") != base_u.rstrip("/") else ""
         u_key = (norm_u, start_d.isoformat()) if norm_u else None
         local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-        if local_key in seen_local or (u_key and u_key in seen_url_date):
+        if local_key in seen_local or (u_key and u_key in jsonld_url_dates):
             continue
         seen_local.add(local_key)
-        if u_key:
-            seen_url_date.add(u_key)
 
         results.append({
             "title": title,
