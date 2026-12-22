@@ -348,6 +348,17 @@
         #122a54 90%,
         #0b1d3d 100%);
     }
+    body[data-country="HU"]::before {
+      background: linear-gradient(180deg,
+        #5c141d 0%,
+        #641822 18%,
+        #52323a 32%,
+        #4a4f57 47%,
+        #354d45 62%,
+        #174a30 78%,
+        #103b25 92%,
+        #0b291a 100%);
+    }
 
     /* Матовое стекло: фон страны мягко просвечивает сквозь шапку, панель и карточки */
     .mr-glass-header {
@@ -1028,6 +1039,7 @@
         countryIT: '🇮🇹 Италия',
         countrySI: '🇸🇮 Словения',
         countryHR: '🇭🇷 Хорватия',
+        countryHU: '🇭🇺 Венгрия',
         periodAll: 'Все даты',
         periodToday: 'Сегодня',
         periodWeekend: 'Эти выходные',
@@ -1138,6 +1150,7 @@
         countryIT: '🇮🇹 Італія',
         countrySI: '🇸🇮 Словенія',
         countryHR: '🇭🇷 Хорватія',
+        countryHU: '🇭🇺 Угорщина',
         periodAll: 'Всі дати',
         periodToday: 'Сьогодні',
         periodWeekend: 'Ці вихідні',
@@ -1248,6 +1261,7 @@
         countryIT: '🇮🇹 Italien',
         countrySI: '🇸🇮 Slowenien',
         countryHR: '🇭🇷 Kroatien',
+        countryHU: '🇭🇺 Ungarn',
         periodAll: 'Alle Termine',
         periodToday: 'Heute',
         periodWeekend: 'Dieses WE',
@@ -1358,6 +1372,7 @@
         countryIT: '🇮🇹 Italië',
         countrySI: '🇸🇮 Slovenië',
         countryHR: '🇭🇷 Kroatië',
+        countryHU: '🇭🇺 Hongarije',
         periodAll: 'Alle data',
         periodToday: 'Vandaag',
         periodWeekend: 'Dit weekend',
@@ -1468,6 +1483,7 @@
         countryIT: '🇮🇹 Italie',
         countrySI: '🇸🇮 Slovénie',
         countryHR: '🇭🇷 Croatie',
+        countryHU: '🇭🇺 Hongrie',
         periodAll: 'Toutes dates',
         periodToday: "Aujourd'hui",
         periodWeekend: 'Ce week-end',
@@ -1578,6 +1594,7 @@
         countryIT: '🇮🇹 Italy',
         countrySI: '🇸🇮 Slovenia',
         countryHR: '🇭🇷 Croatia',
+        countryHU: '🇭🇺 Hungary',
         periodAll: 'All dates',
         periodToday: 'Today',
         periodWeekend: 'This weekend',
@@ -1688,6 +1705,7 @@
         countryIT: '🇮🇹 Itálie',
         countrySI: '🇸🇮 Slovinsko',
         countryHR: '🇭🇷 Chorvatsko',
+        countryHU: '🇭🇺 Maďarsko',
         periodAll: 'Všechny termíny',
         periodToday: 'Dnes',
         periodWeekend: 'Tento víkend',
@@ -1798,6 +1816,7 @@
         countryIT: '🇮🇹 Taliansko',
         countrySI: '🇸🇮 Slovinsko',
         countryHR: '🇭🇷 Chorvátsko',
+        countryHU: '🇭🇺 Maďarsko',
         periodAll: 'Všetky termíny',
         periodToday: 'Dnes',
         periodWeekend: 'Tento víkend',
@@ -1908,6 +1927,7 @@
         countryIT: '🇮🇹 Włochy',
         countrySI: '🇸🇮 Słowenia',
         countryHR: '🇭🇷 Chorwacja',
+        countryHU: '🇭🇺 Węgry',
         periodAll: 'Wszystkie daty',
         periodToday: 'Dziś',
         periodWeekend: 'Ten weekend',
@@ -2018,6 +2038,7 @@
         countryIT: '🇮🇹 Italia',
         countrySI: '🇸🇮 Eslovenia',
         countryHR: '🇭🇷 Croacia',
+        countryHU: '🇭🇺 Hungría',
         periodAll: 'Todas las fechas',
         periodToday: 'Hoy',
         periodWeekend: 'Este fin de semana',
@@ -2128,6 +2149,7 @@
         countryIT: '🇮🇹 Itália',
         countrySI: '🇸🇮 Eslovénia',
         countryHR: '🇭🇷 Croácia',
+        countryHU: '🇭🇺 Hungria',
         periodAll: 'Todas as datas',
         periodToday: 'Hoje',
         periodWeekend: 'Este fim de semana',
@@ -2238,6 +2260,7 @@
         countryIT: '🇮🇹 Italia',
         countrySI: '🇸🇮 Slovenia',
         countryHR: '🇭🇷 Croazia',
+        countryHU: '🇭🇺 Ungheria',
         periodAll: 'Tutte le date',
         periodToday: 'Oggi',
         periodWeekend: 'Questo weekend',
@@ -2685,7 +2708,27 @@
       { name: 'Opatija', aliases: ['opatija', 'опатия', 'опатія'], plz: '51410', lat: 45.3376, lng: 14.3052 },
       { name: 'Makarska', aliases: ['makarska', 'макарска'], plz: '21300', lat: 43.2969, lng: 17.0178 },
       { name: 'Umag', aliases: ['umag', 'умаг'], plz: '52470', lat: 45.4314, lng: 13.5239 },
-      { name: 'Krk', aliases: ['krk', 'крк'], plz: '51500', lat: 45.0261, lng: 14.5756 }
+      { name: 'Krk', aliases: ['krk', 'крк'], plz: '51500', lat: 45.0261, lng: 14.5756 },
+      { name: 'Budapest', aliases: ['budapest', 'будапешт'], plz: '1051', lat: 47.4979, lng: 19.0402 },
+      { name: 'Debrecen', aliases: ['debrecen', 'дебрецен'], plz: '4024', lat: 47.5316, lng: 21.6273 },
+      { name: 'Szeged', aliases: ['szeged', 'сегед'], plz: '6720', lat: 46.253, lng: 20.1414 },
+      { name: 'Miskolc', aliases: ['miskolc', 'мишкольц', 'мішкольц'], plz: '3525', lat: 48.1035, lng: 20.7784 },
+      { name: 'Pécs', aliases: ['pécs', 'pecs', 'печ'], plz: '7621', lat: 46.0727, lng: 18.2323 },
+      { name: 'Győr', aliases: ['győr', 'gyor', 'дьёр', 'дьер', 'дьйор'], plz: '9021', lat: 47.6875, lng: 17.6504 },
+      { name: 'Nyíregyháza', aliases: ['nyíregyháza', 'nyiregyhaza', 'ньиредьхаза', 'ньїредьгаза'], plz: '4400', lat: 47.9554, lng: 21.7167 },
+      { name: 'Kecskemét', aliases: ['kecskemét', 'kecskemet', 'кечкемет'], plz: '6000', lat: 46.9062, lng: 19.6913 },
+      { name: 'Székesfehérvár', aliases: ['székesfehérvár', 'szekesfehervar', 'секешфехервар'], plz: '8000', lat: 47.186, lng: 18.4221 },
+      { name: 'Szombathely', aliases: ['szombathely', 'сомбатхей'], plz: '9700', lat: 47.2307, lng: 16.6218 },
+      { name: 'Sopron', aliases: ['sopron', 'шопрон'], plz: '9400', lat: 47.6817, lng: 16.5845 },
+      { name: 'Eger', aliases: ['eger', 'эгер', 'егер'], plz: '3300', lat: 47.9025, lng: 20.3772 },
+      { name: 'Veszprém', aliases: ['veszprém', 'veszprem', 'веспрем'], plz: '8200', lat: 47.0933, lng: 17.9115 },
+      { name: 'Siófok', aliases: ['siófok', 'siofok', 'шиофок', 'шіофок'], plz: '8600', lat: 46.9041, lng: 18.058 },
+      { name: 'Esztergom', aliases: ['esztergom', 'эстергом', 'естергом'], plz: '2500', lat: 47.7928, lng: 18.7415 },
+      { name: 'Szentendre', aliases: ['szentendre', 'сентендре'], plz: '2000', lat: 47.6694, lng: 19.0756 },
+      { name: 'Balatonfüred', aliases: ['balatonfüred', 'balatonfured', 'балатонфюред'], plz: '8230', lat: 46.9619, lng: 17.8851 },
+      { name: 'Hévíz', aliases: ['hévíz', 'heviz', 'хевиз', 'гевіз'], plz: '8380', lat: 46.7905, lng: 17.1895 },
+      { name: 'Tihany', aliases: ['tihany', 'тихань', 'тіхань'], plz: '8237', lat: 46.9136, lng: 17.8891 },
+      { name: 'Tokaj', aliases: ['tokaj', 'токай'], plz: '3910', lat: 48.1243, lng: 21.4098 }
     ];
 
     const STORAGE_KEY_SAVED = 'afisha_nrw_saved_v4';
@@ -2712,7 +2755,8 @@
       PT: 'Portugal',
       IT: 'Italy',
       SI: 'Slovenia',
-      HR: 'Croatia'
+      HR: 'Croatia',
+      HU: 'Hungary'
     };
 
     function detectDefaultLang() {
@@ -3482,7 +3526,7 @@
     }
 
     function parseLocationParts(ev) {
-      const COUNTRY_FLAGS = { DE: '🇩🇪', NL: '🇳🇱', BE: '🇧🇪', LU: '🇱🇺', CZ: '🇨🇿', SK: '🇸🇰', AT: '🇦🇹', CH: '🇨🇭', FR: '🇫🇷', PL: '🇵🇱', ES: '🇪🇸', PT: '🇵🇹', IT: '🇮🇹', SI: '🇸🇮', HR: '🇭🇷' };
+      const COUNTRY_FLAGS = { DE: '🇩🇪', NL: '🇳🇱', BE: '🇧🇪', LU: '🇱🇺', CZ: '🇨🇿', SK: '🇸🇰', AT: '🇦🇹', CH: '🇨🇭', FR: '🇫🇷', PL: '🇵🇱', ES: '🇪🇸', PT: '🇵🇹', IT: '🇮🇹', SI: '🇸🇮', HR: '🇭🇷', HU: '🇭🇺' };
       const flag = COUNTRY_FLAGS[(ev.country || 'DE').toUpperCase()] || '🇩🇪';
       const city = (ev.city || '').trim();
       let venue = (ev.venue || '').trim();
@@ -4658,7 +4702,7 @@
       syncRadiusUI();
 
       document.body.dataset.country = state.countryFilter;
-      const themeColors = { all: '#16181f', DE: '#060608', NL: '#53131f', BE: '#07080b', LU: '#591722', CZ: '#143363', SK: '#4b5260', AT: '#5d121d', CH: '#66121b', FR: '#0c1d45', PL: '#4c5260', ES: '#5e1118', PT: '#0f3d28', IT: '#0e3e26', SI: '#1a396c', HR: '#5d121d' };
+      const themeColors = { all: '#16181f', DE: '#060608', NL: '#53131f', BE: '#07080b', LU: '#591722', CZ: '#143363', SK: '#4b5260', AT: '#5d121d', CH: '#66121b', FR: '#0c1d45', PL: '#4c5260', ES: '#5e1118', PT: '#0f3d28', IT: '#0e3e26', SI: '#1a396c', HR: '#5d121d', HU: '#5c141d' };
       const activeThemeColor = themeColors[state.countryFilter] || '#16181f';
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta && themeMeta.getAttribute('content') !== activeThemeColor) {
@@ -5327,7 +5371,7 @@
       const activeCcList =
         shardCache.manifest && shardCache.manifest.countries
           ? Object.keys(shardCache.manifest.countries).map((c) => c.toLowerCase()).join(',')
-          : 'de,nl,be,lu,cz,sk,at,ch,fr,pl,es,pt,it,si,hr';
+          : 'de,nl,be,lu,cz,sk,at,ch,fr,pl,es,pt,it,si,hr,hu';
       const nomLang = state.lang === 'ua' ? 'uk' : (state.lang || 'ru');
 
       const data = await fetchJsonWithTimeout(
