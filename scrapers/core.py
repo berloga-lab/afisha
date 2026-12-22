@@ -270,6 +270,11 @@ KNOWN_DOMAINS = {
     "visitvalencia.com", "visitasevilla.es", "malagaturismo.com", "turismodebilbao.com", "mercadodemotores.es",
     "mercantic.com", "lasdalias.es", "feiras.pt", "lisboa.pt", "visitlisboa.com", "visitporto.travel",
     "visitmadeira.com", "visitazores.com", "obidosvilanatal.pt", "wonderlandlisboa.pt", "mercadodobolhao.pt",
+    "mercatiniantiquariato.it", "trevisoeventi.com", "trevisoinfo.it", "mercatinodinatalebz.it",
+    "merano-suedtirol.it", "brixen.org", "bruneck.com", "vipiteno.com", "mercatinodinatale.tn.it",
+    "visitlevicoterme.it", "nataleaverona.it", "yesmilano.it", "feelflorence.it", "turismoroma.it",
+    "balon.it", "bolognawelcome.com", "veneziaunica.it", "riminiturismo.it", "navigliogrande.mi.it",
+    "fieraantiquaria.org", "arezzocittadelnatale.it", "lovevda.it", "turismotorino.org",
     "flohmarkt.at", "trovas.ch", "thevintagemarketguide.com", "pikitup.ch", "fleafind.ch", "flohmarkttermine.ch",
     "gutesvombauernhof.at", "niederoesterreich.at", "austria.info", "wien.info", "salzburg.info", "innsbruck.info", "graztourismus.at",
     "baslerwienachtsdorf.ch", "myswitzerland.com", "zuerich.com", "basel.com", "bern.com", "geneve.com", "montreuxnoel.com", "bo-noel.ch",
@@ -436,6 +441,14 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
         return "PT" if "PT" in COUNTRY_CONFIG else ""
     if re.search(r"\.es(?:/|$)", web_raw):
         return "ES" if "ES" in COUNTRY_CONFIG else ""
+    if re.search(r"\.it(?:/|$)", web_raw):
+        return "IT" if "IT" in COUNTRY_CONFIG else ""
+    # Сицилия и Сардиния (IT)
+    if "IT" in COUNTRY_CONFIG and (
+        (36.55 <= lat <= 38.35 and 12.35 <= lng <= 15.70)
+        or (38.85 <= lat <= 41.32 and 8.10 <= lng <= 9.85)
+    ):
+        return "IT"
     # Острова Испании и Португалии (Канары, Балеары, Мадейра, Азоры)
     if "ES" in COUNTRY_CONFIG and (
         (27.50 <= lat <= 29.50 and -18.30 <= lng <= -13.25)
@@ -478,8 +491,8 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
     # Саксонские индексы (01xxx–09xxx западнее 16.5° в.д.) — Германия, а не Чехия
     if re.fullmatch(r"0\d{4}", plz_raw) and lng < 16.5:
         return "DE"
-    poly_order = [c for c in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "PT", "ES", "FR", "PL") if c in _COUNTRY_POLYGONS] + [
-        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "PT", "ES", "FR", "PL")
+    poly_order = [c for c in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "PT", "ES", "FR", "PL", "IT") if c in _COUNTRY_POLYGONS] + [
+        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "PT", "ES", "FR", "PL", "IT")
     ]
     for cc_poly in poly_order:
         if _point_in_poly(lat, lng, _COUNTRY_POLYGONS[cc_poly]):
@@ -609,7 +622,8 @@ CHRISTMAS_KEYWORDS = (
     "wienachtsdorf", "wiehnachtsmärt", "christkindlimärt", "chlausmärt", "adventmarkt", "märlimarkt", "noël au quai", "bô noël",
     "bożonarodzeniow", "bozonarodzeniow", "jarmark świąteczny", "jarmark swiateczny",
     "betlejem poznańskie", "betlejem poznanskie", "mikołajkow",
-    "mercado de navidad", "mercadillo de navidad", "mercadillo navideño", "mercadillo navideno",
+    "mercado de navidad", "mercadillo de navidad", "mercadillo navideño", "mercadillo navideno", "navideñ", "naviden",
+    "mercatino di natale", "mercatini di natale", "villaggio di natale", "fiera di natale", "mercatino natalizio",
     "feria de navidad", "feria navideña", "feria del belén", "feria del belen", "muestra navideña",
     "fira de santa llúcia", "fira de santa llucia", "fira de nadal", "fira de reis", "mercat de nadal",
     "mercado de natal", "mercadinho de natal", "feira de natal", "vila natal", "aldeia de natal", "wonderland lisboa",
@@ -667,6 +681,7 @@ FLOHMARKT_KEYWORDS = (
     "segunda mano", "segunda mão", "mercado de pulgas", "coleccionismo",
     "feira da ladra", "feira de velharias", "feira de antiguidades", "velharias", "antiguidades",
     "feira da bagageira", "feira da vandoma", "flea market",
+    "antiquariato", "collezionismo", "modernariato", "mercatino delle pulci", "mercato delle pulci", "mercatino dell'usato", "fiera antiquaria", "rigattiere",
 )
 
 STRICT_FLOH_TITLE_WORDS = (
@@ -684,6 +699,7 @@ STRICT_FLOH_TITLE_WORDS = (
     "pchli targ", "giełda staroci", "gielda staroci", "targ staroci", "targi staroci", "jarmark staroci", "wyprzedaż garażowa",
     "rastro", "rastrillo", "encants", "almoneda", "desembalaje", "mercadillo de antigüedades", "mercadillo de segunda mano",
     "feira da ladra", "feira de velharias", "feira de antiguidades", "feira da bagageira", "feira da vandoma", "flea market",
+    "antiquariato", "collezionismo", "modernariato", "mercatino delle pulci", "mercato delle pulci", "mercatino dell'usato", "fiera antiquaria", "rigattiere",
 )
 
 KIDS_KEYWORDS = (
@@ -736,6 +752,7 @@ FARMERS_KEYWORDS = (
     "mercado de productores", "mercado ecológico", "mercado ecologico", "mercado agrícola", "mercado agricola",
     "mercadillo del agricultor", "mercado de abastos", "mercadillo semanal", "mercado municipal",
     "mercado biológico", "mercado biologico", "feira semanal", "produtos regionais", "mercado dos lavradores", "praça da fruta",
+    "mercato contadino", "mercato rionale", "mercato settimanale", "mercato coperto", "mercato di rialto", "mercato storico", "campagna amica",
     "фермер",
 )
 
@@ -755,6 +772,7 @@ CRAFT_KEYWORDS = (
     "rękodzieł", "rekodziel", "rzemieśln", "rzemiesln", "targi rzemiosła", "targi designu", "ceramika",
     "mercado de artesanía", "mercado de artesania", "mercadillo artesanal", "feria de artesanía", "feria de artesania",
     "mercado de diseño", "feira de artesanato", "mercado de artesanato", "artesanato", "mercadillo hippy",
+    "artigianato", "mercatino artigianale", "fatto a mano",
     "ремесл",
 )
 
@@ -1908,6 +1926,7 @@ def extract_real_url(href: str) -> str:
 
 
 SEED_CRAWL_PAGES = [
+    ("IT", "http://www.mercatiniantiquariato.it/"),
     ("ES", "https://www.mercadillosemanal.com/"),
     ("PL", "https://gdziejarmarki.pl/jarmarki"),
     ("PL", "https://www.empire-antyki.com/gieldy-staroci-i-antykow,63.html"),
@@ -2627,7 +2646,7 @@ def _canonical_xmas_city(ev: dict) -> str:
         return BE_CITY_CANONICAL.get(city.lower(), city)
     if country == "LU":
         return LU_CITY_CANONICAL.get(city.lower(), city)
-    if country in ("FR", "AT", "CH", "CZ", "SK", "PL", "ES", "PT"):
+    if country in ("FR", "AT", "CH", "CZ", "SK", "PL", "ES", "PT", "IT"):
         c_map = COUNTRY_CONFIG.get(country, {}).get("canonical_cities") or {}
         return c_map.get(city.lower(), city)
 
