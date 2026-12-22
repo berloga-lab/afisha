@@ -1,17 +1,21 @@
-"""Реестр сборщиков мероприятий по странам."""
+"""Реестр сборщиков мероприятий по странам.
 
-from scrapers.countries.at_ch import collect_at, collect_ch
-from scrapers.countries.benelux import collect_be, collect_lu, collect_nl
-from scrapers.countries.cz_sk import collect_cz, collect_sk
-from scrapers.countries.de import collect_de
-from scrapers.countries.es_pt import collect_es, collect_pt
-from scrapers.countries.fr import collect_fr
-from scrapers.countries.it import collect_it
-from scrapers.countries.pl import collect_pl
+Импорты модулей стран выполняются лениво внутри get_collectors(), чтобы избежать
+циклического импорта, когда scrapers.core загружает справочники из scrapers.countries.*_data.
+"""
 
 
 def get_collectors() -> dict:
     """Возвращает словарь {код_страны: функция_сборщика}."""
+    from scrapers.countries.at_ch import collect_at, collect_ch
+    from scrapers.countries.benelux import collect_be, collect_lu, collect_nl
+    from scrapers.countries.cz_sk import collect_cz, collect_sk
+    from scrapers.countries.de import collect_de
+    from scrapers.countries.es_pt import collect_es, collect_pt
+    from scrapers.countries.fr import collect_fr
+    from scrapers.countries.it import collect_it
+    from scrapers.countries.pl import collect_pl
+
     return {
         "DE": collect_de,
         "NL": collect_nl,
