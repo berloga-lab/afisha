@@ -35,6 +35,7 @@ from scrapers.core import (
     discover_new_market_sites,
     fetch_overpass_weekly_markets,
     get_cached_tr,
+    get_http_timing,
     http_get,
     is_bad_nl_title,
     is_nrw_plz,
@@ -45,6 +46,7 @@ from scrapers.core import (
     merge_city_christmas_markets,
     normalize_de_ascii,
     parse_time,
+    reset_http_timing,
     save_geo_cache,
     split_existing_events_json,
     translate_batch,
@@ -74,20 +76,25 @@ def run_pipeline(
     selected_set = set(selected)
     is_partial = selected_set != set(collectors.keys())
 
+    reset_http_timing()
+    pipeline_t0 = time.perf_counter()
     print(f"=== Старт обновления MarktRadar ({' + '.join(selected)}): {now_dt.strftime('%Y-%m-%d %H:%M %Z')} ===")
 
     raw_items: list[dict] = []
     source_stats: dict = {}
+    country_timings: dict[str, tuple[float, int]] = {}
 
-    def _run_country_collector(cc: str) -> tuple[str, list[dict], dict]:
+    def _run_country_collector(cc: str) -> tuple[str, list[dict], dict, float]:
         local_stats: dict = {}
+        t0_cc = time.perf_counter()
         items = collectors[cc](today, max_date, local_stats)
-        return cc, items, local_stats
+        return cc, items, local_stats, round(time.perf_counter() - t0_cc, 2)
 
     if len(selected) <= 1:
         for cc in selected:
             try:
-                _, items_cc, st_cc = _run_country_collector(cc)
+                _, items_cc, st_cc, dt_cc = _run_country_collector(cc)
+                country_timings[cc] = (dt_cc, len(items_cc))
                 raw_items.extend(items_cc)
                 source_stats.update(st_cc)
             except Exception as exc:
@@ -99,7 +106,8 @@ def run_pipeline(
             for fut in as_completed(futures):
                 cc = futures[fut]
                 try:
-                    _, items_cc, st_cc = fut.result()
+                    _, items_cc, st_cc, dt_cc = fut.result()
+                    country_timings[cc] = (dt_cc, len(items_cc))
                     raw_items.extend(items_cc)
                     for sk, sv in st_cc.items():
                         if sk in source_stats and isinstance(sv, dict):
@@ -110,17 +118,24 @@ def run_pipeline(
                 except Exception as exc:
                     print(f"[err]  collector[{cc}] -> {exc}")
 
+    osm_elapsed = 0.0
+    osm_raw_count = 0
+    t0_osm = time.perf_counter()
     try:
         osm_items, osm_stat = fetch_overpass_weekly_markets(
             today, days_ahead=28, target_countries=selected_set
         )
         source_stats["osm_overpass"] = osm_stat
+        osm_raw_count = len(osm_items)
         raw_items.extend(osm_items)
     except Exception as exc:
         print(f"[err]  osm_overpass -> {exc}")
+    osm_elapsed = round(time.perf_counter() - t0_osm, 2)
 
     discovered_info = {"candidates": []}
+    discovered_elapsed = 0.0
     if not is_partial:
+        t0_disc = time.perf_counter()
         discovered_info = discover_new_market_sites(today)
         st_disc = source_stats.setdefault("discovered_sites", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
         seen_disc_domains: set[str] = set()
@@ -172,6 +187,10 @@ def run_pipeline(
             except Exception:
                 pass
 
+    if not is_partial:
+        discovered_elapsed = round(time.perf_counter() - t0_disc, 2)
+
+    t0_post = time.perf_counter()
     geocoder = Geocoder(max_city_calls=180, max_street_calls=30)
 
     ru_texts_to_translate = []
@@ -383,8 +402,28 @@ def run_pipeline(
         write_legacy_events_json=write_legacy_json,
     )
 
+    post_elapsed = round(time.perf_counter() - t0_post, 2)
+    total_elapsed = round(time.perf_counter() - pipeline_t0, 2)
+
+    print(f"\n=== Время прогона (всего {total_elapsed:.2f}s) ===")
+    for cc_k, (dt_cc, cnt_cc) in sorted(country_timings.items(), key=lambda kv: kv[1][0], reverse=True):
+        print(f"  {cc_k:<16s} {dt_cc:7.2f}s  (raw={cnt_cc})")
+    print(f"  {'osm_overpass':<16s} {osm_elapsed:7.2f}s  (raw={osm_raw_count})")
+    if not is_partial:
+        print(f"  {'discovered':<16s} {discovered_elapsed:7.2f}s")
+    print(
+        f"  {'geo+postprocess':<16s} {post_elapsed:7.2f}s  "
+        f"(nominatim city={geocoder.city_calls}, street={geocoder.street_calls})"
+    )
+
+    timing = get_http_timing()
+    if timing:
+        print("\n=== HTTP по хостам (топ-20 по времени) ===")
+        for host, b in sorted(timing.items(), key=lambda kv: kv[1]["elapsed_sec"], reverse=True)[:20]:
+            print(f"  {host:40s} calls={b['calls']:3d}  err={b['errors']:2d}  elapsed={b['elapsed_sec']:7.2f}s")
+
     shards_str = " | ".join(f"{cc}:{m['count']} ({m['size_kb']}KB)" for cc, m in manifest["countries"].items())
-    print(f"=== Готово! Записано {len(final_events)} событий -> {DATA_DIR}/ [{shards_str}] ===")
+    print(f"\n=== Готово! Записано {len(final_events)} событий -> {DATA_DIR}/ [{shards_str}] ===")
     return manifest
 
 
