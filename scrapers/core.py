@@ -90,6 +90,7 @@ _HOST_MIN_INTERVAL = {
 # === HTTP TIMING (замер времени по хостам) ===
 _HOST_TIMING_LOCK = threading.Lock()
 _HOST_TIMING: dict[str, dict] = {}
+_FAILED_HOSTS: set[str] = set()
 
 
 def _record_http_timing(url: str, elapsed: float, status: int | None = None) -> None:
@@ -100,8 +101,13 @@ def _record_http_timing(url: str, elapsed: float, status: int | None = None) -> 
         b = _HOST_TIMING.setdefault(host, {"calls": 0, "elapsed_sec": 0.0, "errors": 0})
         b["calls"] += 1
         b["elapsed_sec"] = round(b["elapsed_sec"] + elapsed, 3)
-        if status is None or status >= 400:
+        if status is None:
             b["errors"] += 1
+            _FAILED_HOSTS.add(host)
+        elif status >= 400:
+            b["errors"] += 1
+        else:
+            _FAILED_HOSTS.discard(host)
 
 
 def get_http_timing() -> dict[str, dict]:
@@ -110,10 +116,17 @@ def get_http_timing() -> dict[str, dict]:
         return {k: dict(v) for k, v in _HOST_TIMING.items()}
 
 
+def get_failed_hosts() -> set[str]:
+    """Возвращает множество хостов, упавших по сети/таймауту в текущем прогоне без успешного ответа."""
+    with _HOST_TIMING_LOCK:
+        return set(_FAILED_HOSTS)
+
+
 def reset_http_timing() -> None:
     """Сбрасывает накопленную статистику HTTP-замеров."""
     with _HOST_TIMING_LOCK:
         _HOST_TIMING.clear()
+        _FAILED_HOSTS.clear()
 
 
 def _throttle_host(url: str) -> None:
@@ -155,7 +168,7 @@ def http_get(url: str, timeout: int = 18, headers: dict = None, params: dict = N
             try:
                 resp = sess.get(url, headers=headers, params=params, timeout=cur_timeout)
             except requests.exceptions.Timeout:
-                if attempt < 1:
+                if attempt < min(1, retries):
                     time.sleep(1.5)
                     continue
                 raise
@@ -1998,13 +2011,22 @@ def discover_new_market_sites(today: date) -> dict:
             by_domain[dom] = item
 
     candidate_urls = []
+    t_disc_start = time.monotonic()
+    disc_budget_sec = 75.0
+    failed_hosts = get_failed_hosts()
 
-    # Обход внешних ссылок на организаторов и площадки со страниц-источников (работает в CI без поисковика)
-    for seed_country, seed_url in SEED_CRAWL_PAGES:
+    # Обход внешних ссылок на организаторов и площадки со страниц-источников (параллельно, с жёстким бюджетом времени)
+    def _crawl_seed(seed_country: str, seed_url: str) -> list[tuple]:
+        seed_host = urlparse(seed_url).netloc.lower().removeprefix("www.")
+        if seed_host in failed_hosts:
+            print(f"[discover] Пропуск недоступного в этом прогоне домена: {seed_host}")
+            return []
+        if (time.monotonic() - t_disc_start) > disc_budget_sec * 0.45:
+            return []
         try:
-            r_seed = http_get(seed_url, timeout=14)
-            if r_seed.status_code != 200:
-                continue
+            r_seed = http_get(seed_url, timeout=8, retries=0)
+            if r_seed is None or r_seed.status_code != 200:
+                return []
             s_soup = BeautifulSoup(r_seed.text, "html.parser")
             seed_picked = []
             seen_seed_doms = set()
@@ -2032,27 +2054,41 @@ def discover_new_market_sites(today: date) -> dict:
                 seen_seed_doms.add(netloc)
                 seed_picked.append((score, netloc, full_u, f"seed:{urlparse(seed_url).netloc}", seed_country))
             seed_picked.sort(key=lambda x: x[0], reverse=True)
-            candidate_urls.extend(seed_picked[:12])
-            time.sleep(0.25)
+            return seed_picked[:12]
         except Exception as exc:
             print(f"[discover] Резервный обход '{seed_url}': {exc}")
+            return []
+
+    with ThreadPoolExecutor(max_workers=4) as spool:
+        sfuts = [spool.submit(_crawl_seed, sc, su) for sc, su in SEED_CRAWL_PAGES]
+        for sfut in as_completed(sfuts):
+            try:
+                candidate_urls.extend(sfut.result())
+            except Exception:
+                pass
 
     candidate_urls.sort(key=lambda x: x[0], reverse=True)
+    failed_hosts = get_failed_hosts()
+    to_check = []
     checked_domains = set()
     for _, domain, url, query_used, seed_country in candidate_urls:
-        if domain in checked_domains or len(checked_domains) >= 40:
+        if domain in checked_domains or domain in failed_hosts or len(checked_domains) >= 40:
             continue
         checked_domains.add(domain)
+        to_check.append((domain, url, query_used, seed_country))
 
+    def _probe_candidate(domain: str, url: str, query_used: str, seed_country: str) -> tuple[str, dict] | None:
+        if (time.monotonic() - t_disc_start) > disc_budget_sec:
+            return None
         try:
-            r = http_get(url, timeout=12)
-            if r.status_code != 200:
-                continue
+            r = http_get(url, timeout=7, retries=0)
+            if r is None or r.status_code != 200:
+                return None
             page_soup = BeautifulSoup(r.text, "html.parser")
             title_tag = page_soup.find("title")
             page_title = re.sub(r"\s+", " ", title_tag.get_text(strip=True))[:100] if title_tag else domain
             if is_spam(page_title, title=page_title):
-                continue
+                return None
             text = re.sub(r"\s+", " ", page_soup.get_text(" ", strip=True))
             text_low = text.lower()
             title_low = page_title.lower()
@@ -2099,31 +2135,53 @@ def discover_new_market_sites(today: date) -> dict:
                 or (recurring_hits >= 1 and (future_dates >= 1 or plz_hits >= 1))
                 or (season_hits >= 2 and plz_hits >= 1)
             )
+            if not strong_match:
+                return None
 
-            if strong_match:
-                country_code = _infer_domain_country(domain, text_low, seed_country)
-                prev = by_domain.get(domain, {})
-                by_domain[domain] = {
+            country_code = _infer_domain_country(domain, text_low, seed_country)
+            return (
+                domain,
+                {
                     "domain": domain,
                     "country": country_code,
                     "url": url,
                     "page_title": page_title,
-                    "future_dates_found": max(future_dates, prev.get("future_dates_found", 0)),
-                    "recurring_hints_found": max(recurring_hits, prev.get("recurring_hints_found", 0)),
-                    "season_hints_found": max(season_hits, prev.get("season_hints_found", 0)),
-                    "plz_addresses_found": max(plz_hits, prev.get("plz_addresses_found", 0)),
+                    "future_dates_found": future_dates,
+                    "recurring_hints_found": recurring_hits,
+                    "season_hints_found": season_hits,
+                    "plz_addresses_found": plz_hits,
                     "query": query_used,
-                    "first_seen": prev.get("first_seen", today.isoformat()),
                     "last_checked": today.isoformat(),
                     "status": "ready_to_add",
+                },
+            )
+        except Exception:
+            return None
+
+    with ThreadPoolExecutor(max_workers=4) as cpool:
+        cfuts = [cpool.submit(_probe_candidate, dom, u, q, sc) for dom, u, q, sc in to_check]
+        for cfut in as_completed(cfuts):
+            try:
+                res = cfut.result()
+                if not res:
+                    continue
+                domain, info = res
+                prev = by_domain.get(domain, {})
+                by_domain[domain] = {
+                    **info,
+                    "future_dates_found": max(info["future_dates_found"], prev.get("future_dates_found", 0)),
+                    "recurring_hints_found": max(info["recurring_hints_found"], prev.get("recurring_hints_found", 0)),
+                    "season_hints_found": max(info["season_hints_found"], prev.get("season_hints_found", 0)),
+                    "plz_addresses_found": max(info["plz_addresses_found"], prev.get("plz_addresses_found", 0)),
+                    "first_seen": prev.get("first_seen", today.isoformat()),
                 }
                 print(
-                    f"[discover] Найден новый живой сайт ({country_code}): {domain} "
-                    f"(дат: {future_dates}, регулярных: {recurring_hits}, сезонных: {season_hits}, адресов: {plz_hits})"
+                    f"[discover] Найден новый живой сайт ({info['country']}): {domain} "
+                    f"(дат: {info['future_dates_found']}, регулярных: {info['recurring_hints_found']}, "
+                    f"сезонных: {info['season_hints_found']}, адресов: {info['plz_addresses_found']})"
                 )
-            time.sleep(0.25)
-        except Exception:
-            continue
+            except Exception:
+                pass
 
     sorted_candidates = sorted(
         by_domain.values(),
