@@ -87,6 +87,34 @@ _HOST_MIN_INTERVAL = {
     "krencky24.de": 0.25,
 }
 
+# === HTTP TIMING (замер времени по хостам) ===
+_HOST_TIMING_LOCK = threading.Lock()
+_HOST_TIMING: dict[str, dict] = {}
+
+
+def _record_http_timing(url: str, elapsed: float, status: int | None = None) -> None:
+    host = urlparse(url).netloc.lower().removeprefix("www.")
+    if not host:
+        return
+    with _HOST_TIMING_LOCK:
+        b = _HOST_TIMING.setdefault(host, {"calls": 0, "elapsed_sec": 0.0, "errors": 0})
+        b["calls"] += 1
+        b["elapsed_sec"] = round(b["elapsed_sec"] + elapsed, 3)
+        if status is None or status >= 400:
+            b["errors"] += 1
+
+
+def get_http_timing() -> dict[str, dict]:
+    """Возвращает копию статистики HTTP по хостам: {host: {calls, elapsed_sec, errors}}."""
+    with _HOST_TIMING_LOCK:
+        return {k: dict(v) for k, v in _HOST_TIMING.items()}
+
+
+def reset_http_timing() -> None:
+    """Сбрасывает накопленную статистику HTTP-замеров."""
+    with _HOST_TIMING_LOCK:
+        _HOST_TIMING.clear()
+
 
 def _throttle_host(url: str) -> None:
     host = urlparse(url).netloc.lower().removeprefix("www.")
@@ -117,25 +145,32 @@ def get_http_session() -> requests.Session:
 def http_get(url: str, timeout: int = 18, headers: dict = None, params: dict = None, retries: int = 2):
     sess = get_http_session()
     resp = None
-    for attempt in range(retries + 1):
-        _throttle_host(url)
-        cur_timeout = timeout + (7 if attempt > 0 else 0)
-        try:
-            resp = sess.get(url, headers=headers, params=params, timeout=cur_timeout)
-        except requests.exceptions.Timeout:
-            if attempt < 1:
-                time.sleep(1.5)
+    t0 = time.perf_counter()
+    status = None
+    try:
+        for attempt in range(retries + 1):
+            _throttle_host(url)
+            cur_timeout = timeout + (7 if attempt > 0 else 0)
+            status = None
+            try:
+                resp = sess.get(url, headers=headers, params=params, timeout=cur_timeout)
+            except requests.exceptions.Timeout:
+                if attempt < 1:
+                    time.sleep(1.5)
+                    continue
+                raise
+            status = resp.status_code
+            if resp.status_code in (429, 502, 503, 504) and attempt < retries:
+                retry_after = (resp.headers.get("Retry-After") or "").strip()
+                if retry_after.isdigit():
+                    sleep_s = max(1.0, min(8.0, float(retry_after)))
+                else:
+                    sleep_s = 2.5 * (attempt + 1)
+                time.sleep(sleep_s)
                 continue
-            raise
-        if resp.status_code in (429, 502, 503, 504) and attempt < retries:
-            retry_after = (resp.headers.get("Retry-After") or "").strip()
-            if retry_after.isdigit():
-                sleep_s = max(1.0, min(8.0, float(retry_after)))
-            else:
-                sleep_s = 2.5 * (attempt + 1)
-            time.sleep(sleep_s)
-            continue
-        break
+            break
+    finally:
+        _record_http_timing(url, time.perf_counter() - t0, status)
 
     ctype = (resp.headers.get("Content-Type") or "").lower()
     if (
@@ -155,7 +190,14 @@ def http_get(url: str, timeout: int = 18, headers: dict = None, params: dict = N
 
 def http_post(url: str, data=None, timeout: int = 45, headers: dict = None):
     sess = get_http_session()
-    return sess.post(url, data=data, headers=headers, timeout=timeout)
+    t0 = time.perf_counter()
+    status = None
+    try:
+        resp = sess.post(url, data=data, headers=headers, timeout=timeout)
+        status = resp.status_code
+        return resp
+    finally:
+        _record_http_timing(url, time.perf_counter() - t0, status)
 
 
 def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
