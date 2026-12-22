@@ -4633,7 +4633,36 @@
       { name: 'Кривий Ріг', aliases: ['кривий ріг', 'кривой рог', 'kryvyi rih'], plz: '50000', lat: 47.9105, lng: 33.3918 },
       { name: 'Кам\'янець-Подільський', aliases: ['кам\'янець-подільський', 'каменец-подольский', 'kamianets-podilskyi'], plz: '32300', lat: 48.6833, lng: 26.5833 },
       { name: 'Ізмаїл', aliases: ['ізмаїл', 'измаил', 'izmail'], plz: '68600', lat: 45.3502, lng: 28.8364 },
-      { name: 'Косів', aliases: ['косів', 'косов', 'kosiv'], plz: '78600', lat: 48.3106, lng: 25.0956 }
+      { name: 'Косів', aliases: ['косів', 'косов', 'kosiv'], plz: '78600', lat: 48.3106, lng: 25.0956 },
+      { name: 'Сміла', aliases: ['сміла', 'смела', 'smila', 'smela'], plz: '20700', lat: 49.2225, lng: 31.8736 },
+      { name: 'Біла Церква', aliases: ['біла церква', 'белая церковь', 'bila tserkva'], plz: '09100', lat: 49.7968, lng: 30.1311 },
+      { name: 'Кременчук', aliases: ['кременчук', 'кременчуг', 'kremenchuk'], plz: '39600', lat: 49.0658, lng: 33.4100 },
+      { name: 'Умань', aliases: ['умань', 'uman'], plz: '20300', lat: 48.7487, lng: 30.2218 },
+      { name: 'Бровари', aliases: ['бровари', 'бровары', 'brovary'], plz: '07400', lat: 50.5111, lng: 30.7900 },
+      { name: 'Ірпінь', aliases: ['ірпінь', 'ирпень', 'irpin'], plz: '08200', lat: 50.5218, lng: 30.2506 },
+      { name: 'Бориспіль', aliases: ['бориспіль', 'борисполь', 'boryspil'], plz: '08300', lat: 50.3510, lng: 30.9551 },
+      { name: 'Херсон', aliases: ['херсон', 'kherson'], plz: '73000', lat: 46.6354, lng: 32.6169 },
+      { name: 'Нікополь', aliases: ['нікополь', 'никополь', 'nikopol'], plz: '53200', lat: 47.5772, lng: 34.3575 },
+      { name: 'Павлоград', aliases: ['павлоград', 'pavlohrad'], plz: '51400', lat: 48.5343, lng: 35.8710 },
+      { name: 'Кам\'янське', aliases: ['кам\'янське', 'каменское', 'kamianske'], plz: '51900', lat: 48.5113, lng: 34.6021 },
+      { name: 'Бердичів', aliases: ['бердичів', 'бердичев', 'berdychiv'], plz: '13300', lat: 49.8993, lng: 28.5877 },
+      { name: 'Ніжин', aliases: ['ніжин', 'нежин', 'nizhyn'], plz: '16600', lat: 51.0480, lng: 31.8869 },
+      { name: 'Конотоп', aliases: ['конотоп', 'konotop'], plz: '41600', lat: 51.2369, lng: 33.2026 },
+      { name: 'Шостка', aliases: ['шостка', 'shostka'], plz: '41100', lat: 51.8631, lng: 33.4694 },
+      { name: 'Прилуки', aliases: ['прилуки', 'pryluky'], plz: '17500', lat: 50.5936, lng: 32.3878 },
+      { name: 'Дрогобич', aliases: ['дрогобич', 'дрогобыч', 'drohobych'], plz: '82100', lat: 49.3547, lng: 23.5146 },
+      { name: 'Трускавець', aliases: ['трускавець', 'трускавец', 'truskavets'], plz: '82200', lat: 49.2806, lng: 23.5050 },
+      { name: 'Коломия', aliases: ['коломия', 'коломыя', 'kolomyia'], plz: '78200', lat: 48.5306, lng: 25.0403 },
+      { name: 'Яремче', aliases: ['яремче', 'yaremche'], plz: '78500', lat: 48.4475, lng: 24.5553 },
+      { name: 'Ковель', aliases: ['ковель', 'kovel'], plz: '45000', lat: 51.2158, lng: 24.7089 },
+      { name: 'Стрий', aliases: ['стрий', 'стрый', 'stryi'], plz: '82400', lat: 49.2625, lng: 23.8506 },
+      { name: 'Чорноморськ', aliases: ['чорноморськ', 'черноморск', 'chornomorsk'], plz: '68000', lat: 46.3017, lng: 30.6569 },
+      { name: 'Білгород-Дністровський', aliases: ['білгород-дністровський', 'белгород-днестровский', 'bilhorod-dnistrovskyi'], plz: '67700', lat: 46.1972, lng: 30.3422 },
+      { name: 'Берегове', aliases: ['берегове', 'берегово', 'berehove'], plz: '90200', lat: 48.2056, lng: 22.6442 },
+      { name: 'Миргород', aliases: ['миргород', 'myrhorod'], plz: '37600', lat: 49.9658, lng: 33.6114 },
+      { name: 'Олександрія', aliases: ['олександрія', 'александрия', 'oleksandriia'], plz: '28000', lat: 48.6696, lng: 33.1159 },
+      { name: 'Калуш', aliases: ['калуш', 'kalush'], plz: '77300', lat: 49.0119, lng: 24.3731 },
+      { name: 'Хуст', aliases: ['хуст', 'khust'], plz: '90400', lat: 48.1814, lng: 23.2978 }
     ];
 
     const STORAGE_KEY_SAVED = 'afisha_nrw_saved_v4';
@@ -7532,10 +7561,17 @@
         // (напр. «Римини» -> «Großenwiehe», «Рим» -> «Rimbach bei Masmünster»).
         if (!qIsPostcode && qNorm && nameScore === 0) continue;
 
+        // Для поиска по названию города принимаем только реальные населённые пункты (не улицы/магазины/остановки),
+        // чтобы условный магазин или улица «Smela» в Леверкузене не перебивали город Сміла.
+        const itemIsSettlement = isSettlement(d);
+        const itemIsPostcode = isPostcode(d);
+        if (!qIsPostcode && !itemIsSettlement) continue;
+        if (qIsPostcode && !itemIsPostcode && !itemIsSettlement) continue;
+
         const typeKey = Object.prototype.hasOwnProperty.call(settlementRank, d.addresstype)
           ? d.addresstype
           : (Object.prototype.hasOwnProperty.call(settlementRank, d.type) ? d.type : '');
-        const typeScore = typeKey ? settlementRank[typeKey] : (isSettlement(d) ? 40 : (isPostcode(d) ? 100 : 10));
+        const typeScore = typeKey ? settlementRank[typeKey] : (itemIsSettlement ? 40 : (itemIsPostcode ? 100 : 10));
         const importanceScore = Math.max(0, Number(d.importance) || 0) * 120;
         const totalScore = nameScore + typeScore + importanceScore;
 
@@ -7563,10 +7599,7 @@
         const plz = addrPlz || rawName;
         return shortName ? { name: shortName, plz, lat, lng, isGps: false } : null;
       }
-      if (addrCity && bestNameScore > 0) {
-        return { name: addrCity, plz: addrPlz, lat, lng, isGps: false };
-      }
-      return rawName ? { name: rawName, plz: addrPlz, lat, lng, isGps: false } : null;
+      return null;
     }
 
     async function resolveCityQuery(rawQuery, timeoutMs = 5000) {
@@ -7607,11 +7640,12 @@
       const activeCcList =
         shardCache.manifest && shardCache.manifest.countries
           ? Object.keys(shardCache.manifest.countries).map((c) => c.toLowerCase()).join(',')
-          : 'de,nl,be,lu,cz,sk,at,ch,fr,pl,es,pt,it,si,hr,hu,rs,ba,me,ro,bg,md,gr,al,mk,mt,cy,gb,ie,dk,se,no,fi,is,lt,lv,ee';
+          : 'de,nl,be,lu,cz,sk,at,ch,fr,pl,es,pt,it,si,hr,hu,rs,ba,me,ro,bg,md,gr,al,mk,mt,cy,gb,ie,dk,se,no,fi,is,lt,lv,ee,ua';
       const nomLang = state.lang === 'ua' ? 'uk' : (state.lang || 'ru');
+      const ftParam = isPostcodeLikeQuery(query) ? '' : '&featuretype=settlement';
 
       const data = await fetchJsonWithTimeout(
-        `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&namedetails=1&limit=10&accept-language=${nomLang},en&countrycodes=${activeCcList}&q=${encodeURIComponent(query)}`,
+        `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&namedetails=1&limit=10${ftParam}&accept-language=${nomLang},uk,ru,en&countrycodes=${activeCcList}&q=${encodeURIComponent(query)}`,
         timeoutMs
       );
       const fromNom = extractSettlementFromNominatim(data, query);
@@ -7619,7 +7653,7 @@
 
       if (translit && translit.length >= 4 && translit !== low) {
         const dataLat = await fetchJsonWithTimeout(
-          `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&namedetails=1&limit=10&accept-language=${nomLang},en&countrycodes=${activeCcList}&q=${encodeURIComponent(translit)}`,
+          `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&namedetails=1&limit=10${ftParam}&accept-language=${nomLang},uk,ru,en&countrycodes=${activeCcList}&q=${encodeURIComponent(translit)}`,
           timeoutMs
         );
         const fromLat = extractSettlementFromNominatim(dataLat, query);
