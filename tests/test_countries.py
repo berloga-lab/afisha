@@ -18,7 +18,7 @@ from scrapers.countries import get_collectors
 
 def _check_all_countries() -> None:
     collectors = get_collectors()
-    assert len(collectors) >= 16, f"Ожидалось >= 16 стран, найдено: {len(collectors)}"
+    assert len(collectors) >= 19, f"Ожидалось >= 19 стран, найдено: {len(collectors)}"
 
     # 1. Все города из справочников стран с полигонами должны лежать в своём полигоне
     #    (для ES/PT/IT острова проверяются отдельными прямоугольниками, поэтому тестируем материк)
@@ -31,7 +31,7 @@ def _check_all_countries() -> None:
         or (36.80 <= lat <= 39.85 and -31.50 <= lng <= -24.80),
     }
 
-    for cc in ("SI", "HR", "HU", "IT"):
+    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "IT"):
         poly = _COUNTRY_POLYGONS[cc]
         coords = COUNTRY_CONFIG[cc]["city_coords"]
         isl_fn = island_exceptions.get(cc, lambda lat, lng: False)
@@ -61,7 +61,14 @@ def _check_all_countries() -> None:
         ("Sopron", 47.6817, 16.5845, "HU", ("AT",)),
         ("Eisenstadt", 47.8450, 16.5336, "AT", ("HU",)),
         ("Osijek", 45.5550, 18.6955, "HR", ("HU",)),
-        ("Subotica", 46.1005, 19.6651, None, ("HU", "HR")),
+        ("Subotica", 46.1005, 19.6651, "RS", ("HU", "HR", "BA")),
+        ("Beograd", 44.8125, 20.4612, "RS", ("BA", "HR", "HU", "ME")),
+        ("Sarajevo", 43.8563, 18.4131, "BA", ("RS", "HR", "ME")),
+        ("Neum", 42.9233, 17.6156, "BA", ("HR", "ME")),
+        ("Orašje", 45.0337, 18.6933, "BA", ("HR", "RS")),
+        ("Dubrovnik", 42.6507, 18.0944, "HR", ("BA", "ME")),
+        ("Podgorica", 42.4304, 19.2594, "ME", ("BA", "RS", "HR")),
+        ("Herceg Novi", 42.4531, 18.5375, "ME", ("HR", "BA")),
     ]
     for name, lat, lng, expected_in, expected_out in border_expectations:
         if expected_in and expected_in in _COUNTRY_POLYGONS:
@@ -81,8 +88,11 @@ def _check_all_countries() -> None:
         "SI": {"2026-12-26", "2027-01-01", "2027-01-02"},
         "HR": {"2026-12-26", "2027-01-01", "2027-01-06"},
         "HU": {"2026-12-25", "2026-12-26", "2027-01-01"},
+        "RS": {"2027-01-01", "2027-01-02", "2027-01-07"},
+        "BA": {"2027-01-01", "2027-01-02", "2027-01-07"},
+        "ME": {"2027-01-01", "2027-01-02", "2027-01-07"},
     }
-    for cc in ("SI", "HR", "HU"):
+    for cc in ("SI", "HR", "HU", "RS", "BA", "ME"):
         stats = {}
         items = collectors[cc](ref_today, ref_max, stats)
         assert len(items) >= 20, f"[{cc}] Слишком мало событий: {len(items)}"
