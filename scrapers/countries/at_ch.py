@@ -17,6 +17,7 @@ from scrapers.core import (
     GERMAN_MONTHS,
     TIME_RE,
     TZ,
+    _extract_jsonld_event_nodes,
     _format_de_city_name,
     _is_bare_aggregator_url,
     build_clean_venue,
@@ -28,7 +29,6 @@ from scrapers.core import (
     is_spam,
     jsonld_event_url,
     load_existing_sharded_events,
-    normalize_de_ascii,
     parse_date_span,
     parse_time,
     register_country,
@@ -132,6 +132,9 @@ _AT_CH_FAKE_CITIES = {
     "samstag", "sonntag", "freitag", "donnerstag", "mittwoch", "dienstag", "montag",
     "heute", "morgen", "wochenende", "kanton", "bundesland", "alle", "eintritt",
     "veranstalter", "adresse", "infos", "details", "kontakt", "wien umgebung",
+    "preis", "kostenlos", "gratis", "ort", "standort", "uhrzeit", "zeit", "programm",
+    "beschreibung", "kategorie", "karte", "mehr", "suche", "filter",
+    "prix", "lieu", "horaire", "gratuit", "prezzo", "luogo", "orario",
 }
 
 _AT_CH_JUNK_TITLE_RE = re.compile(
@@ -186,7 +189,12 @@ def clean_at_ch_city(raw_city: str, country: str) -> str:
     known = find_fn(c)
     if known:
         return known
-    res = c[:36].strip(" ,.-|/:;*")
+    res = c.strip(" ,.-|/:;*")
+    if not res or len(res.split()) > 5:
+        return ""
+    if len(res) > 36:
+        cut = res[:36]
+        res = (cut.rsplit(" ", 1)[0] if " " in cut else cut).strip(" ,.-|/:;*")
     if not res or len(res) < 2 or res.lower() in _AT_CH_FAKE_CITIES or re.search(r"\d{3,}", res):
         return ""
     if res.lower() in canon:
@@ -492,6 +500,7 @@ def _parse_ch_generic(
     """Универсальный парсер швейцарских каталогов (trovas.ch, thevintagemarketguide.com, pikitup.ch, fleafind.ch)."""
     results = []
     seen = set()
+    seen_url_date = set()
 
     # 1. JSON-LD Event (если сайт отдаёт schema.org)
     for script_tag in soup.find_all("script", type="application/ld+json"):
@@ -500,8 +509,7 @@ def _parse_ch_generic(
             if not raw_json:
                 continue
             data = json.loads(raw_json)
-            nodes = data if isinstance(data, list) else (data.get("@graph", [data]) if isinstance(data, dict) else [])
-            for node in nodes:
+            for node in _extract_jsonld_event_nodes(data):
                 if not isinstance(node, dict) or "Event" not in str(node.get("@type", "")):
                     continue
                 raw_title = html.unescape(re.sub(r"\s+", " ", str(node.get("name", "")))).strip()
@@ -533,9 +541,14 @@ def _parse_ch_generic(
                 venue_parts = [p for p in (loc_name, street_str, f"{plz_cand} {city}".strip()) if p]
                 venue = ", ".join(dict.fromkeys(venue_parts))[:120] or city
 
+                ev_url_ld = jsonld_event_url(node, page_url)
+                norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != page_url.rstrip("/") else ""
+                u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-                if key not in seen:
+                if key not in seen and not (u_key_ld and u_key_ld in seen_url_date):
                     seen.add(key)
+                    if u_key_ld:
+                        seen_url_date.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -549,7 +562,7 @@ def _parse_ch_generic(
                         "category": cat,
                         "description": "",
                         "source": source_domain,
-                        "url": jsonld_event_url(node, page_url),
+                        "url": ev_url_ld,
                         "raw_text": combined[:400],
                     })
         except Exception:
@@ -632,10 +645,14 @@ def _parse_ch_generic(
         venue = build_clean_venue(text, plz, city, street_hint, title=title)
         ev_u = event_link(block, page_url) or page_url
 
+        norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != page_url.rstrip("/") else ""
+        u_key = (norm_u, start_d.isoformat()) if norm_u else None
         key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-        if key in seen:
+        if key in seen or (u_key and u_key in seen_url_date):
             continue
         seen.add(key)
+        if u_key:
+            seen_url_date.add(u_key)
         results.append({
             "title": title,
             "city": city,
@@ -738,7 +755,7 @@ def _find_flohmarkt_at_next_page(soup: BeautifulSoup, page_url: str) -> str:
 def _collect_at_or_ch(target_cc: str, today: date, max_date: date, source_stats: dict) -> list[dict]:
     """Собирает сырые события для Австрии (AT) или Швейцарии (CH)."""
     raw_items: list[dict] = []
-    ref_year = datetime.now(TZ).year
+    ref_year = today.year
     sources = list(AT_SOURCES if target_cc == "AT" else CH_SOURCES)
     if target_cc == "AT" and today.month in (10, 11, 12, 1):
         for slug in AT_STATE_SLUGS:
@@ -760,7 +777,7 @@ def _collect_at_or_ch(target_cc: str, today: date, max_date: date, source_stats:
             domain = urlparse(fetch_url).netloc.lower().removeprefix("www.")
             try:
                 resp = http_get(fetch_url, timeout=22)
-                if resp.status_code == 200:
+                if resp is not None and resp.status_code == 200:
                     st["ok_urls"] += 1
                     soup = BeautifulSoup(resp.text, "html.parser")
                     if mode == "at_flohmarkt_at":
@@ -778,13 +795,16 @@ def _collect_at_or_ch(target_cc: str, today: date, max_date: date, source_stats:
                         items = _parse_at_ch_mft_or_krencky(soup, target_cc, domain, fetch_url, ref_year)
                     else:
                         items = _parse_ch_generic(soup, def_cat, domain, fetch_url, ref_year)
-                    succeeded_domains.add(domain)
+                    if items:
+                        succeeded_domains.add(domain)
+                    else:
+                        failed_domains.add(domain)
                     st["raw_found"] += len(items)
                     raw_items.extend(items)
                     print(f"[ok]   {target_cc.lower()}_market ({fetch_url}) -> найдено {len(items)}")
                 else:
                     failed_domains.add(domain)
-                    print(f"[skip] {target_cc.lower()}_market ({fetch_url}) -> HTTP {resp.status_code}")
+                    print(f"[skip] {target_cc.lower()}_market ({fetch_url}) -> HTTP {resp.status_code if resp is not None else 'ERR'}")
             except Exception as exc:
                 failed_domains.add(domain)
                 print(f"[err]  {target_cc.lower()}_market ({fetch_url}) -> {exc}")
@@ -841,14 +861,22 @@ def _collect_at_or_ch(target_cc: str, today: date, max_date: date, source_stats:
     for m_cc, m_city, m_title, m_venue, m_cat, m_indoor, m_time, m_start, m_end, m_src, m_url in MANUAL_AT_CH_EVENTS:
         if m_cc != target_cc:
             continue
+        try:
+            m_start_d = date.fromisoformat(m_start)
+            m_end_d = date.fromisoformat(m_end)
+        except (ValueError, TypeError) as exc:
+            print(f"[warn] MANUAL_AT_CH_EVENTS: некорректная дата для '{m_title}' ({m_start}..{m_end}): {exc}")
+            continue
+        if m_end_d < m_start_d:
+            m_end_d = m_start_d
         raw_items.append({
             "title": m_title,
             "city": m_city,
             "country": m_cc,
             "plz": "",
             "venue": m_venue,
-            "date": date.fromisoformat(m_start),
-            "end_date": date.fromisoformat(m_end),
+            "date": m_start_d,
+            "end_date": m_end_d,
             "time": m_time,
             "indoor": m_indoor,
             "category": m_cat,
@@ -861,6 +889,9 @@ def _collect_at_or_ch(target_cc: str, today: date, max_date: date, source_stats:
     # Регулярные еженедельные рынки и культовые барахолки (на 28 дней вперёд)
     for w_cc, w_city, w_title, w_venue, w_cat, w_dow, w_time, w_indoor, w_src, w_url in AT_CH_WEEKLY_EVENTS:
         if w_cc != target_cc:
+            continue
+        if not isinstance(w_dow, int) or not (0 <= w_dow <= 6):
+            print(f"[warn] AT_CH_WEEKLY_EVENTS: некорректный день недели ({w_dow}) для '{w_title}'")
             continue
         for offset in range(28):
             d_cand = today + timedelta(days=offset)

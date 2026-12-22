@@ -4,8 +4,8 @@ import html
 import json
 import re
 import time
-from datetime import date, datetime, timedelta
-from urllib.parse import urljoin, urlparse
+from datetime import date, timedelta
+from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
 
@@ -15,7 +15,7 @@ from scrapers.core import (
     NL_DASH_DATE_RE,
     NL_SLASH_DATE_RE,
     TIME_RE,
-    TZ,
+    _extract_jsonld_event_nodes,
     _is_bare_aggregator_url,
     classify_category,
     detect_indoor,
@@ -110,6 +110,8 @@ _FR_FAKE_CITIES = {
     "vendredi", "jeudi", "mercredi", "mardi", "lundi", "aujourd'hui", "demain", "week-end",
     "gratuit", "payant", "infos", "détails", "details", "contact", "inscription", "accueil",
     "connexion", "recherche", "département", "departement", "région", "region",
+    "prix", "tarif", "entrée", "entree", "horaire", "horaires", "lieu", "adresse",
+    "programme", "catégorie", "categorie", "carte", "filtrer", "date", "dates", "heure", "heures",
 }
 
 _FR_JUNK_TITLE_RE = re.compile(
@@ -181,7 +183,12 @@ def clean_fr_city(raw_city: str) -> str:
     known = find_known_fr_city(c)
     if known:
         return known
-    res = c[:36].strip(" ,.-|/:;*")
+    res = c.strip(" ,.-|/:;*")
+    if not res or len(res.split()) > 4:
+        return ""
+    if len(res) > 36:
+        cut = res[:36]
+        res = (cut.rsplit(" ", 1)[0] if " " in cut else cut).strip(" ,.-|/:;*")
     if not res or len(res) < 2 or res.lower() in _FR_FAKE_CITIES or re.search(r"\d{3,}", res):
         return ""
     return format_fr_city_name(res)
@@ -292,6 +299,7 @@ def _parse_fr_listing(
     """Универсальный парсер французских афиш (brocabrac.fr, vide-greniers.org, jds.fr)."""
     results = []
     seen = set()
+    seen_url_date = set()
 
     # 1. JSON-LD Event (jds.fr, vide-greniers.org и др.)
     for script_tag in soup.find_all("script", type="application/ld+json"):
@@ -300,8 +308,7 @@ def _parse_fr_listing(
             if not raw_json:
                 continue
             data = json.loads(raw_json)
-            nodes = data if isinstance(data, list) else (data.get("@graph", [data]) if isinstance(data, dict) else [])
-            for node in nodes:
+            for node in _extract_jsonld_event_nodes(data):
                 if not isinstance(node, dict) or "Event" not in str(node.get("@type", "")):
                     continue
                 raw_title = html.unescape(re.sub(r"\s+", " ", str(node.get("name", "")))).strip()
@@ -338,9 +345,16 @@ def _parse_fr_listing(
                 venue_parts = [p for p in (loc_name, street_str, f"{plz_raw} {city}".strip()) if p]
                 venue = ", ".join(dict.fromkeys(venue_parts))[:120] or city
 
+                ev_url_ld = (jsonld_event_url(node, page_url) if node.get("url") else "") or (
+                    "" if _is_bare_aggregator_url(page_url) else page_url
+                )
+                norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != page_url.rstrip("/") else ""
+                u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-                if key not in seen:
+                if key not in seen and not (u_key_ld and u_key_ld in seen_url_date):
                     seen.add(key)
+                    if u_key_ld:
+                        seen_url_date.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -354,7 +368,7 @@ def _parse_fr_listing(
                         "category": cat,
                         "description": "",
                         "source": source_domain,
-                        "url": jsonld_event_url(node, page_url),
+                        "url": ev_url_ld,
                         "raw_text": combined[:400],
                     })
         except Exception:
@@ -434,10 +448,14 @@ def _parse_fr_listing(
         venue = _build_fr_venue(text, plz, city)
         ev_u = event_link(block, page_url) or ("" if _is_bare_aggregator_url(page_url) else page_url)
 
+        norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != page_url.rstrip("/") else ""
+        u_key = (norm_u, start_d.isoformat()) if norm_u else None
         key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-        if key in seen:
+        if key in seen or (u_key and u_key in seen_url_date):
             continue
         seen.add(key)
+        if u_key:
+            seen_url_date.add(u_key)
         results.append({
             "title": title,
             "city": city,
@@ -461,7 +479,7 @@ def _parse_fr_listing(
 def collect_fr(today: date, max_date: date, source_stats: dict) -> list[dict]:
     """Собирает сырые события для Франции (FR)."""
     raw_items: list[dict] = []
-    ref_year = datetime.now(TZ).year
+    ref_year = today.year
     sources = list(FR_SOURCES)
     if today.month in (10, 11, 12, 1):
         sources.append(("fr_jds", "christmas", "https://www.jds.fr/marches-de-noel/", "", ""))
@@ -475,7 +493,7 @@ def collect_fr(today: date, max_date: date, source_stats: dict) -> list[dict]:
         domain = urlparse(url).netloc.lower().removeprefix("www.")
         try:
             resp = http_get(url, timeout=18)
-            if resp.status_code == 200:
+            if resp is not None and resp.status_code == 200:
                 st["ok_urls"] += 1
                 soup = BeautifulSoup(resp.text, "html.parser")
                 items = _parse_fr_listing(
@@ -488,13 +506,16 @@ def collect_fr(today: date, max_date: date, source_stats: dict) -> list[dict]:
                     ref_year=ref_year,
                     strict_market=(mode == "fr_jds" and def_cat == "fair"),
                 )
-                succeeded_domains.add(domain)
+                if items:
+                    succeeded_domains.add(domain)
+                else:
+                    failed_domains.add(domain)
                 st["raw_found"] += len(items)
                 raw_items.extend(items)
                 print(f"[ok]   fr_market ({url}) -> найдено {len(items)}")
             else:
                 failed_domains.add(domain)
-                print(f"[skip] fr_market ({url}) -> HTTP {resp.status_code}")
+                print(f"[skip] fr_market ({url}) -> HTTP {resp.status_code if resp is not None else 'ERR'}")
         except Exception as exc:
             failed_domains.add(domain)
             print(f"[err]  fr_market ({url}) -> {exc}")
@@ -549,14 +570,22 @@ def collect_fr(today: date, max_date: date, source_stats: dict) -> list[dict]:
 
     # Проверенные сезонные ярмарки
     for m_city, m_title, m_venue, m_cat, m_indoor, m_time, m_start, m_end, m_src, m_url in MANUAL_FR_EVENTS:
+        try:
+            m_start_d = date.fromisoformat(m_start)
+            m_end_d = date.fromisoformat(m_end)
+        except (ValueError, TypeError) as exc:
+            print(f"[warn] MANUAL_FR_EVENTS: некорректная дата для '{m_title}' ({m_start}..{m_end}): {exc}")
+            continue
+        if m_end_d < m_start_d:
+            m_end_d = m_start_d
         raw_items.append({
             "title": m_title,
             "city": m_city,
             "country": "FR",
             "plz": "",
             "venue": m_venue,
-            "date": date.fromisoformat(m_start),
-            "end_date": date.fromisoformat(m_end),
+            "date": m_start_d,
+            "end_date": m_end_d,
             "time": m_time,
             "indoor": m_indoor,
             "category": m_cat,
@@ -568,6 +597,9 @@ def collect_fr(today: date, max_date: date, source_stats: dict) -> list[dict]:
 
     # Регулярные еженедельные блошиные и фермерские рынки (на 28 дней вперёд)
     for w_city, w_title, w_venue, w_cat, w_dow, w_time, w_indoor, w_src, w_url in FR_WEEKLY_EVENTS:
+        if not isinstance(w_dow, int) or not (0 <= w_dow <= 6):
+            print(f"[warn] FR_WEEKLY_EVENTS: некорректный день недели ({w_dow}) для '{w_title}'")
+            continue
         for offset in range(28):
             d_cand = today + timedelta(days=offset)
             if d_cand.weekday() == w_dow:
