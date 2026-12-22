@@ -316,6 +316,16 @@
         #68131d 80%,
         #470c14 100%);
     }
+    body[data-country="IT"]::before {
+      background: linear-gradient(112deg,
+        #0e3e26 0%,
+        #154e31 24%,
+        #3a4c44 41%,
+        #4c4e58 51%,
+        #592930 66%,
+        #66141e 84%,
+        #470d14 100%);
+    }
 
     /* Матовое стекло: фон страны мягко просвечивает сквозь шапку, панель и карточки */
     .mr-glass-header {
@@ -993,6 +1003,7 @@
         countryPL: '🇵🇱 Польша',
         countryES: '🇪🇸 Испания',
         countryPT: '🇵🇹 Португалия',
+        countryIT: '🇮🇹 Италия',
         periodAll: 'Все даты',
         periodToday: 'Сегодня',
         periodWeekend: 'Эти выходные',
@@ -1100,6 +1111,7 @@
         countryPL: '🇵🇱 Польща',
         countryES: '🇪🇸 Іспанія',
         countryPT: '🇵🇹 Португалія',
+        countryIT: '🇮🇹 Італія',
         periodAll: 'Всі дати',
         periodToday: 'Сьогодні',
         periodWeekend: 'Ці вихідні',
@@ -1849,6 +1861,7 @@
         countryPL: '🇵🇱 Polska',
         countryES: '🇪🇸 Hiszpania',
         countryPT: '🇵🇹 Portugalia',
+        countryIT: '🇮🇹 Włochy',
         periodAll: 'Wszystkie daty',
         periodToday: 'Dziś',
         periodWeekend: 'Ten weekend',
@@ -2393,7 +2406,32 @@
       { name: 'Zgorzelec', aliases: ['zgorzelec', 'згожелец'], plz: '59-900', lat: 51.1494, lng: 15.0084 },
       { name: 'Słubice', aliases: ['słubice', 'slubice', 'слубице'], plz: '69-100', lat: 52.3536, lng: 14.5608 },
       { name: 'Świnoujście', aliases: ['świnoujście', 'swinoujscie', 'свиноуйсьце'], plz: '72-600', lat: 53.9105, lng: 14.2471 },
-      { name: 'Kołobrzeg', aliases: ['kołobrzeg', 'kolobrzeg', 'колобжег'], plz: '78-100', lat: 54.1759, lng: 15.5833 }
+      { name: 'Kołobrzeg', aliases: ['kołobrzeg', 'kolobrzeg', 'колобжег'], plz: '78-100', lat: 54.1759, lng: 15.5833 },
+      { name: 'Madrid', aliases: ['madrid', 'мадрид'], plz: '28001', lat: 40.4168, lng: -3.7038 },
+      { name: 'Barcelona', aliases: ['barcelona', 'барселона'], plz: '08001', lat: 41.3874, lng: 2.1686 },
+      { name: 'Valencia', aliases: ['valencia', 'валенсия', 'валенсія'], plz: '46001', lat: 39.4699, lng: -0.3763 },
+      { name: 'Sevilla', aliases: ['sevilla', 'seville', 'севилья', 'севілья'], plz: '41001', lat: 37.3891, lng: -5.9845 },
+      { name: 'Málaga', aliases: ['málaga', 'malaga', 'малага'], plz: '29001', lat: 36.7213, lng: -4.4214 },
+      { name: 'Lisboa', aliases: ['lisboa', 'lisbon', 'лиссабон', 'лісабон'], plz: '1100-148', lat: 38.7223, lng: -9.1393 },
+      { name: 'Porto', aliases: ['porto', 'порту'], plz: '4000-001', lat: 41.1579, lng: -8.6291 },
+      { name: 'Roma', aliases: ['roma', 'rome', 'рим'], plz: '00100', lat: 41.9028, lng: 12.4964 },
+      { name: 'Milano', aliases: ['milano', 'milan', 'милан', 'мілан'], plz: '20121', lat: 45.4642, lng: 9.1900 },
+      { name: 'Venezia', aliases: ['venezia', 'venice', 'венеция', 'венеція'], plz: '30100', lat: 45.4408, lng: 12.3155 },
+      { name: 'Firenze', aliases: ['firenze', 'florence', 'флоренция', 'флоренція'], plz: '50122', lat: 43.7696, lng: 11.2558 },
+      { name: 'Napoli', aliases: ['napoli', 'naples', 'неаполь'], plz: '80132', lat: 40.8518, lng: 14.2681 },
+      { name: 'Torino', aliases: ['torino', 'turin', 'турин'], plz: '10121', lat: 45.0703, lng: 7.6869 },
+      { name: 'Bologna', aliases: ['bologna', 'болонья'], plz: '40121', lat: 44.4949, lng: 11.3426 },
+      { name: 'Verona', aliases: ['verona', 'верона'], plz: '37121', lat: 45.4384, lng: 10.9916 },
+      { name: 'Bolzano', aliases: ['bolzano', 'bozen', 'больцано'], plz: '39100', lat: 46.4983, lng: 11.3548 },
+      { name: 'Merano', aliases: ['merano', 'meran', 'мерано'], plz: '39012', lat: 46.6713, lng: 11.1594 },
+      { name: 'Rimini', aliases: ['rimini', 'римини', 'ріміні'], plz: '47921', lat: 44.0678, lng: 12.5695 },
+      { name: 'Palermo', aliases: ['palermo', 'палермо'], plz: '90133', lat: 38.1157, lng: 13.3615 },
+      { name: 'Genova', aliases: ['genova', 'genoa', 'генуя'], plz: '16121', lat: 44.4056, lng: 8.9463 },
+      { name: 'Bari', aliases: ['bari', 'бари', 'барі'], plz: '70121', lat: 41.1171, lng: 16.8719 },
+      { name: 'Padova', aliases: ['padova', 'padua', 'падуя'], plz: '35121', lat: 45.4064, lng: 11.8768 },
+      { name: 'Trento', aliases: ['trento', 'тренто'], plz: '38122', lat: 46.0748, lng: 11.1217 },
+      { name: 'Trieste', aliases: ['trieste', 'триест', 'трієст'], plz: '34121', lat: 45.6495, lng: 13.7768 },
+      { name: 'Arezzo', aliases: ['arezzo', 'ареццо'], plz: '52100', lat: 43.4633, lng: 11.8796 }
     ];
 
     const STORAGE_KEY_SAVED = 'afisha_nrw_saved_v4';
@@ -2417,7 +2455,8 @@
       FR: 'France',
       PL: 'Poland',
       ES: 'Spain',
-      PT: 'Portugal'
+      PT: 'Portugal',
+      IT: 'Italy'
     };
 
     function detectDefaultLang() {
@@ -3146,7 +3185,7 @@
     }
 
     function parseLocationParts(ev) {
-      const COUNTRY_FLAGS = { DE: '🇩🇪', NL: '🇳🇱', BE: '🇧🇪', LU: '🇱🇺', CZ: '🇨🇿', SK: '🇸🇰', AT: '🇦🇹', CH: '🇨🇭', FR: '🇫🇷', PL: '🇵🇱', ES: '🇪🇸', PT: '🇵🇹' };
+      const COUNTRY_FLAGS = { DE: '🇩🇪', NL: '🇳🇱', BE: '🇧🇪', LU: '🇱🇺', CZ: '🇨🇿', SK: '🇸🇰', AT: '🇦🇹', CH: '🇨🇭', FR: '🇫🇷', PL: '🇵🇱', ES: '🇪🇸', PT: '🇵🇹', IT: '🇮🇹' };
       const flag = COUNTRY_FLAGS[(ev.country || 'DE').toUpperCase()] || '🇩🇪';
       const city = (ev.city || '').trim();
       let venue = (ev.venue || '').trim();
@@ -4312,7 +4351,7 @@
       syncRadiusUI();
 
       document.body.dataset.country = state.countryFilter;
-      const themeColors = { all: '#16181f', DE: '#060608', NL: '#53131f', BE: '#07080b', LU: '#591722', CZ: '#143363', SK: '#4b5260', AT: '#5d121d', CH: '#66121b', FR: '#0c1d45', PL: '#4c5260', ES: '#5e1118', PT: '#0f3d28' };
+      const themeColors = { all: '#16181f', DE: '#060608', NL: '#53131f', BE: '#07080b', LU: '#591722', CZ: '#143363', SK: '#4b5260', AT: '#5d121d', CH: '#66121b', FR: '#0c1d45', PL: '#4c5260', ES: '#5e1118', PT: '#0f3d28', IT: '#0e3e26' };
       const activeThemeColor = themeColors[state.countryFilter] || '#16181f';
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta && themeMeta.getAttribute('content') !== activeThemeColor) {
@@ -4848,7 +4887,7 @@
       const activeCcList =
         shardCache.manifest && shardCache.manifest.countries
           ? Object.keys(shardCache.manifest.countries).map((c) => c.toLowerCase()).join(',')
-          : 'de,nl,be,lu,cz,sk,at,ch,fr,pl,es,pt';
+          : 'de,nl,be,lu,cz,sk,at,ch,fr,pl,es,pt,it';
       const data = await fetchJsonWithTimeout(
         `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&countrycodes=${activeCcList}&q=${encodeURIComponent(query)}`,
         timeoutMs
