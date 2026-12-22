@@ -69,6 +69,9 @@ COUNTRY_BOUNDS = {
     "NO": (57.90, 71.25, 4.45, 31.30),
     "FI": (59.75, 70.15, 19.15, 31.50),
     "IS": (63.30, 66.60, -24.60, -13.30),
+    "LT": (53.88, 56.46, 20.90, 26.85),
+    "LV": (55.65, 58.10, 20.90, 28.26),
+    "EE": (57.50, 59.75, 21.70, 28.22),
 }
 
 SHARED_URL_ALLOW_PREFIXES = (
@@ -244,6 +247,19 @@ SHARED_URL_ALLOW_PREFIXES = (
     "www.myhelsinki.fi/",
     "visitreykjavik.is/",
     "kolaportid.is/",
+    "visitmalmo.se/",
+    "www.goteborg.com/",
+    "www.govilnius.lt/",
+    "visit.kaunas.lt/",
+    "www.urmas.net/",
+    "klaipedatravel.lt/",
+    "www.liveriga.com/",
+    "www.rct.lv/",
+    "agenskalnatirgus.lv/",
+    "www.kalnciemaiela.lv/",
+    "www.visittallinn.ee/",
+    "astri.ee/",
+    "visittartu.com/",
 )
 
 BARE_AGGREGATOR_HOSTS = {
@@ -1764,3 +1780,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
