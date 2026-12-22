@@ -295,7 +295,7 @@ def _parse_mercatiniantiquariato_it(soup: BeautifulSoup, page_url: str, today: d
                 "category": "flohmarkt",
                 "description": "",
                 "source": "mercatiniantiquariato.it",
-                "url": page_url,
+                "url": event_link(tr, page_url),
                 "raw_text": f"{day_col} | {loc_col}"[:300],
             })
     return results
@@ -348,7 +348,7 @@ def _parse_trevisoeventi_it(soup: BeautifulSoup, page_url: str, today: date) -> 
                 "category": "flohmarkt",
                 "description": "",
                 "source": "trevisoeventi.com",
-                "url": page_url,
+                "url": "",
                 "raw_text": f"{cur_schedule} | {ln}"[:300],
             })
     return results
