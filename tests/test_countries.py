@@ -18,7 +18,7 @@ from scrapers.countries import get_collectors
 
 def _check_all_countries() -> None:
     collectors = get_collectors()
-    assert len(collectors) >= 22, f"Ожидалось >= 22 стран, найдено: {len(collectors)}"
+    assert len(collectors) >= 27, f"Ожидалось >= 27 стран, найдено: {len(collectors)}"
 
     # 1. Все города из справочников стран с полигонами должны лежать в своём полигоне
     #    (для ES/PT/IT острова проверяются отдельными прямоугольниками, поэтому тестируем материк)
@@ -29,9 +29,14 @@ def _check_all_countries() -> None:
         or (38.55 <= lat <= 40.20 and 1.05 <= lng <= 4.45),
         "PT": lambda lat, lng: (32.30 <= lat <= 33.20 and -17.40 <= lng <= -16.20)
         or (36.80 <= lat <= 39.85 and -31.50 <= lng <= -24.80),
+        "GR": lambda lat, lng: (38.95 <= lat <= 39.42 and 25.80 <= lng <= 26.62)
+        or (38.12 <= lat <= 38.62 and 25.82 <= lng <= 26.22)
+        or (37.60 <= lat <= 37.84 and 26.55 <= lng <= 27.08)
+        or (36.65 <= lat <= 37.02 and 26.90 <= lng <= 27.36)
+        or (35.85 <= lat <= 36.48 and 27.65 <= lng <= 28.28),
     }
 
-    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "IT"):
+    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "IT"):
         poly = _COUNTRY_POLYGONS[cc]
         coords = COUNTRY_CONFIG[cc]["city_coords"]
         isl_fn = island_exceptions.get(cc, lambda lat, lng: False)
@@ -83,7 +88,34 @@ def _check_all_countries() -> None:
         ("Vidin", 43.9962, 22.8679, "BG", ("RO", "RS")),
         ("Calafat", 43.9912, 22.9333, "RO", ("BG", "RS")),
         ("Silistra", 44.1147, 27.2672, "BG", ("RO",)),
-        ("Sofia", 42.6977, 23.3219, "BG", ("RS", "RO")),
+        ("Sofia", 42.6977, 23.3219, "BG", ("RS", "RO", "MK", "GR")),
+        ("Ulcinj", 41.9294, 19.2244, "ME", ("AL",)),
+        ("Shkodër", 42.0683, 19.5126, "AL", ("ME", "RS")),
+        ("Kukës", 42.0769, 20.4219, "AL", ("RS", "MK")),
+        ("Tirana", 41.3275, 19.8187, "AL", ("ME", "MK", "GR")),
+        ("Sarandë", 39.8756, 20.0053, "AL", ("GR",)),
+        ("Pogradec", 40.9025, 20.6525, "AL", ("MK", "GR")),
+        ("Tetovo", 42.0097, 20.9715, "MK", ("RS", "AL")),
+        ("Skopje", 41.9981, 21.4254, "MK", ("RS", "BG", "AL")),
+        ("Delčevo", 41.9672, 22.7694, "MK", ("BG",)),
+        ("Ohrid", 41.1231, 20.8016, "MK", ("AL", "GR")),
+        ("Bitola", 41.0297, 21.3292, "MK", ("GR", "AL")),
+        ("Strumica", 41.4375, 22.6433, "MK", ("BG", "GR")),
+        ("Petrich", 41.3981, 23.2069, "BG", ("MK", "GR")),
+        ("Blagoevgrad", 42.0209, 23.0943, "BG", ("MK",)),
+        ("Kyustendil", 42.2869, 22.6939, "BG", ("MK", "RS")),
+        ("Corfu", 39.6243, 19.9217, "GR", ("AL",)),
+        ("Florina", 40.7820, 21.4098, "GR", ("MK", "AL")),
+        ("Thessaloniki", 40.6401, 22.9444, "GR", ("MK", "BG")),
+        ("Athens", 37.9838, 23.7275, "GR", ("AL", "MK", "MT", "CY")),
+        ("Heraklion", 35.3387, 25.1442, "GR", ("MT", "CY")),
+        ("Orestiada", 41.5031, 26.5289, "GR", ("BG",)),
+        ("Edirne (TR)", 41.6771, 26.5557, None, ("GR", "BG")),
+        ("Izmir (TR)", 38.4237, 27.1428, None, ("GR",)),
+        ("Bodrum (TR)", 37.0344, 27.4305, None, ("GR",)),
+        ("Valletta", 35.8989, 14.5146, "MT", ("IT", "GR")),
+        ("Nicosia", 35.1856, 33.3823, "CY", ("GR",)),
+        ("Limassol", 34.6786, 33.0413, "CY", ("GR",)),
     ]
     for name, lat, lng, expected_in, expected_out in border_expectations:
         if expected_in and expected_in in _COUNTRY_POLYGONS:
@@ -109,8 +141,13 @@ def _check_all_countries() -> None:
         "RO": {"2026-12-25", "2026-12-26", "2027-01-01", "2027-01-02"},
         "BG": {"2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"},
         "MD": {"2026-12-25", "2027-01-01", "2027-01-07", "2027-01-08"},
+        "GR": {"2026-12-25", "2026-12-26", "2027-01-01", "2027-01-06"},
+        "AL": {"2026-12-25", "2027-01-01", "2027-01-02"},
+        "MK": {"2027-01-01", "2027-01-07"},
+        "MT": {"2026-12-25", "2027-01-01"},
+        "CY": {"2026-12-25", "2026-12-26", "2027-01-01", "2027-01-06"},
     }
-    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD"):
+    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY"):
         stats = {}
         items = collectors[cc](ref_today, ref_max, stats)
         assert len(items) >= 20, f"[{cc}] Слишком мало событий: {len(items)}"
@@ -128,7 +165,7 @@ def _check_all_countries() -> None:
             assert k not in seen_keys, f"[{cc}] Дубль события: {k}"
             seen_keys.add(k)
 
-    print(f"OK: проверено {len(collectors)} стран, полигоны, приграничные точки, города и праздники SI/HR/HU!")
+    print(f"OK: проверено {len(collectors)} стран, полигоны, приграничные точки, города и праздники всех регионов!")
 
 
 if __name__ == "__main__":
