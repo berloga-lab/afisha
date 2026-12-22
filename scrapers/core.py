@@ -358,6 +358,8 @@ _BARE_AGGREGATOR_HOSTS = {
     "brocabrac.fr",
     "bartsboekje.com",
     "yourlittleblackbook.me",
+    "mercatiniantiquariato.it",
+    "trevisoeventi.com",
 }
 
 
@@ -3992,6 +3994,35 @@ def parse_osm_opening_hours(oh: str, collapse_daily: bool = False) -> list[tuple
     return sorted(out.items())
 
 
+_IT_OSM_LOWER = {
+    "di", "del", "della", "dello", "dei", "degli", "delle",
+    "da", "in", "sul", "sulla", "a", "al", "con", "e",
+}
+
+
+def _format_it_osm_city_name(name: str) -> str:
+    if not name:
+        return ""
+
+    def _cap(p: str, is_first: bool) -> str:
+        low = p.lower()
+        if "'" in p or "’" in p:
+            sep = "’" if "’" in p else "'"
+            a, b = p.split(sep, 1)
+            return a.lower() + "'" + (_cap(b, True) if b else "")
+        if not is_first and low in _IT_OSM_LOWER:
+            return low
+        return low[0].upper() + low[1:] if low else low
+
+    out = []
+    for idx, w in enumerate(re.sub(r"\s+", " ", name.strip()).split()):
+        if "-" in w:
+            out.append("-".join(_cap(p, idx == 0 and j == 0) for j, p in enumerate(w.split("-"))))
+        else:
+            out.append(_cap(w, idx == 0))
+    return " ".join(out)
+
+
 def _nearest_city_for_coords(lat: float, lng: float, country: str) -> str:
     coord_dict = COUNTRY_CONFIG.get(country, COUNTRY_CONFIG["DE"])["city_coords"]
     best_name = ""
@@ -4008,6 +4039,9 @@ def _nearest_city_for_coords(lat: float, lng: float, country: str) -> str:
     if country in ("DE", "AT", "CH", "FR"):
         canon_map = COUNTRY_CONFIG.get(country, {}).get("canonical_cities") or {}
         return canon_map.get(best_name, _format_de_city_name(best_name))
+    if country == "IT":
+        canon_map = COUNTRY_CONFIG.get(country, {}).get("canonical_cities") or {}
+        return canon_map.get(best_name, _format_it_osm_city_name(best_name))
     canon_map = COUNTRY_CONFIG.get(country, {}).get("canonical_cities") or {}
     return canon_map.get(best_name, best_name.title())
 
@@ -4254,6 +4288,13 @@ def fetch_overpass_weekly_markets(
                     c_tmp = re.sub(r"\s+\d{1,2}$", "", raw_city).strip(" ,.-|/:;")
                     c_tmp = re.sub(r"\s+(?:cedex|arrondissement).*$", "", c_tmp, flags=re.I).strip(" ,.-|/:;")
                     city = c_map.get(c_tmp.lower(), _format_de_city_name(c_tmp[:38]))
+                else:
+                    city = _nearest_city_for_coords(lat, lng, cc)
+            elif cc == "IT":
+                if raw_city:
+                    c_map = COUNTRY_CONFIG.get(cc, {}).get("canonical_cities") or {}
+                    c_tmp = re.sub(r"\s+\d{1,2}$", "", raw_city).strip(" ,.-|/:;")
+                    city = c_map.get(c_tmp.lower(), _format_it_osm_city_name(c_tmp[:38]))
                 else:
                     city = _nearest_city_for_coords(lat, lng, cc)
             else:
