@@ -106,7 +106,7 @@ _IT_REGION_NAMES = (
     "TRENTINO ALTO ADIGE", "TRENTINO-ALTO ADIGE", "UMBRIA", "VALLE D'AOSTA", "VENETO",
 )
 _IT_REGION_PREFIX_RE = re.compile(
-    r"^(?:" + "|".join(re.escape(r) for r in sorted(_IT_REGION_NAMES, key=len, reverse=True)) + r")\s*[-–—]\s*([A-Z]{2})\s*[-–—]\s*(.+)$",
+    r"^(?:" + "|".join(re.escape(r).replace("'", "['’]") for r in sorted(_IT_REGION_NAMES, key=len, reverse=True)) + r")\s*[-–—:]\s*([A-Z]{2})\s*[-–—:]\s*(.+)$",
     re.I,
 )
 _IT_PROV_LINE_RE = re.compile(
@@ -127,7 +127,7 @@ def _format_it_city_name(name: str) -> str:
         if "'" in low or "’" in low:
             sep = "’" if "’" in p else "'"
             a, b = p.split(sep, 1)
-            return a.lower() + "'" + (_cap(b, True) if b else "")
+            return (a.upper() if is_first else a.lower()) + "'" + (_cap(b, True) if b else "")
         if not is_first and low in _IT_CITY_LOWER:
             return low
         return low[0].upper() + low[1:] if low else low
@@ -200,38 +200,63 @@ def _parse_excluded_months(text: str) -> set[int]:
 
 
 def _expand_it_schedule_label(label: str, excluded_months: set[int], today: date, days_ahead: int = 60) -> list[date]:
-    """Разворачивает итальянскую метку расписания ('1° SABATO', '2ª DOMENICA DEL MESE', 'ULTIMA DOMENICA', 'SABATO') в даты."""
+    """Разворачивает итальянскую метку расписания ('1° SABATO', '1° e 3° DOMENICA', '2° SABATO e DOMENICA', 'ULTIMA DOMENICA', 'OGNI SABATO') в даты."""
     low = (label or "").lower().strip()
-    dow = None
+    # Отсекаем хвост исключённых месяцев, чтобы 'no' / 'gen' не мешали поиску дней недели
+    low_head = re.split(r"\b(?:no|sospeso|sospesi|escluso|esclusi|tranne)\b", low, maxsplit=1)[0].strip()
+
+    dows: list[int] = []
     for k, v in _IT_DOW_MAP.items():
-        if re.search(r"\b" + re.escape(k) + r"\b", low):
-            dow = v
-            break
-    if dow is None:
+        if re.search(r"\b" + re.escape(k) + r"\b", low_head) and v not in dows:
+            dows.append(v)
+    if not dows and re.search(r"\bfine\s+settimana\b|\bweekend\b", low_head):
+        dows = [5, 6]
+    if not dows:
         return []
+    dows.sort()
 
-    week_rule = None
-    if re.search(r"\bultim[oa]\b", low):
-        week_rule = -1
-    elif re.search(r"(?:\b1\s*[°ºªa]?|\bprim[oa]\b)", low):
-        week_rule = 1
-    elif re.search(r"(?:\b2\s*[°ºªa]?|\bsecond[oa]\b)", low):
-        week_rule = 2
-    elif re.search(r"(?:\b3\s*[°ºªa]?|\bterz[oa]\b)", low):
-        week_rule = 3
-    elif re.search(r"(?:\b4\s*[°ºªa]?|\bquart[oa]\b)", low):
-        week_rule = 4
+    week_rules: list[int] = []
+    if re.search(r"(?:\b1\s*[°ºªa]?|\bprim[oaie]\b)", low_head):
+        week_rules.append(1)
+    if re.search(r"(?:\b2\s*[°ºªa]?|\bsecond[oaie]\b)", low_head):
+        week_rules.append(2)
+    if re.search(r"(?:\b3\s*[°ºªa]?|\bterz[oaie]\b)", low_head):
+        week_rules.append(3)
+    if re.search(r"(?:\b4\s*[°ºªa]?|\bquart[oaie]\b)", low_head):
+        week_rules.append(4)
+    if re.search(r"\bultim[oaie]\b", low_head):
+        week_rules.append(-1)
 
-    out: list[date] = []
+    is_every_weekly = bool(re.search(r"\b(?:ogni|tutti\s+i|tutte\s+le|settimanale)\b", low_head))
+    out_set: set[date] = set()
     limit_d = today + timedelta(days=days_ahead)
 
-    if week_rule is not None:
+    if week_rules and not is_every_weekly:
+        is_paired_weekend = (5 in dows and 6 in dows) and (
+            re.search(r"sabato\s+e\s+domenica|domenica\s+successiv|weekend|fine\s+settimana", low_head) is not None
+        )
         y_cur, m_cur = today.year, today.month
         for _ in range(3):
             if m_cur not in excluded_months:
-                ev_d = _nth_weekday_of_month(y_cur, m_cur, dow, week_rule)
-                if ev_d and today <= ev_d <= limit_d:
-                    out.append(ev_d)
+                for wr in week_rules:
+                    if is_paired_weekend:
+                        ev_sat = _nth_weekday_of_month(y_cur, m_cur, 5, wr)
+                        if ev_sat:
+                            if today <= ev_sat <= limit_d:
+                                out_set.add(ev_sat)
+                            ev_sun = ev_sat + timedelta(days=1)
+                            if today <= ev_sun <= limit_d and ev_sun.month not in excluded_months:
+                                out_set.add(ev_sun)
+                        for extra_dow in dows:
+                            if extra_dow not in (5, 6):
+                                ev_d = _nth_weekday_of_month(y_cur, m_cur, extra_dow, wr)
+                                if ev_d and today <= ev_d <= limit_d:
+                                    out_set.add(ev_d)
+                    else:
+                        for dw in dows:
+                            ev_d = _nth_weekday_of_month(y_cur, m_cur, dw, wr)
+                            if ev_d and today <= ev_d <= limit_d:
+                                out_set.add(ev_d)
             m_cur += 1
             if m_cur > 12:
                 m_cur = 1
@@ -241,9 +266,9 @@ def _expand_it_schedule_label(label: str, excluded_months: set[int], today: date
             d_cand = today + timedelta(days=offset)
             if d_cand.month in excluded_months:
                 continue
-            if d_cand.weekday() == dow:
-                out.append(d_cand)
-    return out
+            if d_cand.weekday() in dows:
+                out_set.add(d_cand)
+    return sorted(out_set)
 
 
 def _parse_mercatiniantiquariato_it(soup: BeautifulSoup, page_url: str, today: date) -> list[dict]:
@@ -309,7 +334,7 @@ def _parse_trevisoeventi_it(soup: BeautifulSoup, page_url: str, today: date) -> 
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in soup.get_text("\n", strip=True).splitlines() if ln.strip()]
 
     for ln in lines:
-        if len(ln) <= 45 and re.search(r"(?:sabato|domenica|luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì])\s+del\s+mese", ln, re.I):
+        if len(ln) <= 72 and re.search(r"(?:sabato|domenica|luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì])(?:\s+e\s+(?:sabato|domenica))?\s+del\s+mese", ln, re.I):
             cur_schedule = ln
             continue
         if not cur_schedule:
