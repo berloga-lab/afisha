@@ -18,7 +18,7 @@ from scrapers.countries import get_collectors
 
 def _check_all_countries() -> None:
     collectors = get_collectors()
-    assert len(collectors) >= 29, f"Ожидалось >= 29 стран, найдено: {len(collectors)}"
+    assert len(collectors) >= 34, f"Ожидалось >= 34 стран, найдено: {len(collectors)}"
 
     # 1. Все города из справочников стран с полигонами должны лежать в своём полигоне
     #    (для ES/PT/IT острова проверяются отдельными прямоугольниками, поэтому тестируем материк)
@@ -36,7 +36,7 @@ def _check_all_countries() -> None:
         or (35.85 <= lat <= 36.48 and 27.65 <= lng <= 28.28),
     }
 
-    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE", "IT"):
+    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE", "DK", "SE", "NO", "FI", "IS", "IT"):
         poly = _COUNTRY_POLYGONS[cc]
         coords = COUNTRY_CONFIG[cc]["city_coords"]
         isl_fn = island_exceptions.get(cc, lambda lat, lng: False)
@@ -134,6 +134,35 @@ def _check_all_countries() -> None:
         ("Galway", 53.2707, -9.0568, "IE", ("GB",)),
         ("Calais (FR)", 50.9513, 1.8587, None, ("GB",)),
         ("Cherbourg (FR)", 49.6337, -1.6221, None, ("GB",)),
+        ("København", 55.6761, 12.5683, "DK", ("SE", "NO")),
+        ("Helsingør", 56.0361, 12.6136, "DK", ("SE",)),
+        ("Padborg", 54.8256, 9.3600, "DK", ("SE",)),
+        ("Tønder", 54.9333, 8.8667, "DK", ("SE",)),
+        ("Sønderborg", 54.9090, 9.7922, "DK", ("SE",)),
+        ("Rønne (Bornholm)", 55.1009, 14.7066, "DK", ("SE",)),
+        ("Flensburg (DE)", 54.7937, 9.4469, None, ("DK",)),
+        ("Westerland/Sylt (DE)", 54.9079, 8.3097, None, ("DK",)),
+        ("Glücksburg (DE)", 54.8350, 9.5420, None, ("DK",)),
+        ("Fehmarn (DE)", 54.4367, 11.1966, None, ("DK",)),
+        ("Sassnitz/Rügen (DE)", 54.5162, 13.6410, None, ("DK", "SE")),
+        ("Malmö", 55.6050, 13.0038, "SE", ("DK", "NO")),
+        ("Helsingborg", 56.0465, 12.6945, "SE", ("DK",)),
+        ("Stockholm", 59.3293, 18.0686, "SE", ("FI", "NO")),
+        ("Strömstad", 58.9383, 11.1792, "SE", ("NO", "DK")),
+        ("Kiruna", 67.8558, 20.2253, "SE", ("NO", "FI")),
+        ("Haparanda", 65.8358, 24.1369, "SE", ("FI",)),
+        ("Halden", 59.1248, 11.3875, "NO", ("SE",)),
+        ("Oslo", 59.9139, 10.7522, "NO", ("SE", "DK")),
+        ("Narvik", 68.4385, 17.4273, "NO", ("SE", "FI")),
+        ("Kirkenes", 69.7271, 30.0458, "NO", ("FI",)),
+        ("Murmansk (RU)", 68.9585, 33.0827, None, ("NO", "FI")),
+        ("Tornio", 65.8481, 24.1466, "FI", ("SE",)),
+        ("Mariehamn", 60.0973, 19.9348, "FI", ("SE",)),
+        ("Helsinki", 60.1699, 24.9384, "FI", ("SE",)),
+        ("Tallinn (EE)", 59.4370, 24.7536, None, ("FI",)),
+        ("Vyborg (RU)", 60.7105, 28.7495, None, ("FI",)),
+        ("Reykjavík", 64.1466, -21.9426, "IS", ("NO", "GB")),
+        ("Akureyri", 65.6885, -18.1262, "IS", ("NO",)),
     ]
     for name, lat, lng, expected_in, expected_out in border_expectations:
         if expected_in and expected_in in _COUNTRY_POLYGONS:
@@ -166,8 +195,13 @@ def _check_all_countries() -> None:
         "CY": {"2026-12-25", "2026-12-26", "2027-01-01", "2027-01-06"},
         "GB": {"2026-12-25", "2026-12-26", "2026-12-28", "2027-01-01"},
         "IE": {"2026-12-25", "2026-12-26", "2027-01-01"},
+        "DK": {"2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"},
+        "SE": {"2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01", "2027-01-06"},
+        "NO": {"2026-12-25", "2026-12-26", "2027-01-01"},
+        "FI": {"2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01", "2027-01-06"},
+        "IS": {"2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"},
     }
-    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE"):
+    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE", "DK", "SE", "NO", "FI", "IS"):
         stats = {}
         items = collectors[cc](ref_today, ref_max, stats)
         assert len(items) >= 20, f"[{cc}] Слишком мало событий: {len(items)}"
