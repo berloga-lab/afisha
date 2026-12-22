@@ -813,7 +813,9 @@ FARMERS_WEEKLY_KEYWORDS = (
     "heti piac", "vásárcsarnok", "piaccsarnok", "nagycsarnok", "nagypiac", "városi piac", "termelői piac",
     "zelena pijaca", "зелена пијаца", "gradska pijaca", "градска пијаца", "kalenić pijaca", "bajlonijeva pijaca", "zeleni venac", "markale", "tepa", "gintaš",
     "piața", "piata", "hala obor", "halele centrale", "женски пазар", "колхозен пазар", "кооперативен пазар", "централен пазар", "общински пазар", "четвъртък пазар", "зелёный рынок", "центральный рынок",
-    "λαϊκή αγορά", "laiki agora", "βαρβάκειος", "καπάνι", "μοδιάνο", "δημοτική αγορά", "pazari i ri", "tregu", "зелен пазар", "градски пазар", "бит-пазар", "marsaxlokk", "is-suq",
+    "λαϊκή αγορά", "λαϊκή", "λαική", "laiki agora", "laiki", "βαρβάκειος", "καπάνι", "μοδιάνο", "δημοτική αγορά", "κεντρική αγορά", "αγορά",
+    "local market", "open-air market", "farmers market", "farmers' market", "municipal market",
+    "pazari i ri", "tregu", "зелен пазар", "градски пазар", "бит-пазар", "marsaxlokk", "is-suq",
 )
 
 FARMERS_KEYWORDS = (
@@ -4084,17 +4086,34 @@ def parse_osm_opening_hours(oh: str, collapse_daily: bool = False) -> list[tuple
             rule,
             re.I,
         )
-        if not m_rule:
-            continue
-        days_part, t1, t2 = m_rule.group(1), m_rule.group(2), m_rule.group(3)
-        try:
-            h1, m1 = map(int, t1.split(":"))
-            h2, m2 = map(int, t2.split(":"))
-            if not (4 <= h1 <= 22 and 6 <= h2 <= 23 and (h2 > h1 or (h2 == h1 and m2 > m1))):
+        if m_rule:
+            days_part, t1, t2 = m_rule.group(1), m_rule.group(2), m_rule.group(3)
+            try:
+                h1, m1 = map(int, t1.split(":"))
+                h2, m2 = map(int, t2.split(":"))
+                if not (4 <= h1 <= 22 and 6 <= h2 <= 23 and (h2 > h1 or (h2 == h1 and m2 > m1))):
+                    continue
+                time_fmt = f"{h1:02d}:{m1:02d} – {h2:02d}:{m2:02d}"
+            except ValueError:
                 continue
-            time_fmt = f"{h1:02d}:{m1:02d} – {h2:02d}:{m2:02d}"
-        except ValueError:
-            continue
+        else:
+            m_open = re.match(
+                r"^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*[-,]\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))*)(?:\s+(\d{1,2}:\d{2})\+?)?$",
+                rule,
+                re.I,
+            )
+            if not m_open:
+                continue
+            days_part = m_open.group(1)
+            t_start_only = m_open.group(2)
+            time_fmt = ""
+            if t_start_only:
+                try:
+                    h1, m1 = map(int, t_start_only.split(":"))
+                    if 4 <= h1 <= 22 and 0 <= m1 <= 59:
+                        time_fmt = f"{h1:02d}:{m1:02d}+"
+                except ValueError:
+                    pass
 
         for chunk in days_part.split(","):
             chunk = chunk.strip().lower()
@@ -4387,12 +4406,28 @@ def fetch_overpass_weekly_markets(
             elif cc in ("CZ", "SK", "PL", "ES", "PT", "IT", "SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY"):
                 schedule = parse_osm_opening_hours(raw_oh, collapse_daily=True)
                 is_collapsed_daily = bool(schedule)
-                if not schedule and cc in ("RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY") and not raw_oh.strip():
-                    # В RO/BG/MD большинство рынков в OSM размечены amenity=marketplace + name без opening_hours
+                if not schedule and cc in ("RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY"):
                     raw_n_tmp = str(tags.get("name") or "").lower()
-                    is_flea_tmp = any(k in raw_n_tmp for k in ("talcioc", "oser", "vechituri", "antichit", "битак", "антиквар", "толкучк", "παλαιοπωλ", "μπιτ", "bit bazaar", "бувљак", "flea", "monti", "vjetërsir", "përdorur", "car boot"))
-                    schedule = [(6 if is_flea_tmp else 5, "")]
-                    is_collapsed_daily = True
+                    inferred_dows = []
+                    for _wd_pat, _wd_idx in (
+                        (r"\b(?:mondays?|δευτ[έε]ρα)\b", 0),
+                        (r"\b(?:tuesdays?|τρ[ίι]τη)\b", 1),
+                        (r"\b(?:wednesdays?|τετ[άα]ρτη)\b", 2),
+                        (r"\b(?:thursdays?|π[έε]μπτη)\b", 3),
+                        (r"\b(?:fridays?|παρασκευ[ήη])\b", 4),
+                        (r"\b(?:saturdays?|σ[άα]ββατο)\b", 5),
+                        (r"\b(?:sundays?|κυριακ[ήη])\b", 6),
+                    ):
+                        if re.search(_wd_pat, raw_n_tmp, re.I):
+                            inferred_dows.append(_wd_idx)
+                    if inferred_dows:
+                        schedule = [(dw, "") for dw in inferred_dows[:2]]
+                        is_collapsed_daily = True
+                    elif not raw_oh.strip():
+                        # В RO/BG/MD/GR/AL/MK/MT/CY большинство рынков в OSM размечены amenity=marketplace + name без opening_hours
+                        is_flea_tmp = any(k in raw_n_tmp for k in ("talcioc", "oser", "vechituri", "antichit", "битак", "антиквар", "толкучк", "παλαιοπωλ", "μπιτ", "bit bazaar", "бувљак", "flea", "monti", "vjetërsir", "përdorur", "car boot"))
+                        schedule = [(6 if is_flea_tmp else 5, "")]
+                        is_collapsed_daily = True
             else:
                 schedule = []
             if not schedule:
@@ -4411,13 +4446,13 @@ def fetch_overpass_weekly_markets(
             ):
                 continue
             if tags.get("shop") and not re.search(
-                r"(?:trh|tržnic|trznic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár|targ|bazar|rynek|giełd|gield|hala\s+targowa|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog|пијац|тржниц|бувљак|пазар|вашар|va[šs]ar|tepa|pia[țţt]|t[âîa]rg|hal[aăe]|talcioc|oser|obor|iarmaroc|битак|тържищ|борса|пазар|хали|рынок|ринок|базар|пяц|ярмарк|толкучк|αγορ[άα]|λαϊκ|παζ[άα]ρ|παλαιοπωλ|pazari?|tregu|suq|monti|чаршиј|бувљак)",
+                r"(?:trh|tržnic|trznic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár|targ|bazar|rynek|giełd|gield|hala\s+targowa|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog|пијац|тржниц|бувљак|пазар|вашар|va[šs]ar|tepa|pia[țţt]|t[âîa]rg|hal[aăe]|talcioc|oser|obor|iarmaroc|битак|тържищ|борса|пазар|хали|рынок|ринок|базар|пяц|ярмарк|толкучк|αγορ[άα]|λα[ϊι]κ|laiki|agora|παζ[άα]ρ|παλαιοπωλ|πανηγ|βαρβ|καπ[άα]ν|μοδι[άα]ν|pazari?|tregu|suq|monti|чаршиј|бувљак)",
                 raw_name_chk,
                 re.I,
             ):
                 continue
             if is_collapsed_daily and raw_name_chk and not re.search(
-                r"(?:trh|tržnic|trznic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár|targ|rynek|giełd|gield|pchli|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog|пијац|тржниц|бувљак|пазар|вашар|va[šs]ar|tepa|pia[țţt]|t[âîa]rg|hal[aăe]|talcioc|oser|obor|iarmaroc|битак|тържищ|борса|пазар|хали|рынок|ринок|базар|пяц|ярмарк|толкучк|αγορ[άα]|λαϊκ|παζ[άα]ρ|παλαιοπωλ|pazari?|tregu|suq|monti|чаршиј|бувљак)",
+                r"(?:trh|tržnic|trznic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár|targ|rynek|giełd|gield|pchli|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog|пијац|тржниц|бувљак|пазар|вашар|va[šs]ar|tepa|pia[țţt]|t[âîa]rg|hal[aăe]|talcioc|oser|obor|iarmaroc|битак|тържищ|борса|пазар|хали|рынок|ринок|базар|пяц|ярмарк|толкучк|αγορ[άα]|λα[ϊι]κ|laiki|agora|παζ[άα]ρ|παλαιοπωλ|πανηγ|βαρβ|καπ[άα]ν|μοδι[άα]ν|pazari?|tregu|suq|monti|чаршиј|бувљак)",
                 raw_name_chk,
                 re.I,
             ):
@@ -4466,7 +4501,8 @@ def fetch_overpass_weekly_markets(
             plz = str(tags.get("addr:postcode", "")).strip()
             street = str(tags.get("addr:street", "")).strip()
             hnum = str(tags.get("addr:housenumber", "")).strip()
-            st_full = f"{street} {hnum}".strip() if street else ""
+            suburb = str(tags.get("addr:suburb") or tags.get("addr:quarter") or tags.get("addr:neighbourhood") or "").strip()
+            st_full = f"{street} {hnum}".strip() if street else (suburb if suburb.lower() != city.lower() else "")
             venue_parts = [p for p in [st_full, f"{plz} {city}".strip()] if p]
             venue = ", ".join(dict.fromkeys(venue_parts))[:120]
 
