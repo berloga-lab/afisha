@@ -10937,5 +10937,47 @@
   "CZ|11282|den": [
     50.07792,
     14.4184
+  ],
+  "CZ|11160|den": [
+    50.07792,
+    14.4184
+  ],
+  "FR|62500|saint-martin-lez-tatinghem": [
+    50.75815,
+    2.22956
+  ],
+  "FR|74170|saint-gervais-les-bains": null,
+  "FR|38980|viriville": [
+    45.30539,
+    5.21297
+  ],
+  "FR|31240|l'union": [
+    43.65827,
+    1.49174
+  ],
+  "FR|13150|tarascon": [
+    43.81187,
+    4.68713
+  ],
+  "FR|44140|aigrefeuille-sur-maine": [
+    47.08025,
+    -1.4114
+  ],
+  "AT|3470|kirchberg am wagram wagramhalle": null,
+  "ES|30179|barqueros": [
+    37.94581,
+    -1.34151
+  ],
+  "DE|37327|leinefelde": [
+    51.38093,
+    10.30111
+  ],
+  "st|DE|am festplatz 1|64720|michelstadt": [
+    49.68011,
+    9.00187
+  ],
+  "DE|97616|bad neustadt": [
+    50.32665,
+    10.21275
   ]
 }
