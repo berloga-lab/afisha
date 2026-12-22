@@ -2446,6 +2446,24 @@ _DISTINCTIVE_STOPWORDS = {
     "ринок", "базар", "блошиний", "барахолка", "центральний", "фермерський", "критий", "міський",
     "вихідного", "суботній", "недільний", "антикваріат", "антикварний", "вінтаж", "крафт", "крафтовий",
     "маркет", "вернісаж", "площа", "площі", "майдан", "майдані", "старожитності", "продукти", "ряди",
+    # BG / MK / RS / BA / ME / RU / MD / RO / GR / CZ / SK / PL / HR / SI / HU / ES / PT / IT / FR generic market words
+    "пазар", "пазари", "пазара", "пазарът", "битак", "централен", "зелен", "градски", "общински",
+    "фермерски", "кооперативен", "колхозен", "четвъртък", "коледен", "коледно", "градче", "панаир",
+    "софия", "скопје", "скопски", "пијаца", "зелена", "градска", "бувљак", "вашар", "сајам",
+    "рынок", "базар", "центральный", "зелёный", "зеленый", "фермерский", "ярмарка", "блошиный",
+    "продуктовый", "продовольственный", "вещевой", "колхозный", "строительный", "крытый", "толкучка",
+    "piața", "piata", "piață", "piată", "piaţa", "piaţă", "târgul", "targul", "centrală", "centrala",
+    "agroalimentară", "agroalimentara", "crăciun", "craciun", "vechituri", "antichități", "antichitati",
+    "talcioc", "săptămânal", "saptamanal", "hală", "hala",
+    "αγορά", "αγορα", "λαϊκή", "λαική", "λαϊκη", "παζάρι", "δημοτική", "κεντρική",
+    "χριστουγεννιάτικη", "χριστουγεννιάτικο", "παλαιοπωλείο", "αθηνών", "θεσσαλονίκης",
+    "tržnica", "trznica", "tržnice", "trhovisko", "farmářské", "farmárske", "farmářský", "farmársky",
+    "farmářská", "bleší", "blesi", "vánoční", "vianočné", "starožitností", "starožitnosti", "burza",
+    "targowisko", "jarmark", "staroci", "bożonarodzeniowy", "bozonarodzeniowy", "pchli", "giełda",
+    "pijaca", "sajam", "sejem", "bolšji", "bolsji", "tržnici", "vásár", "vasar", "vásárcsarnok",
+    "bolhapiac", "termelői", "karácsonyi", "régiségvásár",
+    "mercadillo", "mercado", "feria", "feira", "mercato", "mercatino", "marché", "marche",
+    "brocante", "puces", "vide-grenier", "vide-greniers", "settimanale", "rionale", "mensual", "semanal",
 }
 
 
@@ -2845,6 +2863,8 @@ _XMAS_SPOT_STOPWORDS = {
     "kalėdų", "miestelis", "mugė", "aikštė", "aikštės", "aikštėje", "ziemassvētku", "tirdziņš", "laukums", "laukuma", "laukumā",
     "jõuluturg", "jõuluküla", "jõululinn", "plats", "platsi",
     "різдвяний", "різдвяна", "різдвяне", "ярмарок", "зимовий", "зимова", "зимове", "містечко", "площа", "площі", "майдан", "майдані",
+    "коледен", "коледно", "градче", "пазар", "târgul", "crăciun", "craciun", "χριστουγεννιάτικη", "χριστουγεννιάτικο",
+    "vánoční", "vianočné", "bożonarodzeniowy", "karácsonyi", "adventi", "božični", "božićni", "zimski", "praznični", "bazar",
 }
 
 
