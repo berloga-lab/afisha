@@ -11652,5 +11652,41 @@
   "CZ|11122|den": [
     50.07792,
     14.4184
+  ],
+  "CZ|11088|den": [
+    50.07792,
+    14.4184
+  ],
+  "DE|08297|zwönitz": [
+    50.65131,
+    12.83101
+  ],
+  "st|DE|gutenbergstraße 7|24558|henstedt": [
+    53.80143,
+    9.98183
+  ],
+  "st|DE|caubstraße 100|45881|gelsenkirchen": [
+    51.52673,
+    7.07661
+  ],
+  "st|DE|kleinbahnstraße 24|47906|kempen": [
+    51.37189,
+    6.42152
+  ],
+  "st|DE|schmidtstraße 12|60326|frankfurt": [
+    50.10355,
+    8.61861
+  ],
+  "DE|66571|eppelborn": [
+    49.40216,
+    6.97924
+  ],
+  "st|DE|schulstraße 2|69214|eppelheim": [
+    49.40176,
+    8.62872
+  ],
+  "st|DE|erlenbachtalstraße 9|97999|igersheim": [
+    49.49591,
+    9.80619
   ]
 }

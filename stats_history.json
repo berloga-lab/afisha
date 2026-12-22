@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 11:39 CET",
+  "updated_at": "2026-12-22 16:37 CET",
   "last_weekly_report_iso": "",
   "last_monthly_report_ym": "",
   "daily": [
@@ -36,36 +36,37 @@
     },
     {
       "date": "2026-12-22",
-      "total": 27617,
+      "total": 28157,
       "countries": {
-        "AT": 723,
+        "AT": 724,
         "BE": 601,
-        "CH": 627,
+        "CH": 628,
         "CZ": 449,
-        "DE": 8911,
+        "DE": 8931,
         "ES": 1865,
         "FR": 8208,
-        "HR": 188,
-        "IT": 2328,
+        "HR": 171,
+        "HU": 511,
+        "IT": 2332,
         "LU": 66,
-        "NL": 1309,
-        "PL": 1411,
+        "NL": 1305,
+        "PL": 1452,
         "PT": 637,
-        "SI": 133,
-        "SK": 161
+        "SI": 111,
+        "SK": 166
       },
       "categories": {
-        "christmas": 663,
-        "craft": 284,
-        "fair": 637,
-        "farmers": 19408,
-        "flohmarkt": 6497,
-        "kids": 128
+        "christmas": 674,
+        "craft": 312,
+        "fair": 645,
+        "farmers": 19834,
+        "flohmarkt": 6562,
+        "kids": 130
       },
-      "sources_count": 227,
-      "duration_sec": 650,
-      "status": "ok",
-      "warns_count": 0,
+      "sources_count": 265,
+      "duration_sec": 671,
+      "status": "warn",
+      "warns_count": 1,
       "rolled_back": []
     }
   ]
