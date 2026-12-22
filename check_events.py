@@ -64,6 +64,11 @@ COUNTRY_BOUNDS = {
     "CY": (34.55, 35.72, 32.22, 34.62),
     "GB": (49.85, 60.90, -8.20, 1.85),
     "IE": (51.35, 55.50, -10.70, -5.90),
+    "DK": (54.52, 57.82, 7.95, 15.25),
+    "SE": (55.30, 69.10, 10.95, 24.20),
+    "NO": (57.90, 71.25, 4.45, 31.30),
+    "FI": (59.75, 70.15, 19.15, 31.50),
+    "IS": (63.30, 66.60, -24.60, -13.30),
 }
 
 SHARED_URL_ALLOW_PREFIXES = (
@@ -227,6 +232,18 @@ SHARED_URL_ALLOW_PREFIXES = (
     "visitbelfast.com/",
     "www.visitdublin.com/",
     "www.themakersmarket.co.uk/",
+    "markedskalenderen.dk/",
+    "www.visitcopenhagen.com/",
+    "www.visitaarhus.com/",
+    "loppis.se/",
+    "bondensegen.com/",
+    "www.visitstockholm.com/",
+    "kvibergsmarknad.se/",
+    "bondensmarked.no/",
+    "www.visitoslo.com/",
+    "www.myhelsinki.fi/",
+    "visitreykjavik.is/",
+    "kolaportid.is/",
 )
 
 BARE_AGGREGATOR_HOSTS = {
