@@ -120,6 +120,7 @@ _FR_JUNK_TITLE_RE = re.compile(
     r"ajouter\s+(?:un\s+événement|une\s+brocante|votre\s+brocante)|signaler\s+.*|"
     r"toutes\s+les\s+brocantes\b.*|brocantes\s+et\s+vide-greniers\b.*|"
     r"calendrier\s+des\s+brocantes\b.*|agenda\s+des\s+brocantes\b.*|"
+    r"vue\s+(?:de|du|d[\'’]|sur|depuis)\b.*|panoram[ae]\b.*|photo\s+d[\'’e]\b.*|crédit\s+photo\b.*|"
     r"\d+\s+exposants?|gratuit|entrée\s+gratuite|annulé[e]?|reporté[e]?)$",
     re.I,
 )
@@ -299,7 +300,7 @@ def _parse_fr_listing(
     """Универсальный парсер французских афиш (brocabrac.fr, vide-greniers.org, jds.fr)."""
     results = []
     seen = set()
-    seen_url_date = set()
+    jsonld_url_dates = set()
 
     # 1. JSON-LD Event (jds.fr, vide-greniers.org и др.)
     for script_tag in soup.find_all("script", type="application/ld+json"):
@@ -351,10 +352,10 @@ def _parse_fr_listing(
                 norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != page_url.rstrip("/") else ""
                 u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-                if key not in seen and not (u_key_ld and u_key_ld in seen_url_date):
+                if key not in seen and not (u_key_ld and u_key_ld in jsonld_url_dates):
                     seen.add(key)
                     if u_key_ld:
-                        seen_url_date.add(u_key_ld)
+                        jsonld_url_dates.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -451,11 +452,9 @@ def _parse_fr_listing(
         norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != page_url.rstrip("/") else ""
         u_key = (norm_u, start_d.isoformat()) if norm_u else None
         key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-        if key in seen or (u_key and u_key in seen_url_date):
+        if key in seen or (u_key and u_key in jsonld_url_dates):
             continue
         seen.add(key)
-        if u_key:
-            seen_url_date.add(u_key)
         results.append({
             "title": title,
             "city": city,
