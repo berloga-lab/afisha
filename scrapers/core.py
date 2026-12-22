@@ -275,6 +275,7 @@ KNOWN_DOMAINS = {
     "visitlevicoterme.it", "nataleaverona.it", "yesmilano.it", "feelflorence.it", "turismoroma.it",
     "balon.it", "bolognawelcome.com", "veneziaunica.it", "riminiturismo.it", "navigliogrande.mi.it",
     "fieraantiquaria.org", "arezzocittadelnatale.it", "lovevda.it", "turismotorino.org",
+    "programturizmus.hu", "agroklub.com", "manjjevec.si", "slovenia.info",
     "flohmarkt.at", "trovas.ch", "thevintagemarketguide.com", "pikitup.ch", "fleafind.ch", "flohmarkttermine.ch",
     "gutesvombauernhof.at", "niederoesterreich.at", "austria.info", "wien.info", "salzburg.info", "innsbruck.info", "graztourismus.at",
     "baslerwienachtsdorf.ch", "myswitzerland.com", "zuerich.com", "basel.com", "bern.com", "geneve.com", "montreuxnoel.com", "bo-noel.ch",
@@ -360,6 +361,9 @@ _BARE_AGGREGATOR_HOSTS = {
     "yourlittleblackbook.me",
     "mercatiniantiquariato.it",
     "trevisoeventi.com",
+    "programturizmus.hu",
+    "agroklub.com",
+    "manjjevec.si",
 }
 
 
@@ -987,6 +991,22 @@ GERMAN_MONTHS = {
     "octubre": 10, "oct": 10, "outubro": 10, "out": 10,
     "noviembre": 11, "novembro": 11,
     "diciembre": 12, "dic": 12, "dezembro": 12, "desembre": 12,
+    # Венгерские названия месяцев (HU)
+    "március": 3, "marcius": 3, "április": 4, "aprilis": 4, "május": 5, "majus": 5,
+    "június": 6, "junius": 6, "július": 7, "julius": 7, "augusztus": 8,
+    "szeptember": 9, "szept": 9, "október": 10,
+    # Хорватские и словенские названия месяцев (HR / SI)
+    "siječanj": 1, "siječnja": 1, "sijecanj": 1, "sijecnja": 1,
+    "veljača": 2, "veljače": 2, "veljaca": 2, "veljace": 2,
+    "ožujak": 3, "ožujka": 3, "ozujak": 3, "ozujka": 3,
+    "travanj": 4, "travnja": 4, "svibanj": 5, "svibnja": 5,
+    "lipanj": 6, "lipnja": 6, "srpanj": 7, "srpnja": 7,
+    "kolovoz": 8, "kolovoza": 8, "rujan": 9, "rujna": 9,
+    "studeni": 11, "studenog": 11, "studenoga": 11,
+    "prosinac": 12, "prosinca": 12,
+    "januarja": 1, "februarja": 2, "junij": 6, "junija": 6,
+    "julij": 7, "julija": 7, "avgust": 8, "avgusta": 8,
+    "oktobra": 10, "decembra": 12,
 }
 
 NL_WEEKDAY_RE = re.compile(
@@ -995,6 +1015,7 @@ NL_WEEKDAY_RE = re.compile(
 )
 NL_SLASH_DATE_RE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(20\d{2})\b")
 ISO_DATE_RE = re.compile(r"\b(20\d{2})-(\d{2})-(\d{2})\b")
+HU_DOT_DATE_RE = re.compile(r"\b(20\d{2})\.(\d{2})\.(\d{2})\.?")
 _MONTH_NAMES_PAT = "|".join(sorted(GERMAN_MONTHS.keys(), key=len, reverse=True))
 GERMAN_NAMED_DATE_RE = re.compile(
     r"\b(\d{1,2})\.?\s+(?:(?:de|d['’])\s*)?(" + _MONTH_NAMES_PAT + r")\.?\s+(?:de\s+)?(20\d{2})\b",
@@ -1948,6 +1969,8 @@ def extract_real_url(href: str) -> str:
 
 
 SEED_CRAWL_PAGES = [
+    ("HU", "https://www.programturizmus.hu/tema-bolhapiac-piac-program.html"),
+    ("HU", "https://www.programturizmus.hu/kategoria-regisegvasar.html"),
     ("IT", "http://www.mercatiniantiquariato.it/"),
     ("ES", "https://www.mercadillosemanal.com/"),
     ("PL", "https://gdziejarmarki.pl/jarmarki"),
@@ -2456,7 +2479,7 @@ def _merge_event_into(prev: dict, ev: dict) -> None:
     if ev.get("indoor") and not prev.get("indoor"):
         prev["indoor"] = True
 
-    for field in ("title_ru", "title_ua", "title_de", "title_nl", "title_it", "description_ru", "description_ua", "description_de", "description_nl", "description_it"):
+    for field in ("title_ru", "title_ua", "title_de", "title_nl", "title_it", "title_sl", "title_hr", "title_hu", "description_ru", "description_ua", "description_de", "description_nl", "description_it", "description_sl", "description_hr", "description_hu"):
         if ev.get(field) and (not prev.get(field) or len(ev[field]) > len(prev[field])):
             prev[field] = ev[field]
 
@@ -3545,6 +3568,19 @@ def parse_date_span(text: str, ref_year: int = 2026, max_span_days: int = 65) ->
     if len(parsed_iso) == 1:
         return parsed_iso[0], parsed_iso[0]
 
+    hu_dot_matches = HU_DOT_DATE_RE.findall(text or "")
+    parsed_hu = []
+    for d_tup in hu_dot_matches:
+        try:
+            parsed_hu.append(date(int(d_tup[0]), int(d_tup[1]), int(d_tup[2])))
+        except ValueError:
+            pass
+    if len(parsed_hu) >= 2:
+        s_hu, e_hu = min(parsed_hu), max(parsed_hu)
+        return (s_hu, e_hu) if (e_hu - s_hu).days <= max_span_days else (s_hu, s_hu)
+    if len(parsed_hu) == 1:
+        return parsed_hu[0], parsed_hu[0]
+
     m_sd = NL_SHORT_DASH_DATE_RE.search(text or "")
     if m_sd:
         try:
@@ -4003,6 +4039,16 @@ def parse_osm_opening_hours(oh: str, collapse_daily: bool = False) -> list[tuple
                 out[_OSM_DOW_MAP[chunk]] = time_fmt
 
     if not out:
+        if collapse_daily:
+            m_bare_oh = re.match(r"^(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:-(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))?\s+)?(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})$", oh_clean, re.I)
+            if m_bare_oh:
+                try:
+                    h1, m1 = map(int, m_bare_oh.group(1).split(":"))
+                    h2, m2 = map(int, m_bare_oh.group(2).split(":"))
+                    if 5 <= h1 <= 22 and 6 <= h2 <= 23 and (h2 > h1 or (h2 == h1 and m2 > m1)):
+                        return [(5, f"{h1:02d}:{m1:02d} – {h2:02d}:{m2:02d}")]
+                except ValueError:
+                    pass
         return []
     if len(out) > 4:
         if not collapse_daily:
@@ -4046,7 +4092,7 @@ def _format_it_osm_city_name(name: str) -> str:
 def _nearest_city_for_coords(lat: float, lng: float, country: str) -> str:
     coord_dict = COUNTRY_CONFIG.get(country, COUNTRY_CONFIG["DE"])["city_coords"]
     best_name = ""
-    best_dist = 18.0
+    best_dist = 32.0 if country in ("HU", "SI", "HR", "IT", "ES", "PT", "PL", "CZ", "SK") else 18.0
     for cname, (clat, clng) in coord_dict.items():
         d = haversine_km(lat, lng, clat, clng)
         if d < best_dist:
@@ -4293,7 +4339,7 @@ def fetch_overpass_weekly_markets(
             ):
                 continue
 
-            raw_city = str(tags.get("addr:city") or tags.get("addr:town") or tags.get("addr:village") or "").strip()
+            raw_city = str(tags.get("addr:city") or tags.get("addr:town") or tags.get("addr:village") or tags.get("addr:municipality") or tags.get("addr:place") or "").strip()
             if cc == "DE":
                 city = clean_city_name(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
             elif cc == "NL":
