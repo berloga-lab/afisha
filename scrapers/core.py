@@ -517,6 +517,7 @@ HARD_SPAM_KEYWORDS = (
     "zrušeno", "zruseno", "zrušené", "zrušený", "odloženo", "odložené", "vyprodáno", "vypredané",
     "odwołany", "odwołane", "odwołano", "odwolany", "przełożony", "wyprzedane",
     "cancelado", "cancelada", "suspendido", "suspendida", "aplazado", "aplazada", "adiado", "adiada", "esgotado",
+    "annullato", "annullata", "cancellato", "cancellata", "rinviato", "rinviata", "sospeso", "sospesa", "esaurito",
     "urlaub", "weihnachtsurlaub", "betriebsferien", "geschlossen", "ruhetag",
     "kein flohmarkt", "kein trödel",
     "ü60", "seniorentreff", "schrottwichteln",
@@ -599,6 +600,7 @@ INDOOR_KEYWORDS = (
     "couvert", "couverte", "intérieur", "interieur", "beursgebouw", "luxexpo",
     "zadaszony", "pod dachem", "hala targowa", "centrum targowe",
     "cubierto", "cubierta", "pabellón", "pabellon", "coberto", "coberta", "pavilhão", "pavilhao", "mercado municipal",
+    "al coperto", "mercato coperto", "padiglione",
     "крытой", "в залах", "павильон",
 )
 
@@ -735,6 +737,7 @@ FARMERS_WEEKLY_KEYWORDS = (
     "targowisko", "rynek", "hala targowa", "bazar smakoszy", "biobazar", "ekobazar", "ekotarg", "targ rolny",
     "mercadillo semanal", "mercado semanal", "mercado municipal", "mercado de abastos", "mercado del agricultor",
     "feira semanal", "mercado dos lavradores", "mercado da graça", "mercado do bolhão", "praça da fruta",
+    "mercato settimanale", "mercato rionale", "mercato di rialto", "mercato storico", "mercato coperto", "mercato generale", "mercato giornaliero",
 )
 
 FARMERS_KEYWORDS = (
@@ -887,7 +890,7 @@ GERMAN_MONTHS = {
     "mai": 5, "juni": 6, "juli": 7, "august": 8,
     "september": 9, "oktober": 10, "november": 11, "dezember": 12,
     # Итальянские названия месяцев (Тичино / CH)
-    "gennaio": 1, "febbraio": 2, "marzo": 3, "aprile": 4,
+    "gennaio": 1, "gen": 1, "febbraio": 2, "marzo": 3, "aprile": 4, "mag": 5, "giu": 6, "lug": 7, "sett": 9, "ott": 10,
     "maggio": 5, "giugno": 6, "luglio": 7, "agosto": 8,
     "settembre": 9, "ottobre": 10, "dicembre": 12,
     # Нидерландские названия и сокращения месяцев
@@ -2436,7 +2439,7 @@ def _merge_event_into(prev: dict, ev: dict) -> None:
     if ev.get("indoor") and not prev.get("indoor"):
         prev["indoor"] = True
 
-    for field in ("title_ru", "title_ua", "title_de", "title_nl", "description_ru", "description_ua", "description_de", "description_nl"):
+    for field in ("title_ru", "title_ua", "title_de", "title_nl", "title_it", "description_ru", "description_ua", "description_de", "description_nl", "description_it"):
         if ev.get(field) and (not prev.get(field) or len(ev[field]) > len(prev[field])):
             prev[field] = ev[field]
 
@@ -4009,7 +4012,7 @@ def _format_it_osm_city_name(name: str) -> str:
         if "'" in p or "’" in p:
             sep = "’" if "’" in p else "'"
             a, b = p.split(sep, 1)
-            return a.lower() + "'" + (_cap(b, True) if b else "")
+            return (a.upper() if is_first else a.lower()) + "'" + (_cap(b, True) if b else "")
         if not is_first and low in _IT_OSM_LOWER:
             return low
         return low[0].upper() + low[1:] if low else low
@@ -4240,7 +4243,7 @@ def fetch_overpass_weekly_markets(
             is_collapsed_daily = False
             if schedule_strict:
                 schedule = schedule_strict
-            elif cc in ("CZ", "SK", "PL", "ES", "PT"):
+            elif cc in ("CZ", "SK", "PL", "ES", "PT", "IT"):
                 schedule = parse_osm_opening_hours(raw_oh, collapse_daily=True)
                 is_collapsed_daily = bool(schedule)
             else:
@@ -4255,19 +4258,19 @@ def fetch_overpass_weekly_markets(
             if re.search(
                 r"\b(?:faxcopy|drogeri[ae]|dm|obchodn[íi]\s+d[ůu]m|oc\s+\w+|shopping|supermarket|"
                 r"lidl|kaufland|tesco|billa|albert|penny|biedronka|dino|żabka|zabka|carrefour|auchan|lewiatan|netto|vinamo|esztergom\w*|piac|"
-                r"mercadona|eroski|consum|alcampo|hipercor|corte\s+ingl[eé]s|pingo\s+doce|continente|minipre[cç]o|intermarch[eé]|bonpreu|caprabo)\b",
+                r"mercadona|eroski|consum|alcampo|hipercor|corte\s+ingl[eé]s|pingo\s+doce|continente|minipre[cç]o|intermarch[eé]|bonpreu|caprabo|conad|esselunga|eurospin|despar|tigros|iperal|bennet|crai|md\s+discount)\b",
                 osm_chk_blob,
                 re.I,
             ):
                 continue
             if tags.get("shop") and not re.search(
-                r"(?:trh|tržnic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár|targ|bazar|rynek|giełd|gield|hala\s+targowa|mercad|mercat|rastro|feira|abastos|pra[cç]a)",
+                r"(?:trh|tržnic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár|targ|bazar|rynek|giełd|gield|hala\s+targowa|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal)",
                 raw_name_chk,
                 re.I,
             ):
                 continue
             if is_collapsed_daily and raw_name_chk and not re.search(
-                r"(?:trh|tržnic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár|targ|rynek|giełd|gield|pchli|mercad|mercat|rastro|feira|abastos|pra[cç]a)",
+                r"(?:trh|tržnic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár|targ|rynek|giełd|gield|pchli|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal)",
                 raw_name_chk,
                 re.I,
             ):
@@ -4329,7 +4332,7 @@ def fetch_overpass_weekly_markets(
                 continue
             seen_osm.add(osm_uid)
 
-            cat = "flohmarkt" if any(k in title.lower() for k in ("flohmarkt", "trödel", "rommelmarkt", "vlooienmarkt", "brocante", "puces", "floumaart", "pchli", "staroci", "antyk", "rastro", "rastrillo", "encants", "ladra", "velharias", "vandoma", "antig")) else "farmers"
+            cat = "flohmarkt" if any(k in title.lower() for k in ("flohmarkt", "trödel", "rommelmarkt", "vlooienmarkt", "brocante", "puces", "floumaart", "pchli", "staroci", "antyk", "rastro", "rastrillo", "encants", "ladra", "velharias", "vandoma", "antig", "pulci", "usato", "antiquar", "rigattier", "modernariat", "collezionism")) else "farmers"
             for dow, time_fmt in schedule:
                 for offset in range(days_ahead):
                     d_cand = today + timedelta(days=offset)
