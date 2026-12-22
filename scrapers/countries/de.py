@@ -6,7 +6,7 @@ import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
@@ -47,6 +47,7 @@ from scrapers.core import (
     is_spam,
     is_valid_de_plz,
     jsonld_event_url,
+    load_existing_sharded_events,
     normalize_de_ascii,
     parse_any_german_date,
     parse_date_span,
@@ -58,17 +59,11 @@ from scrapers.core import (
 )
 from scrapers.countries.de_data import (
     ALL_DE_PLZ_PREFIXES,
-    BERLIN_DISTRICTS,
     CITY_COORDS,
-    DE_FOREIGN_CITIES,
-    DE_FOREIGN_TITLE_RE,
-    DE_PLZ2_COORDS,
     DE_XMAS_STATE_SLUGS,
     LOCAL_PLZ3_PREFIXES,
     MAJOR_DE_PLZ_SET,
     MUNICIPAL_SOURCES,
-    NRW_PLZ3_COORDS,
-    NRW_PLZ_PREFIXES,
     NRW_PLZ_SET,
     REGIONAL_SOURCES,
     RU_TO_DE_CITY,
@@ -351,8 +346,6 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str, page_url: str = "https:/
                 break
         window_lines = [wl for wl in lines[w_start:w_end] if not re.match(r"^mdi-[a-z0-9-]+$", wl, re.I)]
         window_text = " ".join(window_lines)
-        if is_spam(window_text):
-            continue
 
         raw_title = ""
         for offset in (1, 2, 3, -1, -2):
@@ -379,6 +372,8 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str, page_url: str = "https:/
                 street_part = before_plz[0].upper() + before_plz[1:]
 
         title = sanitize_title(raw_title, city, street_part)
+        if is_spam(window_text, title=title):
+            continue
         venue = build_clean_venue(window_text, plz, city, street_part, title=title)
 
         local_key = (ev_date.isoformat(), city.lower(), re.sub(r"\W+", "", title.lower())[:24])
@@ -408,6 +403,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str, page_url: str = "https:/
 def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str, page_url: str = "") -> list[dict]:
     results = []
     seen_local = set()
+    seen_url_date = set()
     ref_year = datetime.now(TZ).year
     base_u = page_url or "https://www.weihnachtsmarkt-deutschland.de/"
 
@@ -418,8 +414,7 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str, page_url: st
             if not raw_json:
                 continue
             data = json.loads(raw_json)
-            nodes = data if isinstance(data, list) else (data.get("@graph", [data]) if isinstance(data, dict) else [])
-            for node in nodes:
+            for node in _extract_jsonld_event_nodes(data):
                 if not isinstance(node, dict) or "Event" not in str(node.get("@type", "")):
                     continue
                 raw_title = re.sub(r"\s+", " ", str(node.get("name", ""))).strip()
@@ -448,9 +443,14 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str, page_url: st
                 title = sanitize_title(raw_title, city, default_prefix="Weihnachtsmarkt")
                 venue_text = f"{loc_name} {street_str}".strip()
                 venue = build_clean_venue(venue_text, plz_cand, city, extract_clean_street(venue_text, city=city), title=title)
+                ev_url_ld = jsonld_event_url(node, base_u)
+                norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != base_u.rstrip("/") else ""
+                u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:24])
-                if local_key not in seen_local:
+                if local_key not in seen_local and not (u_key_ld and u_key_ld in seen_url_date):
                     seen_local.add(local_key)
+                    if u_key_ld:
+                        seen_url_date.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -463,7 +463,7 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str, page_url: st
                         "category": "christmas",
                         "description": "",
                         "source": "weihnachtsmarkt-deutschland.de",
-                        "url": jsonld_event_url(node, base_u),
+                        "url": ev_url_ld,
                         "raw_text": combined[:450],
                     })
         except Exception:
@@ -521,10 +521,15 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str, page_url: st
         title = sanitize_title(raw_title, city, street_hint, default_prefix="Weihnachtsmarkt")
         venue = build_clean_venue(text, plz, city, street_hint, title=title)
 
+        ev_u = event_link(block, base_u) or ("" if _is_bare_aggregator_url(base_u) else base_u)
+        norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != base_u.rstrip("/") else ""
+        u_key = (norm_u, start_d.isoformat()) if norm_u else None
         local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:24])
-        if local_key in seen_local:
+        if local_key in seen_local or (u_key and u_key in seen_url_date):
             continue
         seen_local.add(local_key)
+        if u_key:
+            seen_url_date.add(u_key)
 
         results.append({
             "title": title,
@@ -538,7 +543,7 @@ def parse_weihnachtsmarkt_de(soup: BeautifulSoup, default_cat: str, page_url: st
             "category": "christmas",
             "description": "",
             "source": "weihnachtsmarkt-deutschland.de",
-            "url": event_link(block, base_u) or ("" if _is_bare_aggregator_url(base_u) else base_u),
+            "url": ev_u,
             "raw_text": text[:450],
         })
 
@@ -603,6 +608,7 @@ def parse_christkindlmaerkte(
     """Парсер всегерманских каталогов рождественских ярмарок (christkindlmaerkte.com, alle-weihnachtsmaerkte.de)."""
     results = []
     seen_local = set()
+    seen_url_date = set()
     ref_year = datetime.now(TZ).year
     base_u = page_url or f"https://www.{source_domain}/"
 
@@ -613,8 +619,7 @@ def parse_christkindlmaerkte(
             if not raw_json:
                 continue
             data = json.loads(raw_json)
-            nodes = data if isinstance(data, list) else (data.get("@graph", [data]) if isinstance(data, dict) else [])
-            for node in nodes:
+            for node in _extract_jsonld_event_nodes(data):
                 if not isinstance(node, dict) or "Event" not in str(node.get("@type", "")):
                     continue
                 raw_title = re.sub(r"\s+", " ", str(node.get("name", ""))).strip()
@@ -652,9 +657,14 @@ def parse_christkindlmaerkte(
                 title = sanitize_title(raw_title, city, default_prefix="Weihnachtsmarkt")
                 venue_text = f"{loc_name} {street_str}".strip()
                 venue = build_clean_venue(venue_text, plz_cand, city, extract_clean_street(venue_text, city=city), title=title)
+                ev_url_ld = jsonld_event_url(node, base_u)
+                norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != base_u.rstrip("/") else ""
+                u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-                if local_key not in seen_local:
+                if local_key not in seen_local and not (u_key_ld and u_key_ld in seen_url_date):
                     seen_local.add(local_key)
+                    if u_key_ld:
+                        seen_url_date.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -667,7 +677,7 @@ def parse_christkindlmaerkte(
                         "category": "christmas",
                         "description": "",
                         "source": source_domain,
-                        "url": jsonld_event_url(node, base_u),
+                        "url": ev_url_ld,
                         "raw_text": combined[:450],
                     })
         except Exception:
@@ -754,10 +764,14 @@ def parse_christkindlmaerkte(
         title = sanitize_title(raw_title, city, street_hint, default_prefix="Weihnachtsmarkt")
         venue = build_clean_venue(text, plz, city, street_hint, title=title)
 
+        norm_u = item_url.rstrip("/").lower() if item_url and item_url.rstrip("/") != base_u.rstrip("/") else ""
+        u_key = (norm_u, start_d.isoformat()) if norm_u else None
         local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-        if local_key in seen_local:
+        if local_key in seen_local or (u_key and u_key in seen_url_date):
             continue
         seen_local.add(local_key)
+        if u_key:
+            seen_url_date.add(u_key)
 
         results.append({
             "title": title,
@@ -1087,6 +1101,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
     """
     results = []
     seen_local = set()
+    seen_url_date = set()
     ref_year = datetime.now(TZ).year
     base_u = page_url or f"https://{source_domain}/"
 
@@ -1123,9 +1138,14 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
                 venue = build_clean_venue(venue_text, plz, city, extract_clean_street(venue_text, city=city), title=title)
                 time_str = parse_time(f"{node.get('startDate', '')} {combined}", default_time="11:00 – 19:00")
 
+                ev_url_ld = jsonld_event_url(node, base_u)
+                norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != base_u.rstrip("/") else ""
+                u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 local_key = (start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:28])
-                if local_key not in seen_local:
+                if local_key not in seen_local and not (u_key_ld and u_key_ld in seen_url_date):
                     seen_local.add(local_key)
+                    if u_key_ld:
+                        seen_url_date.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -1138,7 +1158,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
                         "category": cat,
                         "description": "",
                         "source": source_domain,
-                        "url": jsonld_event_url(node, base_u),
+                        "url": ev_url_ld,
                         "raw_text": combined[:400],
                     })
         except Exception:
@@ -1205,10 +1225,15 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
         venue = build_clean_venue(text, plz, city, street_hint, title=title)
         def_time = "17:00 – 21:00" if cat == "christmas" else "11:00 – 18:00"
 
+        ev_u = event_link(el, base_u) or base_u
+        norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != base_u.rstrip("/") else ""
+        u_key = (norm_u, start_d.isoformat()) if norm_u else None
         local_key = (start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:28])
-        if local_key in seen_local:
+        if local_key in seen_local or (u_key and u_key in seen_url_date):
             continue
         seen_local.add(local_key)
+        if u_key:
+            seen_url_date.add(u_key)
 
         results.append({
             "title": title,
@@ -1222,7 +1247,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
             "category": cat,
             "description": "",
             "source": source_domain,
-            "url": event_link(el, base_u) or base_u,
+            "url": ev_u,
             "raw_text": text[:400],
         })
 
@@ -1388,6 +1413,7 @@ def parse_regional_portal(
     """
     results = []
     seen_local = set()
+    seen_url_date = set()
     ref_year = datetime.now(TZ).year
     base_u = page_url or f"https://{source_domain}/"
 
@@ -1450,9 +1476,14 @@ def parse_regional_portal(
                 title = sanitize_title(raw_title, city, default_prefix=def_prefix)
                 venue_text = f"{loc_name} {street_str}".strip()
                 venue = build_clean_venue(venue_text, plz_cand, city, extract_clean_street(venue_text, city=city), title=title)
+                ev_url_ld = jsonld_event_url(node, base_u)
+                norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != base_u.rstrip("/") else ""
+                u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-                if local_key not in seen_local:
+                if local_key not in seen_local and not (u_key_ld and u_key_ld in seen_url_date):
                     seen_local.add(local_key)
+                    if u_key_ld:
+                        seen_url_date.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -1465,7 +1496,7 @@ def parse_regional_portal(
                         "category": cat,
                         "description": "",
                         "source": source_domain,
-                        "url": jsonld_event_url(node, base_u),
+                        "url": ev_url_ld,
                         "raw_text": combined[:450],
                     })
         except Exception:
@@ -1619,10 +1650,14 @@ def parse_regional_portal(
         street_hint = extract_clean_street(text, city=city)
         venue = build_clean_venue(text, plz, city, street_hint, title=title)
 
+        norm_u = item_url.rstrip("/").lower() if item_url and item_url.rstrip("/") != base_u.rstrip("/") else ""
+        u_key = (norm_u, start_d.isoformat()) if norm_u else None
         local_key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-        if local_key in seen_local:
+        if local_key in seen_local or (u_key and u_key in seen_url_date):
             continue
         seen_local.add(local_key)
+        if u_key:
+            seen_url_date.add(u_key)
 
         results.append({
             "title": title,
@@ -1909,6 +1944,9 @@ def _fetch_source_page(
 ) -> tuple[list[dict], bool, bool]:
     try:
         resp = http_get(url, timeout=20)
+        if resp is None:
+            print(f"[skip] {source_type} ({url}) -> HTTP ERR")
+            return [], False, False
         if resp.status_code == 404 and source_type == "mft" and default_cat != "flohmarkt":
             print(f"[empty] {source_type}/{default_cat} ({url}) -> нет событий (HTTP 404)")
             return [], True, False
@@ -2030,10 +2068,18 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
     """Собирает сырые события по Германии (DE): статичные, рождественские каталоги,
     региональные порталы, городские афиши и все 94 индексные зоны PLZ."""
     raw_items: list[dict] = []
+    succeeded_domains: set[str] = set()
+    failed_domains: set[str] = set()
+
     # 1. Статичные источники (Brauns, Betep, Weihnachtsmarkt-Deutschland)
     for source_type, default_cat, url in STATIC_SOURCES:
+        dom = urlparse(url).netloc.lower().removeprefix("www.")
         fetched, ok = fetch_source(source_type, default_cat, url)
         raw_items.extend(fetched)
+        if fetched:
+            succeeded_domains.add(dom)
+        else:
+            failed_domains.add(dom)
         st = source_stats.setdefault(source_type, {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
         st["total_urls"] += 1
         if ok:
@@ -2059,6 +2105,10 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
                     raw_items.extend(xfetched)
                 except Exception as exc:
                     print(f"[err]  ckm worker -> {exc}")
+        if st_ckm["raw_found"] > 0:
+            succeeded_domains.add("christkindlmaerkte.com")
+        else:
+            failed_domains.add("christkindlmaerkte.com")
 
         # alle-weihnachtsmaerkte.de отключён (отдаёт 0 карточек на текущей вёрстке; домен оставлен в KNOWN_DOMAINS)
 
@@ -2137,8 +2187,12 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
 
         if found_on_portal == 0:
             for d_cat, d_url, d_is_xmas in discover_regional_portal_urls(reg_domain, seasonal_xmas=is_xmas_season):
-                try_regional_url(d_cat, d_url, d_is_xmas)
+                found_on_portal += try_regional_url(d_cat, d_url, d_is_xmas)
                 time.sleep(0.2)
+        if found_on_portal > 0:
+            succeeded_domains.add(reg_domain)
+        elif tried_reg:
+            failed_domains.add(reg_domain)
 
     # 2. Официальные городские афиши (с автопоиском ссылки календаря на сайте города, если прямой путь изменился)
     st_mun = source_stats.setdefault("municipal", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
@@ -2225,21 +2279,21 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
             lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kinderbasar/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kinderbasar/plz-gebiet/{z}?page={p}",
         ]),
         ("mft", "farmers", [
-            lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/bauernmarkt/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/bauernmarkt/plz-gebiet/{z}?page={p}",
             lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/wochenmarkt/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/wochenmarkt/plz-gebiet/{z}?page={p}",
+            lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/bauernmarkt/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/bauernmarkt/plz-gebiet/{z}?page={p}",
         ]),
         ("mft", "craft", [
             lambda p, z: f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kunsthandwerkermarkt/plz-gebiet/{z}" if p == 1 else f"https://meine-flohmarkt-termine.de/veranstaltungsarten/kunsthandwerkermarkt/plz-gebiet/{z}?page={p}",
         ]),
     ]
     active_extra_feeds = []
+    probed_done: set[tuple[str, str, str]] = set()
     seen_probe_sigs: dict[tuple[str, str], set[str]] = {}
     for src_t, cat_name, builders in EXTRA_CATEGORY_SPECS:
         for bld in builders:
             probe_ok = False
-            probe_urls_sig = set()
             for probe_z in ("48", "40"):
-                p_items, ok_p = fetch_source(src_t, cat_name, bld(1, probe_z))
+                p_items, ok_p, has_next_p = _fetch_source_page(src_t, cat_name, bld(1, probe_z), next_page=2)
                 if ok_p and len(p_items) > 0:
                     probe_urls_sig = {it.get("url") or f"{it.get('city')}|{it.get('date')}|{it.get('title')}" for it in p_items}
                     prev_sig = seen_probe_sigs.setdefault((src_t, cat_name), set())
@@ -2252,12 +2306,15 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
                     st_p["total_urls"] += 1
                     st_p["ok_urls"] += 1
                     st_p["raw_found"] += len(p_items)
+                    if not has_next_p or len(p_items) < 8:
+                        probed_done.add((src_t, cat_name, probe_z))
                     probe_ok = True
                     break
                 time.sleep(0.15)
             if probe_ok:
                 active_extra_feeds.append((src_t, cat_name, bld))
                 print(f"[probe] Подключён раздел {src_t}/{cat_name}")
+                break
 
     def scrape_de_plz2_zone(plz2: str) -> list[dict]:
         zone_items = []
@@ -2331,6 +2388,8 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
             )
 
         for ex_src, ex_cat, ex_bld in active_extra_feeds:
+            if (ex_src, ex_cat, plz2) in probed_done:
+                continue
             ex_pages = 2 if plz2 in ("48", "59") else 1
             zone_items.extend(
                 scrape_paginated_plz(
@@ -2390,6 +2449,64 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
                 source_stats=source_stats,
             )
         )
+
+    for src_key, dom_name in (
+        ("krencky", "krencky24.de"),
+        ("marktcom", "marktcom.de"),
+        ("mft", "meine-flohmarkt-termine.de"),
+    ):
+        if source_stats.get(src_key, {}).get("raw_found", 0) > 0:
+            succeeded_domains.add(dom_name)
+        elif source_stats.get(src_key, {}).get("total_urls", 0) > 0:
+            failed_domains.add(dom_name)
+
+    truly_failed = failed_domains - succeeded_domains
+    if truly_failed:
+        try:
+            prev_events = load_existing_sharded_events()
+            kept_by_src: dict[str, int] = {}
+            for pev in prev_events:
+                if (pev.get("country") or "DE").upper() != "DE":
+                    continue
+                psrc = (pev.get("source") or "").lower().removeprefix("www.")
+                if psrc not in truly_failed:
+                    continue
+                if pev.get("weekly") or pev.get("spots") or pev.get("dk") == "xmas_city":
+                    continue
+                try:
+                    p_start = date.fromisoformat(str(pev.get("date", ""))[:10])
+                    p_end = date.fromisoformat(str(pev.get("endDate") or pev.get("date", ""))[:10])
+                except ValueError:
+                    continue
+                if p_end < today or p_start > max_date:
+                    continue
+                p_u = str(pev.get("u") or "").strip()
+                if p_u and not p_u.startswith(("http://", "https://")):
+                    p_u = "https://" + p_u
+                item = {
+                    "title": pev.get("title") or "",
+                    "city": pev.get("city") or "",
+                    "country": "DE",
+                    "plz": "",
+                    "venue": pev.get("venue") or pev.get("city") or "",
+                    "date": p_start,
+                    "end_date": p_end,
+                    "time": pev.get("time") or "",
+                    "indoor": bool(pev.get("indoor")),
+                    "category": pev.get("category") or "flohmarkt",
+                    "description": pev.get("description") or "",
+                    "source": psrc,
+                    "url": p_u,
+                    "raw_text": pev.get("title") or "",
+                }
+                if pev.get("lat") is not None and pev.get("lng") is not None:
+                    item["preset_coords"] = (float(pev["lat"]), float(pev["lng"]))
+                raw_items.append(item)
+                kept_by_src[psrc] = kept_by_src.get(psrc, 0) + 1
+            for k_src, k_cnt in sorted(kept_by_src.items()):
+                print(f"[keep] de_market ({k_src}) -> сохранено {k_cnt} актуальных событий из прошлой базы")
+        except Exception as exc:
+            print(f"[warn] Не удалось подхватить кэш DE для {sorted(truly_failed)}: {exc}")
 
     return raw_items
 

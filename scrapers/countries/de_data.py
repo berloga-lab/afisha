@@ -85,8 +85,7 @@ DE_XMAS_STATE_SLUGS = [
     "bremen",
 ]
 
-# Источники по Нидерландам (проверенные рабочие каталоги барахолок, ярмарок и рождественских рынков по всем 12 провинциям)
-
+# Официальные городские календари вокруг Зендена и Мюнстерланда
 MUNICIPAL_SOURCES = [
     ("Coesfeld", "48653", [
         "https://www.coesfeld.de/veranstaltungen",
@@ -102,18 +101,21 @@ MUNICIPAL_SOURCES = [
     ("Lüdinghausen", "59348", [
         "https://www.luedinghausen.de/tourismus-freizeit/veranstaltungen.html",
     ]),
-    ("Nottuln", "48301", [
-        "https://www.nottuln.de/kultur-freizeit/veranstaltungskalender",
-    ]),
+    # Nottuln временно отключён: стабильно отдаёт HTTP 503 с GitHub Actions (~17s вхолостую на каждом прогоне)
+    # ("Nottuln", "48301", [
+    #     "https://www.nottuln.de/kultur-freizeit/veranstaltungskalender",
+    # ]),
     ("Billerbeck", "48727", [
         "https://www.billerbeck.de/veranstaltungen",
     ]),
     ("Haltern am See", "45721", [
         "https://www.haltern-am-see.de/veranstaltungen",
     ]),
-    ("Münster", "48143", [
-        "https://www.stadt-muenster.de/tourismus/veranstaltungen",
-    ]),
+    # Münster временно отключён: уходит в цикл редиректов (Exceeded 30 redirects, ~7.6s вхолостую);
+    # события Мюнстера стабильно собираются через mft, marktcom, krencky, ckm, OSM и PLZ 481.
+    # ("Münster", "48143", [
+    #     "https://www.stadt-muenster.de/tourismus/veranstaltungen",
+    # ]),
     ("Warendorf", "48231", [
         "https://www.warendorf.de/veranstaltungen",
     ]),
