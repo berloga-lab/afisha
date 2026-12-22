@@ -294,6 +294,9 @@ KNOWN_DOMAINS = {
     "julivinterland.no", "visitoslo.com", "bergenjulemarked.no", "julemarkedet-trondheim.no", "bondensmarked.no", "vestkanttorvet.net", "mathallenoslo.no",
     "tuomaanmarkkinat.fi", "myhelsinki.fi", "tampereenjoulutori.fi", "santaclausvillage.info", "vanhakauppahalli.fi", "hakaniemenkauppahalli.fi", "tampereenkauppahalli.fi",
     "visitreykjavik.is", "visithafnarfjordur.is", "kolaportid.is",
+    "kaledossostineje.lt", "govilnius.lt", "visit.kaunas.lt", "klaipedatravel.lt", "halesturgus.lt", "urmas.net",
+    "vzt.lv", "liveriga.com", "kalnciemaiela.lv", "rct.lv", "agenskalnatirgus.lv",
+    "christmasmarket.ee", "visittallinn.ee", "visittartu.com", "astri.ee", "tartuturg.ee",
     "flohmarkt.at", "trovas.ch", "thevintagemarketguide.com", "pikitup.ch", "fleafind.ch", "flohmarkttermine.ch",
     "gutesvombauernhof.at", "niederoesterreich.at", "austria.info", "wien.info", "salzburg.info", "innsbruck.info", "graztourismus.at",
     "baslerwienachtsdorf.ch", "myswitzerland.com", "zuerich.com", "basel.com", "bern.com", "geneve.com", "montreuxnoel.com", "bo-noel.ch",
@@ -455,7 +458,7 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
     plz_raw = str(tags.get("addr:postcode", "")).strip().upper()
     web_raw = str(tags.get("website") or tags.get("contact:website") or "").lower()
     # Отсекаем явные соседние страны, которые ещё не подключены (UA)
-    if re.search(r"\.(?:ua|tr|ru|ee|lv|lt)(?:/|$)", web_raw):
+    if re.search(r"\.(?:ua|tr|ru|by)(?:/|$)", web_raw):
         return ""
     if re.fullmatch(r"\d{2}-\d{3}", plz_raw):
         return "PL" if "PL" in COUNTRY_CONFIG else ""
@@ -515,6 +518,12 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
         return "FI" if "FI" in COUNTRY_CONFIG else ""
     if re.search(r"\.is(?:/|$)", web_raw) or plz_raw.startswith("IS-"):
         return "IS" if "IS" in COUNTRY_CONFIG else ""
+    if re.search(r"\.lt(?:/|$)", web_raw) or plz_raw.startswith("LT-"):
+        return "LT" if "LT" in COUNTRY_CONFIG else ""
+    if re.search(r"\.lv(?:/|$)", web_raw) or plz_raw.startswith("LV-"):
+        return "LV" if "LV" in COUNTRY_CONFIG else ""
+    if re.search(r"\.ee(?:/|$)", web_raw) or plz_raw.startswith("EE-"):
+        return "EE" if "EE" in COUNTRY_CONFIG else ""
     # Восточно-Эгейские острова Греции (Лесбос, Хиос, Самос, Кос, Родос) без захвата побережья Турции
     if "GR" in COUNTRY_CONFIG and (
         (38.95 <= lat <= 39.42 and 25.80 <= lng <= 26.62)
@@ -572,8 +581,8 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
     # Саксонские индексы (01xxx–09xxx западнее 16.5° в.д.) — Германия, а не Чехия
     if re.fullmatch(r"0\d{4}", plz_raw) and lng < 16.5:
         return "DE"
-    poly_order = [c for c in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "SI", "HR", "HU", "ME", "BA", "RS", "MD", "BG", "RO", "MT", "CY", "AL", "MK", "GR", "IE", "GB", "IS", "DK", "NO", "SE", "FI", "PT", "ES", "FR", "PL", "IT") if c in _COUNTRY_POLYGONS] + [
-        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "SI", "HR", "HU", "ME", "BA", "RS", "MD", "BG", "RO", "MT", "CY", "AL", "MK", "GR", "IE", "GB", "IS", "DK", "NO", "SE", "FI", "PT", "ES", "FR", "PL", "IT")
+    poly_order = [c for c in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "SI", "HR", "HU", "ME", "BA", "RS", "MD", "BG", "RO", "MT", "CY", "AL", "MK", "GR", "IE", "GB", "IS", "DK", "NO", "SE", "FI", "EE", "LV", "LT", "PT", "ES", "FR", "PL", "IT") if c in _COUNTRY_POLYGONS] + [
+        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "SI", "HR", "HU", "ME", "BA", "RS", "MD", "BG", "RO", "MT", "CY", "AL", "MK", "GR", "IE", "GB", "IS", "DK", "NO", "SE", "FI", "EE", "LV", "LT", "PT", "ES", "FR", "PL", "IT")
     ]
     for cc_poly in poly_order:
         if _point_in_poly(lat, lng, _COUNTRY_POLYGONS[cc_poly]):
@@ -685,6 +694,7 @@ INDOOR_KEYWORDS = (
     "βαρβάκειος", "μοδιάνο", "δημοτική αγορά", "is-suq tal-belt",
     "market hall", "covered market", "corn exchange", "english market", "st george's market", "milk market", "indoor market",
     "torvehall", "saluhall", "mathall", "mathöll", "kauppahalli", "loppehal", "kolaportið", "loppemarkedshal",
+    "halės turgus", "turuhoone", "centrāltirgus", "āgenskalna tirgus", "balti jaama turg", "paupio turgus", "benedikto turgus",
     "крытой", "в залах", "павильон",
 )
 
@@ -720,6 +730,7 @@ CHRISTMAS_KEYWORDS = (
     "krishtlindjeve", "зимска приказна", "новогодишен базар", "fairyland malta", "natalis notabilis", "bethlehem f'għajnsielem",
     "winter wonderland", "winterval", "yulefest", "twinkletown", "corkmas", "christkindelmarkt", "st nicholas fair",
     "julemarked", "julmarknad", "joulutori", "joulumarkkinat", "joulukylä", "tuomaan markkinat", "jólatorg", "jólaþorp", "jólahúsið", "vinterland", "jul i ", "jul på ", "peters jul", "santa claus village",
+    "kalėdų miestelis", "kalėdų mugė", "kalėdin", "ziemassvētku tirdziņ", "jõuluturg", "jõululinn", "jõuluküla", "talveturg",
     "feria de navidad", "feria navideña", "feria del belén", "feria del belen", "muestra navideña",
     "fira de santa llúcia", "fira de santa llucia", "fira de nadal", "fira de reis", "mercat de nadal",
     "mercado de natal", "mercadinho de natal", "feira de natal", "vila natal", "aldeia de natal", "wonderland lisboa",
@@ -786,6 +797,7 @@ FLOHMARKT_KEYWORDS = (
     "παλαιοπωλ", "μοναστηράκι", "μπιτ παζάρ", "bit bazaar", "vjetërsir", "përdorur", "il-monti", "κυριακάτικο παζάρι",
     "antiques", "carboot", "boot sale", "boot fair", "jumble sale", "salvage", "rag market", "barras market",
     "loppemarked", "loppis", "loppmarknad", "bakluckeloppis", "bruktmarked", "frimarked", "antikkmarked", "kirppis", "kirpputori", "rompetori", "kolaportið", "antikmässa",
+    "sendaikčių", "blusturgis", "blusu tirgus", "krāmu tirgus", "latgalīte", "kirbuturg", "kirbukas", "vanakraamiturg",
 )
 
 STRICT_FLOH_TITLE_WORDS = (
@@ -811,6 +823,7 @@ STRICT_FLOH_TITLE_WORDS = (
     "παλαιοπωλ", "μοναστηράκι", "μπιτ παζάρ", "bit bazaar", "vjetërsir", "përdorur", "il-monti", "κυριακάτικο παζάρι",
     "antiques", "carboot", "boot sale", "boot fair", "jumble sale", "salvage", "rag market", "barras market",
     "loppemarked", "loppis", "loppmarknad", "bakluckeloppis", "bruktmarked", "frimarked", "antikkmarked", "kirppis", "kirpputori", "rompetori", "kolaportið", "antikmässa",
+    "sendaikčių", "blusturgis", "blusu tirgus", "krāmu tirgus", "latgalīte", "kirbuturg", "kirbukas", "vanakraamiturg",
 )
 
 KIDS_KEYWORDS = (
@@ -853,6 +866,7 @@ FARMERS_WEEKLY_KEYWORDS = (
     "local market", "open-air market", "farmers market", "farmers' market", "municipal market",
     "street market", "charter market", "general market", "covered market", "market hall", "country market", "produce market", "outdoor market", "indoor market", "borough market", "english market", "milk market",
     "torvemarked", "torvedag", "torvehall", "torghandel", "saluhall", "bondens egen marknad", "bondens marked", "mathall", "mathöll", "fisketorget", "kauppatori", "kauppahalli", "tammelantori", "grønt marked",
+    "turgus", "turgelis", "tirgus", "centrāltirgus", "turg", "turuhoone", "avaturg", "taluturg", "keskturg",
     "pazari i ri", "tregu", "зелен пазар", "градски пазар", "бит-пазар", "marsaxlokk", "is-suq",
 )
 
@@ -881,6 +895,7 @@ FARMERS_KEYWORDS = (
     "λαϊκή αγορά", "αγορά", "pazari i ri", "tregu", "пазар", "farmers' market", "farmers market", "is-suq",
     "street market", "charter market", "covered market", "market hall", "country market", "food market", "produce market", "english market", "milk market", "borough market",
     "torvemarked", "torvedag", "torvehall", "torghandel", "saluhall", "bondens egen marknad", "bondens marked", "mathall", "mathöll", "fisketorget", "kauppatori", "kauppahalli", "grønt marked",
+    "turgus", "turgelis", "tirgus", "centrāltirgus", "turg", "turuhoone", "avaturg", "taluturg", "keskturg", "ūkininkų",
     "фермер",
 )
 
@@ -904,6 +919,7 @@ CRAFT_KEYWORDS = (
     "pazari i vjetër", "стара скопска чаршија", "crafts village", "traditional lace", "αγορά κυψέλης",
     "craft market", "makers market", "artisan market", "arts and crafts", "independent market", "designer mart",
     "kunsthåndværk", "konsthantverk", "hantverksmarknad", "håndverksmarked", "käsityömarkkinat", "designmarked", "søndagsmarkedet",
+    "amatų mugė", "amatnieku tirdziņ", "käsitöölaat", "disainiturg",
     "ремесл",
 )
 
@@ -2395,6 +2411,20 @@ _DISTINCTIVE_STOPWORDS = {
     "kerst", "grote", "kleine", "gezellige", "grosser", "großer", "centrum", "binnen",
     "overdekte", "overdekt", "super", "events", "event", "festival", "feest", "dagen",
     "weekend", "beurs", "marktplatz", "plein", "straat", "traditionelle", "traditioneller",
+    # Pan-European / English / Nordic / Baltic generic market & holiday words
+    "market", "markets", "christmas", "indoor", "outdoor", "sunday", "saturday", "friday",
+    "weekly", "vintage", "secondhand", "farmers", "farmer", "craft", "crafts", "artisan",
+    "makers", "local", "central", "covered", "street", "square", "harbour", "harbor",
+    "historic", "traditional", "holiday", "village", "stalls", "produce", "general",
+    "antique", "antiques", "giant", "famous", "largest", "oldest", "morning", "design",
+    "julemarked", "julemarkeder", "julmarknad", "julmarknader", "joulutori", "joulumarkkinat",
+    "joulukylä", "jólatorg", "jólaþorp", "loppemarked", "loppis", "helgloppis", "bruktmarked",
+    "antikkmarked", "kirppis", "kirpputori", "torvemarked", "torvedag", "torghandel", "saluhall",
+    "mathall", "mathöll", "kauppatori", "kauppahalli", "torgmarked", "bondens", "marked",
+    "marknad", "markkinat", "indendørs", "stortorget", "torvet", "torget", "stora",
+    "turgus", "turgelis", "tirgus", "tirdziņš", "tirdziņi", "kirbuturg", "kirbukas",
+    "kalėdų", "kalėdinis", "ziemassvētku", "jõuluturg", "jõuluküla", "sendaikčių", "blusu",
+    "krāmu", "amatnieku", "turuhoone", "avaturg", "taluturg", "miestelis", "aikštės", "laukuma",
 }
 
 
@@ -2789,6 +2819,9 @@ _XMAS_SPOT_STOPWORDS = {
     "traditionelle", "traditioneller", "traditionelles", "ältester", "älteste",
     "special", "crefelder", "leidse", "eislaufbahn", "eisbahn",
     "marché", "marche", "marchés", "marches", "noël", "noel", "village", "chalets", "féerie", "hiver", "alsace",
+    "christmas", "market", "markets", "holiday", "historic", "square", "stalls", "crafts", "craft",
+    "julemarked", "julmarknad", "joulutori", "joulumarkkinat", "joulukylä", "jólatorg", "jólaþorp",
+    "kalėdų", "miestelis", "ziemassvētku", "tirdziņš", "jõuluturg", "jõuluküla", "jõululinn",
 }
 
 
@@ -2805,7 +2838,7 @@ def _canonical_xmas_city(ev: dict) -> str:
         return BE_CITY_CANONICAL.get(city.lower(), city)
     if country == "LU":
         return LU_CITY_CANONICAL.get(city.lower(), city)
-    if country in ("FR", "AT", "CH", "CZ", "SK", "PL", "ES", "PT", "IT", "SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE", "DK", "SE", "NO", "FI", "IS"):
+    if country in ("FR", "AT", "CH", "CZ", "SK", "PL", "ES", "PT", "IT", "SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE", "DK", "SE", "NO", "FI", "IS", "LT", "LV", "EE"):
         c_map = COUNTRY_CONFIG.get(country, {}).get("canonical_cities") or {}
         return c_map.get(city.lower(), city)
 
@@ -4229,7 +4262,7 @@ def _format_it_osm_city_name(name: str) -> str:
 def _nearest_city_for_coords(lat: float, lng: float, country: str) -> str:
     coord_dict = COUNTRY_CONFIG.get(country, COUNTRY_CONFIG["DE"])["city_coords"]
     best_name = ""
-    best_dist = 50.0 if country in ("RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "IE", "SE", "NO", "FI", "IS") else (32.0 if country in ("HU", "SI", "HR", "RS", "BA", "ME", "IT", "ES", "PT", "PL", "CZ", "SK", "GB", "DK") else 18.0)
+    best_dist = 50.0 if country in ("RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "IE", "SE", "NO", "FI", "IS", "LT", "LV", "EE") else (32.0 if country in ("HU", "SI", "HR", "RS", "BA", "ME", "IT", "ES", "PT", "PL", "CZ", "SK", "GB", "DK") else 18.0)
     for cname, (clat, clng) in coord_dict.items():
         d = haversine_km(lat, lng, clat, clng)
         if d < best_dist:
@@ -4347,7 +4380,9 @@ def fetch_overpass_weekly_markets(
             query = (
                 f"[out:json][timeout:45];"
                 f'(node["amenity"="marketplace"]["name"]({bbox});'
-                f'way["amenity"="marketplace"]["name"]({bbox}););'
+                f'way["amenity"="marketplace"]["name"]({bbox});'
+                f'node["amenity"="flea_market"]({bbox});'
+                f'way["amenity"="flea_market"]({bbox}););'
                 f"out center tags;"
             )
         else:
@@ -4451,10 +4486,10 @@ def fetch_overpass_weekly_markets(
             is_collapsed_daily = False
             if schedule_strict:
                 schedule = schedule_strict
-            elif cc in ("CZ", "SK", "PL", "ES", "PT", "IT", "SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE", "DK", "SE", "NO", "FI", "IS"):
+            elif cc in ("CZ", "SK", "PL", "ES", "PT", "IT", "SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE", "DK", "SE", "NO", "FI", "IS", "LT", "LV", "EE"):
                 schedule = parse_osm_opening_hours(raw_oh, collapse_daily=True)
                 is_collapsed_daily = bool(schedule)
-                if not schedule and cc in ("RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "IE", "GB", "DK", "SE", "NO", "FI", "IS"):
+                if not schedule and cc in ("RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "IE", "GB", "DK", "SE", "NO", "FI", "IS", "LT", "LV", "EE"):
                     raw_n_tmp = str(tags.get("name") or "").lower()
                     raw_hint_tmp = f"{raw_n_tmp} {raw_oh.lower()}"
                     inferred_dows = []
@@ -4480,7 +4515,7 @@ def fetch_overpass_weekly_markets(
                         is_collapsed_daily = True
                     elif not raw_oh.strip():
                         # В RO/BG/MD/GR/AL/MK/MT/CY/GB/IE часть рынков в OSM размечена amenity=marketplace + name без opening_hours
-                        is_flea_tmp = any(k in raw_n_tmp for k in ("talcioc", "oser", "vechituri", "antichit", "битак", "антиквар", "толкучк", "παλαιοπωλ", "μπιτ", "bit bazaar", "бувљак", "flea", "monti", "vjetërsir", "përdorur", "car boot", "carboot", "boot sale", "antiques", "vintage", "barras", "loppe", "loppis", "brukt", "kirppis", "kirpputori", "kolaport"))
+                        is_flea_tmp = any(k in raw_n_tmp for k in ("talcioc", "oser", "vechituri", "antichit", "битак", "антиквар", "толкучк", "παλαιοπωλ", "μπιτ", "bit bazaar", "бувљак", "flea", "monti", "vjetërsir", "përdorur", "car boot", "carboot", "boot sale", "antiques", "vintage", "barras", "loppe", "loppis", "brukt", "kirppis", "kirpputori", "kolaport", "sendaik", "blusturg", "blusu", "krāmu", "latgal", "kirbuturg", "kirbukas", "vanakraam"))
                         schedule = [(6 if is_flea_tmp else 5, "")]
                         is_collapsed_daily = True
             else:
@@ -4495,19 +4530,19 @@ def fetch_overpass_weekly_markets(
             if re.search(
                 r"\b(?:faxcopy|drogeri[ae]|dm|obchodn[íi]\s+d[ůu]m|oc\s+\w+|shopping|supermarket|"
                 r"lidl|kaufland|tesco|billa|albert|penny|biedronka|dino|żabka|zabka|carrefour|auchan|lewiatan|netto|vinamo|spar|cba|coop|pr[íi]ma|"
-                r"mercadona|eroski|consum|alcampo|hipercor|corte\s+ingl[eé]s|pingo\s+doce|continente|minipre[cç]o|intermarch[eé]|bonpreu|caprabo|conad|esselunga|eurospin|despar|tigros|iperal|bennet|crai|md\s+discount|konzum|plodine|tommy|studenac|mercator|tu[šs]|interspar|hofer|maxi|idea|roda|univerexport|bingo|voli|lakovi[ćc]|aroma|mega\s+image|profi|cora|selgros|fantastico|фантастико|t-market|т-маркет|linella|nr1|sheriff|шериф|fidesco|dedeman|hornbach|leroy\s+merlin|brico|jysk|pepco|kik|tedi|dm\b|rossmann|mall|plaza|hypermarket|supermarket|супермаркет|хипермаркет|търговски\s+център|торговый\s+центр|sklavenitis|σκλαβενιτ|vassilopoulos|βασιλοπουλ|masoutis|μασουτ|my\s+market|kritikos|galaxias|alphamega|papantoniou|athienitis|kam\s+market|stokomak|vero|tinex|reptil|big\s+market|welbee|greens\s+supermarket|pavi|pama|sainsbury|asda|morrisons|waitrose|iceland|aldi|marks\s*&\s*spencer|supervalu|dunnes|centra|londis|costcutter|poundland|home\s+bargains|argos|primark|superdrug|wickes|screwfix|halfords|currys|tk\s+maxx|rema\s*1000|kiwi\b|meny\b|coop\s+(?:extra|mega|obs|prix|marked)|bunnpris|ica\s+(?:maxi|kvantum|supermarket|nära)|willys|hemköp|city\s+gross|føtex|bilka|fakta|superbrugsen|kvickly|k-market|k-supermarket|k-citymarket|s-market|prisma|alepa|tokmanni|bónus|krónan|hagkaup)\b",
+                r"mercadona|eroski|consum|alcampo|hipercor|corte\s+ingl[eé]s|pingo\s+doce|continente|minipre[cç]o|intermarch[eé]|bonpreu|caprabo|conad|esselunga|eurospin|despar|tigros|iperal|bennet|crai|md\s+discount|konzum|plodine|tommy|studenac|mercator|tu[šs]|interspar|hofer|maxi|idea|roda|univerexport|bingo|voli|lakovi[ćc]|aroma|mega\s+image|profi|cora|selgros|fantastico|фантастико|t-market|т-маркет|linella|nr1|sheriff|шериф|fidesco|dedeman|hornbach|leroy\s+merlin|brico|jysk|pepco|kik|tedi|dm\b|rossmann|mall|plaza|hypermarket|supermarket|супермаркет|хипермаркет|търговски\s+център|торговый\s+центр|sklavenitis|σκλαβενιτ|vassilopoulos|βασιλοπουλ|masoutis|μασουτ|my\s+market|kritikos|galaxias|alphamega|papantoniou|athienitis|kam\s+market|stokomak|vero|tinex|reptil|big\s+market|welbee|greens\s+supermarket|pavi|pama|sainsbury|asda|morrisons|waitrose|iceland|aldi|marks\s*&\s*spencer|supervalu|dunnes|centra|londis|costcutter|poundland|home\s+bargains|argos|primark|superdrug|wickes|screwfix|halfords|currys|tk\s+maxx|rema\s*1000|kiwi\b|meny\b|coop\s+(?:extra|mega|obs|prix|marked)|bunnpris|ica\s+(?:maxi|kvantum|supermarket|nära)|willys|hemköp|city\s+gross|føtex|bilka|fakta|superbrugsen|kvickly|k-market|k-supermarket|k-citymarket|s-market|prisma|alepa|tokmanni|bónus|krónan|hagkaup|maxima|rimi|selver|iki|norfa|barbora|top!|grossi|meie\s+toidukaubad|aibe|aibė|elvi|mego|citro)\b",
                 osm_chk_blob,
                 re.I,
             ):
                 continue
             if tags.get("shop") and not re.search(
-                r"(?:trh|tržnic|trznic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár|targ|bazar|rynek|giełd|gield|hala\s+targowa|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog|пијац|тржниц|бувљак|пазар|вашар|va[šs]ar|tepa|pia[țţt]|t[âîa]rg|hal[aăe]|talcioc|oser|obor|iarmaroc|битак|тържищ|борса|пазар|хали|рынок|ринок|базар|пяц|ярмарк|толкучк|αγορ[άα]|λα[ϊι]κ|laiki|agora|παζ[άα]ρ|παλαιοπωλ|πανηγ|βαρβ|καπ[άα]ν|μοδι[άα]ν|pazari?|tregu|suq|monti|чаршиј|бувљак|car\s*boot|boot\s*sale|antiqu|vintage|craft|artisan|fair|hall|arcade|exchange|flea|shambles|barras|loppe|loppis|brukt|kirppis|kirpputori|tori\b|kauppahall|saluhall|mathall|mathöll|torvehall|marked|marknad|markkinat|kolaport|torg)",
+                r"(?:trh|tržnic|trznic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár|targ|bazar|rynek|giełd|gield|hala\s+targowa|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog|пијац|тржниц|бувљак|пазар|вашар|va[šs]ar|tepa|pia[țţt]|t[âîa]rg|hal[aăe]|talcioc|oser|obor|iarmaroc|битак|тържищ|борса|пазар|хали|рынок|ринок|базар|пяц|ярмарк|толкучк|αγορ[άα]|λα[ϊι]κ|laiki|agora|παζ[άα]ρ|παλαιοπωλ|πανηγ|βαρβ|καπ[άα]ν|μοδι[άα]ν|pazari?|tregu|suq|monti|чаршиј|бувљак|car\s*boot|boot\s*sale|antiqu|vintage|craft|artisan|fair|hall|arcade|exchange|flea|shambles|barras|loppe|loppis|brukt|kirppis|kirpputori|tori\b|kauppahall|saluhall|mathall|mathöll|torvehall|marked|marknad|markkinat|kolaport|torg|turg|tirg|tirdziņ|mugė|laat|kirbu|sendaik|blusu|krāmu|latgal)",
                 raw_name_chk,
                 re.I,
             ):
                 continue
             if is_collapsed_daily and raw_name_chk and not re.search(
-                r"(?:trh|tržnic|trznic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár|targ|rynek|giełd|gield|pchli|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog|пијац|тржниц|бувљак|пазар|вашар|va[šs]ar|tepa|pia[țţt]|t[âîa]rg|hal[aăe]|talcioc|oser|obor|iarmaroc|битак|тържищ|борса|пазар|хали|рынок|ринок|базар|пяц|ярмарк|толкучк|αγορ[άα]|λα[ϊι]κ|laiki|agora|παζ[άα]ρ|παλαιοπωλ|πανηγ|βαρβ|καπ[άα]ν|μοδι[άα]ν|pazari?|tregu|suq|monti|чаршиј|бувљак|car\s*boot|boot\s*sale|antiqu|vintage|craft|artisan|fair|hall|arcade|exchange|flea|shambles|barras|loppe|loppis|brukt|kirppis|kirpputori|tori\b|kauppahall|saluhall|mathall|mathöll|torvehall|marked|marknad|markkinat|kolaport|torg)",
+                r"(?:trh|tržnic|trznic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár|targ|rynek|giełd|gield|pchli|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog|пијац|тржниц|бувљак|пазар|вашар|va[šs]ar|tepa|pia[țţt]|t[âîa]rg|hal[aăe]|talcioc|oser|obor|iarmaroc|битак|тържищ|борса|пазар|хали|рынок|ринок|базар|пяц|ярмарк|толкучк|αγορ[άα]|λα[ϊι]κ|laiki|agora|παζ[άα]ρ|παλαιοπωλ|πανηγ|βαρβ|καπ[άα]ν|μοδι[άα]ν|pazari?|tregu|suq|monti|чаршиј|бувљак|car\s*boot|boot\s*sale|antiqu|vintage|craft|artisan|fair|hall|arcade|exchange|flea|shambles|barras|loppe|loppis|brukt|kirppis|kirpputori|tori\b|kauppahall|saluhall|mathall|mathöll|torvehall|marked|marknad|markkinat|kolaport|torg|turg|tirg|tirdziņ|mugė|laat|kirbu|sendaik|blusu|krāmu|latgal)",
                 raw_name_chk,
                 re.I,
             ):
@@ -4570,13 +4605,13 @@ def fetch_overpass_weekly_markets(
                 continue
             seen_osm.add(osm_uid)
 
-            cat = "flohmarkt" if any(k in title.lower() for k in ("flohmarkt", "trödel", "rommelmarkt", "vlooienmarkt", "brocante", "puces", "floumaart", "pchli", "staroci", "antyk", "rastro", "rastrillo", "encants", "ladra", "velharias", "vandoma", "antig", "pulci", "usato", "antiquar", "rigattier", "modernariat", "collezionism", "buvljak", "bolšj", "bolsj", "starin", "antikv", "hrelić", "bolha", "régiség", "regiseg", "zsibog", "használt", "ecseri", "бувљак", "najlon", "најлон", "arizona", "auto-pijaca", "talcioc", "oser", "vechituri", "antichit", "битак", "антиквар", "толкучк", "παλαιοπωλ", "μπιτ", "bit bazaar", "vjetërsir", "përdorur", "flea", "monti", "car boot", "carboot", "boot sale", "antiques", "vintage", "rag market", "barras", "loppe", "loppis", "brukt", "kirppis", "kirpputori", "kolaport")) else "farmers"
+            cat = "flohmarkt" if any(k in title.lower() for k in ("flohmarkt", "trödel", "rommelmarkt", "vlooienmarkt", "brocante", "puces", "floumaart", "pchli", "staroci", "antyk", "rastro", "rastrillo", "encants", "ladra", "velharias", "vandoma", "antig", "pulci", "usato", "antiquar", "rigattier", "modernariat", "collezionism", "buvljak", "bolšj", "bolsj", "starin", "antikv", "hrelić", "bolha", "régiség", "regiseg", "zsibog", "használt", "ecseri", "бувљак", "najlon", "најлон", "arizona", "auto-pijaca", "talcioc", "oser", "vechituri", "antichit", "битак", "антиквар", "толкучк", "παλαιοπωλ", "μπιτ", "bit bazaar", "vjetërsir", "përdorur", "flea", "monti", "car boot", "carboot", "boot sale", "antiques", "vintage", "rag market", "barras", "loppe", "loppis", "brukt", "kirppis", "kirpputori", "kolaport", "sendaik", "blusturg", "blusu", "krāmu", "latgal", "kirbuturg", "kirbukas", "vanakraam")) or tags.get("amenity") == "flea_market" else "farmers"
             for dow, time_fmt in schedule:
                 for offset in range(days_ahead):
                     d_cand = today + timedelta(days=offset)
                     if (d_cand.month, d_cand.day) in ((12, 25), (1, 1)):
                         continue
-                    if cc in ("GB", "IE", "DK", "SE", "NO", "FI", "IS") and (d_cand.month, d_cand.day) == (12, 26):
+                    if cc in ("GB", "IE", "DK", "SE", "NO", "FI", "IS", "LT", "LV", "EE") and (d_cand.month, d_cand.day) == (12, 26):
                         continue
                     if d_cand.weekday() == dow:
                         results.append({
@@ -4749,3 +4784,4 @@ def split_existing_events_json(events_path: str = OUTPUT_FILE, data_dir: str = D
         data_dir=data_dir,
         write_legacy_events_json=False,
     )
+
