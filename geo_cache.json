@@ -11803,7 +11803,10 @@
     "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/483": "2026-12-22",
     "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/487": "2026-12-22",
     "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/593": "2026-12-22",
-    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/457": "2026-12-22"
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/457": "2026-12-22",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/02": "2026-12-23",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/08": "2026-12-23",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/71": "2026-12-23"
   },
   "CZ|11078|den": [
     50.07792,
@@ -11876,5 +11879,59 @@
   "CZ|11044|den": [
     50.07792,
     14.4184
+  ],
+  "CZ|11030|den": [
+    50.07792,
+    14.4184
+  ],
+  "st|AT|lazarettgürtel 62|8020|graz": [
+    47.05855,
+    15.42632
+  ],
+  "FR|68460|lutterbach": [
+    47.76125,
+    7.27242
+  ],
+  "FR|68330|huningue": [
+    47.58941,
+    7.58092
+  ],
+  "FR|59960|neuville-en-ferrain": [
+    50.75279,
+    3.1592
+  ],
+  "FR|62217|tilloy-lès-mofflaines": [
+    50.27598,
+    2.81827
+  ],
+  "FR|74930|reignier-ésery": null,
+  "FR|74290|veyrier-du-lac": null,
+  "FR|74970|marignier": [
+    46.09495,
+    6.49432
+  ],
+  "FR|31620|bouloc": [
+    43.76872,
+    1.3811
+  ],
+  "FR|44230|saint-sébastien-sur-loire": [
+    47.203,
+    -1.49965
+  ],
+  "FR|76190|yvetot": [
+    49.60892,
+    0.75467
+  ],
+  "IT|lonato del garda": [
+    45.44396,
+    10.48041
+  ],
+  "IT|abbiategrasso": [
+    45.39873,
+    8.91623
+  ],
+  "st|DE|zum festplatz 4|23966|wismar": [
+    53.89271,
+    11.43146
   ]
 }
