@@ -45,6 +45,12 @@ COUNTRY_BOUNDS = {
     "AT": (46.37, 49.02, 9.53, 17.16),
     "FR": (41.30, 51.10, -5.20, 9.60),
     "CH": (45.80, 47.82, 5.95, 10.50),
+    "ES": (27.45, 43.85, -18.35, 4.50),
+    "PT": (32.25, 42.20, -31.55, -6.10),
+    "IT": (36.55, 47.12, 6.60, 18.58),
+    "SI": (45.40, 46.90, 13.35, 16.65),
+    "HR": (42.35, 46.58, 13.45, 19.48),
+    "HU": (45.70, 48.62, 16.08, 22.95),
 }
 
 SHARED_URL_ALLOW_PREFIXES = (
@@ -142,6 +148,34 @@ SHARED_URL_ALLOW_PREFIXES = (
     "www.montbeliard.fr/",
     "www.arras.fr/",
     "www.amiens-tourisme.com/",
+    "www.mercadillosemanal.com/",
+    "www.mercatiniantiquariato.it/",
+    "www.trevisoeventi.com/",
+    "www.turismoroma.it/",
+    "www.feelflorence.it/",
+    "www.yesmilano.it/",
+    "www.bolognawelcome.com/",
+    "www.riminiturismo.it/",
+    "www.visitljubljana.com/",
+    "www.visitmaribor.si/",
+    "www.slovenia.info/",
+    "manjjevec.si/",
+    "www.agroklub.com/",
+    "www.sajam-jakusevec.hr/",
+    "www.trznice-zg.hr/",
+    "visitsplit.com/",
+    "visitrijeka.hr/",
+    "www.tzosijek.hr/",
+    "tzdubrovnik.hr/",
+    "www.programturizmus.hu/",
+    "ecseri.hu/",
+    "bakancsospiac.hu/",
+    "visitdebrecen.com/",
+    "visitpecs.hu/",
+    "hellogyor.hu/",
+    "hellomiskolc.hu/",
+    "visiteger.com/",
+    "zalaegerszeg.hu/",
 )
 
 BARE_AGGREGATOR_HOSTS = {
@@ -179,6 +213,7 @@ CATEGORY_LABELS_RU = {
     "farmers": "Фермерские",
     "craft": "Ремесленные",
     "kids": "Детские",
+    "fair": "Ярмарки",
     "antique": "Антиквариат",
     "festival": "Ярмарки/фестивали",
 }
@@ -347,13 +382,38 @@ def check_country_shard(
     warns: list[str] = []
 
     n = len(evs)
+    is_post_xmas = False
+    try:
+        _td = date.fromisoformat(today_iso)
+        is_post_xmas = (_td.month == 12 and _td.day >= 23) or (_td.month == 1 and _td.day <= 12)
+    except ValueError:
+        pass
+
     if prev_evs is not None:
         prev_total = len(prev_evs)
         prev_active = sum(
             1 for e in prev_evs if (e.get("endDate") or e.get("date") or "") >= today_iso
         )
+        prev_non_xmas = sum(
+            1 for e in prev_evs
+            if (e.get("endDate") or e.get("date") or "") >= today_iso and e.get("category") != "christmas"
+        )
+        cur_non_xmas = sum(1 for e in evs if e.get("category") != "christmas")
+
         if prev_active >= 5 and n == 0:
             crit.append(f"0 событий (актуальных было {prev_active}, всего {prev_total})")
+        elif is_post_xmas and prev_active >= 30:
+            # В период массового закрытия рождественских ярмарок (23 дек – 12 янв) проверяем просадку
+            # по базовым (не-рождественским) событиям, а по общей базе даём сезонный допуск.
+            if prev_non_xmas >= 25 and cur_non_xmas < 0.65 * prev_non_xmas:
+                drop_nx = (1 - cur_non_xmas / prev_non_xmas) * 100
+                crit.append(f"резкое падение (без рождеств.): {prev_non_xmas} -> {cur_non_xmas} (-{drop_nx:.0f}%)")
+            elif n < 0.40 * prev_active:
+                drop_pct = (1 - n / prev_active) * 100
+                crit.append(f"резкое падение: {prev_active} акт. -> {n} (-{drop_pct:.0f}%)")
+            elif n < 0.65 * prev_active:
+                drop_pct = (1 - n / prev_active) * 100
+                warns.append(f"{cc}: сезонный спад после Рождества: {prev_active} акт. -> {n} (-{drop_pct:.0f}%)")
         elif prev_active >= 30 and n < 0.65 * prev_active:
             drop_pct = (1 - n / prev_active) * 100
             crit.append(f"резкое падение: {prev_active} акт. -> {n} (-{drop_pct:.0f}%)")
@@ -1495,12 +1555,29 @@ def main() -> int:
         prev_active_total = sum(
             1 for e in prev_ev if (e.get("endDate") or e.get("date") or "") >= today
         )
-        if prev_active_total >= 3000 and len(ev) < 0.7 * prev_active_total:
+        is_post_xmas_glob = (today_d.month == 12 and today_d.day >= 23) or (today_d.month == 1 and today_d.day <= 12)
+        prev_active_non_xmas = sum(
+            1 for e in prev_ev
+            if (e.get("endDate") or e.get("date") or "") >= today and e.get("category") != "christmas"
+        )
+        cur_non_xmas_total = sum(1 for e in ev if e.get("category") != "christmas")
+        if is_post_xmas_glob and prev_active_total >= 3000:
+            if prev_active_non_xmas >= 2000 and cur_non_xmas_total < 0.7 * prev_active_non_xmas:
+                errors.append(
+                    f"резкое падение базовых событий (без рождеств.): {prev_active_non_xmas} -> {cur_non_xmas_total} (>30%)"
+                )
+            elif len(ev) < 0.45 * prev_active_total:
+                errors.append(f"резкое падение общей базы: {prev_active_total} акт. -> {len(ev)} (>55%)")
+            elif len(ev) < 0.7 * prev_active_total:
+                warns.append(f"сезонный спад общей базы после Рождества: {prev_active_total} акт. -> {len(ev)}")
+        elif prev_active_total >= 3000 and len(ev) < 0.7 * prev_active_total:
             errors.append(f"резкое падение общей базы: {prev_active_total} акт. -> {len(ev)} (>30%)")
         prev_src = collections.Counter(
             e.get("source", "") for e in prev_ev if (e.get("endDate") or e.get("date") or "") >= today
         )
         for src, n_prev in prev_src.items():
+            if not src:
+                continue
             if n_prev >= 20 and by_src.get(src, 0) < 0.7 * n_prev:
                 if src in SEASONAL_XMAS_SOURCES:
                     tag = "сезонный спад? "
