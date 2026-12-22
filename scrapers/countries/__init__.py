@@ -19,6 +19,7 @@ def get_collectors() -> dict:
     from scrapers.countries.pl import collect_pl
     from scrapers.countries.ro_bg_md import collect_bg, collect_md, collect_ro
     from scrapers.countries.si_hr import collect_hr, collect_si
+    from scrapers.countries.south_med import collect_al, collect_cy, collect_gr, collect_mk, collect_mt
 
     return {
         "DE": collect_de,
@@ -43,4 +44,9 @@ def get_collectors() -> dict:
         "RO": collect_ro,
         "BG": collect_bg,
         "MD": collect_md,
+        "GR": collect_gr,
+        "AL": collect_al,
+        "MK": collect_mk,
+        "MT": collect_mt,
+        "CY": collect_cy,
     }
