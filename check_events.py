@@ -51,6 +51,9 @@ COUNTRY_BOUNDS = {
     "SI": (45.40, 46.90, 13.35, 16.65),
     "HR": (42.35, 46.58, 13.45, 19.48),
     "HU": (45.70, 48.62, 16.08, 22.95),
+    "RS": (41.85, 46.20, 18.80, 23.02),
+    "BA": (42.54, 45.29, 15.72, 19.65),
+    "ME": (41.82, 43.57, 18.42, 20.37),
 }
 
 SHARED_URL_ALLOW_PREFIXES = (
@@ -176,6 +179,16 @@ SHARED_URL_ALLOW_PREFIXES = (
     "hellomiskolc.hu/",
     "visiteger.com/",
     "zalaegerszeg.hu/",
+    "www.agroklub.rs/",
+    "www.agroklub.ba/",
+    "www.bgpijace.rs/",
+    "www.nstrznica.co.rs/",
+    "www.subotickapijaca.rs/",
+    "www.trznicanis.rs/",
+    "trznice.ba/",
+    "pijacepg.me/",
+    "bar.travel/",
+    "ulcinj.travel/",
 )
 
 BARE_AGGREGATOR_HOSTS = {
