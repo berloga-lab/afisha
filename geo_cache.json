@@ -11824,5 +11824,33 @@
   "st|DE|einsteinstraße 7|52152|simmerath": [
     50.62444,
     6.31125
+  ],
+  "CZ|11059|den": [
+    50.07792,
+    14.4184
+  ],
+  "st|RO|sector 1||bucurești": [
+    44.48795,
+    26.05016
+  ],
+  "st|RO|sector 2||bucurești": [
+    44.45958,
+    26.13034
+  ],
+  "st|RO|sector 3||bucurești": [
+    44.41828,
+    26.1651
+  ],
+  "st|RO|sector 4||bucurești": [
+    44.3819,
+    26.11902
+  ],
+  "st|RO|sector 5||bucurești": [
+    44.40505,
+    26.07165
+  ],
+  "st|RO|sector 6||bucurești": [
+    44.44787,
+    26.03245
   ]
 }
