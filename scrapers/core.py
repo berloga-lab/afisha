@@ -4098,7 +4098,13 @@ def parse_osm_opening_hours(oh: str, collapse_daily: bool = False) -> list[tuple
     out: dict[int, str] = {}
     raw_rules = re.split(r";|(?<=\d:\d\d)\s*,\s*(?=(?:Mo|Tu|We|Th|Fr|Sa|Su)\b)", oh_clean, flags=re.I)
     for rule in raw_rules:
-        rule = rule.strip()
+        rule = re.sub(r'"[^"]*"', "", rule).strip()
+        rule = re.sub(
+            r"^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s*-\s*(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))?\s+",
+            "",
+            rule,
+            flags=re.I,
+        ).strip()
         if not rule or re.search(r"\b(?:off|closed|ph\s+off)\b", rule, re.I):
             continue
         m_rule = re.match(
@@ -4428,6 +4434,7 @@ def fetch_overpass_weekly_markets(
                 is_collapsed_daily = bool(schedule)
                 if not schedule and cc in ("RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "IE", "GB"):
                     raw_n_tmp = str(tags.get("name") or "").lower()
+                    raw_hint_tmp = f"{raw_n_tmp} {raw_oh.lower()}"
                     inferred_dows = []
                     for _wd_pat, _wd_idx in (
                         (r"\b(?:mondays?|δευτ[έε]ρα)\b", 0),
@@ -4438,14 +4445,20 @@ def fetch_overpass_weekly_markets(
                         (r"\b(?:saturdays?|σ[άα]ββατο)\b", 5),
                         (r"\b(?:sundays?|κυριακ[ήη])\b", 6),
                     ):
-                        if re.search(_wd_pat, raw_n_tmp, re.I):
+                        if re.search(_wd_pat, raw_hint_tmp, re.I):
                             inferred_dows.append(_wd_idx)
+                    if not inferred_dows and raw_oh.strip() and cc in ("GB", "IE"):
+                        # Извлекаем дни из нестандартных UK/IE opening_hours (напр. "Sa[1] 09:00-14:00", "Su[2,4] 10:00-15:00")
+                        for _m_q in re.finditer(r"\b(Mo|Tu|We|Th|Fr|Sa|Su)\[", raw_oh, re.I):
+                            _dw_q = _OSM_DOW_MAP.get(_m_q.group(1).lower())
+                            if _dw_q is not None and _dw_q not in inferred_dows:
+                                inferred_dows.append(_dw_q)
                     if inferred_dows:
                         schedule = [(dw, "") for dw in inferred_dows[:2]]
                         is_collapsed_daily = True
                     elif not raw_oh.strip():
-                        # В RO/BG/MD/GR/AL/MK/MT/CY большинство рынков в OSM размечены amenity=marketplace + name без opening_hours
-                        is_flea_tmp = any(k in raw_n_tmp for k in ("talcioc", "oser", "vechituri", "antichit", "битак", "антиквар", "толкучк", "παλαιοπωλ", "μπιτ", "bit bazaar", "бувљак", "flea", "monti", "vjetërsir", "përdorur", "car boot"))
+                        # В RO/BG/MD/GR/AL/MK/MT/CY/GB/IE часть рынков в OSM размечена amenity=marketplace + name без opening_hours
+                        is_flea_tmp = any(k in raw_n_tmp for k in ("talcioc", "oser", "vechituri", "antichit", "битак", "антиквар", "толкучк", "παλαιοπωλ", "μπιτ", "bit bazaar", "бувљак", "flea", "monti", "vjetërsir", "përdorur", "car boot", "carboot", "boot sale", "antiques", "vintage", "barras"))
                         schedule = [(6 if is_flea_tmp else 5, "")]
                         is_collapsed_daily = True
             else:
@@ -4539,6 +4552,10 @@ def fetch_overpass_weekly_markets(
             for dow, time_fmt in schedule:
                 for offset in range(days_ahead):
                     d_cand = today + timedelta(days=offset)
+                    if (d_cand.month, d_cand.day) in ((12, 25), (1, 1)):
+                        continue
+                    if cc in ("GB", "IE") and (d_cand.month, d_cand.day) == (12, 26):
+                        continue
                     if d_cand.weekday() == dow:
                         results.append({
                             "title": title,
