@@ -219,6 +219,14 @@ SHARED_URL_ALLOW_PREFIXES = (
     "www.visitlimassol.com/",
     "larnakaregion.com/",
     "www.visitpafos.org.cy/",
+    "carbootdirectory.co.uk/",
+    "collectireland.com/",
+    "oldspitalfieldsmarket.com/",
+    "www.iacf.co.uk/",
+    "www.lfm.org.uk/",
+    "visitbelfast.com/",
+    "www.visitdublin.com/",
+    "www.themakersmarket.co.uk/",
 )
 
 BARE_AGGREGATOR_HOSTS = {
