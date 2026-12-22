@@ -116,6 +116,9 @@ _CZ_SK_FAKE_CITIES = {
     "pátek", "piatok", "čtvrtek", "štvrtok", "středa", "streda", "úterý", "utorok",
     "pondělí", "pondelok", "bleší", "blší", "trhy", "burza", "jarmark", "jarmok",
     "slovensko", "česko", "česká republika", "slovenská republika", "program",
+    "vstupné", "vstupne", "vstup", "zdarma", "zadarmo", "cena", "místo", "misto", "miesto",
+    "kontakt", "info", "informace", "informácie", "čas", "cas", "kdy", "kedy", "kde",
+    "více", "viac", "detail", "mapa", "kraj", "lokalita",
 }
 
 # Строгий фильтр только на реальные рынки, ярмарки и барахолки (БЕЗ голых "vianočn"/"advent" — иначе лезут концерты и театр)
@@ -327,9 +330,9 @@ def _extract_cz_sk_recurring_dates(text: str, today: date, days_ahead: int = 60)
                         out.add(ev_d)
 
     # 2. Еженедельные правила ("každou sobotu", "každú nedeľu", "každou sobotu a neděli", "každý víkend")
+    _kazdy_pat = r"(?:každ(?:ý|á|é|ou|ú|y|a|e|u)|kazd(?:y|a|e|ou|u))"
+    weekly_dows: set[int] = set()
     if not matched_monthly:
-        _kazdy_pat = r"(?:každ(?:ý|á|é|ou|ú|y|a|e|u)|kazd(?:y|a|e|ou|u))"
-        weekly_dows: set[int] = set()
         if re.search(
             _kazdy_pat + r"\s+(?:sobot[auy]\s*(?:a|i|,)\s*(?:" + _kazdy_pat + r"\s+)?(?:neděl|nedel|nedeľ)|víkend|vikend)"
             r"|\bsoboty\s+a\s+(?:neděle|nedele)\b",
@@ -340,13 +343,20 @@ def _extract_cz_sk_recurring_dates(text: str, today: date, days_ahead: int = 60)
             for dow, dow_pat in _CZ_SK_DOW_PAT.items():
                 if re.search(_kazdy_pat + r"\s+" + dow_pat, low):
                     weekly_dows.add(dow)
-        for dow in weekly_dows:
-            for offset in range(min(days_ahead, 28)):
-                d_cand = today + timedelta(days=offset)
-                if seasonal_summer and d_cand.month in (11, 12, 1, 2):
-                    continue
-                if d_cand.weekday() == dow:
-                    out.add(d_cand)
+    else:
+        # Если в блоке уже есть ежемесячное правило, добираем еженедельные дни только при явном "každou/každú <день>"
+        # прямо перед днём недели (фраза "každou první neděli" сюда не попадёт).
+        for dow, dow_pat in _CZ_SK_DOW_PAT.items():
+            if re.search(r"\b" + _kazdy_pat + r"\s+" + dow_pat + r"\b", low):
+                weekly_dows.add(dow)
+
+    for dow in weekly_dows:
+        for offset in range(min(days_ahead, 28)):
+            d_cand = today + timedelta(days=offset)
+            if seasonal_summer and d_cand.month in (11, 12, 1, 2):
+                continue
+            if d_cand.weekday() == dow:
+                out.add(d_cand)
 
     return sorted(out)
 
@@ -619,7 +629,12 @@ def clean_cz_sk_city(raw_city: str, country: str) -> str:
     known = find_fn(c)
     if known:
         return known
-    res = c[:36].strip(" ,.-|/:;")
+    res = c.strip(" ,.-|/:;")
+    if not res or len(res.split()) > 4:
+        return ""
+    if len(res) > 36:
+        cut = res[:36]
+        res = (cut.rsplit(" ", 1)[0] if " " in cut else cut).strip(" ,.-|/:;")
     if not res or res.lower() in _CZ_SK_FAKE_CITIES or re.search(r"\d{3,}", res):
         return ""
     if res.lower() in canon_map:
@@ -1283,6 +1298,7 @@ def parse_cz_sk_generic(
     """Универсальный парсер для чешских и словацких сайтов (ceskotvori.cz, hobbyvystaviste.cz, trhovka.sk, citylife.sk, gopresov.sk, staratrznica.sk, folklorfest.sk)."""
     results = []
     seen = set()
+    seen_url_date = set()
     ref_year = datetime.now(TZ).year
     find_city_fn = find_known_cz_city if country == "CZ" else find_known_sk_city
 
@@ -1300,7 +1316,7 @@ def parse_cz_sk_generic(
                 raw_title = _clean_cz_sk_card_title(str(node.get("name", "")), "", source_domain)
                 desc = re.sub(r"\s+", " ", str(node.get("description", ""))).strip()
                 combined = f"{raw_title} {desc}"
-                if _is_bad_cz_sk_title(raw_title) or is_spam(combined):
+                if _is_bad_cz_sk_title(raw_title) or is_spam(combined, title=raw_title):
                     continue
                 if strict_market and (_CZ_SK_NON_MARKET_EVENT_RE.search(combined) or not _SK_MARKET_STRICT_RE.search(combined)):
                     continue
@@ -1317,7 +1333,9 @@ def parse_cz_sk_generic(
                 city_cand = str(addr_obj.get("addressLocality", "")).strip() if isinstance(addr_obj, dict) else ""
                 plz_cand = re.sub(r"\s+", "", str(addr_obj.get("postalCode", ""))) if isinstance(addr_obj, dict) else ""
                 street_str = str(addr_obj.get("streetAddress", "")).strip() if isinstance(addr_obj, dict) else str(addr_obj)
-                ev_url_ld = jsonld_event_url(node, page_url)
+                ev_url_ld = (jsonld_event_url(node, page_url) if node.get("url") else "") or (
+                    page_url if fallback_city and not _is_bare_aggregator_url(page_url) else ""
+                )
 
                 detected_cc = _detect_cz_or_sk(f"{city_cand} {street_str} {combined}", plz_cand, country)
                 if detected_cc != country:
@@ -1338,9 +1356,13 @@ def parse_cz_sk_generic(
                 venue_parts = [p for p in (loc_name, street_str, f"{plz_cand} {city}".strip()) if p]
                 venue = ", ".join(dict.fromkeys(venue_parts))[:120]
 
+                norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != page_url.rstrip("/") else ""
                 key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-                if key not in seen:
+                u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
+                if key not in seen and not (u_key_ld and u_key_ld in seen_url_date):
                     seen.add(key)
+                    if u_key_ld:
+                        seen_url_date.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -1452,10 +1474,14 @@ def parse_cz_sk_generic(
         venue = m_kde.group(1).strip(" ,;-") if m_kde else (f"{plz} {city}".strip() if plz else city)
         venue = re.sub(r"\s*\(okres:[^)]*\)", "", venue).strip(" ,;-")[:120] or city
 
+        norm_u = ev_u_cand.rstrip("/").lower() if ev_u_cand and ev_u_cand.rstrip("/") != page_url.rstrip("/") else ""
         key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-        if key in seen:
+        u_key = (norm_u, start_d.isoformat()) if norm_u else None
+        if key in seen or (u_key and u_key in seen_url_date):
             continue
         seen.add(key)
+        if u_key:
+            seen_url_date.add(u_key)
         results.append({
             "title": title,
             "city": city,
@@ -1514,7 +1540,7 @@ def _find_pagination_urls(soup: BeautifulSoup, page_url: str, max_extra: int = 3
 def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats: dict) -> list[dict]:
     """Собирает сырые события для Чехии (CZ) или Словакии (SK)."""
     raw_items: list[dict] = []
-    ref_year = datetime.now(TZ).year
+    ref_year = today.year
     sources = CZ_SOURCES if target_cc == "CZ" else SK_SOURCES
     stat_key = "cz_sources" if target_cc == "CZ" else "sk_sources"
     st = source_stats.setdefault(stat_key, {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
@@ -1575,7 +1601,12 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
                         items = parse_cz_sk_generic(
                             soup, def_cat, domain, target_cc, fetch_url, fallback_city=fallback_city, strict_market=False
                         )
-                    succeeded_domains.add(domain)
+                    if items:
+                        succeeded_domains.add(domain)
+                    else:
+                        # Защита от "тихого нуля" при HTTP 200 (заглушка/антибот/сбой верстки):
+                        # если ни одна страница домена не вернула событий, сработает откат на кэш.
+                        failed_domains.add(domain)
                     st["raw_found"] += len(items)
                     raw_items.extend(items)
                     print(f"[ok]   {target_cc.lower()}_market ({fetch_url}) -> найдено {len(items)}")
@@ -1588,7 +1619,7 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
                                 urls_to_fetch.append(ep)
                 else:
                     failed_domains.add(urlparse(fetch_url).netloc.lower().removeprefix("www."))
-                    print(f"[skip] {target_cc.lower()}_market ({fetch_url}) -> HTTP {resp.status_code}")
+                    print(f"[skip] {target_cc.lower()}_market ({fetch_url}) -> HTTP {resp.status_code if resp is not None else 'ERR'}")
             except Exception as exc:
                 failed_domains.add(urlparse(fetch_url).netloc.lower().removeprefix("www."))
                 print(f"[err]  {target_cc.lower()}_market ({fetch_url}) -> {exc}")
@@ -1648,14 +1679,22 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
     for m_cc, m_city, m_title, m_venue, m_cat, m_indoor, m_time, m_start, m_end, m_src, m_url in MANUAL_CZ_SK_EVENTS:
         if m_cc != target_cc:
             continue
+        try:
+            m_start_d = date.fromisoformat(m_start)
+            m_end_d = date.fromisoformat(m_end)
+        except (ValueError, TypeError) as exc:
+            print(f"[warn] MANUAL_CZ_SK_EVENTS: некорректная дата для '{m_title}' ({m_start}..{m_end}): {exc}")
+            continue
+        if m_end_d < m_start_d:
+            m_end_d = m_start_d
         raw_items.append({
             "title": m_title,
             "city": m_city,
             "country": m_cc,
             "plz": "",
             "venue": m_venue,
-            "date": date.fromisoformat(m_start),
-            "end_date": date.fromisoformat(m_end),
+            "date": m_start_d,
+            "end_date": m_end_d,
             "time": m_time,
             "indoor": m_indoor,
             "category": m_cat,
@@ -1668,6 +1707,9 @@ def _collect_cz_or_sk(target_cc: str, today: date, max_date: date, source_stats:
     # Регулярные еженедельные рынки и крупнейшие барахолки (на 28 дней вперёд)
     for w_cc, w_city, w_title, w_venue, w_cat, w_dow, w_time, w_indoor, w_src, w_url in CZ_SK_WEEKLY_EVENTS:
         if w_cc != target_cc:
+            continue
+        if not isinstance(w_dow, int) or not (0 <= w_dow <= 6):
+            print(f"[warn] CZ_SK_WEEKLY_EVENTS: некорректный день недели ({w_dow}) для '{w_title}'")
             continue
         for offset in range(28):
             d_cand = today + timedelta(days=offset)
