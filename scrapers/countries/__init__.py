@@ -23,6 +23,7 @@ def get_collectors() -> dict:
     from scrapers.countries.uk_ie import collect_gb, collect_ie
     from scrapers.countries.nordics import collect_dk, collect_fi, collect_is, collect_no, collect_se
     from scrapers.countries.baltics import collect_ee, collect_lt, collect_lv
+    from scrapers.countries.ua import collect_ua
 
     return {
         "DE": collect_de,
@@ -62,5 +63,6 @@ def get_collectors() -> dict:
         "LT": collect_lt,
         "LV": collect_lv,
         "EE": collect_ee,
+        "UA": collect_ua,
     }
 
