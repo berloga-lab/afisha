@@ -57,6 +57,11 @@ COUNTRY_BOUNDS = {
     "RO": (43.60, 48.28, 20.22, 29.75),
     "BG": (41.20, 44.24, 22.33, 28.65),
     "MD": (45.45, 48.50, 26.60, 30.20),
+    "GR": (34.78, 41.75, 19.30, 28.30),
+    "AL": (39.60, 42.66, 19.25, 21.06),
+    "MK": (40.85, 42.38, 20.45, 23.04),
+    "MT": (35.78, 36.10, 14.16, 14.60),
+    "CY": (34.55, 35.72, 32.22, 34.62),
 }
 
 SHARED_URL_ALLOW_PREFIXES = (
@@ -201,6 +206,17 @@ SHARED_URL_ALLOW_PREFIXES = (
     "www.gotoburgas.com/",
     "www.chisinau.md/",
     "balti.md/",
+    "www.thisisathens.org/",
+    "thessaloniki.travel/",
+    "www.heraklion.gr/",
+    "www.visit-tirana.com/",
+    "skopje.gov.mk/",
+    "www.visitmalta.com/",
+    "www.visitgozo.com/",
+    "www.visitcyprus.com/",
+    "www.visitlimassol.com/",
+    "larnakaregion.com/",
+    "www.visitpafos.org.cy/",
 )
 
 BARE_AGGREGATOR_HOSTS = {
