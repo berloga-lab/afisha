@@ -8,6 +8,7 @@
 def get_collectors() -> dict:
     """Возвращает словарь {код_страны: функция_сборщика}."""
     from scrapers.countries.at_ch import collect_at, collect_ch
+    from scrapers.countries.balkans import collect_ba, collect_me, collect_rs
     from scrapers.countries.benelux import collect_be, collect_lu, collect_nl
     from scrapers.countries.cz_sk import collect_cz, collect_sk
     from scrapers.countries.de import collect_de
@@ -35,4 +36,7 @@ def get_collectors() -> dict:
         "SI": collect_si,
         "HR": collect_hr,
         "HU": collect_hu,
+        "RS": collect_rs,
+        "BA": collect_ba,
+        "ME": collect_me,
     }

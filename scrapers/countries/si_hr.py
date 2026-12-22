@@ -177,12 +177,11 @@ def _collect_country(target_cc: str, today: date, max_date: date, source_stats: 
     holidays = SI_HR_HOLIDAYS.get(target_cc, set())
 
     # 0. Живые веб-источники по стране
-    st = source_stats.setdefault(f"{target_cc.lower()}_sources", {"ok_urls": 0, "total_urls": 0, "raw_found": 0})
+    cc_sources = [(s_cc, dc, u) for s_cc, dc, u in SI_HR_SOURCES if s_cc == target_cc]
     succeeded_domains: set[str] = set()
     failed_domains: set[str] = set()
-    for s_cc, def_cat, url in SI_HR_SOURCES:
-        if s_cc != target_cc:
-            continue
+    st = source_stats.setdefault(f"{target_cc.lower()}_sources", {"ok_urls": 0, "total_urls": 0, "raw_found": 0}) if cc_sources else None
+    for s_cc, def_cat, url in cc_sources:
         st["total_urls"] += 1
         domain = urlparse(url).netloc.lower().removeprefix("www.")
         try:
