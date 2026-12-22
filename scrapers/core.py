@@ -430,8 +430,8 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
         return tag_cc if tag_cc in COUNTRY_CONFIG else ""
     plz_raw = str(tags.get("addr:postcode", "")).strip().upper()
     web_raw = str(tags.get("website") or tags.get("contact:website") or "").lower()
-    # Отсекаем явные соседние страны, которые ещё не подключены (HU, UA)
-    if re.search(r"\.(?:hu|ua)(?:/|$)", web_raw):
+    # Отсекаем явные соседние страны, которые ещё не подключены (UA)
+    if re.search(r"\.ua(?:/|$)", web_raw):
         return ""
     if re.fullmatch(r"\d{2}-\d{3}", plz_raw):
         return "PL" if "PL" in COUNTRY_CONFIG else ""
@@ -449,6 +449,8 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
         return "SI" if "SI" in COUNTRY_CONFIG else ""
     if re.search(r"\.hr(?:/|$)", web_raw):
         return "HR" if "HR" in COUNTRY_CONFIG else ""
+    if re.search(r"\.hu(?:/|$)", web_raw):
+        return "HU" if "HU" in COUNTRY_CONFIG else ""
     # Сицилия и Сардиния (IT)
     if "IT" in COUNTRY_CONFIG and (
         (36.55 <= lat <= 38.35 and 12.35 <= lng <= 15.70)
@@ -497,8 +499,8 @@ def _detect_osm_country(lat: float, lng: float, tags: dict, fallback_cc: str) ->
     # Саксонские индексы (01xxx–09xxx западнее 16.5° в.д.) — Германия, а не Чехия
     if re.fullmatch(r"0\d{4}", plz_raw) and lng < 16.5:
         return "DE"
-    poly_order = [c for c in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "SI", "HR", "PT", "ES", "FR", "PL", "IT") if c in _COUNTRY_POLYGONS] + [
-        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "SI", "HR", "PT", "ES", "FR", "PL", "IT")
+    poly_order = [c for c in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "SI", "HR", "HU", "PT", "ES", "FR", "PL", "IT") if c in _COUNTRY_POLYGONS] + [
+        c for c in _COUNTRY_POLYGONS if c not in ("LU", "BE", "NL", "CH", "AT", "CZ", "SK", "SI", "HR", "HU", "PT", "ES", "FR", "PL", "IT")
     ]
     for cc_poly in poly_order:
         if _point_in_poly(lat, lng, _COUNTRY_POLYGONS[cc_poly]):
@@ -605,6 +607,7 @@ INDOOR_KEYWORDS = (
     "zadaszony", "pod dachem", "hala targowa", "centrum targowe",
     "cubierto", "cubierta", "pabellón", "pabellon", "coberto", "coberta", "pavilhão", "pavilhao", "mercado municipal",
     "al coperto", "mercato coperto", "padiglione",
+    "vásárcsarnok", "vasarcsarnok", "piaccsarnok", "nagycsarnok", "csarnok", "fedett",
     "крытой", "в залах", "павильон",
 )
 
@@ -633,6 +636,7 @@ CHRISTMAS_KEYWORDS = (
     "mercado de navidad", "mercadillo de navidad", "mercadillo navideño", "mercadillo navideno", "navideñ", "naviden",
     "mercatino di natale", "mercatini di natale", "villaggio di natale", "fiera di natale", "mercatino natalizio",
     "božični sejem", "bozicni sejem", "praznični sejem", "praznicni sejem", "čarobni december", "advent u ", "božićni sajam", "bozicni sajam", "zimski festival",
+    "karácsonyi vásár", "karacsonyi vasar", "karácsonyi hetek", "advent bazilika", "adventi vásár", "adventi kézműves",
     "feria de navidad", "feria navideña", "feria del belén", "feria del belen", "muestra navideña",
     "fira de santa llúcia", "fira de santa llucia", "fira de nadal", "fira de reis", "mercat de nadal",
     "mercado de natal", "mercadinho de natal", "feira de natal", "vila natal", "aldeia de natal", "wonderland lisboa",
@@ -692,6 +696,7 @@ FLOHMARKT_KEYWORDS = (
     "feira da bagageira", "feira da vandoma", "flea market",
     "antiquariato", "collezionismo", "modernariato", "mercatino delle pulci", "mercato delle pulci", "mercatino dell'usato", "fiera antiquaria", "rigattiere",
     "bolšji sejem", "bolsji sejem", "sejem starin", "buvljak", "sajam antikviteta", "sajam hrelić", "hrelić", "autopija", "antikvitet",
+    "bolhapiac", "régiségvásár", "regisegvasar", "régiségpiac", "zsibogó", "zsibogo", "használtcikk", "ecseri", "kirakodóvásár",
 )
 
 STRICT_FLOH_TITLE_WORDS = (
@@ -711,6 +716,7 @@ STRICT_FLOH_TITLE_WORDS = (
     "feira da ladra", "feira de velharias", "feira de antiguidades", "feira da bagageira", "feira da vandoma", "flea market",
     "antiquariato", "collezionismo", "modernariato", "mercatino delle pulci", "mercato delle pulci", "mercatino dell'usato", "fiera antiquaria", "rigattiere",
     "bolšji sejem", "bolsji sejem", "sejem starin", "buvljak", "sajam antikviteta", "sajam hrelić", "hrelić", "autopija", "antikvitet",
+    "bolhapiac", "régiségvásár", "regisegvasar", "régiségpiac", "zsibogó", "zsibogo", "használtcikk", "ecseri", "kirakodóvásár",
 )
 
 KIDS_KEYWORDS = (
@@ -746,6 +752,7 @@ FARMERS_WEEKLY_KEYWORDS = (
     "feira semanal", "mercado dos lavradores", "mercado da graça", "mercado do bolhão", "praça da fruta",
     "mercato settimanale", "mercato rionale", "mercato di rialto", "mercato storico", "mercato coperto", "mercato generale", "mercato giornaliero",
     "tedenska tržnica", "tjedna tržnica", "mestna tržnica", "gradska tržnica", "glavna tržnica", "osrednja ljubljanska tržnica", "stari pazar", "tržnica dolac", "samoborski plac", "trešnjevački plac",
+    "heti piac", "vásárcsarnok", "piaccsarnok", "nagycsarnok", "nagypiac", "városi piac", "termelői piac",
 )
 
 FARMERS_KEYWORDS = (
@@ -767,6 +774,7 @@ FARMERS_KEYWORDS = (
     "mercado biológico", "mercado biologico", "feira semanal", "produtos regionais", "mercado dos lavradores", "praça da fruta",
     "mercato contadino", "mercato rionale", "mercato settimanale", "mercato coperto", "mercato di rialto", "mercato storico", "campagna amica",
     "tržnica", "trznica", "kmečka tržnica", "ekološka tržnica", "pazar", "pijaca", "plac",
+    "piac", "vásárcsarnok", "piaccsarnok", "csarnok", "termelői piac", "őstermelői",
     "фермер",
 )
 
@@ -2660,7 +2668,7 @@ def _canonical_xmas_city(ev: dict) -> str:
         return BE_CITY_CANONICAL.get(city.lower(), city)
     if country == "LU":
         return LU_CITY_CANONICAL.get(city.lower(), city)
-    if country in ("FR", "AT", "CH", "CZ", "SK", "PL", "ES", "PT", "IT", "SI", "HR"):
+    if country in ("FR", "AT", "CH", "CZ", "SK", "PL", "ES", "PT", "IT", "SI", "HR", "HU"):
         c_map = COUNTRY_CONFIG.get(country, {}).get("canonical_cities") or {}
         return c_map.get(city.lower(), city)
 
@@ -4252,7 +4260,7 @@ def fetch_overpass_weekly_markets(
             is_collapsed_daily = False
             if schedule_strict:
                 schedule = schedule_strict
-            elif cc in ("CZ", "SK", "PL", "ES", "PT", "IT", "SI", "HR"):
+            elif cc in ("CZ", "SK", "PL", "ES", "PT", "IT", "SI", "HR", "HU"):
                 schedule = parse_osm_opening_hours(raw_oh, collapse_daily=True)
                 is_collapsed_daily = bool(schedule)
             else:
@@ -4266,20 +4274,20 @@ def fetch_overpass_weekly_markets(
             # Отсекаем ошибочно размеченные в OSM магазины/копицентры/ТЦ (напр. Faxcopy, Drogerie DM, OC Kvartet) и венгерский Эстергом
             if re.search(
                 r"\b(?:faxcopy|drogeri[ae]|dm|obchodn[íi]\s+d[ůu]m|oc\s+\w+|shopping|supermarket|"
-                r"lidl|kaufland|tesco|billa|albert|penny|biedronka|dino|żabka|zabka|carrefour|auchan|lewiatan|netto|vinamo|esztergom\w*|piac|"
+                r"lidl|kaufland|tesco|billa|albert|penny|biedronka|dino|żabka|zabka|carrefour|auchan|lewiatan|netto|vinamo|spar|cba|coop|pr[íi]ma|"
                 r"mercadona|eroski|consum|alcampo|hipercor|corte\s+ingl[eé]s|pingo\s+doce|continente|minipre[cç]o|intermarch[eé]|bonpreu|caprabo|conad|esselunga|eurospin|despar|tigros|iperal|bennet|crai|md\s+discount|konzum|plodine|tommy|studenac|mercator|tu[šs]|interspar|hofer)\b",
                 osm_chk_blob,
                 re.I,
             ):
                 continue
             if tags.get("shop") and not re.search(
-                r"(?:trh|tržnic|trznic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár|targ|bazar|rynek|giełd|gield|hala\s+targowa|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv)",
+                r"(?:trh|tržnic|trznic|trhovisk|tržišt|markt|market|march[eé]|burz|jarmok|jarmark|farmář|farmár|targ|bazar|rynek|giełd|gield|hala\s+targowa|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog)",
                 raw_name_chk,
                 re.I,
             ):
                 continue
             if is_collapsed_daily and raw_name_chk and not re.search(
-                r"(?:trh|tržnic|trznic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár|targ|rynek|giełd|gield|pchli|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv)",
+                r"(?:trh|tržnic|trznic|trhovisk|tržišt|market|burz|jarmok|jarmark|farmář|farmár|bleší|blší|bazar|bazár|targ|rynek|giełd|gield|pchli|mercad|mercat|rastro|feira|abastos|pra[cç]a|rionale|contadin|pulci|fiera|antiquar|settimanal|pazar|placa|pijac|buvljak|bol[šs]j|sejem|sajam|antikv|piac|v[áa]s[áa]r|csarnok|zsibog)",
                 raw_name_chk,
                 re.I,
             ):
@@ -4341,7 +4349,7 @@ def fetch_overpass_weekly_markets(
                 continue
             seen_osm.add(osm_uid)
 
-            cat = "flohmarkt" if any(k in title.lower() for k in ("flohmarkt", "trödel", "rommelmarkt", "vlooienmarkt", "brocante", "puces", "floumaart", "pchli", "staroci", "antyk", "rastro", "rastrillo", "encants", "ladra", "velharias", "vandoma", "antig", "pulci", "usato", "antiquar", "rigattier", "modernariat", "collezionism", "buvljak", "bolšj", "bolsj", "starin", "antikv", "hrelić")) else "farmers"
+            cat = "flohmarkt" if any(k in title.lower() for k in ("flohmarkt", "trödel", "rommelmarkt", "vlooienmarkt", "brocante", "puces", "floumaart", "pchli", "staroci", "antyk", "rastro", "rastrillo", "encants", "ladra", "velharias", "vandoma", "antig", "pulci", "usato", "antiquar", "rigattier", "modernariat", "collezionism", "buvljak", "bolšj", "bolsj", "starin", "antikv", "hrelić", "bolha", "régiség", "regiseg", "zsibog", "használt", "ecseri")) else "farmers"
             for dow, time_fmt in schedule:
                 for offset in range(days_ahead):
                     d_cand = today + timedelta(days=offset)
