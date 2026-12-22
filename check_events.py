@@ -54,6 +54,9 @@ COUNTRY_BOUNDS = {
     "RS": (41.85, 46.20, 18.80, 23.02),
     "BA": (42.54, 45.29, 15.72, 19.65),
     "ME": (41.82, 43.57, 18.42, 20.37),
+    "RO": (43.60, 48.28, 20.22, 29.75),
+    "BG": (41.20, 44.24, 22.33, 28.65),
+    "MD": (45.45, 48.50, 26.60, 30.20),
 }
 
 SHARED_URL_ALLOW_PREFIXES = (
@@ -189,6 +192,15 @@ SHARED_URL_ALLOW_PREFIXES = (
     "pijacepg.me/",
     "bar.travel/",
     "ulcinj.travel/",
+    "visitcluj.ro/",
+    "visit-timisoara.com/",
+    "www.visitoradea.com/",
+    "www.visitsofia.bg/",
+    "www.visitplovdiv.com/",
+    "visit.varna.bg/",
+    "www.gotoburgas.com/",
+    "www.chisinau.md/",
+    "balti.md/",
 )
 
 BARE_AGGREGATOR_HOSTS = {
