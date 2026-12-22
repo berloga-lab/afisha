@@ -18,7 +18,7 @@ from scrapers.countries import get_collectors
 
 def _check_all_countries() -> None:
     collectors = get_collectors()
-    assert len(collectors) >= 37, f"Ожидалось >= 37 стран, найдено: {len(collectors)}"
+    assert len(collectors) >= 38, f"Ожидалось >= 38 стран, найдено: {len(collectors)}"
 
     # 1. Все города из справочников стран с полигонами должны лежать в своём полигоне
     #    (для ES/PT/IT острова проверяются отдельными прямоугольниками, поэтому тестируем материк)
@@ -36,7 +36,7 @@ def _check_all_countries() -> None:
         or (35.85 <= lat <= 36.48 and 27.65 <= lng <= 28.28),
     }
 
-    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE", "DK", "SE", "NO", "FI", "IS", "LT", "LV", "EE", "IT"):
+    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE", "DK", "SE", "NO", "FI", "IS", "LT", "LV", "EE", "UA", "IT"):
         poly = _COUNTRY_POLYGONS[cc]
         coords = COUNTRY_CONFIG[cc]["city_coords"]
         isl_fn = island_exceptions.get(cc, lambda lat, lng: False)
@@ -184,6 +184,19 @@ def _check_all_countries() -> None:
         ("Kuressaare", 58.2528, 22.4864, "EE", ("LV", "FI")),
         ("Ivangorod (RU)", 59.3750, 28.2200, None, ("EE",)),
         ("Pskov (RU)", 57.8193, 28.3318, None, ("EE", "LV")),
+        ("Київ", 50.4501, 30.5234, "UA", ("PL", "MD", "RO")),
+        ("Львів", 49.8397, 24.0297, "UA", ("PL", "SK", "HU")),
+        ("Одеса", 46.4825, 30.7233, "UA", ("MD", "RO")),
+        ("Ужгород", 48.6208, 22.2879, "UA", ("SK", "HU", "PL")),
+        ("Чернівці", 48.2921, 25.9358, "UA", ("RO", "MD")),
+        ("Ізмаїл", 45.3502, 28.8364, "UA", ("RO", "MD")),
+        ("Харків", 49.9935, 36.2304, "UA", ("PL", "MD")),
+        ("Ялта", 44.4952, 34.1663, "UA", ("RO", "MD")),
+        ("Chișinău (MD vs UA)", 47.0105, 28.8638, "MD", ("UA", "RO")),
+        ("Tiraspol (MD vs UA)", 46.8403, 29.6433, "MD", ("UA",)),
+        ("Przemyśl (PL)", 49.7839, 22.7678, None, ("UA",)),
+        ("Brest (BY)", 52.0976, 23.7341, None, ("UA",)),
+        ("Belgorod (RU)", 50.5997, 36.5983, None, ("UA",)),
     ]
     for name, lat, lng, expected_in, expected_out in border_expectations:
         if expected_in and expected_in in _COUNTRY_POLYGONS:
@@ -224,8 +237,9 @@ def _check_all_countries() -> None:
         "LT": {"2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"},
         "LV": {"2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"},
         "EE": {"2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"},
+        "UA": {"2026-12-25", "2027-01-01"},
     }
-    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE", "DK", "SE", "NO", "FI", "IS", "LT", "LV", "EE"):
+    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE", "DK", "SE", "NO", "FI", "IS", "LT", "LV", "EE", "UA"):
         stats = {}
         items = collectors[cc](ref_today, ref_max, stats)
         assert len(items) >= 20, f"[{cc}] Слишком мало событий: {len(items)}"
