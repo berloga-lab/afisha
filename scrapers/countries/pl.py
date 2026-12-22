@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 
 from scrapers.core import (
     TZ,
+    _extract_jsonld_event_nodes,
     _is_bare_aggregator_url,
     classify_category,
     detect_indoor,
@@ -77,6 +78,10 @@ _PL_FAKE_CITIES = {
     "data", "adres", "powiat", "województwo", "reklama", "sobota", "niedziela",
     "piątek", "czwartek", "środa", "wtorek", "poniedziałek", "polska", "program",
     "targ", "targi", "jarmark", "giełda", "bazar", "rynek",
+    "wstęp", "wstep", "wolny", "bezpłatny", "bezplatny", "cena", "bilet", "bilety",
+    "miejsce", "lokalizacja", "godziny", "godzina", "termin", "terminy", "kontakt",
+    "więcej", "wiecej", "szczegóły", "szczegoly", "mapa", "informacje", "info",
+    "wydarzenie", "wydarzenia", "kategoria",
 }
 
 _PL_VOIVODESHIPS_PAT = (
@@ -232,10 +237,13 @@ def clean_pl_city(raw_city: str) -> str:
     known = find_known_pl_city(c)
     if known:
         return known
-    res = c[:36].strip(" ,.-|/:;")
-    if not res or res.lower() in _PL_FAKE_CITIES or re.search(r"\d", res):
+    res = c.strip(" ,.-|/:;")
+    if not res or len(res.split()) > 3:
         return ""
-    if len(res.split()) > 3:
+    if len(res) > 36:
+        cut = res[:36]
+        res = (cut.rsplit(" ", 1)[0] if " " in cut else cut).strip(" ,.-|/:;")
+    if not res or res.lower() in _PL_FAKE_CITIES or re.search(r"\d", res):
         return ""
     if res.lower() in PL_CITY_CANONICAL:
         return PL_CITY_CANONICAL[res.lower()]
@@ -343,8 +351,8 @@ def _extract_pl_recurring_dates(text: str, today: date, days_ahead: int = 60) ->
                     if ev_d and today <= ev_d <= limit_d:
                         out.add(ev_d)
 
+    weekly_dows: set[int] = set()
     if not matched_monthly:
-        weekly_dows: set[int] = set()
         if re.search(
             r"(?:każd[aąey]|kazd[aey]|co\s+tydzień\s+w|co)\s+(?:sobot[aęy]\s*(?:i|,)\s*(?:każd[aąey]\s+)?niedziel|weekend)"
             r"|\b(?:w\s+)?soboty\s*(?:i|,)\s*niedziele\b"
@@ -366,13 +374,20 @@ def _extract_pl_recurring_dates(text: str, today: date, days_ahead: int = 60) ->
                     weekly_dows.add(6)
                 if re.search(r"\bw\s+soboty\b", low):
                     weekly_dows.add(5)
-        for dow in weekly_dows:
-            for offset in range(min(days_ahead, 28)):
-                d_cand = today + timedelta(days=offset)
-                if seasonal_summer and d_cand.month in (11, 12, 1, 2):
-                    continue
-                if d_cand.weekday() == dow:
-                    out.add(d_cand)
+    else:
+        # Если в блоке уже есть ежемесячное правило, добираем еженедельные дни только при строгом маркере
+        # ("każda sobota", "co sobotę") прямо перед днём недели — "każda pierwsza niedziela" сюда не попадёт.
+        for dow, dow_pat in _PL_DOW_PAT.items():
+            if re.search(r"\b(?:każd[aąey]|kazd[aey]|co\s+tydzień\s+w|co)\s+" + dow_pat + r"\b", low):
+                weekly_dows.add(dow)
+
+    for dow in weekly_dows:
+        for offset in range(min(days_ahead, 28)):
+            d_cand = today + timedelta(days=offset)
+            if seasonal_summer and d_cand.month in (11, 12, 1, 2):
+                continue
+            if d_cand.weekday() == dow:
+                out.add(d_cand)
 
     return sorted(out)
 
@@ -528,6 +543,7 @@ def parse_pl_generic(
     """Универсальный парсер для польских сайтов с конкретными датами (gdziejarmarki.pl, targstarociwroclaw.pl и др.)."""
     results = []
     seen = set()
+    seen_url_date = set()
     ref_year = datetime.now(TZ).year
 
     # 1. JSON-LD Event
@@ -537,8 +553,7 @@ def parse_pl_generic(
             if not raw_json:
                 continue
             data = json.loads(raw_json)
-            nodes = data if isinstance(data, list) else (data.get("@graph", [data]) if isinstance(data, dict) else [])
-            for node in nodes:
+            for node in _extract_jsonld_event_nodes(data):
                 if not isinstance(node, dict) or "Event" not in str(node.get("@type", "")):
                     continue
                 raw_title = re.sub(r"\s+", " ", str(node.get("name", ""))).strip()
@@ -561,7 +576,9 @@ def parse_pl_generic(
                 city_cand = str(addr_obj.get("addressLocality", "")).strip() if isinstance(addr_obj, dict) else ""
                 plz_cand = str(addr_obj.get("postalCode", "")).strip() if isinstance(addr_obj, dict) else ""
                 street_str = str(addr_obj.get("streetAddress", "")).strip() if isinstance(addr_obj, dict) else str(addr_obj)
-                ev_url_ld = jsonld_event_url(node, page_url) if node.get("url") else (page_url if fallback_city else "")
+                ev_url_ld = (jsonld_event_url(node, page_url) if node.get("url") else "") or (
+                    page_url if fallback_city and not _is_bare_aggregator_url(page_url) else ""
+                )
 
                 city = clean_pl_city(
                     find_known_pl_city(raw_title)
@@ -576,9 +593,13 @@ def parse_pl_generic(
                 venue_parts = [p for p in (loc_name, street_str, f"{plz_cand} {city}".strip()) if p]
                 venue = ", ".join(dict.fromkeys(venue_parts))[:120]
 
+                norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != page_url.rstrip("/") else ""
+                u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-                if key not in seen:
+                if key not in seen and not (u_key_ld and u_key_ld in seen_url_date):
                     seen.add(key)
+                    if u_key_ld:
+                        seen_url_date.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -643,10 +664,14 @@ def parse_pl_generic(
         ev_u = event_link(block, page_url) or (page_url if fallback_city and not _is_bare_aggregator_url(page_url) else "")
         venue = f"{plz} {city}".strip() if plz else city
 
+        norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != page_url.rstrip("/") else ""
+        u_key = (norm_u, start_d.isoformat()) if norm_u else None
         key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-        if key in seen:
+        if key in seen or (u_key and u_key in seen_url_date):
             continue
         seen.add(key)
+        if u_key:
+            seen_url_date.add(u_key)
         results.append({
             "title": title,
             "city": city,
@@ -701,7 +726,10 @@ def collect_pl(today: date, max_date: date, source_stats: dict) -> list[dict]:
                             fallback_city=fallback_city,
                             strict_market=(mode == "pl_strict"),
                         )
-                    succeeded_domains.add(domain)
+                    if items:
+                        succeeded_domains.add(domain)
+                    else:
+                        failed_domains.add(domain)
                     st["raw_found"] += len(items)
                     raw_items.extend(items)
                     print(f"[ok]   pl_market ({fetch_url}) -> найдено {len(items)}")
@@ -722,11 +750,12 @@ def collect_pl(today: date, max_date: date, source_stats: dict) -> list[dict]:
     if truly_failed:
         try:
             prev_events = load_existing_sharded_events()
+            kept_by_src: dict[str, int] = {}
             for pev in prev_events:
                 if (pev.get("country") or "DE").upper() != "PL":
                     continue
                 psrc = (pev.get("source") or "").lower().removeprefix("www.")
-                if psrc not in truly_failed or pev.get("weekly") or pev.get("spots"):
+                if psrc not in truly_failed or pev.get("weekly") or pev.get("spots") or pev.get("dk") == "xmas_city":
                     continue
                 try:
                     p_start = date.fromisoformat(str(pev.get("date", ""))[:10])
@@ -757,19 +786,30 @@ def collect_pl(today: date, max_date: date, source_stats: dict) -> list[dict]:
                 if pev.get("lat") is not None and pev.get("lng") is not None:
                     item["preset_coords"] = (float(pev["lat"]), float(pev["lng"]))
                 raw_items.append(item)
+                kept_by_src[psrc] = kept_by_src.get(psrc, 0) + 1
+            for k_src, k_cnt in sorted(kept_by_src.items()):
+                print(f"[keep] pl_market ({k_src}) -> сохранено {k_cnt} актуальных событий из прошлой базы")
         except Exception as exc:
             print(f"[warn] Не удалось подхватить кэш для {sorted(truly_failed)}: {exc}")
 
     # 1. Проверенные сезонные ярмарки (рождественские ярмарки 2026/2027)
     for m_cc, m_city, m_title, m_venue, m_cat, m_indoor, m_time, m_start, m_end, m_src, m_url in MANUAL_PL_EVENTS:
+        try:
+            m_start_d = date.fromisoformat(m_start)
+            m_end_d = date.fromisoformat(m_end)
+        except (ValueError, TypeError) as exc:
+            print(f"[warn] MANUAL_PL_EVENTS: некорректная дата для '{m_title}' ({m_start}..{m_end}): {exc}")
+            continue
+        if m_end_d < m_start_d:
+            m_end_d = m_start_d
         raw_items.append({
             "title": m_title,
             "city": m_city,
             "country": m_cc,
             "plz": "",
             "venue": m_venue,
-            "date": date.fromisoformat(m_start),
-            "end_date": date.fromisoformat(m_end),
+            "date": m_start_d,
+            "end_date": m_end_d,
             "time": m_time,
             "indoor": m_indoor,
             "category": m_cat,
@@ -781,6 +821,9 @@ def collect_pl(today: date, max_date: date, source_stats: dict) -> list[dict]:
 
     # 2. Регулярные еженедельные рынки и крупнейшие барахолки Польши (на 28 дней вперёд)
     for w_cc, w_city, w_title, w_venue, w_cat, w_dow, w_time, w_indoor, w_src, w_url in PL_WEEKLY_EVENTS:
+        if not isinstance(w_dow, int) or not (0 <= w_dow <= 6):
+            print(f"[warn] PL_WEEKLY_EVENTS: некорректный день недели ({w_dow}) для '{w_title}'")
+            continue
         for offset in range(28):
             d_cand = today + timedelta(days=offset)
             if d_cand.weekday() == w_dow:
@@ -814,6 +857,9 @@ def collect_pl(today: date, max_date: date, source_stats: dict) -> list[dict]:
 
     limit_monthly = min(max_date, today + timedelta(days=60))
     for mo_cc, mo_city, mo_title, mo_venue, mo_cat, week_rule, w_dow, mo_time, mo_indoor, mo_src, mo_url in PL_MONTHLY_EVENTS:
+        if week_rule not in (1, 2, 3, 4, -1) or not isinstance(w_dow, int) or not (0 <= w_dow <= 6):
+            print(f"[warn] PL_MONTHLY_EVENTS: некорректное правило (week={week_rule}, dow={w_dow}) для '{mo_title}'")
+            continue
         for yr, mn in months_to_check:
             ev_d = _nth_weekday_of_month(yr, mn, w_dow, week_rule)
             if ev_d and today <= ev_d <= limit_monthly:
