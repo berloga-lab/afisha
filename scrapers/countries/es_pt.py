@@ -5,13 +5,12 @@ import calendar
 import json
 import re
 import time
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
 from scrapers.core import (
-    TZ,
     _extract_jsonld_event_nodes,
     _is_bare_aggregator_url,
     classify_category,
@@ -104,10 +103,16 @@ ES_PT_JUNK_TITLE_RE = re.compile(
     re.I,
 )
 
+MAX_DATES_PER_BLOCK = 8
+
 _ES_PT_FAKE_CITIES = {
     "españa", "espana", "spain", "portugal", "fecha", "data", "horario", "horário",
     "domingo", "sábado", "sabado", "viernes", "jueves", "miércoles", "martes", "lunes",
     "segunda", "terça", "quarta", "quinta", "sexta", "mercadillo", "mercado", "rastro", "feira",
+    "precio", "preço", "entrada", "gratis", "grátis", "gratuito", "gratuita",
+    "ubicación", "ubicacion", "local", "localización", "localizacao",
+    "dirección", "direccion", "morada", "programa", "cartel",
+    "información", "informacion", "informação", "contacto", "contato", "detalles", "detalhes",
 }
 
 _ES_PT_MARKET_STRICT_RE = re.compile(
@@ -119,7 +124,8 @@ _ES_PT_MARKET_STRICT_RE = re.compile(
 )
 
 _ES_PT_RECURRING_SKIP_RE = re.compile(
-    r"(?:cookies?|pol[ií]tica\s+de\s+privacidad|aviso\s+legal|registr|newsletter|copyright|"
+    r"(?:cookies?|pol[ií]tica\s+de\s+privacidad|aviso\s+legal|"
+    r"reg[ií]str(?:ar(?:se)?|o\s+de\s+usu[aá]rio|o\s+gratuito|e-?se)|newsletter|copyright|"
     r"todos\s+los\s+derechos|todos\s+os\s+direitos|iniciar\s+sesi[oó]n)",
     re.I,
 )
@@ -200,10 +206,13 @@ def clean_es_pt_city(raw_city: str, country: str) -> str:
     known = find_fn(c)
     if known:
         return known
-    res = c[:38].strip(" ,.-|/:;")
-    if not res or res.lower() in _ES_PT_FAKE_CITIES or re.search(r"\d", res):
+    res = c.strip(" ,.-|/:;")
+    if not res or len(res.split()) > 4:
         return ""
-    if len(res.split()) > 4:
+    if len(res) > 38:
+        cut = res[:38]
+        res = (cut.rsplit(" ", 1)[0] if " " in cut else cut).strip(" ,.-|/:;")
+    if not res or res.lower() in _ES_PT_FAKE_CITIES or re.search(r"\d", res):
         return ""
     if res.lower() in canon_map:
         return canon_map[res.lower()]
@@ -298,8 +307,8 @@ def _extract_es_pt_recurring_dates(text: str, today: date, days_ahead: int = 60)
                         out.add(ev_d)
 
     # 2. Еженедельные правила ("todos los domingos", "sábados y domingos", "terças e sábados", "todos os sábados")
+    weekly_dows: set[int] = set()
     if not matched_monthly:
-        weekly_dows: set[int] = set()
         if re.search(r"\bs[aá]bados?\s*(?:y|e|,)\s*domingos?\b|\bfines\s+de\s+semana\b|\bfins\s+de\s+semana\b", low):
             weekly_dows.update((5, 6))
         if re.search(r"\bter[çc]as?(?:-feiras?)?\s*(?:e|,)\s*s[aá]bados?\b", low):
@@ -312,14 +321,21 @@ def _extract_es_pt_recurring_dates(text: str, today: date, days_ahead: int = 60)
             for dow, dow_pat in _ES_PT_DOW_PAT.items():
                 if re.search(r"(?:todos\s+los|todos\s+os|todas\s+as|cada|los|os)\s+" + dow_pat + r"\b", low):
                     weekly_dows.add(dow)
-        if len(weekly_dows) > 2:
-            pref = [d for d in (5, 6, 3, 2, 4, 1, 0) if d in weekly_dows]
-            weekly_dows = set(pref[:2])
-        for dow in weekly_dows:
-            for offset in range(min(days_ahead, 28)):
-                d_cand = today + timedelta(days=offset)
-                if d_cand.weekday() == dow:
-                    out.add(d_cand)
+    else:
+        # Если в блоке уже есть ежемесячное правило, добираем еженедельные дни только по явному маркеру
+        # ("todos los sábados", "cada domingo"), чтобы не размножать "primer domingo de mes".
+        for dow, dow_pat in _ES_PT_DOW_PAT.items():
+            if re.search(r"\b(?:todos\s+los|todos\s+os|todas\s+as|cada)\s+" + dow_pat + r"\b", low):
+                weekly_dows.add(dow)
+
+    if len(weekly_dows) > 2:
+        pref = [d for d in (5, 6, 3, 2, 4, 1, 0) if d in weekly_dows]
+        weekly_dows = set(pref[:2])
+    for dow in weekly_dows:
+        for offset in range(min(days_ahead, 28)):
+            d_cand = today + timedelta(days=offset)
+            if d_cand.weekday() == dow:
+                out.add(d_cand)
 
     return sorted(out)
 
@@ -421,7 +437,9 @@ def parse_es_pt_generic(
                 city_cand = str(addr_obj.get("addressLocality", "")).strip() if isinstance(addr_obj, dict) else ""
                 plz_cand = str(addr_obj.get("postalCode", "")).strip() if isinstance(addr_obj, dict) else ""
                 street_str = str(addr_obj.get("streetAddress", "")).strip() if isinstance(addr_obj, dict) else str(addr_obj)
-                ev_url_ld = jsonld_event_url(node, page_url) if node.get("url") else (page_url if fallback_city else "")
+                ev_url_ld = (jsonld_event_url(node, page_url) if node.get("url") else "") or (
+                    page_url if fallback_city and not _is_bare_aggregator_url(page_url) else ""
+                )
 
                 city = clean_es_pt_city(
                     find_city_fn(raw_title)
@@ -437,9 +455,13 @@ def parse_es_pt_generic(
                 venue_parts = [p for p in (loc_name, street_str, f"{plz_cand} {city}".strip()) if p]
                 venue = ", ".join(dict.fromkeys(venue_parts))[:120] or city
 
+                norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != page_url.rstrip("/") else ""
                 key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
-                if key not in seen:
+                u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
+                if key not in seen and not (u_key_ld and u_key_ld in seen_url_date):
                     seen.add(key)
+                    if u_key_ld:
+                        seen_url_date.add(u_key_ld)
                     results.append({
                         "title": title,
                         "city": city,
@@ -518,7 +540,7 @@ def parse_es_pt_generic(
         ev_time = parse_time(raw_ml)
 
         norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != page_url.rstrip("/") else ""
-        for d_start, d_end in date_pairs[:8]:
+        for d_start, d_end in date_pairs[:MAX_DATES_PER_BLOCK]:
             key = (city.lower(), d_start.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
             u_key = (norm_u, d_start.isoformat()) if norm_u else None
             if key in seen or (u_key and u_key in seen_url_date):
@@ -652,14 +674,22 @@ def _collect_es_or_pt(target_cc: str, today: date, max_date: date, source_stats:
     for m_cc, m_city, m_title, m_venue, m_cat, m_indoor, m_time, m_start, m_end, m_src, m_url in MANUAL_ES_PT_EVENTS:
         if m_cc != target_cc:
             continue
+        try:
+            m_start_d = date.fromisoformat(m_start)
+            m_end_d = date.fromisoformat(m_end)
+        except (ValueError, TypeError) as exc:
+            print(f"[warn] MANUAL_ES_PT_EVENTS: некорректная дата для '{m_title}' ({m_start}..{m_end}): {exc}")
+            continue
+        if m_end_d < m_start_d:
+            m_end_d = m_start_d
         raw_items.append({
             "title": m_title,
             "city": m_city,
             "country": m_cc,
             "plz": "",
             "venue": m_venue,
-            "date": date.fromisoformat(m_start),
-            "end_date": date.fromisoformat(m_end),
+            "date": m_start_d,
+            "end_date": m_end_d,
             "time": m_time,
             "indoor": m_indoor,
             "category": m_cat,
@@ -672,6 +702,9 @@ def _collect_es_or_pt(target_cc: str, today: date, max_date: date, source_stats:
     # 2. Регулярные еженедельные барахолки и рынки (на 28 дней вперёд)
     for w_cc, w_city, w_title, w_venue, w_cat, w_dow, w_time, w_indoor, w_src, w_url in ES_PT_WEEKLY_EVENTS:
         if w_cc != target_cc:
+            continue
+        if not isinstance(w_dow, int) or not (0 <= w_dow <= 6):
+            print(f"[warn] ES_PT_WEEKLY_EVENTS: некорректный день недели ({w_dow}) для '{w_title}'")
             continue
         for offset in range(28):
             d_cand = today + timedelta(days=offset)
@@ -707,6 +740,9 @@ def _collect_es_or_pt(target_cc: str, today: date, max_date: date, source_stats:
     limit_monthly = min(max_date, today + timedelta(days=60))
     for mo_cc, mo_city, mo_title, mo_venue, mo_cat, week_rule, w_dow, mo_time, mo_indoor, mo_src, mo_url in ES_PT_MONTHLY_EVENTS:
         if mo_cc != target_cc:
+            continue
+        if week_rule not in (1, 2, 3, 4, -1) or not isinstance(w_dow, int) or not (0 <= w_dow <= 6):
+            print(f"[warn] ES_PT_MONTHLY_EVENTS: некорректное правило (week={week_rule}, dow={w_dow}) для '{mo_title}'")
             continue
         for yr, mn in months_to_check:
             ev_d = _nth_weekday_of_month(yr, mn, w_dow, week_rule)
