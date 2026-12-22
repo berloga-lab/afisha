@@ -18,7 +18,7 @@ from scrapers.countries import get_collectors
 
 def _check_all_countries() -> None:
     collectors = get_collectors()
-    assert len(collectors) >= 27, f"Ожидалось >= 27 стран, найдено: {len(collectors)}"
+    assert len(collectors) >= 29, f"Ожидалось >= 29 стран, найдено: {len(collectors)}"
 
     # 1. Все города из справочников стран с полигонами должны лежать в своём полигоне
     #    (для ES/PT/IT острова проверяются отдельными прямоугольниками, поэтому тестируем материк)
@@ -36,7 +36,7 @@ def _check_all_countries() -> None:
         or (35.85 <= lat <= 36.48 and 27.65 <= lng <= 28.28),
     }
 
-    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "IT"):
+    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE", "IT"):
         poly = _COUNTRY_POLYGONS[cc]
         coords = COUNTRY_CONFIG[cc]["city_coords"]
         isl_fn = island_exceptions.get(cc, lambda lat, lng: False)
@@ -116,6 +116,24 @@ def _check_all_countries() -> None:
         ("Valletta", 35.8989, 14.5146, "MT", ("IT", "GR")),
         ("Nicosia", 35.1856, 33.3823, "CY", ("GR",)),
         ("Limassol", 34.6786, 33.0413, "CY", ("GR",)),
+        ("London", 51.5074, -0.1278, "GB", ("IE", "FR")),
+        ("Dover", 51.1279, 1.3134, "GB", ("FR",)),
+        ("Plymouth", 50.3755, -4.1427, "GB", ("FR",)),
+        ("Edinburgh", 55.9533, -3.1883, "GB", ("IE",)),
+        ("Belfast", 54.5973, -5.9301, "GB", ("IE",)),
+        ("Derry", 54.9966, -7.3086, "GB", ("IE",)),
+        ("Newry", 54.1751, -6.3402, "GB", ("IE",)),
+        ("Enniskillen", 54.3449, -7.6410, "GB", ("IE",)),
+        ("Armagh", 54.3503, -6.6528, "GB", ("IE",)),
+        ("Dublin", 53.3498, -6.2603, "IE", ("GB",)),
+        ("Letterkenny", 54.9558, -7.7342, "IE", ("GB",)),
+        ("Buncrana", 55.1333, -7.4547, "IE", ("GB",)),
+        ("Dundalk", 54.0008, -6.4059, "IE", ("GB",)),
+        ("Monaghan", 54.2492, -6.9683, "IE", ("GB",)),
+        ("Cork", 51.8985, -8.4756, "IE", ("GB",)),
+        ("Galway", 53.2707, -9.0568, "IE", ("GB",)),
+        ("Calais (FR)", 50.9513, 1.8587, None, ("GB",)),
+        ("Cherbourg (FR)", 49.6337, -1.6221, None, ("GB",)),
     ]
     for name, lat, lng, expected_in, expected_out in border_expectations:
         if expected_in and expected_in in _COUNTRY_POLYGONS:
@@ -146,8 +164,10 @@ def _check_all_countries() -> None:
         "MK": {"2027-01-01", "2027-01-07"},
         "MT": {"2026-12-25", "2027-01-01"},
         "CY": {"2026-12-25", "2026-12-26", "2027-01-01", "2027-01-06"},
+        "GB": {"2026-12-25", "2026-12-26", "2026-12-28", "2027-01-01"},
+        "IE": {"2026-12-25", "2026-12-26", "2027-01-01"},
     }
-    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY"):
+    for cc in ("SI", "HR", "HU", "RS", "BA", "ME", "RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "GB", "IE"):
         stats = {}
         items = collectors[cc](ref_today, ref_max, stats)
         assert len(items) >= 20, f"[{cc}] Слишком мало событий: {len(items)}"
