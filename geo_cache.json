@@ -11032,5 +11032,535 @@
   "CZ|11135|den": [
     50.07792,
     14.4184
+  ],
+  "CZ|11131|den": [
+    50.07792,
+    14.4184
+  ],
+  "IT|monterotondo scalo": [
+    42.06517,
+    12.5935
+  ],
+  "IT|cologno monzese": [
+    45.52855,
+    9.27822
+  ],
+  "IT|romano di lombardia": [
+    45.5234,
+    9.75995
+  ],
+  "IT|magenta": [
+    45.46539,
+    8.88384
+  ],
+  "IT|massa lombarda": [
+    44.44739,
+    11.82609
+  ],
+  "IT|anzio": [
+    41.4471,
+    12.62856
+  ],
+  "IT|alassio": [
+    44.00801,
+    8.17303
+  ],
+  "IT|manfredonia": [
+    41.62547,
+    15.90959
+  ],
+  "IT|arco": [
+    45.93187,
+    10.9172
+  ],
+  "IT|ponsacco": [
+    43.62071,
+    10.63083
+  ],
+  "IT|pietra ligure": [
+    44.14891,
+    8.2837
+  ],
+  "IT|varallo": [
+    45.81458,
+    8.2542
+  ],
+  "IT|sesto san giovanni": [
+    45.53479,
+    9.23718
+  ],
+  "IT|medicina": [
+    44.47656,
+    11.63841
+  ],
+  "IT|savignano sul rubicone": [
+    44.09251,
+    12.39913
+  ],
+  "IT|pavullo nel frignano": [
+    44.33969,
+    10.83411
+  ],
+  "IT|cortemaggiore": [
+    44.99635,
+    9.93107
+  ],
+  "IT|novellara": [
+    44.84498,
+    10.73165
+  ],
+  "IT|santarcangelo di romagna": [
+    44.0634,
+    12.44671
+  ],
+  "IT|san vito al tagliamento": [
+    45.91981,
+    12.85189
+  ],
+  "IT|cervignano del friuli": [
+    45.83007,
+    13.33242
+  ],
+  "IT|gemona del friuli": [
+    46.27701,
+    13.1401
+  ],
+  "IT|pissignano di campello": [
+    42.83696,
+    12.76037
+  ],
+  "IT|fiumicino": [
+    41.77121,
+    12.22789
+  ],
+  "IT|trevignano romano": [
+    42.15593,
+    12.2462
+  ],
+  "IT|diano marina": [
+    43.90801,
+    8.06668
+  ],
+  "IT|sotto il monte": [
+    44.57093,
+    10.35778
+  ],
+  "IT|martinengo": [
+    45.57037,
+    9.76738
+  ],
+  "IT|breno": [
+    45.94145,
+    10.44755
+  ],
+  "IT|roncadelle": [
+    45.53413,
+    10.14227
+  ],
+  "IT|orzinuovi": [
+    45.39796,
+    9.92491
+  ],
+  "IT|corsico": [
+    45.43158,
+    9.10972
+  ],
+  "IT|san benedetto pò": [
+    45.04195,
+    10.9273
+  ],
+  "IT|castiglione olona": [
+    45.75554,
+    8.86588
+  ],
+  "IT|rutigliano": [
+    41.01116,
+    17.00548
+  ],
+  "IT|cisternino parcheggio": null,
+  "IT|francavilla fontana": [
+    40.53016,
+    17.58268
+  ],
+  "IT|nardò": [
+    40.17626,
+    18.03064
+  ],
+  "IT|carosino": [
+    40.46504,
+    17.39937
+  ],
+  "IT|gela": [
+    37.06644,
+    14.25024
+  ],
+  "IT|noto": [
+    36.89089,
+    15.07065
+  ],
+  "IT|san sepolcro": [
+    45.77764,
+    8.68472
+  ],
+  "IT|pietrasanta": [
+    43.9589,
+    10.2332
+  ],
+  "IT|porcari": [
+    43.84012,
+    10.61641
+  ],
+  "IT|viasreggio": null,
+  "IT|fivizzano": [
+    44.23835,
+    10.12599
+  ],
+  "IT|cascina": [
+    43.67667,
+    10.54922
+  ],
+  "IT|san giuliano terme": [
+    43.763,
+    10.44104
+  ],
+  "IT|san miniato": [
+    43.67975,
+    10.85009
+  ],
+  "IT|carmignano": [
+    45.14963,
+    11.64941
+  ],
+  "IT|brugine": [
+    45.2932,
+    11.99048
+  ],
+  "IT|morgano badoere": [
+    45.63484,
+    12.08383
+  ],
+  "IT|povegliano veronese": [
+    45.3484,
+    10.88244
+  ],
+  "IT|san lorenzello": [
+    41.27737,
+    14.54283
+  ],
+  "IT|mirandola": [
+    44.88721,
+    11.06611
+  ],
+  "IT|aviano": [
+    46.06854,
+    12.58911
+  ],
+  "IT|codroipo": [
+    45.95459,
+    12.99636
+  ],
+  "IT|torviscosa bar bianco": null,
+  "IT|venzone vie del": null,
+  "IT|sora": [
+    41.73292,
+    13.57133
+  ],
+  "IT|celle ligure cento storico": null,
+  "IT|loano": [
+    44.12884,
+    8.25996
+  ],
+  "IT|chiari": [
+    45.53646,
+    9.92885
+  ],
+  "IT|castelleone cento storico": null,
+  "IT|legnano": [
+    45.59465,
+    8.91816
+  ],
+  "IT|san donato milanese": [
+    45.41807,
+    9.27165
+  ],
+  "IT|asola": [
+    45.22156,
+    10.42597
+  ],
+  "IT|poggio rusco cento storico": null,
+  "IT|broni": [
+    45.06216,
+    9.26119
+  ],
+  "IT|castelseprio cento storico": null,
+  "IT|casale monferrato": [
+    45.13627,
+    8.44981
+  ],
+  "IT|ostuni": [
+    40.72778,
+    17.57968
+  ],
+  "IT|cerignola": [
+    41.26481,
+    15.89967
+  ],
+  "IT|castrignano del capo": [
+    39.83232,
+    18.35098
+  ],
+  "IT|modica": [
+    36.85892,
+    14.7613
+  ],
+  "IT|vittoria": [
+    36.9515,
+    14.53049
+  ],
+  "IT|anghiari": [
+    43.54097,
+    12.05458
+  ],
+  "IT|filetto villafranca": [
+    44.30127,
+    9.96071
+  ],
+  "IT|vicopisano": [
+    43.69983,
+    10.58469
+  ],
+  "IT|montegrotto terme": [
+    45.32361,
+    11.78508
+  ],
+  "IT|piove di sacco": [
+    45.29624,
+    12.03561
+  ],
+  "IT|portobuffolè": [
+    45.85123,
+    12.53808
+  ],
+  "IT|lonigo": [
+    45.38731,
+    11.39067
+  ],
+  "IT|villafranca": [
+    37.58814,
+    13.28925
+  ],
+  "IT|budrio": [
+    44.53786,
+    11.5355
+  ],
+  "IT|vergato": [
+    44.28266,
+    11.10731
+  ],
+  "IT|fontanellato": [
+    44.88226,
+    10.17294
+  ],
+  "IT|cavriago": [
+    44.69419,
+    10.5269
+  ],
+  "IT|gradisca d'isonzo": [
+    45.88955,
+    13.50033
+  ],
+  "IT|cassino": [
+    41.49256,
+    13.83053
+  ],
+  "IT|aprilia": [
+    41.5942,
+    12.64858
+  ],
+  "IT|bogliasco": [
+    44.37906,
+    9.06795
+  ],
+  "IT|treviglio": [
+    45.53399,
+    9.59729
+  ],
+  "IT|rovato": [
+    45.54822,
+    10.01511
+  ],
+  "IT|voghera": [
+    44.99267,
+    9.00867
+  ],
+  "IT|città di castello": [
+    43.45742,
+    12.24031
+  ],
+  "IT|gubbio": [
+    43.35176,
+    12.5773
+  ],
+  "IT|passignano sul trasimeno": [
+    43.18474,
+    12.13684
+  ],
+  "IT|fossano": [
+    44.53683,
+    7.66242
+  ],
+  "IT|villafranca piemonte": [
+    44.77894,
+    7.50042
+  ],
+  "IT|mesagne": [
+    40.55975,
+    17.80855
+  ],
+  "IT|caltagirone": [
+    37.2372,
+    14.5132
+  ],
+  "IT|comiso pedalino": [
+    37.00551,
+    14.57722
+  ],
+  "IT|scicli": [
+    36.79357,
+    14.70696
+  ],
+  "IT|san giovanni valdarno": [
+    43.56493,
+    11.5306
+  ],
+  "IT|dicomano": [
+    43.89129,
+    11.52371
+  ],
+  "IT|capannori": [
+    43.84204,
+    10.57353
+  ],
+  "IT|pontedera": [
+    43.66345,
+    10.63549
+  ],
+  "IT|buggiana": [
+    43.94804,
+    11.96466
+  ],
+  "IT|montagnana": [
+    45.23385,
+    11.45359
+  ],
+  "IT|ponte san nicolò": [
+    45.35255,
+    11.92963
+  ],
+  "IT|pieve di cento": [
+    44.71321,
+    11.3066
+  ],
+  "IT|castelvetro quartiere longo": null,
+  "IT|montecchio emilia": [
+    44.70045,
+    10.44641
+  ],
+  "IT|san giovanni in marignano": [
+    43.93867,
+    12.71249
+  ],
+  "IT|isola del liri": [
+    41.67925,
+    13.57308
+  ],
+  "IT|sabaudia": [
+    41.30157,
+    13.02587
+  ],
+  "IT|genzano": [
+    42.35163,
+    13.32491
+  ],
+  "IT|verdellino": [
+    45.60314,
+    9.61561
+  ],
+  "IT|valmadrera": [
+    45.84628,
+    9.35824
+  ],
+  "IT|senigallia": [
+    43.67737,
+    13.21057
+  ],
+  "IT|trevi": [
+    42.8775,
+    12.74745
+  ],
+  "IT|acqui terme": [
+    44.67433,
+    8.46846
+  ],
+  "IT|racconigi": [
+    44.77698,
+    7.66121
+  ],
+  "IT|santo stefano belbo": [
+    44.70264,
+    8.21803
+  ],
+  "IT|orbassano centro cittadino": null,
+  "IT|castiglion fiorentino": [
+    43.34172,
+    11.92378
+  ],
+  "IT|montevarchi": [
+    43.5235,
+    11.56759
+  ],
+  "IT|bientina": [
+    43.71018,
+    10.62032
+  ],
+  "IT|montemurlo": [
+    43.92693,
+    11.0367
+  ],
+  "IT|pescia": [
+    43.90171,
+    10.68978
+  ],
+  "IT|marghera": [
+    45.47581,
+    12.22478
+  ],
+  "IT|soverato": [
+    38.68772,
+    16.55004
+  ],
+  "IT|polistena": [
+    38.40651,
+    16.07745
+  ],
+  "IT|castel san pietro": [
+    45.15816,
+    8.26841
+  ],
+  "IT|alfonsine": [
+    44.5055,
+    12.04099
+  ],
+  "IT|san daniele del friuli": [
+    46.16005,
+    13.0106
+  ],
+  "IT|dolceacqua": [
+    43.85093,
+    7.62364
+  ],
+  "IT|san pellegrino terme": [
+    45.83863,
+    9.66473
   ]
 }
