@@ -1,13 +1,15 @@
-"""Справочники, координаты, полигоны, OSM-регионы и источники для Словении (SI) и Хорватии (HR)."""
+"""Справочники, координаты, полигоны, праздники, OSM-регионы и источники для Словении (SI) и Хорватии (HR)."""
 
-# Облегчённый контур Словении (SI)
+# Контур Словении (SI): включает побережье (Koper, Izola, Piran, Portorož) и обходит итальянские Trieste/Muggia/Gorizia
 SI_POLYGON: list[tuple[float, float]] = [
     (46.87, 16.12), (46.78, 16.38), (46.50, 16.61), (46.46, 16.38),
     (46.32, 16.25), (46.15, 15.72), (45.88, 15.70), (45.80, 15.32),
     (45.55, 15.32), (45.42, 15.18), (45.48, 14.70), (45.45, 14.20),
-    (45.46, 13.59), (45.58, 13.72), (45.78, 13.86), (45.95, 13.64),
-    (46.12, 13.48), (46.30, 13.38), (46.52, 13.71), (46.48, 14.35),
-    (46.63, 14.85), (46.66, 15.55), (46.72, 15.95),
+    (45.46, 13.62), (45.49, 13.56), (45.54, 13.54), (45.58, 13.71),
+    (45.58, 13.83), (45.65, 13.85), (45.76, 13.83), (45.88, 13.66),
+    (45.94, 13.635), (45.98, 13.62), (46.12, 13.48), (46.30, 13.38),
+    (46.52, 13.71), (46.48, 14.35), (46.63, 14.85), (46.66, 15.55),
+    (46.72, 15.95),
 ]
 
 # Облегчённый контур Хорватии (HR): Истрия, Кварнер, Далмация, Загреб, Славония
@@ -33,6 +35,23 @@ HR_OSM_REGIONS: list[tuple[str, str, str]] = [
     ("HR_NORTH", "HR", "44.75,13.45,46.56,19.45"),  # Истрия, Кварнер, Загреб, Север, Славония
     ("HR_SOUTH", "HR", "42.38,14.50,44.75,18.55"),  # Далмация: Задар, Шибеник, Примоштен, Сплит, Дубровник
 ]
+
+# Государственные праздники (ISO), в которые регулярные рынки и барахолки обычно закрыты
+SI_HR_HOLIDAYS: dict[str, set[str]] = {
+    "SI": {
+        "2026-12-25", "2026-12-26",
+        "2027-01-01", "2027-01-02", "2027-02-08", "2027-03-28", "2027-03-29",
+        "2027-04-27", "2027-05-01", "2027-05-02", "2027-06-25", "2027-08-15",
+        "2027-10-31", "2027-11-01", "2027-12-25", "2027-12-26",
+    },
+    "HR": {
+        "2026-12-25", "2026-12-26",
+        "2027-01-01", "2027-01-06", "2027-03-28", "2027-03-29",
+        "2027-05-01", "2027-05-27", "2027-05-30", "2027-06-22",
+        "2027-08-05", "2027-08-15", "2027-11-01", "2027-11-18",
+        "2027-12-25", "2027-12-26",
+    },
+}
 
 SI_CITY_COORDS: dict[str, tuple[float, float]] = {
     "ljubljana": (46.0569, 14.5058),
@@ -226,45 +245,45 @@ MANUAL_SI_HR_EVENTS: list[tuple] = [
     ("HR", "Pula", "Advent u Puli", "Giardini, Forum & Park grada Graza, Pula", "christmas", False, "10:00 – 22:00", "2026-11-28", "2027-01-10", "adventupuli.hr", "https://www.adventupuli.hr/"),
 ]
 
-# Культовые еженедельные барахолки и городские рынки Словении и Хорватии (на 28 дней вперёд)
+# Культовые еженедельные барахолки и городские рынки Словении и Хорватии (на 28 дней вперёд, без госпраздников)
 # (cc, city, title, venue, cat, dow_0mon, time, indoor, source, url)
 SI_HR_WEEKLY_EVENTS: list[tuple] = [
     # Словения (SI)
     ("SI", "Ljubljana", "Bolšji sejem Ljubljana (Sejem starin)", "Cankarjevo nabrežje, Ljubljana", "flohmarkt", 6, "08:00 – 14:00", False, "visitljubljana.com", "https://www.visitljubljana.com/"),
-    ("SI", "Ljubljana", "Osrednja ljubljanska tržnica", "Vodnikov trg & Pogačarjev trg, Ljubljana", "farmers", 5, "", False, "visitljubljana.com", ""),
-    ("SI", "Ljubljana", "Ekološka tržnica Ljubljana", "Pogačarjev trg, Ljubljana", "farmers", 5, "", False, "visitljubljana.com", ""),
-    ("SI", "Maribor", "Bolšji sejem Maribor (Tezno)", "Tržaška cesta (Tezno), Maribor", "flohmarkt", 6, "", False, "visitmaribor.si", ""),
-    ("SI", "Maribor", "Osrednja mariborska tržnica", "Vodnikov trg, Maribor", "farmers", 5, "", False, "visitmaribor.si", ""),
-    ("SI", "Celje", "Mestna tržnica Celje", "Linhartova ulica, Celje", "farmers", 5, "", False, "visitcelje.eu", ""),
-    ("SI", "Koper", "Mestna tržnica Koper", "Pristaniška ulica, Koper", "farmers", 5, "", False, "visitkoper.si", ""),
-    ("SI", "Kranj", "Mestna tržnica Kranj", "Glavni trg, Kranj", "farmers", 5, "", False, "", ""),
-    ("SI", "Ptuj", "Mestna tržnica Ptuj", "Slomškova ulica, Ptuj", "farmers", 5, "", False, "", ""),
-    ("SI", "Novo mesto", "Kmečka tržnica Novo mesto", "Glavni trg, Novo mesto", "farmers", 5, "", False, "", ""),
-    ("SI", "Nova Gorica", "Tržnica Nova Gorica", "Ulica Tolminskih puntarjev, Nova Gorica", "farmers", 5, "", False, "", ""),
+    ("SI", "Ljubljana", "Osrednja ljubljanska tržnica", "Vodnikov trg & Pogačarjev trg, Ljubljana", "farmers", 5, "", False, "visitljubljana.com", "https://www.visitljubljana.com/"),
+    ("SI", "Ljubljana", "Ekološka tržnica Ljubljana", "Pogačarjev trg, Ljubljana", "farmers", 5, "", False, "visitljubljana.com", "https://www.visitljubljana.com/"),
+    ("SI", "Maribor", "Bolšji sejem Maribor (Tezno)", "Tržaška cesta (Tezno), Maribor", "flohmarkt", 6, "", False, "visitmaribor.si", "https://www.visitmaribor.si/"),
+    ("SI", "Maribor", "Osrednja mariborska tržnica", "Vodnikov trg, Maribor", "farmers", 5, "", False, "visitmaribor.si", "https://www.visitmaribor.si/"),
+    ("SI", "Celje", "Mestna tržnica Celje", "Linhartova ulica, Celje", "farmers", 5, "", False, "visitcelje.eu", "https://www.visitcelje.eu/"),
+    ("SI", "Koper", "Mestna tržnica Koper", "Pristaniška ulica, Koper", "farmers", 5, "", False, "visitkoper.si", "https://www.visitkoper.si/"),
+    ("SI", "Kranj", "Mestna tržnica Kranj", "Glavni trg, Kranj", "farmers", 5, "", False, "visitkranj.com", "https://www.visitkranj.com/"),
+    ("SI", "Ptuj", "Mestna tržnica Ptuj", "Slomškova ulica, Ptuj", "farmers", 5, "", False, "visitptuj.eu", "https://visitptuj.eu/"),
+    ("SI", "Novo mesto", "Kmečka tržnica Novo mesto", "Glavni trg, Novo mesto", "farmers", 5, "", False, "visitnovomesto.si", "https://www.visitnovomesto.si/"),
+    ("SI", "Nova Gorica", "Tržnica Nova Gorica", "Ulica Tolminskih puntarjev, Nova Gorica", "farmers", 5, "", False, "vipavskadolina.si", ""),
     # Хорватия (HR)
-    ("HR", "Zagreb", "Sajam Hrelić (Jakuševec)", "Sajmišna cesta, Jakuševec, Zagreb", "flohmarkt", 2, "07:00 – 14:00", False, "sajam-jakusevec.hr", ""),
-    ("HR", "Zagreb", "Sajam Hrelić (Jakuševec)", "Sajmišna cesta, Jakuševec, Zagreb", "flohmarkt", 6, "07:00 – 15:00", False, "sajam-jakusevec.hr", ""),
-    ("HR", "Zagreb", "Sajam antikviteta — Britanski trg (Britanac)", "Britanski trg, Zagreb", "flohmarkt", 6, "08:00 – 14:00", False, "infozagreb.hr", ""),
-    ("HR", "Zagreb", "Tržnica Dolac", "Dolac 9, Zagreb", "farmers", 5, "", False, "trznice-zg.hr", ""),
-    ("HR", "Zagreb", "Trešnjevački plac", "Trg bana Josipa Jelačića / Trešnjevački trg, Zagreb", "farmers", 5, "", False, "trznice-zg.hr", ""),
-    ("HR", "Split", "Stari Pazar (Glavna tržnica Split)", "Stari pazar, Split", "farmers", 5, "", False, "visitsplit.com", ""),
-    ("HR", "Split", "Sajam automobila i buvljak Split (TTTS)", "TTTS Stobreč, Split", "flohmarkt", 6, "", False, "", ""),
-    ("HR", "Rijeka", "Glavna tržnica Rijeka (Placa)", "Ulica Vatroslava Lisinskog, Rijeka", "farmers", 5, "", False, "visitrijeka.hr", ""),
-    ("HR", "Rijeka", "Buvljak Preluk", "Preluk, Rijeka", "flohmarkt", 6, "", False, "", ""),
-    ("HR", "Osijek", "Autopija Osijek (Buvljak)", "Ulica sv. Leopolda Bogdana Mandića, Osijek", "flohmarkt", 6, "", False, "", ""),
-    ("HR", "Osijek", "Glavna tržnica Osijek", "Gajew trg, Osijek", "farmers", 5, "", False, "tzosijek.hr", ""),
-    ("HR", "Zadar", "Gradska tržnica Zadar (Pijaca)", "Ulica Pod bedemom, Zadar", "farmers", 5, "", False, "zadar.travel", ""),
-    ("HR", "Pula", "Gradska tržnica Pula", "Narodni trg, Pula", "farmers", 5, "", False, "", ""),
-    ("HR", "Rovinj", "Tržnica Rovinj", "Trg Valdibora, Rovinj", "farmers", 5, "", False, "", ""),
-    ("HR", "Poreč", "Gradska tržnica Poreč", "Ulica Nikole Tesle, Poreč", "farmers", 5, "", False, "", ""),
-    ("HR", "Šibenik", "Gradska tržnica Šibenik", "Stube Petra Kačića Miošića, Šibenik", "farmers", 5, "", False, "", ""),
-    ("HR", "Trogir", "Gradska tržnica Trogir", "Ulica bana Josipa Jelačića, Trogir", "farmers", 5, "", False, "", ""),
-    ("HR", "Makarska", "Gradska tržnica Makarska", "Trg fra Andrije Kačića Miošića, Makarska", "farmers", 5, "", False, "", ""),
-    ("HR", "Dubrovnik", "Tržnica Gundulićeva poljana", "Gundulićeva poljana, Dubrovnik", "farmers", 5, "", False, "", ""),
-    ("HR", "Dubrovnik", "Tržnica Gruž", "Obala Stjepana Radića, Dubrovnik", "farmers", 5, "", False, "", ""),
-    ("HR", "Varaždin", "Gradska tržnica Varaždin (Plac)", "Augusta Šenoe 12, Varaždin", "farmers", 5, "", False, "", ""),
-    ("HR", "Karlovac", "Gradska tržnica Karlovac", "Trg Josipa Broza, Karlovac", "farmers", 5, "", False, "", ""),
-    ("HR", "Samobor", "Samoborski plac", "Ulica svete Ane, Samobor", "farmers", 5, "", False, "", ""),
+    ("HR", "Zagreb", "Sajam Hrelić (Jakuševec)", "Sajmišna cesta, Jakuševec, Zagreb", "flohmarkt", 2, "07:00 – 15:00", False, "sajam-jakusevec.hr", "https://www.sajam-jakusevec.hr/"),
+    ("HR", "Zagreb", "Sajam Hrelić (Jakuševec)", "Sajmišna cesta, Jakuševec, Zagreb", "flohmarkt", 6, "07:00 – 15:00", False, "sajam-jakusevec.hr", "https://www.sajam-jakusevec.hr/"),
+    ("HR", "Zagreb", "Sajam antikviteta — Britanski trg (Britanac)", "Britanski trg, Zagreb", "flohmarkt", 6, "08:00 – 14:00", False, "infozagreb.hr", "https://www.infozagreb.hr/"),
+    ("HR", "Zagreb", "Tržnica Dolac", "Dolac 9, Zagreb", "farmers", 5, "", False, "trznice-zg.hr", "https://www.trznice-zg.hr/"),
+    ("HR", "Zagreb", "Trešnjevački plac", "Trešnjevački trg, Zagreb", "farmers", 5, "", False, "trznice-zg.hr", "https://www.trznice-zg.hr/"),
+    ("HR", "Split", "Stari Pazar (Glavna tržnica Split)", "Stari pazar, Split", "farmers", 5, "", False, "visitsplit.com", "https://visitsplit.com/"),
+    ("HR", "Split", "Sajam automobila i buvljak Split (TTTS)", "TTTS Stobreč, Split", "flohmarkt", 6, "", False, "visitsplit.com", ""),
+    ("HR", "Rijeka", "Glavna tržnica Rijeka (Placa)", "Ulica Vatroslava Lisinskog, Rijeka", "farmers", 5, "", False, "visitrijeka.hr", "https://visitrijeka.hr/"),
+    ("HR", "Rijeka", "Buvljak Preluk", "Preluk, Rijeka", "flohmarkt", 6, "", False, "visitrijeka.hr", ""),
+    ("HR", "Osijek", "Autopija Osijek (Buvljak)", "Ulica sv. Leopolda Bogdana Mandića, Osijek", "flohmarkt", 6, "", False, "tzosijek.hr", ""),
+    ("HR", "Osijek", "Glavna tržnica Osijek", "Gajev trg, Osijek", "farmers", 5, "", False, "tzosijek.hr", "https://www.tzosijek.hr/"),
+    ("HR", "Zadar", "Gradska tržnica Zadar (Pijaca)", "Ulica Pod bedemom, Zadar", "farmers", 5, "", False, "zadar.travel", "https://zadar.travel/"),
+    ("HR", "Pula", "Gradska tržnica Pula", "Narodni trg, Pula", "farmers", 5, "", False, "pulainfo.hr", "https://www.pulainfo.hr/"),
+    ("HR", "Rovinj", "Tržnica Rovinj", "Trg Valdibora, Rovinj", "farmers", 5, "", False, "rovinj-tourism.com", "https://www.rovinj-tourism.com/"),
+    ("HR", "Poreč", "Gradska tržnica Poreč", "Ulica Nikole Tesle, Poreč", "farmers", 5, "", False, "myporec.com", "https://www.myporec.com/"),
+    ("HR", "Šibenik", "Gradska tržnica Šibenik", "Stube Petra Kačića Miošića, Šibenik", "farmers", 5, "", False, "sibenik-tourism.hr", "https://www.sibenik-tourism.hr/"),
+    ("HR", "Trogir", "Gradska tržnica Trogir", "Ulica bana Josipa Jelačića, Trogir", "farmers", 5, "", False, "visittrogir.hr", "https://www.visittrogir.hr/"),
+    ("HR", "Makarska", "Gradska tržnica Makarska", "Trg fra Andrije Kačića Miošića, Makarska", "farmers", 5, "", False, "makarska-info.hr", "https://www.makarska-info.hr/"),
+    ("HR", "Dubrovnik", "Tržnica Gundulićeva poljana", "Gundulićeva poljana, Dubrovnik", "farmers", 5, "", False, "tzdubrovnik.hr", "https://tzdubrovnik.hr/"),
+    ("HR", "Dubrovnik", "Tržnica Gruž", "Obala Stjepana Radića, Dubrovnik", "farmers", 5, "", False, "tzdubrovnik.hr", "https://tzdubrovnik.hr/"),
+    ("HR", "Varaždin", "Gradska tržnica Varaždin (Plac)", "Augusta Šenoe 12, Varaždin", "farmers", 5, "", False, "tourism-varazdin.hr", "https://www.tourism-varazdin.hr/"),
+    ("HR", "Karlovac", "Gradska tržnica Karlovac", "Trg Josipa Broza, Karlovac", "farmers", 5, "", False, "visitkarlovac.hr", "https://visitkarlovac.hr/"),
+    ("HR", "Samobor", "Samoborski plac", "Ulica svete Ane, Samobor", "farmers", 5, "", False, "samobor.hr", "https://www.samobor.hr/"),
 ]
 
 # Ежемесячные антикварные ярмарки Словении и Хорватии (на 60 дней вперёд)

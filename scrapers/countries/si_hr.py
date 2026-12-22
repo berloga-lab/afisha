@@ -13,6 +13,7 @@ from scrapers.countries.si_hr_data import (
     MANUAL_SI_HR_EVENTS,
     SI_CITY_CANONICAL,
     SI_CITY_COORDS,
+    SI_HR_HOLIDAYS,
     SI_HR_MONTHLY_EVENTS,
     SI_HR_WEEKLY_EVENTS,
     SI_OSM_REGIONS,
@@ -69,6 +70,7 @@ def _nth_weekday_of_month(year: int, month: int, weekday: int, week_rule: int) -
 
 def _collect_country(target_cc: str, today: date, max_date: date, source_stats: dict) -> list[dict]:
     raw_items: list[dict] = []
+    holidays = SI_HR_HOLIDAYS.get(target_cc, set())
 
     # 1. Проверенные сезонные ярмарки (рождественские ярмарки 2026/2027)
     for m_cc, m_city, m_title, m_venue, m_cat, m_indoor, m_time, m_start, m_end, m_src, m_url in MANUAL_SI_HR_EVENTS:
@@ -99,13 +101,13 @@ def _collect_country(target_cc: str, today: date, max_date: date, source_stats: 
             "raw_text": m_title,
         })
 
-    # 2. Регулярные еженедельные барахолки и городские рынки (на 28 дней вперёд)
+    # 2. Регулярные еженедельные барахолки и городские рынки (на 28 дней вперёд, с пропуском госпраздников)
     for w_cc, w_city, w_title, w_venue, w_cat, w_dow, w_time, w_indoor, w_src, w_url in SI_HR_WEEKLY_EVENTS:
         if w_cc != target_cc or not isinstance(w_dow, int) or not (0 <= w_dow <= 6):
             continue
         for offset in range(28):
             d_cand = today + timedelta(days=offset)
-            if d_cand.weekday() == w_dow:
+            if d_cand.weekday() == w_dow and d_cand.isoformat() not in holidays:
                 raw_items.append({
                     "title": w_title,
                     "city": w_city,
@@ -124,7 +126,7 @@ def _collect_country(target_cc: str, today: date, max_date: date, source_stats: 
                     "raw_text": w_title,
                 })
 
-    # 3. Ежемесячные антикварные ярмарки (на 60 дней вперёд)
+    # 3. Ежемесячные антикварные ярмарки (на 60 дней вперёд, с пропуском госпраздников)
     months_to_check = []
     y_cur, m_cur = today.year, today.month
     for _ in range(3):
@@ -140,7 +142,7 @@ def _collect_country(target_cc: str, today: date, max_date: date, source_stats: 
             continue
         for yr, mn in months_to_check:
             ev_d = _nth_weekday_of_month(yr, mn, w_dow, week_rule)
-            if ev_d and today <= ev_d <= limit_monthly:
+            if ev_d and today <= ev_d <= limit_monthly and ev_d.isoformat() not in holidays:
                 raw_items.append({
                     "title": mo_title,
                     "city": mo_city,
