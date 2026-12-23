@@ -8528,6 +8528,229 @@
       syncRadiusUI();
     });
   </script>
+
+  <!-- Подсказка установки MarktFaro на экран «Домой» (только для iPhone/iPad в браузере) -->
+  <style>
+    #mf-ios-tip {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 99999;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      background-color: rgba(11, 14, 23, 0.96);
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      color: #f3f6fb;
+      border: 1px solid rgba(249, 115, 22, 0.55);
+      border-radius: 16px;
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      backdrop-filter: blur(18px) saturate(130%);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.42;
+    }
+    #mf-ios-tip.show { display: block; }
+    #mf-ios-tip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    #mf-ios-tip-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    #mf-ios-tip-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      flex-shrink: 0;
+    }
+    #mf-ios-tip-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #fb923c;
+    }
+    #mf-ios-tip-close {
+      background: rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      width: 28px;
+      height: 28px;
+      font-size: 18px;
+      line-height: 26px;
+      text-align: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    #mf-ios-tip-text {
+      color: #e2e8f0;
+      margin: 0;
+    }
+    #mf-ios-tip-text b {
+      color: #ffffff;
+    }
+    #mf-ios-tip-text svg {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      vertical-align: -3px;
+      margin: 0 2px;
+      stroke: #fb923c;
+    }
+  </style>
+
+  <div id="mf-ios-tip" role="dialog" aria-live="polite">
+    <div id="mf-ios-tip-head">
+      <div id="mf-ios-tip-brand">
+        <img src="./icon-192.png" alt="MarktFaro" />
+        <span id="mf-ios-tip-title"></span>
+      </div>
+      <button id="mf-ios-tip-close" type="button" aria-label="Close">×</button>
+    </div>
+    <p id="mf-ios-tip-text"></p>
+  </div>
+
+  <script>
+    (function () {
+      var KEY = 'mf_ios_install_closed';
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isStandalone = window.navigator.standalone === true ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
+      if (!isIOS || isStandalone) return;
+      try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+
+      var shareSvg = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+
+      var texts = {
+        ru: {
+          t: 'Установить MarktFaro на iPhone',
+          b: 'Нажмите внизу Safari ' + shareSvg + ' <b>«Поделиться»</b>, затем выберите <b>«На экран „Домой“»</b>.'
+        },
+        uk: {
+          t: 'Встановити MarktFaro на iPhone',
+          b: 'Натисніть унизу Safari ' + shareSvg + ' <b>«Поділитися»</b>, а потім виберіть <b>«На Початковий екран»</b>.'
+        },
+        de: {
+          t: 'MarktFaro auf dem iPhone installieren',
+          b: 'Tippen Sie unten in Safari auf ' + shareSvg + ' <b>„Teilen“</b> und dann auf <b>„Zum Home-Bildschirm“</b>.'
+        },
+        nl: {
+          t: 'MarktFaro op iPhone installeren',
+          b: 'Tik onderaan in Safari op ' + shareSvg + ' <b>Deel</b> en kies <b>Zet op beginscherm</b>.'
+        },
+        fr: {
+          t: 'Installer MarktFaro sur iPhone',
+          b: 'Touchez ' + shareSvg + ' <b>Partager</b> en bas de Safari, puis choisissez <b>Sur l’écran d’accueil</b>.'
+        },
+        en: {
+          t: 'Install MarktFaro on iPhone',
+          b: 'Tap ' + shareSvg + ' <b>Share</b> at the bottom of Safari, then choose <b>Add to Home Screen</b>.'
+        },
+        cs: {
+          t: 'Nainstalovat MarktFaro na iPhone',
+          b: 'Klepněte dole v Safari na ' + shareSvg + ' <b>Sdílet</b> a vyberte <b>Přidat na plochu</b>.'
+        },
+        sk: {
+          t: 'Nainštalovať MarktFaro na iPhone',
+          b: 'Klepnite dole v Safari na ' + shareSvg + ' <b>Zdieľať</b> a vyberte <b>Pridať na plochu</b>.'
+        },
+        pl: {
+          t: 'Zainstaluj MarktFaro na iPhonie',
+          b: 'Stuknij ' + shareSvg + ' <b>Udostępnij</b> na dole Safari, a potem wybierz <b>Do ekranu początkowego</b>.'
+        },
+        es: {
+          t: 'Instalar MarktFaro en iPhone',
+          b: 'Pulsa ' + shareSvg + ' <b>Compartir</b> abajo en Safari y elige <b>Añadir a pantalla de inicio</b>.'
+        },
+        pt: {
+          t: 'Instalar MarktFaro no iPhone',
+          b: 'Toque em ' + shareSvg + ' <b>Partilhar</b> no fundo do Safari e escolha <b>Ecrã principal</b>.'
+        },
+        it: {
+          t: 'Installa MarktFaro su iPhone',
+          b: 'Tocca ' + shareSvg + ' <b>Condividi</b> in basso in Safari, poi scegli <b>Aggiungi alla schermata Home</b>.'
+        },
+        sl: {
+          t: 'Namestite MarktFaro na iPhone',
+          b: 'Spodaj v Safariju tapnite ' + shareSvg + ' <b>Deli</b> in izberite <b>Dodaj na začetni zaslon</b>.'
+        },
+        hr: {
+          t: 'Instalirajte MarktFaro na iPhone',
+          b: 'Dodirnite ' + shareSvg + ' <b>Dijeli</b> na dnu Safarija, zatim odaberite <b>Dodaj na početni zaslon</b>.'
+        },
+        hu: {
+          t: 'MarktFaro telepítése iPhone-ra',
+          b: 'Koppintson alul a Safariban a ' + shareSvg + ' <b>Megosztás</b> gombra, majd válassza a <b>Főképernyőhöz adás</b> lehetőséget.'
+        },
+        sr: {
+          t: 'Instalirajte MarktFaro na iPhone',
+          b: 'Dodirnite ' + shareSvg + ' <b>Podeli</b> na dnu Safarija, pa izaberite <b>Dodaj na početni ekran</b>.'
+        },
+        ro: {
+          t: 'Instalează MarktFaro pe iPhone',
+          b: 'Atinge ' + shareSvg + ' <b>Partajează</b> jos în Safari, apoi alege <b>Adaugă la ecranul principal</b>.'
+        },
+        bg: {
+          t: 'Инсталирайте MarktFaro на iPhone',
+          b: 'Докоснете ' + shareSvg + ' <b>Споделяне</b> долу в Safari и изберете <b>Добави на началния екран</b>.'
+        },
+        el: {
+          t: 'Εγκατάσταση MarktFaro στο iPhone',
+          b: 'Πατήστε ' + shareSvg + ' <b>Κοινοποίηση</b> κάτω στο Safari και επιλέξτε <b>Προσθήκη στην οθόνη Αφετηρίας</b>.'
+        },
+        ar: {
+          t: 'تثبيت MarktFaro على iPhone',
+          b: 'اضغط في أسفل Safari على ' + shareSvg + ' <b>مشاركة</b>، ثم اختر <b>إضافة إلى الشاشة الرئيسية</b>.'
+        }
+      };
+
+      var box = document.getElementById('mf-ios-tip');
+      var titleEl = document.getElementById('mf-ios-tip-title');
+      var textEl = document.getElementById('mf-ios-tip-text');
+      var closeBtn = document.getElementById('mf-ios-tip-close');
+      if (!box || !titleEl || !textEl || !closeBtn) return;
+
+      function applyTipLang() {
+        var docLang = (document.documentElement.lang || navigator.language || 'en').toLowerCase().slice(0, 2);
+        if (docLang === 'ua') docLang = 'uk';
+        var msg = texts[docLang] || texts.en;
+        titleEl.textContent = msg.t;
+        textEl.innerHTML = msg.b;
+      }
+
+      applyTipLang();
+
+      if (typeof MutationObserver === 'function') {
+        new MutationObserver(applyTipLang).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['lang']
+        });
+      }
+
+      closeBtn.addEventListener('click', function () {
+        box.classList.remove('show');
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      });
+
+      setTimeout(function () {
+        applyTipLang();
+        box.classList.add('show');
+      }, 2200);
+    })();
+  </script>
 </body>
 </html>
 <!-- 38 countries, 20 languages (incl. ar RTL) -->
