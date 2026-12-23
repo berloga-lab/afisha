@@ -11949,5 +11949,47 @@
   "CZ|10909|den": [
     50.07792,
     14.4184
+  ],
+  "CZ|10598|den": [
+    50.07792,
+    14.4184
+  ],
+  "FR|78550|richebourg": [
+    48.80592,
+    1.6255
+  ],
+  "st|AT|lenzing atterseestraße 63|4860|lenzing atterseestraße": null,
+  "AT|4860|lenzing atterseestraße": null,
+  "NL|aarle-rixtel": [
+    51.50931,
+    5.63755
+  ],
+  "st|DE|bahnhofstraße 39|08491|netzschkau": [
+    50.61126,
+    12.24576
+  ],
+  "st|DE|marktplatz 5|30853|langenhagen": [
+    52.43874,
+    9.73862
+  ],
+  "st|DE|mittelstraße 2|31311|uetze": [
+    52.48356,
+    10.09724
+  ],
+  "DE|53567|asbach": [
+    50.67176,
+    7.42262
+  ],
+  "st|DE|friedhofstraße 21|64380|roßdorf": [
+    49.87046,
+    8.78975
+  ],
+  "DE|74177|bad friedrichshall": [
+    49.24001,
+    9.21792
+  ],
+  "st|DE|laufenerstraße 1|83416|surheim": [
+    47.87466,
+    12.95818
   ]
 }
