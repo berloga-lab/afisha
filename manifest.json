@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "MarktRadar",
-  "short_name": "MarktRadar",
-  "description": "Find markets, flea markets and fairs nearby.",
+  "name": "MarktFaro",
+  "short_name": "MarktFaro",
+  "description": "Find markets, flea markets and fairs across Europe.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

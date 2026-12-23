@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MarktRadar — ярмарки и рынки рядом</title>
-  <meta name="description" content="Это не просто поиск праздничных ярмарок. MarktRadar — универсальный радар рынков, барахолок и мероприятий." />
+  <title>MarktFaro — ярмарки и рынки рядом</title>
+  <meta name="description" content="Это не просто поиск праздничных ярмарок. MarktFaro — универсальный радар рынков, барахолок и мероприятий." />
   <meta name="theme-color" content="#070e1d" />
   <meta name="color-scheme" content="dark" />
 
   <!-- Превью ссылки для WhatsApp, Telegram, Facebook и других сервисов -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="MarktRadar" />
+  <meta property="og:site_name" content="MarktFaro" />
   <meta property="og:locale" content="ru_RU" />
-  <meta property="og:title" content="MarktRadar — ярмарки и рынки рядом" />
-  <meta property="og:description" content="Это не просто поиск праздничных ярмарок. MarktRadar — универсальный радар рынков, барахолок и мероприятий." />
+  <meta property="og:title" content="MarktFaro — ярмарки и рынки рядом" />
+  <meta property="og:description" content="Это не просто поиск праздничных ярмарок. MarktFaro — универсальный радар рынков, барахолок и мероприятий." />
   <meta property="og:url" content="https://berloga-lab.github.io/afisha/" />
-  <meta property="og:image" content="https://berloga-lab.github.io/afisha/og-image.png?v=3" />
-  <meta property="og:image:secure_url" content="https://berloga-lab.github.io/afisha/og-image.png?v=3" />
+  <meta property="og:image" content="https://berloga-lab.github.io/afisha/og-image.png?v=4" />
+  <meta property="og:image:secure_url" content="https://berloga-lab.github.io/afisha/og-image.png?v=4" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="MarktRadar — оранжевая геометка с павильоном рынка на тёмно-синем фоне" />
+  <meta property="og:image:alt" content="MarktFaro — маяк и карта ярмарок и рынков Европы" />
 
   <!-- Карточка ссылки для X / Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="MarktRadar — ярмарки и рынки рядом" />
-  <meta name="twitter:description" content="Это не просто поиск праздничных ярмарок. MarktRadar — универсальный радар рынков, барахолок и мероприятий." />
-  <meta name="twitter:image" content="https://berloga-lab.github.io/afisha/og-image.png?v=3" />
+  <meta name="twitter:title" content="MarktFaro — ярмарки и рынки рядом" />
+  <meta name="twitter:description" content="Это не просто поиск праздничных ярмарок. MarktFaro — универсальный радар рынков, барахолок и мероприятий." />
+  <meta name="twitter:image" content="https://berloga-lab.github.io/afisha/og-image.png?v=4" />
 
   <!-- Очищаем устаревший ?v=... из адреса до запуска аналитики, чтобы статистика не дробилась -->
   <script>
@@ -53,7 +53,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="MarktRadar" />
+  <meta name="apple-mobile-web-app-title" content="MarktFaro" />
 
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -901,10 +901,10 @@
   <header class="mr-glass-header sticky top-0 z-30 bg-slate-950/80 backdrop-blur border-b border-slate-800">
     <div id="headerInner" class="relative max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-        <img src="./icon-192.png" alt="MarktRadar" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover shrink-0 border border-orange-500/40" />
+        <img src="./icon-192.png" alt="MarktFaro" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover shrink-0 border border-orange-500/40" />
         <div class="truncate">
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">
-            MarktRadar
+            MarktFaro
           </h1>
           <p id="subtitleLabel" class="text-[11px] text-slate-400 truncate">
             Барахолки и ярмарки
@@ -1238,6 +1238,30 @@
 
     <!-- СПИСОК СОБЫТИЙ -->
     <section id="listSection" class="space-y-3">
+      <div id="savedBackupBar" class="hidden mr-glass-panel rounded-2xl border border-slate-800 p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span data-i18n="backupTitle" class="text-xs font-extrabold text-slate-200">Перенос на другой телефон</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            id="btnExportBackup"
+            type="button"
+            class="min-h-[42px] px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 text-slate-100 border border-slate-700 hover:border-orange-500/60 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5"
+          >
+            <span>⬇️</span>
+            <span data-i18n="backupExportBtn">Экспорт файла</span>
+          </button>
+          <button
+            id="btnImportBackup"
+            type="button"
+            class="min-h-[42px] px-3 py-2 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 text-orange-200 border border-orange-500/50 hover:border-orange-400 text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5"
+          >
+            <span>⬆️</span>
+            <span data-i18n="backupImportBtn">Импорт файла</span>
+          </button>
+        </div>
+        <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
+      </div>
       <div id="listView" class="space-y-3"></div>
     </section>
 
@@ -1250,8 +1274,10 @@
     </section>
 
     <!-- ПОДВАЛ С ВРЕМЕНЕМ ОБНОВЛЕНИЯ -->
-    <footer class="pt-2 pb-4 text-center text-[11px] text-slate-500">
+    <footer class="pt-2 pb-4 text-center text-[11px] text-slate-500 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
       <span id="updatedAtLabel">Загрузка базы...</span>
+      <span aria-hidden="true">·</span>
+      <a href="./privacy.html" data-i18n="privacyLink" class="underline decoration-slate-600 hover:text-slate-300 transition">Конфиденциальность</a>
     </footer>
 
   </main>
@@ -1274,7 +1300,7 @@
         subtitle: 'Барахолки и ярмарки',
         addBtn: '+ Своё',
         shareBtn: 'Поделиться',
-        shareText: 'Это не просто поиск праздничных ярмарок. MarktRadar — универсальный радар рынков, барахолок и мероприятий:',
+        shareText: 'Это не просто поиск праздничных ярмарок. MarktFaro — универсальный радар рынков, барахолок и мероприятий:',
         toastCopied: 'Ссылка скопирована',
         updatedPrefix: 'Обновлено:',
         loadingDb: 'Загрузка базы...',
@@ -1399,6 +1425,13 @@
         collapseList: 'Свернуть',
         searchCountryPlaceholder: 'Поиск страны...',
         countryNotFound: 'Страна не найдена',
+        backupTitle: 'Перенос на другой телефон',
+        backupExportBtn: 'Экспорт файла',
+        backupImportBtn: 'Импорт файла',
+        toastExported: 'Файл настроек и избранного сохранён',
+        toastImported: 'Данные перенесены (избранных: {n})',
+        toastImportError: 'Не удалось прочитать файл резервной копии',
+        privacyLink: 'Конфиденциальность',
         weekdays: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
       },
       ua: {
@@ -1407,7 +1440,7 @@
         subtitle: 'Барахолки та ярмарки',
         addBtn: '+ Своє',
         shareBtn: 'Поділитися',
-        shareText: 'Це не просто пошук святкових ярмарків. MarktRadar — універсальний радар ринків, барахолок і подій:',
+        shareText: 'Це не просто пошук святкових ярмарків. MarktFaro — універсальний радар ринків, барахолок і подій:',
         toastCopied: 'Посилання скопійовано',
         updatedPrefix: 'Оновлено:',
         loadingDb: 'Завантаження бази...',
@@ -1532,6 +1565,13 @@
         collapseList: 'Згорнути',
         searchCountryPlaceholder: 'Пошук країни...',
         countryNotFound: 'Країну не знайдено',
+        backupTitle: 'Перенесення на інший телефон',
+        backupExportBtn: 'Експорт файлу',
+        backupImportBtn: 'Імпорт файлу',
+        toastExported: 'Файл налаштувань і обраного збережено',
+        toastImported: 'Дані перенесено (обраних: {n})',
+        toastImportError: 'Не вдалося прочитати файл резервної копії',
+        privacyLink: 'Конфіденційність',
         weekdays: ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
       },
       de: {
@@ -1540,7 +1580,7 @@
         subtitle: 'Floh- & Jahrmärkte',
         addBtn: '+ Neu',
         shareBtn: 'Teilen',
-        shareText: 'Mehr als nur Weihnachtsmärkte: MarktRadar ist dein universeller Radar für Flohmärkte, Märkte und Veranstaltungen:',
+        shareText: 'Mehr als nur Weihnachtsmärkte: MarktFaro ist dein universeller Radar für Flohmärkte, Märkte und Veranstaltungen:',
         toastCopied: 'Link kopiert',
         updatedPrefix: 'Aktualisiert:',
         loadingDb: 'Daten werden geladen...',
@@ -1665,6 +1705,13 @@
         collapseList: 'Weniger anzeigen',
         searchCountryPlaceholder: 'Land suchen...',
         countryNotFound: 'Kein Land gefunden',
+        backupTitle: 'Auf anderes Gerät übertragen',
+        backupExportBtn: 'Datei exportieren',
+        backupImportBtn: 'Datei importieren',
+        toastExported: 'Backup-Datei gespeichert',
+        toastImported: 'Daten importiert (Gemerkt: {n})',
+        toastImportError: 'Backup-Datei konnte nicht gelesen werden',
+        privacyLink: 'Datenschutz',
         weekdays: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa']
       },
       nl: {
@@ -1673,7 +1720,7 @@
         subtitle: 'Rommel- & jaarmarkten',
         addBtn: '+ Nieuw',
         shareBtn: 'Delen',
-        shareText: 'Niet alleen feestmarkten: MarktRadar is jouw universele radar voor rommelmarkten, markten en evenementen:',
+        shareText: 'Niet alleen feestmarkten: MarktFaro is jouw universele radar voor rommelmarkten, markten en evenementen:',
         toastCopied: 'Link gekopieerd',
         updatedPrefix: 'Bijgewerkt:',
         loadingDb: 'Gegevens laden...',
@@ -1798,6 +1845,13 @@
         collapseList: 'Minder tonen',
         searchCountryPlaceholder: 'Land zoeken...',
         countryNotFound: 'Geen land gevonden',
+        backupTitle: 'Overzetten naar andere telefoon',
+        backupExportBtn: 'Bestand exporteren',
+        backupImportBtn: 'Bestand importeren',
+        toastExported: 'Back-upbestand opgeslagen',
+        toastImported: 'Gegevens geïmporteerd (bewaard: {n})',
+        toastImportError: 'Kan back-upbestand niet lezen',
+        privacyLink: 'Privacybeleid',
         weekdays: ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za']
       },
       fr: {
@@ -1806,7 +1860,7 @@
         subtitle: 'Brocantes & marchés',
         addBtn: '+ Ajouter',
         shareBtn: 'Partager',
-        shareText: 'Bien plus que des marchés de fête : MarktRadar est votre radar universel des brocantes, marchés et événements :',
+        shareText: 'Bien plus que des marchés de fête : MarktFaro est votre radar universel des brocantes, marchés et événements :',
         toastCopied: 'Lien copié',
         updatedPrefix: 'Mis à jour :',
         loadingDb: 'Chargement des données...',
@@ -1931,6 +1985,13 @@
         collapseList: 'Réduire',
         searchCountryPlaceholder: 'Rechercher un pays...',
         countryNotFound: 'Aucun pays trouvé',
+        backupTitle: 'Transférer vers un autre téléphone',
+        backupExportBtn: 'Exporter le fichier',
+        backupImportBtn: 'Importer le fichier',
+        toastExported: 'Fichier de sauvegarde enregistré',
+        toastImported: 'Données importées (favoris : {n})',
+        toastImportError: 'Impossible de lire le fichier de sauvegarde',
+        privacyLink: 'Confidentialité',
         weekdays: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam']
       },
       en: {
@@ -1939,7 +2000,7 @@
         subtitle: 'Flea & local markets',
         addBtn: '+ Add',
         shareBtn: 'Share',
-        shareText: 'More than just holiday fairs. MarktRadar is a universal radar for markets, flea markets, and local events:',
+        shareText: 'More than just holiday fairs. MarktFaro is a universal radar for markets, flea markets, and local events:',
         toastCopied: 'Link copied',
         updatedPrefix: 'Updated:',
         loadingDb: 'Loading data...',
@@ -2064,6 +2125,13 @@
         collapseList: 'Show less',
         searchCountryPlaceholder: 'Search country...',
         countryNotFound: 'No country found',
+        backupTitle: 'Transfer to another phone',
+        backupExportBtn: 'Export file',
+        backupImportBtn: 'Import file',
+        toastExported: 'Backup file downloaded',
+        toastImported: 'Data restored (saved: {n})',
+        toastImportError: 'Could not read backup file',
+        privacyLink: 'Privacy Policy',
         weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
       },
       cs: {
@@ -2072,7 +2140,7 @@
         subtitle: 'Bleší trhy a jarmarky',
         addBtn: '+ Přidat',
         shareBtn: 'Sdílet',
-        shareText: 'Více než jen vánoční trhy: MarktRadar je univerzální radar trhů, blešáků a akcí:',
+        shareText: 'Více než jen vánoční trhy: MarktFaro je univerzální radar trhů, blešáků a akcí:',
         toastCopied: 'Odkaz zkopírován',
         updatedPrefix: 'Aktualizováno:',
         loadingDb: 'Načítání databáze...',
@@ -2197,6 +2265,13 @@
         collapseList: 'Sbalit',
         searchCountryPlaceholder: 'Hledat zemi...',
         countryNotFound: 'Země nenalezena',
+        backupTitle: 'Přenos na jiný telefon',
+        backupExportBtn: 'Export souboru',
+        backupImportBtn: 'Import souboru',
+        toastExported: 'Záložní soubor byl uložen',
+        toastImported: 'Data obnovena (uloženo: {n})',
+        toastImportError: 'Nepodařilo se přečíst záložní soubor',
+        privacyLink: 'Soukromí',
         weekdays: ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So']
       },
       sk: {
@@ -2205,7 +2280,7 @@
         subtitle: 'Blšie trhy a jarmoky',
         addBtn: '+ Pridať',
         shareBtn: 'Zdieľať',
-        shareText: 'Viac než len vianočné trhy: MarktRadar je univerzálny radar trhov, blšákov a podujatí:',
+        shareText: 'Viac než len vianočné trhy: MarktFaro je univerzálny radar trhov, blšákov a podujatí:',
         toastCopied: 'Odkaz skopírovaný',
         updatedPrefix: 'Aktualizované:',
         loadingDb: 'Načítanie databázy...',
@@ -2330,6 +2405,13 @@
         collapseList: 'Zbaliť',
         searchCountryPlaceholder: 'Hľadať krajinu...',
         countryNotFound: 'Krajina sa nenašla',
+        backupTitle: 'Prenos na iný telefón',
+        backupExportBtn: 'Export súboru',
+        backupImportBtn: 'Import súboru',
+        toastExported: 'Záložný súbor bol uložený',
+        toastImported: 'Údaje obnovené (uložené: {n})',
+        toastImportError: 'Nepodarilo sa prečítať záložný súbor',
+        privacyLink: 'Súkromie',
         weekdays: ['Ne', 'Po', 'Ut', 'St', 'Št', 'Pi', 'So']
       },
       pl: {
@@ -2338,7 +2420,7 @@
         subtitle: 'Pchle targi i jarmarki',
         addBtn: '+ Dodaj',
         shareBtn: 'Udostępnij',
-        shareText: 'To nie tylko jarmarki świąteczne. MarktRadar to uniwersalny radar targów, pchlich targów i wydarzeń:',
+        shareText: 'To nie tylko jarmarki świąteczne. MarktFaro to uniwersalny radar targów, pchlich targów i wydarzeń:',
         toastCopied: 'Link skopiowany',
         updatedPrefix: 'Aktualizacja:',
         loadingDb: 'Ładowanie bazy...',
@@ -2463,6 +2545,13 @@
         collapseList: 'Zwiń',
         searchCountryPlaceholder: 'Szukaj kraju...',
         countryNotFound: 'Nie znaleziono kraju',
+        backupTitle: 'Przeniesienie na inny telefon',
+        backupExportBtn: 'Eksportuj plik',
+        backupImportBtn: 'Importuj plik',
+        toastExported: 'Plik kopii zapasowej zapisany',
+        toastImported: 'Dane zaimportowane (zapisane: {n})',
+        toastImportError: 'Nie udało się odczytać pliku kopii',
+        privacyLink: 'Prywatność',
         weekdays: ['Nd', 'Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb']
       },
       es: {
@@ -2471,7 +2560,7 @@
         subtitle: 'Rastros y mercadillos',
         addBtn: '+ Añadir',
         shareBtn: 'Compartir',
-        shareText: 'No es solo un buscador de mercadillos navideños. MarktRadar es un radar universal de rastros, mercadillos y ferias:',
+        shareText: 'No es solo un buscador de mercadillos navideños. MarktFaro es un radar universal de rastros, mercadillos y ferias:',
         toastCopied: 'Enlace copiado',
         updatedPrefix: 'Actualizado:',
         loadingDb: 'Cargando base...',
@@ -2596,6 +2685,13 @@
         collapseList: 'Ocultar',
         searchCountryPlaceholder: 'Buscar país...',
         countryNotFound: 'País no encontrado',
+        backupTitle: 'Transferir a otro teléfono',
+        backupExportBtn: 'Exportar archivo',
+        backupImportBtn: 'Importar archivo',
+        toastExported: 'Archivo de copia guardado',
+        toastImported: 'Datos importados (guardados: {n})',
+        toastImportError: 'No se pudo leer el archivo de copia',
+        privacyLink: 'Privacidad',
         weekdays: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']
       },
       pt: {
@@ -2604,7 +2700,7 @@
         subtitle: 'Feiras e mercados',
         addBtn: '+ Adicionar',
         shareBtn: 'Partilhar',
-        shareText: 'Não é apenas um guia de mercados de Natal. O MarktRadar é um radar universal de feiras, velharias e mercados:',
+        shareText: 'Não é apenas um guia de mercados de Natal. O MarktFaro é um radar universal de feiras, velharias e mercados:',
         toastCopied: 'Ligação copiada',
         updatedPrefix: 'Atualizado:',
         loadingDb: 'A carregar base...',
@@ -2729,6 +2825,13 @@
         collapseList: 'Recolher',
         searchCountryPlaceholder: 'Procurar país...',
         countryNotFound: 'País não encontrado',
+        backupTitle: 'Transferir para outro telemóvel',
+        backupExportBtn: 'Exportar ficheiro',
+        backupImportBtn: 'Importar ficheiro',
+        toastExported: 'Ficheiro de cópia guardado',
+        toastImported: 'Dados importados (guardados: {n})',
+        toastImportError: 'Não foi possível ler o ficheiro de cópia',
+        privacyLink: 'Privacidade',
         weekdays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
       },
       it: {
@@ -2737,7 +2840,7 @@
         subtitle: 'Mercatini e fiere',
         addBtn: '+ Aggiungi',
         shareBtn: 'Condividi',
-        shareText: 'Non solo mercatini di Natale: MarktRadar è il radar universale per mercatini dell\'usato, fiere ed eventi:',
+        shareText: 'Non solo mercatini di Natale: MarktFaro è il radar universale per mercatini dell\'usato, fiere ed eventi:',
         toastCopied: 'Link copiato',
         updatedPrefix: 'Aggiornato:',
         loadingDb: 'Caricamento dati...',
@@ -2862,6 +2965,13 @@
         collapseList: 'Riduci',
         searchCountryPlaceholder: 'Cerca paese...',
         countryNotFound: 'Paese non trovato',
+        backupTitle: 'Trasferisci su un altro telefono',
+        backupExportBtn: 'Esporta file',
+        backupImportBtn: 'Importa file',
+        toastExported: 'File di backup salvato',
+        toastImported: 'Dati importati (salvati: {n})',
+        toastImportError: 'Impossibile leggere il file di backup',
+        privacyLink: 'Privacy',
         weekdays: ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab']
       },
       sl: {
@@ -2870,7 +2980,7 @@
         subtitle: 'Bolšji sejmi in tržnice',
         addBtn: '+ Dodaj',
         shareBtn: 'Deli',
-        shareText: 'Več kot le praznični sejmi: MarktRadar je univerzalni radar tržnic, bolšjih sejmov in dogodkov:',
+        shareText: 'Več kot le praznični sejmi: MarktFaro je univerzalni radar tržnic, bolšjih sejmov in dogodkov:',
         toastCopied: 'Povezava kopirana',
         updatedPrefix: 'Posodobljeno:',
         loadingDb: 'Nalaganje baze...',
@@ -2995,6 +3105,13 @@
         collapseList: 'Strni',
         searchCountryPlaceholder: 'Išči državo...',
         countryNotFound: 'Država ni najdena',
+        backupTitle: 'Prenos na drug telefon',
+        backupExportBtn: 'Izvozi datoteko',
+        backupImportBtn: 'Uvozi datoteko',
+        toastExported: 'Varnostna kopija je shranjena',
+        toastImported: 'Podatki uvoženi (shranjeno: {n})',
+        toastImportError: 'Varnostne kopije ni bilo mogoče prebrati',
+        privacyLink: 'Zasebnost',
         weekdays: ['Ned', 'Pon', 'Tor', 'Sre', 'Čet', 'Pet', 'Sob']
       },
       hr: {
@@ -3003,7 +3120,7 @@
         subtitle: 'Buvljaci i sajmovi',
         addBtn: '+ Dodaj',
         shareBtn: 'Podijeli',
-        shareText: 'Više od samih blagdanskih sajmova: MarktRadar je univerzalni radar tržnica, buvljaka i sajmova:',
+        shareText: 'Više od samih blagdanskih sajmova: MarktFaro je univerzalni radar tržnica, buvljaka i sajmova:',
         toastCopied: 'Poveznica kopirana',
         updatedPrefix: 'Ažurirano:',
         loadingDb: 'Učitavanje baze...',
@@ -3128,6 +3245,13 @@
         collapseList: 'Sažmi',
         searchCountryPlaceholder: 'Pretraži državu...',
         countryNotFound: 'Država nije pronađena',
+        backupTitle: 'Prijenos na drugi telefon',
+        backupExportBtn: 'Izvezi datoteku',
+        backupImportBtn: 'Uvezi datoteku',
+        toastExported: 'Sigurnosna kopija spremljena',
+        toastImported: 'Podaci uvezeni (spremljeno: {n})',
+        toastImportError: 'Nije moguće pročitati datoteku kopije',
+        privacyLink: 'Privatnost',
         weekdays: ['Ned', 'Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub']
       },
       hu: {
@@ -3136,7 +3260,7 @@
         subtitle: 'Bolhapiacok és vásárok',
         addBtn: '+ Hozzáad',
         shareBtn: 'Megosztás',
-        shareText: 'Nem csak ünnepi vásárok: a MarktRadar univerzális radar bolhapiacokhoz, piacokhoz és vásárokhoz:',
+        shareText: 'Nem csak ünnepi vásárok: a MarktFaro univerzális radar bolhapiacokhoz, piacokhoz és vásárokhoz:',
         toastCopied: 'Hivatkozás másolva',
         updatedPrefix: 'Frissítve:',
         loadingDb: 'Adatbázis betöltése...',
@@ -3261,6 +3385,13 @@
         collapseList: 'Kevesebb',
         searchCountryPlaceholder: 'Ország keresése...',
         countryNotFound: 'Ország nem található',
+        backupTitle: 'Átvitel másik telefonra',
+        backupExportBtn: 'Fájl exportálása',
+        backupImportBtn: 'Fájl importálása',
+        toastExported: 'Biztonsági mentés mentve',
+        toastImported: 'Adatok betöltve (mentett: {n})',
+        toastImportError: 'Nem sikerült beolvasni a fájlt',
+        privacyLink: 'Adatvédelem',
         weekdays: ['Vas', 'Hét', 'Ked', 'Sze', 'Csü', 'Pén', 'Szo']
       },
       sr: {
@@ -3269,7 +3400,7 @@
         subtitle: 'Buvljaci, pijace i vašari',
         addBtn: '+ Dodaj',
         shareBtn: 'Podeli',
-        shareText: 'Više od prazničnih bazara: MarktRadar je univerzalni radar pijaca, buvljaka, vašara i sajmova:',
+        shareText: 'Više od prazničnih bazara: MarktFaro je univerzalni radar pijaca, buvljaka, vašara i sajmova:',
         toastCopied: 'Link kopiran',
         updatedPrefix: 'Ažurirano:',
         loadingDb: 'Učitavanje baze...',
@@ -3394,6 +3525,13 @@
         collapseList: 'Sakrij',
         searchCountryPlaceholder: 'Pretraži državu...',
         countryNotFound: 'Država nije pronađena',
+        backupTitle: 'Prenos na drugi telefon',
+        backupExportBtn: 'Izvezi fajl',
+        backupImportBtn: 'Uvezi fajl',
+        toastExported: 'Rezervna kopija sačuvana',
+        toastImported: 'Podaci uvezeni (sačuvano: {n})',
+        toastImportError: 'Nije moguće pročitati fajl kopije',
+        privacyLink: 'Privatnost',
         weekdays: ['Ned', 'Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub']
       },
       ro: {
@@ -3402,7 +3540,7 @@
         subtitle: 'Târguri, piețe și talciocuri',
         addBtn: '+ Adaugă',
         shareBtn: 'Distribuie',
-        shareText: 'Mai mult decât târguri de sărbători: MarktRadar este radarul universal al piețelor, talciocurilor și târgurilor:',
+        shareText: 'Mai mult decât târguri de sărbători: MarktFaro este radarul universal al piețelor, talciocurilor și târgurilor:',
         toastCopied: 'Link copiat',
         updatedPrefix: 'Actualizat:',
         loadingDb: 'Se încarcă baza de date...',
@@ -3527,6 +3665,13 @@
         collapseList: 'Restrânge',
         searchCountryPlaceholder: 'Caută țara...',
         countryNotFound: 'Țara nu a fost găsită',
+        backupTitle: 'Transfer pe alt telefon',
+        backupExportBtn: 'Exportă fișier',
+        backupImportBtn: 'Importă fișier',
+        toastExported: 'Fișierul de backup a fost salvat',
+        toastImported: 'Date importate (salvate: {n})',
+        toastImportError: 'Nu s-a putut citi fișierul de backup',
+        privacyLink: 'Confidențialitate',
         weekdays: ['Dum', 'Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm']
       },
       bg: {
@@ -3535,7 +3680,7 @@
         subtitle: 'Битаци, пазари и базари',
         addBtn: '+ Добави',
         shareBtn: 'Сподели',
-        shareText: 'Не само празнични базари: MarktRadar е универсален радар за пазари, битаци и събития:',
+        shareText: 'Не само празнични базари: MarktFaro е универсален радар за пазари, битаци и събития:',
         toastCopied: 'Връзката е копирана',
         updatedPrefix: 'Обновено:',
         loadingDb: 'Зареждане на базата...',
@@ -3660,6 +3805,13 @@
         collapseList: 'Свий',
         searchCountryPlaceholder: 'Търси държава...',
         countryNotFound: 'Държавата не е намерена',
+        backupTitle: 'Прехвърляне на друг телефон',
+        backupExportBtn: 'Експорт на файл',
+        backupImportBtn: 'Импорт на файл',
+        toastExported: 'Архивният файл е запазен',
+        toastImported: 'Данните са заредени (запазени: {n})',
+        toastImportError: 'Неуспешно четене на архивния файл',
+        privacyLink: 'Поверителност',
         weekdays: ['Нед', 'Пон', 'Вто', 'Сря', 'Чет', 'Пет', 'Съб']
       },
       el: {
@@ -3668,7 +3820,7 @@
         subtitle: 'Παζάρια και αγορές',
         addBtn: '+ Προσθήκη',
         shareBtn: 'Κοινοποίηση',
-        shareText: 'Όχι μόνο γιορτινές αγορές: το MarktRadar είναι το παγκόσμιο ραντάρ για παζάρια, λαϊκές αγορές και εκδηλώσεις:',
+        shareText: 'Όχι μόνο γιορτινές αγορές: το MarktFaro είναι το παγκόσμιο ραντάρ για παζάρια, λαϊκές αγορές και εκδηλώσεις:',
         toastCopied: 'Ο σύνδεσμος αντιγράφηκε',
         updatedPrefix: 'Ενημέρωση:',
         loadingDb: 'Φόρτωση βάσης...',
@@ -3793,6 +3945,13 @@
         collapseList: 'Σύμπτυξη',
         searchCountryPlaceholder: 'Αναζήτηση χώρας...',
         countryNotFound: 'Η χώρα δεν βρέθηκε',
+        backupTitle: 'Μεταφορά σε άλλο τηλέφωνο',
+        backupExportBtn: 'Εξαγωγή αρχείου',
+        backupImportBtn: 'Εισαγωγή αρχείου',
+        toastExported: 'Το αρχείο αντιγράφου αποθηκεύτηκε',
+        toastImported: 'Τα δεδομένα μεταφέρθηκαν (αποθηκευμένα: {n})',
+        toastImportError: 'Αδυναμία ανάγνωσης του αρχείου',
+        privacyLink: 'Απόρρητο',
         weekdays: ['Κυρ', 'Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ']
       },
       ar: {
@@ -3801,7 +3960,7 @@
         subtitle: 'أسواق السلع المستعملة والمعارض',
         addBtn: '+ إضافة',
         shareBtn: 'مشاركة',
-        shareText: 'أكثر من مجرد أسواق أعياد: MarktRadar هو رادارك الشامل للأسواق وأسواق السلع المستعملة والفعاليات المحلية:',
+        shareText: 'أكثر من مجرد أسواق أعياد: MarktFaro هو رادارك الشامل للأسواق وأسواق السلع المستعملة والفعاليات المحلية:',
         toastCopied: 'تم نسخ الرابط',
         updatedPrefix: 'آخر تحديث:',
         loadingDb: 'جاري تحميل البيانات...',
@@ -3926,6 +4085,13 @@
         collapseList: 'طي القائمة',
         searchCountryPlaceholder: 'ابحث عن دولة...',
         countryNotFound: 'الدولة غير موجودة',
+        backupTitle: 'النقل إلى هاتف آخر',
+        backupExportBtn: 'تصدير ملف',
+        backupImportBtn: 'استيراد ملف',
+        toastExported: 'تم حفظ ملف النسخة الاحتياطية',
+        toastImported: 'تم استيراد البيانات (المحفوظات: {n})',
+        toastImportError: 'تعذر قراءة ملف النسخة الاحتياطية',
+        privacyLink: 'الخصوصية',
         weekdays: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
       }
     };
@@ -6922,6 +7088,10 @@
           : 'cat-tab shrink-0 whitespace-nowrap py-2.5 px-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition bg-slate-900 text-slate-200 border-slate-800 hover:border-slate-600';
         savedBtn.setAttribute('aria-pressed', String(savedActive));
       }
+      const backupBarEl = document.getElementById('savedBackupBar');
+      if (backupBarEl) {
+        backupBarEl.classList.toggle('hidden', state.category !== 'saved');
+      }
       renderCategoryPickerUI();
 
       const activeExtraCount = getActiveExtraFilterCount();
@@ -8169,10 +8339,127 @@
 
     }
 
+    function exportUserBackup() {
+      const payload = {
+        app: 'MarktFaro',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        lang: state.lang,
+        center: state.center,
+        radiusKm: state.radiusKm,
+        countryFilter: state.countryFilter,
+        sortBy: state.sortBy,
+        savedIds: state.savedIds,
+        savedItems: state.savedItems,
+        customEvents: state.customEvents
+      };
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `marktfaro-backup-${toIsoLocal(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast(t('toastExported'));
+    }
+
+    async function importUserBackup(file) {
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+          throw new Error('Invalid backup object');
+        }
+        const hasRecognizedKey = (
+          Array.isArray(data.savedIds) ||
+          (data.savedItems && typeof data.savedItems === 'object') ||
+          Array.isArray(data.customEvents) ||
+          isValidCenterObj(data.center) ||
+          (typeof data.lang === 'string' && I18N[data.lang])
+        );
+        if (!hasRecognizedKey) {
+          throw new Error('Unrecognized backup format');
+        }
+
+        if (typeof data.lang === 'string' && I18N[data.lang]) {
+          state.lang = data.lang;
+          try { localStorage.setItem(STORAGE_KEY_LANG, data.lang); } catch {}
+        }
+
+        if (isValidCenterObj(data.center)) {
+          state.center = {
+            name: String(data.center.name).trim(),
+            plz: String(data.center.plz || '').trim(),
+            lat: Number(data.center.lat),
+            lng: Number(data.center.lng),
+            isGps: Boolean(data.center.isGps)
+          };
+          saveCenterToStorage(state.center);
+          const cityInputEl = document.getElementById('cityInput');
+          if (cityInputEl) cityInputEl.value = getCenterDisplayName(state.center);
+        }
+
+        const rNum = Number(data.radiusKm);
+        if (Number.isFinite(rNum) && ((rNum >= 5 && rNum <= 150) || rNum === 999)) {
+          state.radiusKm = rNum;
+          state.radiusAutoExpanded = false;
+        }
+
+        if (typeof data.countryFilter === 'string' && (data.countryFilter === 'all' || /^[A-Z]{2}$/i.test(data.countryFilter))) {
+          state.countryFilter = data.countryFilter === 'all' ? 'all' : data.countryFilter.toUpperCase();
+        }
+
+        if (data.sortBy === 'date' || data.sortBy === 'distance') {
+          state.sortBy = data.sortBy;
+        }
+
+        if (Array.isArray(data.customEvents)) {
+          const existingCustomIds = new Set(state.customEvents.map((c) => c.id));
+          for (const ce of data.customEvents) {
+            if (ce && ce.id && !existingCustomIds.has(ce.id)) {
+              existingCustomIds.add(ce.id);
+              state.customEvents.push(ce);
+            }
+          }
+          saveCustomEvents();
+        }
+
+        const mergedIds = new Set(state.savedIds);
+        if (Array.isArray(data.savedIds)) {
+          for (const id of data.savedIds) {
+            if (typeof id === 'string' && id.trim()) mergedIds.add(id.trim());
+          }
+        }
+        if (data.savedItems && typeof data.savedItems === 'object' && !Array.isArray(data.savedItems)) {
+          for (const [id, snap] of Object.entries(data.savedItems)) {
+            if (snap && typeof snap === 'object' && snap.id) {
+              mergedIds.add(id);
+              state.savedItems[id] = serializeEventSnapshot(snap);
+            }
+          }
+        }
+        state.savedIds = Array.from(mergedIds);
+        saveSavedIds();
+
+        await ensureRequiredCountriesLoaded(false);
+        reconcileSavedAndCustom();
+        renderAll();
+        const savedCount = getSavedEventsList().length;
+        showToast(t('toastImported').replace('{n}', String(savedCount)));
+      } catch (err) {
+        console.error('Backup import error:', err);
+        showToast(t('toastImportError'));
+      }
+    }
+
     async function shareApp() {
       const shareUrl = window.location.origin + window.location.pathname;
       const sharePayload = {
-        title: 'MarktRadar',
+        title: 'MarktFaro',
         text: t('shareText'),
         url: shareUrl
       };
@@ -8211,6 +8498,25 @@
       const shareBtn = document.getElementById('btnShareApp');
       if (shareBtn) {
         shareBtn.addEventListener('click', shareApp);
+      }
+      const exportBtn = document.getElementById('btnExportBackup');
+      const importBtn = document.getElementById('btnImportBackup');
+      const importInput = document.getElementById('importBackupInput');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', exportUserBackup);
+      }
+      if (importBtn && importInput) {
+        importBtn.addEventListener('click', () => importInput.click());
+        importInput.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) await importUserBackup(file);
+          e.target.value = '';
+        });
+      }
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
       }
       bindEvents();
       syncRadiusUI();

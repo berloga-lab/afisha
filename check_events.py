@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Автоматическая приёмка базы MarktRadar (папка шардов data/ или events.json)
+"""Автоматическая приёмка базы MarktFaro (папка шардов data/ или events.json)
 с точечным откатом битых стран, ведением истории stats_history.json
 и отправкой сводок в Telegram (текущая, еженедельная, ежемесячная).
 
@@ -849,7 +849,7 @@ def build_weekly_report(
     base_date_str = baseline.get("date", "") if baseline else ""
 
     lines = [
-        f"📊 <b>MarktRadar: итоги недели ({start_d.strftime('%d.%m')} — {today_d.strftime('%d.%m.%Y')})</b>",
+        f"📊 <b>MarktFaro: итоги недели ({start_d.strftime('%d.%m')} — {today_d.strftime('%d.%m.%Y')})</b>",
     ]
     if base_total is not None and base_date_str and base_date_str != latest.get("date"):
         lines.append(
@@ -947,7 +947,7 @@ def build_monthly_report(
     min_t, max_t = min(totals), max(totals)
 
     lines = [
-        f"🗓 <b>MarktRadar: итоги месяца — {html.escape(month_title)}</b>",
+        f"🗓 <b>MarktFaro: итоги месяца — {html.escape(month_title)}</b>",
     ]
     if len(month_entries) >= 2:
         lines.append(
@@ -1008,13 +1008,13 @@ def build_telegram_report(
 ) -> str:
     """Формирует компактное HTML-сообщение для Telegram."""
     if status == "error":
-        header = "🔴 <b>MarktRadar: СБОЙ — публикация остановлена</b>"
+        header = "🔴 <b>MarktFaro: СБОЙ — публикация остановлена</b>"
     elif status == "rollback":
-        header = "🟡 <b>MarktRadar: частичный откат шардов (не критично, глянь лог)</b>"
+        header = "🟡 <b>MarktFaro: частичный откат шардов (не критично, глянь лог)</b>"
     elif status == "warn":
-        header = "🟡 <b>MarktRadar: обновлено с предупреждениями (не критично)</b>"
+        header = "🟡 <b>MarktFaro: обновлено с предупреждениями (не критично)</b>"
     else:
-        header = "🟢 <b>MarktRadar: всё ок</b>"
+        header = "🟢 <b>MarktFaro: всё ок</b>"
 
     dur_str = format_duration(duration_sec)
     dur_part = f" · ⏱ {html.escape(dur_str)}" if dur_str else ""
@@ -1077,7 +1077,7 @@ def handle_scraper_failed(log_path: str, notify: bool, duration_sec: int | None 
     if dur_str:
         status_line += f" (⏱ {html.escape(dur_str)})"
     msg_lines = [
-        "🔴 <b>MarktRadar: scraper.py аварийно завершился</b>",
+        "🔴 <b>MarktFaro: scraper.py аварийно завершился</b>",
         status_line,
     ]
     if tail:
@@ -1095,7 +1095,7 @@ def handle_scraper_failed(log_path: str, notify: bool, duration_sec: int | None 
 def handle_push_failed(log_path: str, notify: bool) -> int:
     tail = _read_log_tail(log_path)
     msg_lines = [
-        "🔴 <b>MarktRadar: ошибка отправки в GitHub (git push)</b>",
+        "🔴 <b>MarktFaro: ошибка отправки в GitHub (git push)</b>",
         "Скрапер и проверка прошли, но сохранить обновления в репозиторий не удалось — на сайте осталась прошлая версия.",
     ]
     if tail:
@@ -1341,7 +1341,7 @@ def build_discovered_report(
 
     lines: list[str] = []
     if new_sorted and has_extra_backlog:
-        lines.append("🔎 <b>MarktRadar: сайты-кандидаты (нет в базе)</b>")
+        lines.append("🔎 <b>MarktFaro: сайты-кандидаты (нет в базе)</b>")
         lines.append("")
         lines.append(f"<b>Новые за этот прогон (+{len(new_sorted)}):</b>")
         for c in new_sorted[:15]:
@@ -1355,7 +1355,7 @@ def build_discovered_report(
         for idx, c in enumerate(shown_top, 1):
             lines.append(format_candidate_line(c, f"{idx}."))
     elif new_sorted:
-        lines.append(f"🔎 <b>MarktRadar: найдены новые сайты (+{len(new_sorted)})</b>")
+        lines.append(f"🔎 <b>MarktFaro: найдены новые сайты (+{len(new_sorted)})</b>")
         lines.append("<i>Этих доменов ещё нет в базе:</i>")
         lines.append("")
         for c in new_sorted[:20]:
@@ -1364,7 +1364,7 @@ def build_discovered_report(
             lines.append(f"• …и ещё {len(new_sorted) - 20}")
     else:
         shown_top = top_sorted[:top_n]
-        lines.append("⭐ <b>MarktRadar: лучшие недобавленные сайты (субботний топ)</b>")
+        lines.append("⭐ <b>MarktFaro: лучшие недобавленные сайты (субботний топ)</b>")
         lines.append(f"<i>Этих доменов ещё нет в базе (показано {len(shown_top)} из {len(top_sorted)}):</i>")
         lines.append("")
         for idx, c in enumerate(shown_top, 1):
@@ -1376,7 +1376,7 @@ def build_discovered_report(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Проверка и защита базы MarktRadar")
+    parser = argparse.ArgumentParser(description="Проверка и защита базы MarktFaro")
     parser.add_argument(
         "target",
         nargs="?",
