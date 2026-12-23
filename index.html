@@ -171,6 +171,7 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
+      transform: translateZ(0);
       background: linear-gradient(180deg, #16181f 0%, #13151b 48%, #0f1117 100%);
       transition: background 450ms ease;
     }
@@ -643,10 +644,8 @@
 
     /* Матовое стекло: фон страны мягко просвечивает сквозь шапку, панель и карточки */
     .mr-glass-header {
-      background: rgba(10, 12, 18, 0.52) !important;
+      background: rgba(10, 12, 18, 0.90) !important;
       border-bottom-color: rgba(255, 255, 255, 0.09) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(130%);
-      backdrop-filter: blur(18px) saturate(130%);
     }
     .mr-glass-header .mr-header-btn {
       background-color: rgba(255, 255, 255, 0.09);
@@ -663,12 +662,10 @@
     .mr-cat-select {
       appearance: none;
       -webkit-appearance: none;
-      background-color: rgba(12, 14, 20, 0.44);
+      background-color: rgba(12, 14, 20, 0.48);
       background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
       border-color: rgba(255, 255, 255, 0.15);
-      -webkit-backdrop-filter: blur(14px) saturate(125%);
-      backdrop-filter: blur(14px) saturate(125%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.2);
     }
     .mr-cat-select.mr-cat-select-active {
       background-color: rgba(249, 115, 22, 0.18);
@@ -817,12 +814,10 @@
       color: #94a3b8;
     }
     .mr-view-switcher {
-      background-color: rgba(12, 14, 20, 0.46);
+      background-color: rgba(12, 14, 20, 0.50);
       background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
       border-color: rgba(255, 255, 255, 0.14);
-      -webkit-backdrop-filter: blur(16px) saturate(125%);
-      backdrop-filter: blur(16px) saturate(125%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 24px rgba(0, 0, 0, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 12px rgba(0, 0, 0, 0.2);
     }
     .mr-view-tab-active {
       background-color: rgba(249, 115, 22, 0.26);
@@ -841,12 +836,10 @@
       background-color: rgba(255, 255, 255, 0.05);
     }
     .mr-glass-panel {
-      background-color: rgba(12, 14, 20, 0.44) !important;
+      background-color: rgba(12, 14, 20, 0.48) !important;
       background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.03)) !important;
       border-color: rgba(255, 255, 255, 0.14) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(130%);
-      backdrop-filter: blur(18px) saturate(130%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px rgba(0, 0, 0, 0.24);
     }
     .mr-glass-panel #cityInput,
     .mr-glass-panel #radiusSliderBox,
@@ -862,11 +855,10 @@
       border-color: rgba(255, 255, 255, 0.10) !important;
     }
     .mr-glass-card {
-      background-color: rgba(12, 14, 20, 0.30) !important;
+      background-color: rgba(12, 14, 20, 0.34) !important;
       background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.04)) !important;
-      -webkit-backdrop-filter: blur(16px) saturate(125%);
-      backdrop-filter: blur(16px) saturate(125%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 10px 28px rgba(0, 0, 0, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 4px 12px rgba(0, 0, 0, 0.22);
+      contain: layout style;
     }
     .mr-glass-card.border-slate-800 {
       border-color: rgba(255, 255, 255, 0.16) !important;
@@ -885,10 +877,8 @@
     }
     .cat-tab.bg-slate-900,
     #btnShowMoreEvents {
-      background-color: rgba(12, 14, 20, 0.42) !important;
+      background-color: rgba(12, 14, 20, 0.46) !important;
       border-color: rgba(255, 255, 255, 0.13) !important;
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
     }
     @media (prefers-reduced-motion: reduce) {
       body::before { transition: none; }
@@ -898,7 +888,7 @@
 <body data-country="all" class="bg-transparent text-slate-100 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- ШАПКА -->
-  <header class="mr-glass-header sticky top-0 z-30 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+  <header class="mr-glass-header sticky top-0 z-30 bg-slate-950/90 border-b border-slate-800">
     <div id="headerInner" class="relative max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
         <img src="./icon-192.png" alt="MarktFaro" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover shrink-0 border border-orange-500/40" />
