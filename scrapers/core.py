@@ -4305,7 +4305,9 @@ def _format_it_osm_city_name(name: str) -> str:
 def _nearest_city_for_coords(lat: float, lng: float, country: str) -> str:
     coord_dict = COUNTRY_CONFIG.get(country, COUNTRY_CONFIG["DE"])["city_coords"]
     best_name = ""
-    best_dist = 50.0 if country in ("RO", "BG", "MD", "GR", "AL", "MK", "MT", "CY", "IE", "SE", "NO", "FI", "IS", "LT", "LV", "EE", "UA") else (32.0 if country in ("HU", "SI", "HR", "RS", "BA", "ME", "IT", "ES", "PT", "PL", "CZ", "SK", "GB", "DK") else 18.0)
+    # Страна уже проверена по полигону/границам (_detect_osm_country + cc_bounds),
+    # поэтому не отбрасываем безымянные OSM-рынки в сельской местности или на севере из-за жёсткого лимита км.
+    best_dist = float("inf")
     for cname, (clat, clng) in coord_dict.items():
         d = haversine_km(lat, lng, clat, clng)
         if d < best_dist:
@@ -4591,7 +4593,7 @@ def fetch_overpass_weekly_markets(
             ):
                 continue
 
-            raw_city = str(tags.get("addr:city") or tags.get("addr:town") or tags.get("addr:village") or tags.get("addr:municipality") or tags.get("addr:place") or "").strip()
+            raw_city = str(tags.get("addr:city") or tags.get("addr:town") or tags.get("addr:village") or tags.get("addr:municipality") or tags.get("addr:place") or tags.get("addr:hamlet") or tags.get("addr:suburb") or tags.get("is_in:city") or tags.get("is_in:town") or "").strip()
             if cc == "DE":
                 city = clean_city_name(raw_city) if raw_city else _nearest_city_for_coords(lat, lng, cc)
             elif cc == "NL":
@@ -4827,4 +4829,4 @@ def split_existing_events_json(events_path: str = OUTPUT_FILE, data_dir: str = D
         data_dir=data_dir,
         write_legacy_events_json=False,
     )
-
+# core.py ready
