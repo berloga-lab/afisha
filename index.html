@@ -7454,7 +7454,11 @@
     };
 
     function transliterateCyrillicToLatin(str) {
+      // Нормализуем русское «-овцы» в украинское «-івці» (например, «Демьяновцы» -> «Дем'янівці»),
+      // чтобы поиск по маленьким сёлам Украины находил украинские названия в OSM.
       const s = String(str || '').toLowerCase()
+        .replace(/овцы(?=$|[\s-])/g, "івці")
+        .replace(/евцы(?=$|[\s-])/g, "івці")
         .replace(/(?:ия|ія)(?=$|[\s-])/g, 'ia')
         .replace(/цц/g, 'zz');
       let out = '';
@@ -7523,7 +7527,9 @@
         city_district: 55,
         suburb: 50,
         quarter: 45,
-        hamlet: 35
+        hamlet: 35,
+        locality: 30,
+        isolated_dwelling: 25
       };
       const settlementClasses = new Set(['place', 'boundary']);
       const isSettlement = (d) =>
