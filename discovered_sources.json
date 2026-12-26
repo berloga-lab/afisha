@@ -1,5 +1,20 @@
 {
-  "updated_at": "2026-12-23 17:28 CET",
+  "updated_at": "2026-12-26 07:49 CET",
   "note": "Новые сайты с ярмарками и барахолками (Европа), найденные автоматически",
-  "candidates": []
+  "candidates": [
+    {
+      "domain": "prosacile.it",
+      "country": "IT",
+      "url": "https://www.prosacile.it/antiquariato",
+      "page_title": "MERCATINO DELL'ANTIQUARIATO | Pro Sacile",
+      "future_dates_found": 9,
+      "recurring_hints_found": 0,
+      "season_hints_found": 0,
+      "plz_addresses_found": 2,
+      "query": "seed:www.mercatiniantiquariato.it",
+      "last_checked": "2026-12-26",
+      "status": "ready_to_add",
+      "first_seen": "2026-12-26"
+    }
+  ]
 }

@@ -11806,7 +11806,27 @@
     "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/457": "2026-12-22",
     "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/02": "2026-12-23",
     "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/08": "2026-12-23",
-    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/71": "2026-12-23"
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/71": "2026-12-23",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/03": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/28": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/36": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/45": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/52": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/54": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/64": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/65": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/69": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/68": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/70": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/74": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/75": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/77": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/81": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/84": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/93": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/95": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/98": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/481": "2026-12-26"
   },
   "CZ|11078|den": [
     50.07792,
@@ -11991,5 +12011,338 @@
   "st|DE|laufenerstraße 1|83416|surheim": [
     47.87466,
     12.95818
+  ],
+  "NL|marknesse": [
+    52.70861,
+    5.86267
+  ],
+  "st|CH|rössliweg 48|4852|rothrist": [
+    47.31001,
+    7.89808
+  ],
+  "st|AT|maurer langegasse 72|1230|wien": null,
+  "st|AT|wien margaretenstraße 85|1050|wien": [
+    48.19058,
+    16.35752
+  ],
+  "st|AT|obere hauptstraße 7|2451|au am leithaberge obere hauptstraße": null,
+  "AT|2451|au am leithaberge obere hauptstraße": null,
+  "st|AT|neugasse 110|8200|gleisdorf": [
+    47.09734,
+    15.71721
+  ],
+  "FR|68360|soultz-haut-rhin": [
+    47.88269,
+    7.17911
+  ],
+  "FR|68840|pulversheim": [
+    47.84177,
+    7.29908
+  ],
+  "FR|68770|ammerschwihr": null,
+  "FR|68210|dannemarie": [
+    47.62962,
+    7.11916
+  ],
+  "FR|59870|marchiennes": [
+    50.41128,
+    3.274
+  ],
+  "FR|59283|raimbeaucourt": [
+    50.44282,
+    3.09792
+  ],
+  "FR|59860|bruay-sur-l'escaut": [
+    50.39703,
+    3.53827
+  ],
+  "FR|59232|vieux-berquin": [
+    50.69357,
+    2.61968
+  ],
+  "FR|59169|cantin": [
+    50.31889,
+    3.12305
+  ],
+  "FR|59553|cuincy": [
+    50.37814,
+    3.05432
+  ],
+  "FR|59148|flines-lez-raches": [
+    50.41703,
+    3.182
+  ],
+  "FR|59760|grande-synthe": [
+    51.01679,
+    2.29064
+  ],
+  "FR|59230|saint-amand-les-eaux": [
+    50.44908,
+    3.43096
+  ],
+  "FR|59172|rœulx": null,
+  "FR|62280|saint-martin-boulogne": [
+    50.7236,
+    1.64735
+  ],
+  "FR|62650|aix-en-ergny": [
+    50.58175,
+    1.99634
+  ],
+  "FR|62172|bouvigny-boyeffles": [
+    50.42317,
+    2.67318
+  ],
+  "FR|62160|bully-les-mines": [
+    50.43432,
+    2.71989
+  ],
+  "FR|62750|loos-en-gohelle": [
+    50.45675,
+    2.78565
+  ],
+  "FR|69770|montrottier": null,
+  "FR|69610|saint-genis-l'argentière": null,
+  "FR|74200|allinges": [
+    46.3432,
+    6.45976
+  ],
+  "FR|74930|pers-jussy": [
+    46.11446,
+    6.25662
+  ],
+  "FR|38950|saint-martin-le-vinoux": [
+    45.21102,
+    5.70083
+  ],
+  "FR|33600|pessac": [
+    44.79163,
+    -0.67648
+  ],
+  "FR|31120|roques": [
+    43.50933,
+    1.3759
+  ],
+  "FR|31620|fronton": [
+    43.84029,
+    1.39028
+  ],
+  "FR|13690|graveson": [
+    43.85406,
+    4.76724
+  ],
+  "FR|44140|montbert": [
+    47.06062,
+    -1.45594
+  ],
+  "FR|35520|melesse": [
+    48.21555,
+    -1.71563
+  ],
+  "FR|35170|bruz": [
+    48.02593,
+    -1.74852
+  ],
+  "FR|35120|cherrueix": [
+    48.60609,
+    -1.71102
+  ],
+  "FR|35131|pont-péan": [
+    48.01311,
+    -1.70231
+  ],
+  "FR|21700|quincey": [
+    47.11158,
+    4.98015
+  ],
+  "DE|02796|jonsdorf": [
+    50.85347,
+    14.68955
+  ],
+  "st|DE|vorparkstrasse 3|03042|cottbus": [
+    51.75021,
+    14.3484
+  ],
+  "st|DE|wettinplatz 1|01896|pulsnitz": [
+    51.18483,
+    14.01655
+  ],
+  "st|DE|augustusstraße 1|01099|dresden": [
+    51.0521,
+    13.73943
+  ],
+  "st|DE|güterbahnhof 1|08112|wilkau-haßlau": [
+    50.67562,
+    12.50994
+  ],
+  "st|DE|bebel-straße 4|07407|rudolstadt": [
+    50.72036,
+    11.33327
+  ],
+  "st|DE|messestraße 10|06116|halle": [
+    51.45262,
+    12.02528
+  ],
+  "st|DE|an der hochstraße 4|17033|neubrandenburg": [
+    53.55839,
+    13.29068
+  ],
+  "DE|17207|röbel": [
+    53.37416,
+    12.62334
+  ],
+  "DE|19230|pritzier": null,
+  "st|DE|dänischburger landstraße 79|23569|lübeck": [
+    53.91225,
+    10.73576
+  ],
+  "st|DE|gutshof 3|24802|emkendorf": [
+    54.26149,
+    9.85702
+  ],
+  "DE|34454|bad arolsen": [
+    51.3703,
+    9.02574
+  ],
+  "st|DE|schloßpark wilhelmsstraße 9|34131|kassel": null,
+  "DE|34384|bad karlshafen": [
+    51.64392,
+    9.44822
+  ],
+  "st|DE|bindgarten 5|34434|borgentreich": [
+    51.57502,
+    9.3011
+  ],
+  "DE|36151|burghaun-langenschwarz": null,
+  "st|DE|sollingstraße 101|37603|holzminden": [
+    51.82757,
+    9.46179
+  ],
+  "DE|39343|haldensleben": null,
+  "DE|39218|schönebeck": [
+    52.01713,
+    11.73701
+  ],
+  "st|DE|arnold-straße 3|41460|neuss": [
+    51.20825,
+    6.68498
+  ],
+  "DE|41849|wassenberg": [
+    51.1132,
+    6.14509
+  ],
+  "st|DE|gründgens-platz 1|40211|düsseldorf": [
+    51.22819,
+    6.78349
+  ],
+  "st|DE|heuss-platz 1|45479|mülheim an der ruhr": [
+    51.42738,
+    6.8746
+  ],
+  "DE|49205|hasbergen": [
+    52.23841,
+    7.95996
+  ],
+  "DE|49762|lathen": [
+    52.87956,
+    7.30807
+  ],
+  "DE|49610|quakenbrück": [
+    52.67725,
+    7.96716
+  ],
+  "st|DE|portastraße 1|51147|köln": [
+    50.84801,
+    7.09394
+  ],
+  "st|DE|nöther-straße 12|50858|köln": null,
+  "st|DE|planck-straße 5|50858|köln": [
+    50.88627,
+    7.06818
+  ],
+  "st|DE|industriestraße 7|52382|düren": [
+    50.84617,
+    6.45261
+  ],
+  "st|DE|bahnhofstraße 22|58553|halver": [
+    51.18549,
+    7.50384
+  ],
+  "st|DE|herscheider landstraße 199|58515|lüdenscheid": [
+    51.19588,
+    7.67056
+  ],
+  "st|DE|hubertusstraße 9|59759|arnsberg": [
+    51.4032,
+    8.0001
+  ],
+  "DE|63654|büdingen": [
+    50.2917,
+    9.10889
+  ],
+  "st|DE|stummstraße 2|66538|neunkirchen": [
+    49.34779,
+    7.17418
+  ],
+  "DE|66625|nohfelden": [
+    49.57419,
+    7.08538
+  ],
+  "st|DE|heilbergstraße 3|71131|jettingen": [
+    48.57331,
+    8.76378
+  ],
+  "st|DE|hauptstrasse 110|72525|münsingen": [
+    48.40978,
+    9.50811
+  ],
+  "DE|73479|ellwangen-schrezheim": null,
+  "DE|75031|eppingen": [
+    49.1375,
+    8.90715
+  ],
+  "DE|84453|mühldorf": [
+    48.24938,
+    12.51837
+  ],
+  "DE|85072|eichstätt": [
+    48.88932,
+    11.19475
+  ],
+  "DE|85110|kipfenberg": [
+    48.93892,
+    11.38266
+  ],
+  "DE|85748|garching": [
+    48.24808,
+    11.63952
+  ],
+  "DE|89547|gerstetten": [
+    48.61904,
+    10.04514
+  ],
+  "DE|92436|bruck": [
+    49.24741,
+    12.30657
+  ],
+  "DE|91541|rothenburg": [
+    49.36964,
+    10.15827
+  ],
+  "DE|91315|höchstadt": [
+    49.71485,
+    10.83365
+  ],
+  "DE|91710|gunzenhausen": [
+    49.11091,
+    10.72839
+  ],
+  "DE|91413|neustadt an der aisch": [
+    49.57331,
+    10.57531
+  ],
+  "DE|97708|bad bocklet": [
+    50.27337,
+    10.06928
   ]
 }
