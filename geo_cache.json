@@ -11826,7 +11826,11 @@
     "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/93": "2026-12-26",
     "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/95": "2026-12-26",
     "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/98": "2026-12-26",
-    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/481": "2026-12-26"
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/481": "2026-12-26",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/07": "2026-12-28",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/14": "2026-12-28",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/29": "2026-12-28",
+    "https://meine-flohmarkt-termine.de/veranstaltungsarten/weihnachtsmarkt/plz-gebiet/97": "2026-12-28"
   },
   "CZ|11078|den": [
     50.07792,
@@ -12344,5 +12348,318 @@
   "DE|97708|bad bocklet": [
     50.27337,
     10.06928
-  ]
+  ],
+  "CZ|úžice": [
+    49.88727,
+    14.95516
+  ],
+  "st|AT|wien meiselstraße 1|1150|wien": null,
+  "st|AT|wien böcklinstraße 90|1020|wien": null,
+  "st|AT|wien guglgasse 8|1110|wien": null,
+  "st|AT|salzburg morzgerstraße 27|5020|salzburg": null,
+  "st|AT|villach badstubenweg 75|9500|villach": null,
+  "st|AT|hafner-straße 2|4470|enns": [
+    48.2173,
+    14.47782
+  ],
+  "st|AT|goethestraße 7|4614|marchtrenk": [
+    48.1948,
+    14.11116
+  ],
+  "NL|reuver": [
+    51.28393,
+    6.07797
+  ],
+  "NL|1911TR|uitgeest": [
+    52.52461,
+    4.7017
+  ],
+  "FR|68680|kembs": [
+    47.69185,
+    7.49971
+  ],
+  "FR|68128|rosenau": [
+    47.63752,
+    7.53715
+  ],
+  "FR|68550|saint-amarin": [
+    47.88306,
+    7.03848
+  ],
+  "FR|57445|réding": [
+    48.74943,
+    7.10414
+  ],
+  "FR|51300|vitry-le-françois": [
+    48.7345,
+    4.60603
+  ],
+  "FR|59470|wormhout": [
+    50.88276,
+    2.46873
+  ],
+  "FR|59269|artres": [
+    50.28625,
+    3.53834
+  ],
+  "FR|59590|raismes": [
+    50.41078,
+    3.48954
+  ],
+  "FR|59250|halluin": [
+    50.77477,
+    3.12649
+  ],
+  "FR|62710|courrières": [
+    50.45349,
+    2.94616
+  ],
+  "FR|62153|souchez": [
+    50.39097,
+    2.74078
+  ],
+  "FR|62570|wizernes": [
+    50.70686,
+    2.22756
+  ],
+  "FR|62340|andres": [
+    50.86397,
+    1.91415
+  ],
+  "FR|62210|avion": [
+    50.40405,
+    2.82711
+  ],
+  "FR|69540|irigny": [
+    45.6751,
+    4.81779
+  ],
+  "FR|38210|vourey": [
+    45.31883,
+    5.52045
+  ],
+  "FR|38140|charnècles": [
+    45.3435,
+    5.52756
+  ],
+  "FR|33980|audenge": [
+    44.71431,
+    -0.94406
+  ],
+  "FR|33114|le barp": [
+    44.62671,
+    -0.74677
+  ],
+  "FR|33320|le taillan-médoc": [
+    44.89725,
+    -0.66671
+  ],
+  "FR|31240|saint-jean": [
+    43.66611,
+    1.50226
+  ],
+  "FR|31330|grenade": [
+    43.77234,
+    1.29319
+  ],
+  "FR|13650|meyrargues": [
+    43.62416,
+    5.52317
+  ],
+  "FR|34130|saint-aunès": [
+    43.63942,
+    3.96371
+  ],
+  "FR|44680|saint-mars-de-coutais": [
+    47.11316,
+    -1.73342
+  ],
+  "FR|44400|rezé": [
+    47.17669,
+    -1.55005
+  ],
+  "FR|44980|sainte-luce-sur-loire": [
+    47.25349,
+    -1.47275
+  ],
+  "FR|35470|bain-de": [
+    47.83671,
+    -1.70587
+  ],
+  "FR|35310|chavagne": [
+    48.05391,
+    -1.78817
+  ],
+  "FR|35240|retiers": [
+    47.92164,
+    -1.36813
+  ],
+  "FR|21220|brochon": [
+    47.23846,
+    4.97165
+  ],
+  "FR|76450|cany-barville": [
+    49.77513,
+    0.64091
+  ],
+  "HU|lajosmizse lajosmizse": [
+    47.02839,
+    19.54237
+  ],
+  "HU|lajosmizse": [
+    47.02647,
+    19.55826
+  ],
+  "HU|kiskunhalas": [
+    46.43045,
+    19.48126
+  ],
+  "st|DE|alter kirchenweg 34a|22844|norderstedt": [
+    53.7043,
+    10.00531
+  ],
+  "st|DE|oetjendorfer landstraße 21|22955|hoisdorf": [
+    53.66301,
+    10.3176
+  ],
+  "st|DE|lawaetzstraße 7|22844|norderstedt": [
+    53.72815,
+    9.98477
+  ],
+  "DE|24997|wanderup": [
+    54.68366,
+    9.3195
+  ],
+  "st|DE|sportheimweg 7|25860|arlewatt": [
+    54.53981,
+    9.08785
+  ],
+  "st|DE|brabeckstraße 128|30539|hannover": [
+    52.34722,
+    9.82604
+  ],
+  "DE|35260|stadtallendorf": [
+    50.83203,
+    9.01863
+  ],
+  "st|DE|schlossstraße 8|38448|wolfsburg": [
+    52.43916,
+    10.79968
+  ],
+  "DE|37176|nörten": [
+    51.63358,
+    9.95491
+  ],
+  "st|DE|humboldtstraße 8|40789|monheim am rhein": [
+    51.11714,
+    6.89056
+  ],
+  "st|DE|humboldtstraße 8|40789|monheim": [
+    51.11714,
+    6.89056
+  ],
+  "st|DE|hauptstraße 37|42349|wuppertal": [
+    51.20658,
+    7.13201
+  ],
+  "st|DE|scholl-platz 4|42275|wuppertal": [
+    51.27165,
+    7.20294
+  ],
+  "st|DE|europaallee 1|50226|frechen": [
+    50.91792,
+    6.83545
+  ],
+  "st|DE|schützenstraße 99|59519|möhnesee": [
+    51.50457,
+    8.12209
+  ],
+  "st|DE|stadionstraße 11|59939|olsberg": [
+    51.35942,
+    8.47467
+  ],
+  "st|DE|martinseestraße 2|63150|heusenstamm": [
+    50.0525,
+    8.82346
+  ],
+  "st|DE|waimerstraße 34|63486|bruchköbel": [
+    50.19401,
+    8.95217
+  ],
+  "DE|65835|liederbach": [
+    50.12033,
+    8.49218
+  ],
+  "st|DE|meisenweg 25|71120|grafenau": [
+    48.71708,
+    8.9088
+  ],
+  "st|DE|marktplatz 5|71691|freiberg": [
+    48.93558,
+    9.19085
+  ],
+  "st|DE|nelkenstraße 16|71711|steinheim": [
+    48.96744,
+    9.27808
+  ],
+  "st|DE|haupstrasse 102|72525|münsingen": null,
+  "st|DE|künkelinstraße 33|73614|schorndorf": [
+    48.80368,
+    9.52485
+  ],
+  "DE|74199|unterheinriet": null,
+  "DE|74214|bieringen": [
+    49.34931,
+    9.53084
+  ],
+  "st|DE|ankerstraße 11|75203|königsbach-stein": [
+    48.96501,
+    8.61124
+  ],
+  "DE|75056|sulzfeld": [
+    49.1063,
+    8.86222
+  ],
+  "st|DE|eisenbahnstraße 1|75031|eppingen": [
+    49.13714,
+    8.91506
+  ],
+  "DE|77761|schiltach": [
+    48.2732,
+    8.33939
+  ],
+  "st|DE|güterstraße 10|77815|bühl": [
+    48.69906,
+    8.13233
+  ],
+  "DE|77887|sasbachwalden": [
+    48.61331,
+    8.15574
+  ],
+  "DE|82544|egling": [
+    47.92693,
+    11.51085
+  ],
+  "DE|84174|eching": [
+    48.48644,
+    12.04929
+  ],
+  "DE|84577|tüßling": [
+    48.2062,
+    12.61441
+  ],
+  "DE|85368|moosburg an der isar": [
+    48.47665,
+    11.93069
+  ],
+  "DE|86735|amerdingen": null,
+  "DE|88175|scheidegg": [
+    47.56975,
+    9.85149
+  ],
+  "DE|88471|laupheim": [
+    48.22772,
+    9.86433
+  ],
+  "DE|98660|kloster veßra": null
 }
