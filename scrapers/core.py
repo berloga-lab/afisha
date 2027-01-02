@@ -653,6 +653,7 @@ HARD_SPAM_KEYWORDS = (
     "sleepover", "superjump", "mindful christmas", "christmas challenge",
     "atelier carte", "singles in", "kaffeetrinken", "wedding experience",
     "valentine special", "lovebee",
+    "chasse aux trésors", "chasse aux tresors", "chasse au trésor", "chasse au tresor",
 )
 
 # Слова, которые считаются спамом ТОЛЬКО если в заголовке нет явного названия ярмарки/рынка
@@ -2620,15 +2621,11 @@ def _merge_event_into(prev: dict, ev: dict) -> None:
     if ev.get("org") and not prev.get("org"):
         prev["org"] = ev["org"]
     if ev.get("u"):
-        if not prev.get("u"):
-            prev["u"] = ev["u"]
-        else:
-            p_path = urlparse("https://" + prev["u"].removeprefix("https://").removeprefix("http://")).path.strip("/")
-            c_path = urlparse("https://" + ev["u"].removeprefix("https://").removeprefix("http://")).path.strip("/")
-            p_generic = (not p_path) or p_path.startswith("deutschland/") or p_path.endswith(".aspx")
-            c_generic = (not c_path) or c_path.startswith("deutschland/") or c_path.endswith(".aspx")
-            if p_generic and not c_generic:
-                prev["u"] = ev["u"]
+        best_u = _pick_better_event_url(prev.get("u", ""), ev["u"])
+        if best_u != prev.get("u", ""):
+            prev["u"] = best_u
+            if ev.get("source"):
+                prev["source"] = ev["source"]
     if prev.get("dk") in ("floh", "fair", "xmas") and ev.get("dk") not in (None, "floh", "fair", "xmas"):
         prev["dk"] = ev["dk"]
 
@@ -2643,8 +2640,14 @@ def _merge_event_into(prev: dict, ev: dict) -> None:
     if (p_de_in_nl and not c_de_in_nl) or (p_gen and not c_gen) or (not c_gen and not c_de_in_nl and len(c_title) > len(p_title) and len(c_title) <= 68):
         prev["title"] = c_title
 
+    p_days = (p_end - p_start).days
+    c_days = (c_end - c_start).days
     if not prev.get("time") and ev.get("time"):
-        prev["time"] = ev["time"]
+        if not (p_days >= 7 and c_days <= 1):
+            prev["time"] = ev["time"]
+    elif c_days >= 7 and p_days <= 1:
+        # Многодневная ярмарка не должна наследовать узкое время разового анонса
+        prev["time"] = ev.get("time", "")
 
     prev_v = prev.get("venue", "")
     curr_v = ev.get("venue", "")
@@ -3000,18 +3003,55 @@ def _clean_xmas_spot_name(ev: dict, city: str) -> str:
     return t[:78]
 
 
+_DE_STATE_SLUGS_SET = {
+    "nordrhein-westfalen", "niedersachsen", "bayern", "baden-wuerttemberg",
+    "hessen", "rheinland-pfalz", "schleswig-holstein", "sachsen",
+    "thueringen", "brandenburg", "sachsen-anhalt", "mecklenburg-vorpommern",
+    "saarland", "berlin", "hamburg", "bremen",
+}
+_GENERIC_LAST_SEGMENTS = {
+    "veranstaltungen", "veranstaltungskalender", "eventkalender",
+    "termine", "events", "aktuelles", "kalender", "agenda", "wiederkehrend",
+    "brocantes-et-marches-aux-puces", "marches-de-noel",
+}
+
+
+def _is_generic_event_url(u: str) -> bool:
+    if not u:
+        return True
+    parsed = urlparse("https://" + u.removeprefix("https://").removeprefix("http://"))
+    path = parsed.path.strip("/")
+    if not path:
+        return True
+    low = path.lower()
+    parts = [p for p in low.split("/") if p]
+    if low.endswith(".aspx"):
+        return True
+    if not parsed.query and parts[-1].removesuffix(".html") in _GENERIC_LAST_SEGMENTS:
+        return True
+    # Только обзорные страницы /deutschland/ и /deutschland/<land>/, но не карточки рынков
+    if parts[0] == "deutschland" and (
+        len(parts) == 1 or (len(parts) == 2 and parts[1] in _DE_STATE_SLUGS_SET)
+    ):
+        return True
+    return False
+
+
+def _url_specificity_rank(u: str) -> int:
+    if not u or _is_bare_aggregator_url(u) or _is_generic_event_url(u):
+        return 0
+    host = urlparse("https://" + u.removeprefix("https://").removeprefix("http://")).netloc.lower().removeprefix("www.")
+    if host in _BARE_AGGREGATOR_HOSTS and host != "christkindlmaerkte.com":
+        return 1
+    return 2
+
+
 def _pick_better_event_url(u1: str, u2: str) -> str:
     if not u1:
         return u2 or ""
     if not u2:
         return u1
-    p1 = urlparse("https://" + u1.removeprefix("https://").removeprefix("http://")).path.strip("/")
-    p2 = urlparse("https://" + u2.removeprefix("https://").removeprefix("http://")).path.strip("/")
-    g1 = (not p1) or p1.startswith("deutschland/") or p1.endswith(".aspx")
-    g2 = (not p2) or p2.startswith("deutschland/") or p2.endswith(".aspx")
-    if g1 and not g2:
-        return u2
-    return u1
+    return u2 if _url_specificity_rank(u2) > _url_specificity_rank(u1) else u1
 
 
 def merge_city_christmas_markets(events: list[dict]) -> list[dict]:
@@ -3163,7 +3203,12 @@ def merge_city_christmas_markets(events: list[dict]) -> list[dict]:
                             primary["org"] = e["org"]
                             break
                 for e in cl_evs:
-                    primary["u"] = _pick_better_event_url(primary.get("u", ""), e.get("u", ""))
+                    prev_u = primary.get("u", "")
+                    best_u = _pick_better_event_url(prev_u, e.get("u", ""))
+                    if best_u != prev_u:
+                        primary["u"] = best_u
+                        if e.get("source"):
+                            primary["source"] = e["source"]
                 merged_xmas.append(primary)
                 continue
 
@@ -3547,7 +3592,29 @@ def parse_german_date(text: str):
     return None
 
 
-def parse_date_span(text: str, ref_year: int = 2026, max_span_days: int = 65) -> tuple[date | None, date | None]:
+def _resolve_ref_year(ref_year: int | None = None) -> tuple[int, date]:
+    today_cur = datetime.now(TZ).date()
+    return (today_cur.year if ref_year is None else ref_year), today_cur
+
+
+def _infer_year_for_month(month: int, ref_year: int, today_cur: date) -> int:
+    if ref_year == today_cur.year and today_cur.month >= 10 and month <= 4:
+        return ref_year + 1
+    return ref_year
+
+
+def _infer_cross_year_pair(m1: int, m2: int, ref_year: int, today_cur: date) -> tuple[int, int]:
+    if m1 >= 10 and m2 <= 3:
+        if ref_year == today_cur.year and today_cur.month <= 3:
+            return ref_year - 1, ref_year
+        return ref_year, ref_year + 1
+    if ref_year == today_cur.year and today_cur.month >= 10 and m1 <= 4 and m2 <= 4:
+        return ref_year + 1, ref_year + 1
+    return ref_year, ref_year
+
+
+def parse_date_span(text: str, ref_year: int | None = None, max_span_days: int = 65) -> tuple[date | None, date | None]:
+    ref_year, today_cur = _resolve_ref_year(ref_year)
     text = re.sub(r"\b1er\b", "1", text or "", flags=re.I)
     m_vandaag = NL_VANDAAG_UNTIL_RE.search(text)
     if m_vandaag:
@@ -3586,8 +3653,7 @@ def parse_date_span(text: str, ref_year: int = 2026, max_span_days: int = 65) ->
                     y1 = int(y1_raw)
                     y2 = y1 + 1 if (m1 >= 10 and m2 <= 3) else y1
                 else:
-                    y1 = ref_year + 1 if (ref_year == 2026 and m1 <= 3) else ref_year
-                    y2 = y1 + 1 if (m1 >= 10 and m2 <= 3) else y1
+                    y1, y2 = _infer_cross_year_pair(m1, m2, ref_year, today_cur)
                 s_cm = date(y1, m1, d1)
                 e_cm = date(y2, m2, d2)
                 if e_cm >= s_cm and (e_cm - s_cm).days <= max_span_days:
@@ -3606,7 +3672,7 @@ def parse_date_span(text: str, ref_year: int = 2026, max_span_days: int = 65) ->
                 if yr_raw:
                     yr = int(yr_raw) if len(yr_raw) == 4 else (2000 + int(yr_raw))
                 else:
-                    yr = ref_year + 1 if (ref_year == 2026 and mon <= 3) else ref_year
+                    yr = _infer_year_for_month(mon, ref_year, today_cur)
                 s_sm = date(yr, mon, d1)
                 e_sm = date(yr, mon, d2)
                 if e_sm >= s_sm and (e_sm - s_sm).days <= max_span_days:
@@ -3664,12 +3730,11 @@ def parse_date_span(text: str, ref_year: int = 2026, max_span_days: int = 65) ->
         try:
             d1, m1 = int(m_range.group(1)), int(m_range.group(2))
             d2, m2 = int(m_range.group(3)), int(m_range.group(4))
-            y2 = int(m_range.group(5)) if m_range.group(5) else ref_year
-            if not m_range.group(5):
-                today_cur = datetime.now(TZ).date()
-                if (m1 >= 10 and m2 <= 3) or (today_cur.month >= 10 and m1 <= 4 and m2 <= 4):
-                    y2 = ref_year + 1
-            y1 = y2 - 1 if (m1 >= 10 and m2 <= 3) else y2
+            if m_range.group(5):
+                y2 = int(m_range.group(5))
+                y1 = y2 - 1 if (m1 >= 10 and m2 <= 3) else y2
+            else:
+                y1, y2 = _infer_cross_year_pair(m1, m2, ref_year, today_cur)
             start_d = date(y1, m1, d1)
             end_d = date(y2, m2, d2)
             if end_d >= start_d and (end_d - start_d).days <= max_span_days:
@@ -3714,19 +3779,26 @@ def parse_date_span(text: str, ref_year: int = 2026, max_span_days: int = 65) ->
 
     named_noyear = GERMAN_NAMED_NO_YEAR_RE.findall(text or "")
     if len(named_noyear) >= 2 and not named_full:
-        parsed_ny = []
+        dm_pairs = []
         for m_tup in named_noyear:
             mon = GERMAN_MONTHS.get(m_tup[1].lower())
             if mon:
-                yr = ref_year + 1 if (ref_year == 2026 and mon <= 3) else ref_year
+                dm_pairs.append((int(m_tup[0]), mon))
+        if len(dm_pairs) >= 2:
+            if len(dm_pairs) == 2 and dm_pairs[0][1] >= 10 and dm_pairs[1][1] <= 3:
+                years = _infer_cross_year_pair(dm_pairs[0][1], dm_pairs[1][1], ref_year, today_cur)
+            else:
+                years = tuple(_infer_year_for_month(mon, ref_year, today_cur) for _, mon in dm_pairs)
+            parsed_ny = []
+            for (day_num, mon), yr in zip(dm_pairs, years):
                 try:
-                    parsed_ny.append(date(yr, mon, int(m_tup[0])))
+                    parsed_ny.append(date(yr, mon, day_num))
                 except ValueError:
                     pass
-        if len(parsed_ny) >= 2:
-            s_ny, e_ny = min(parsed_ny), max(parsed_ny)
-            if (e_ny - s_ny).days <= max_span_days:
-                return s_ny, e_ny
+            if len(parsed_ny) >= 2:
+                s_ny, e_ny = min(parsed_ny), max(parsed_ny)
+                if (e_ny - s_ny).days <= max_span_days:
+                    return s_ny, e_ny
 
     d_named = parse_any_german_date(text or "", ref_year=ref_year)
     if d_named:
@@ -3776,7 +3848,7 @@ def parse_date_span(text: str, ref_year: int = 2026, max_span_days: int = 65) ->
         try:
             d_num, m_num = int(m_sd.group(1)), int(m_sd.group(2))
             if 1 <= d_num <= 31 and 1 <= m_num <= 12:
-                yr = ref_year + 1 if (ref_year == 2026 and m_num <= 3) else ref_year
+                yr = _infer_year_for_month(m_num, ref_year, today_cur)
                 return date(yr, m_num, d_num), date(yr, m_num, d_num)
         except ValueError:
             pass
@@ -3784,7 +3856,8 @@ def parse_date_span(text: str, ref_year: int = 2026, max_span_days: int = 65) ->
     return None, None
 
 
-def parse_any_german_date(text: str, ref_year: int = 2026):
+def parse_any_german_date(text: str, ref_year: int | None = None):
+    ref_year, today_cur = _resolve_ref_year(ref_year)
     text = re.sub(r"\b1er\b", "1", text or "", flags=re.I)
     d = parse_german_date(text)
     if d:
@@ -3802,7 +3875,7 @@ def parse_any_german_date(text: str, ref_year: int = 2026):
         month = GERMAN_MONTHS.get(m2.group(2).lower())
         day_num = int(m2.group(1))
         if month:
-            yr = ref_year + 1 if (ref_year == 2026 and month <= 3) else ref_year
+            yr = _infer_year_for_month(month, ref_year, today_cur)
             try:
                 return date(yr, month, day_num)
             except ValueError:
