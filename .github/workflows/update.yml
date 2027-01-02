@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: pip install requests beautifulsoup4
 
+      - name: Run country tests
+        run: python tests/test_countries.py
+
       - name: Backup previous data
         run: |
           if [ -d data ]; then
