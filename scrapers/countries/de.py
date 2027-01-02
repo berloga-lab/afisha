@@ -305,6 +305,7 @@ def parse_krencky(soup: BeautifulSoup, default_cat: str) -> list[dict]:
 def parse_brauns(soup: BeautifulSoup, default_cat: str, page_url: str = "https://www.braunsmaerkte.de/termine") -> list[dict]:
     results = []
     seen_local = set()
+    ref_year = datetime.now(TZ).year
 
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in soup.get_text("\n").splitlines()]
     lines = [ln for ln in lines if ln]
@@ -325,7 +326,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str, page_url: str = "https:/
             if 0 <= pos < len(lines):
                 if offset != 0 and PLZ_CITY_RE.search(lines[pos]):
                     continue
-                d_cand = parse_any_german_date(lines[pos])
+                d_cand = parse_any_german_date(lines[pos], ref_year=ref_year)
                 if d_cand and len(lines[pos]) <= 55:
                     ev_date = d_cand
                     break
@@ -360,7 +361,7 @@ def parse_brauns(soup: BeautifulSoup, default_cat: str, page_url: str = "https:/
                     continue
                 if re.match(r"^mdi-[a-z0-9-]+$", cand, re.I):
                     continue
-                if PLZ_CITY_RE.search(cand) or parse_any_german_date(cand):
+                if PLZ_CITY_RE.search(cand) or parse_any_german_date(cand, ref_year=ref_year):
                     continue
                 if TIME_RE.fullmatch(cand) or TIME_UHR_RE.fullmatch(cand) or BARE_TIME_LINE_RE.match(cand):
                     continue
@@ -1183,7 +1184,15 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
         if len(text) < 22 or len(text) > 1200:
             continue
         # Пропускаем общие контейнеры списка, внутри которых сразу несколько карточек
-        if len(el.find_all(["h2", "h3", "h4"])) > 1 or len(el.find_all("hr")) > 1:
+        if el.name == "div" and el.find("article") is not None:
+            continue
+        if (
+            len(el.find_all("article")) > 1
+            or len(el.find_all("tr")) > 2
+            or len(el.find_all("li")) > 2
+            or len(el.find_all(["h2", "h3", "h4"])) > 1
+            or len(el.find_all("hr")) > 1
+        ):
             continue
         if "abgesagt" in text.lower():
             continue
@@ -1195,6 +1204,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
             continue
 
         raw_title = ""
+        title_tag = None
         for tag in el.find_all(["h2", "h3", "h4", "a", "strong"]):
             cand = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip(" *|/:;-·")
             if len(cand) < 5 or len(cand) > 125:
@@ -1204,6 +1214,7 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
             if BARE_TIME_LINE_RE.match(cand) or BAD_TITLE_RE.fullmatch(cand) or BAD_MUNICIPAL_TITLE_RE.fullmatch(cand):
                 continue
             raw_title = cand
+            title_tag = tag
             break
 
         if not raw_title:
@@ -1223,7 +1234,18 @@ def parse_municipal_calendar(soup: BeautifulSoup, city: str, plz: str, source_do
         venue = build_clean_venue(text, plz, city, street_hint, title=title)
         def_time = "17:00 – 21:00" if cat == "christmas" else "11:00 – 18:00"
 
-        ev_u = event_link(el, base_u) or base_u
+        ev_u = ""
+        if title_tag is not None:
+            ev_u = event_link(title_tag, base_u)
+            if not ev_u:
+                parent_a = title_tag.find_parent("a", href=True)
+                if parent_a is not None:
+                    ev_u = event_link(parent_a, base_u)
+        if not ev_u:
+            ev_u = event_link(el, base_u)
+        if cat != "farmers" and "wochenmarkt" in ev_u.lower():
+            ev_u = ""
+        ev_u = ev_u or base_u
         norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != base_u.rstrip("/") else ""
         u_key = (norm_u, start_d.isoformat()) if norm_u else None
         local_key = (start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:28])
@@ -1738,13 +1760,24 @@ def discover_municipal_calendar_urls(base_url: str) -> list[str]:
 
 
 def parse_betep_date_line(ln: str, ref_year: int) -> tuple[date | None, date | None, int]:
+    today_cur = datetime.now(TZ).date()
+
+    def _span_years(m1: int, m2: int, end_yr_raw: str | None) -> tuple[int, int]:
+        if end_yr_raw:
+            y2 = int(end_yr_raw)
+            return (y2 - 1 if (m1 >= 10 and m2 <= 3) else y2), y2
+        if m1 >= 10 and m2 <= 3:
+            if ref_year == today_cur.year and today_cur.month <= 3:
+                return ref_year - 1, ref_year
+            return ref_year, ref_year + 1
+        return ref_year, ref_year
+
     m_range = DATE_RANGE_SHORT_RE.search(ln)
     if m_range:
         try:
             d1, m1 = int(m_range.group(1)), int(m_range.group(2))
             d2, m2 = int(m_range.group(3)), int(m_range.group(4))
-            y1 = int(m_range.group(5)) if m_range.group(5) else ref_year
-            y2 = y1 + 1 if (m1 >= 10 and m2 <= 3) else y1
+            y1, y2 = _span_years(m1, m2, m_range.group(5))
             return date(y1, m1, d1), date(y2, m2, d2), m_range.end()
         except ValueError:
             pass
@@ -1757,8 +1790,7 @@ def parse_betep_date_line(ln: str, ref_year: int) -> tuple[date | None, date | N
             d2 = int(m_ru.group(3))
             m2 = RU_MONTHS.get(m_ru.group(4).lower(), 0)
             if m1 and m2:
-                y1 = int(m_ru.group(5)) if m_ru.group(5) else ref_year
-                y2 = y1 + 1 if (m1 >= 10 and m2 <= 3) else y1
+                y1, y2 = _span_years(m1, m2, m_ru.group(5))
                 return date(y1, m1, d1), date(y2, m2, d2), m_ru.end()
         except ValueError:
             pass
