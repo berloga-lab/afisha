@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 08:39 CET",
+  "updated_at": "2027-01-02 07:50 CET",
   "note": "Новые сайты с ярмарками и барахолками (Европа), найденные автоматически",
   "candidates": [
     {
@@ -12,7 +12,7 @@
       "season_hints_found": 0,
       "plz_addresses_found": 2,
       "query": "seed:www.mercatiniantiquariato.it",
-      "last_checked": "2026-12-30",
+      "last_checked": "2027-01-02",
       "status": "ready_to_add",
       "first_seen": "2026-12-26"
     }
