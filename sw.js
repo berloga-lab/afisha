@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marktfaro-v1';
+const CACHE_NAME = 'marktfaro-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -36,7 +36,7 @@ self.addEventListener('fetch', (event) => {
   // Страницы и JSON-шарды всегда пробуем брать свежими из сети
   if (req.mode === 'navigate' || url.pathname.endsWith('.json') || url.pathname.endsWith('.html')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
