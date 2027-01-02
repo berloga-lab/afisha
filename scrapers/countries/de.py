@@ -2600,4 +2600,4 @@ def collect_de(today: date, max_date: date, source_stats: dict) -> list[dict]:
 
     _save_mft_404_cache()
     return raw_items
-
+# de.py updated

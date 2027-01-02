@@ -771,9 +771,11 @@ def _clean_cz_sk_card_title(raw_title: str, city: str, source_domain: str = "") 
     return t
 
 
-def _extract_tag_headline(tag, ref_year: int = 2026, source_domain: str = "", country: str = "CZ") -> str:
+def _extract_tag_headline(tag, ref_year: int | None = None, source_domain: str = "", country: str = "CZ") -> str:
     """Безопасно берёт заголовок тега: если внутри <a> есть <h3>/<h4>/<strong>, берёт его;
     иначе перебирает строки (пропуская даты, бейджи и одиночные названия городов/краёв) и при необходимости откатывается на полный текст."""
+    if ref_year is None:
+        ref_year = datetime.now(TZ).year
     full_txt = re.sub(r"\s+", " ", tag.get_text(" ", strip=True)).strip()
     if tag.name == "a":
         for inner_h in tag.find_all(["h1", "h2", "h3", "h4", "strong"]):

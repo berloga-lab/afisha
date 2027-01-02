@@ -63,6 +63,22 @@ _HU_COUNTY_CITY_RE = re.compile(
 )
 
 
+def _clean_hu_city(raw_city: str) -> str:
+    cand = re.sub(r"\s+", " ", (raw_city or "").strip(" ,.-|:"))
+    if not cand:
+        return ""
+    low = cand.lower()
+    if low in HU_CITY_CANONICAL:
+        return HU_CITY_CANONICAL[low]
+    parts = cand.split()
+    if len(parts) >= 2:
+        p0, p1 = parts[0].lower(), parts[1].lower()
+        if p1 == p0 or p1 == p0 + "i" or p0 in HU_CITY_COORDS:
+            cand = parts[0]
+            low = p0
+    return HU_CITY_CANONICAL.get(low, cand)
+
+
 def _find_hu_city(text: str) -> str:
     if not text:
         return ""
@@ -71,9 +87,9 @@ def _find_hu_city(text: str) -> str:
             return HU_CITY_CANONICAL.get(k) or (k[0].upper() + k[1:])
     m_c = _HU_COUNTY_CITY_RE.search(text)
     if m_c:
-        cand = m_c.group(1).strip(" ,.-|:")
+        cand = _clean_hu_city(m_c.group(1))
         if 3 <= len(cand) <= 32 and cand.lower() not in ("programok", "események", "vásár", "bolhapiac", "régiségvásár"):
-            return HU_CITY_CANONICAL.get(cand.lower(), cand)
+            return cand
     return ""
 
 
@@ -200,7 +216,7 @@ def collect_hu(today: date, max_date: date, source_stats: dict) -> list[dict]:
                     p_u = "https://" + p_u
                 item = {
                     "title": pev.get("title") or "",
-                    "city": pev.get("city") or "",
+                    "city": _clean_hu_city(pev.get("city") or ""),
                     "country": "HU",
                     "plz": "",
                     "venue": pev.get("venue") or pev.get("city") or "",
@@ -312,4 +328,16 @@ def collect_hu(today: date, max_date: date, source_stats: dict) -> list[dict]:
                     "raw_text": mo_title,
                 })
 
-    return raw_items
+    deduped: list[dict] = []
+    seen_hu: set[tuple[str, str, str]] = set()
+    for it in raw_items:
+        d_key = (
+            (it.get("city") or "").strip().lower(),
+            (it.get("title") or "").strip().lower(),
+            it["date"].isoformat(),
+        )
+        if d_key in seen_hu:
+            continue
+        seen_hu.add(d_key)
+        deduped.append(it)
+    return deduped

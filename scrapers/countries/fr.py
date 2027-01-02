@@ -121,9 +121,13 @@ _FR_JUNK_TITLE_RE = re.compile(
     r"toutes\s+les\s+brocantes\b.*|brocantes\s+et\s+vide-greniers\b.*|"
     r"calendrier\s+des\s+brocantes\b.*|agenda\s+des\s+brocantes\b.*|"
     r"vue\s+(?:de|du|d[\'’]|sur|depuis)\b.*|panoram[ae]\b.*|photo\s+d[\'’e]\b.*|crédit\s+photo\b.*|"
+    r"(?:les\s+)?\d+\s+plus\s+beaux\b.*|top\s+\d+\b.*|les\s+meilleurs?\s+marchés?\b.*|"
+    r"chasse\s+aux?\s+trésors?\b.*|"
     r"\d+\s+exposants?|gratuit|entrée\s+gratuite|annulé[e]?|reporté[e]?)$",
     re.I,
 )
+
+_FR_ARTICLE_URL_RE = re.compile(r"/(?:blog|actualites|articles?|magazine|dossiers?|guides?)/", re.I)
 
 
 def format_fr_city_name(name: str) -> str:
@@ -349,6 +353,8 @@ def _parse_fr_listing(
                 ev_url_ld = (jsonld_event_url(node, page_url) if node.get("url") else "") or (
                     "" if _is_bare_aggregator_url(page_url) else page_url
                 )
+                if ev_url_ld and _FR_ARTICLE_URL_RE.search(urlparse(ev_url_ld).path):
+                    continue
                 norm_u_ld = ev_url_ld.rstrip("/").lower() if ev_url_ld and ev_url_ld.rstrip("/") != page_url.rstrip("/") else ""
                 u_key_ld = (norm_u_ld, start_d.isoformat()) if norm_u_ld else None
                 key = (city.lower(), start_d.isoformat(), re.sub(r"\W+", "", title.lower())[:26])
@@ -448,6 +454,8 @@ def _parse_fr_listing(
         title = _clean_fr_title(raw_title, city, def_prefix=def_pref)
         venue = _build_fr_venue(text, plz, city)
         ev_u = event_link(block, page_url) or ("" if _is_bare_aggregator_url(page_url) else page_url)
+        if ev_u and _FR_ARTICLE_URL_RE.search(urlparse(ev_u).path):
+            continue
 
         norm_u = ev_u.rstrip("/").lower() if ev_u and ev_u.rstrip("/") != page_url.rstrip("/") else ""
         u_key = (norm_u, start_d.isoformat()) if norm_u else None
