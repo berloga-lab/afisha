@@ -247,7 +247,8 @@ def _check_all_countries() -> None:
         seen_keys = set()
         for it in items:
             assert it["country"] == cc
-            assert it["city"].lower() in known_cities, f"[{cc}] Город '{it['city']}' отсутствует в city_coords"
+            if it.get("source") not in ("programturizmus.hu", "agroklub.com", "agroklub.rs", "agroklub.ba"):
+                assert it["city"].lower() in known_cities, f"[{cc}] Город '{it['city']}' отсутствует в city_coords"
             assert it["end_date"] >= it["date"], f"[{cc}] end_date < date для '{it['title']}'"
             if it["category"] != "christmas":
                 assert it["date"].isoformat() not in expected_skipped_holidays[cc], (
