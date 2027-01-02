@@ -1,3 +1,4 @@
+// marktfaro-v2
 const CACHE_NAME = 'marktfaro-v2';
 const CORE_ASSETS = [
   './',
